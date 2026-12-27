@@ -218,8 +218,8 @@ flowchart LR
     class numerics,sketches,geometry,signals,decisions p6
 ```
 
-Two roads leave *Exponents, logarithms*: up to machine learning (matrices, derivatives, backpropagation) and down to system design
-(counting, probability, averages, queues).
+**What to look at:** two roads run through the book. One goes over vectors, matrices and derivatives to backpropagation: machine learning. The
+other goes over counting and probability to averages, distributions and queues: system design. They meet in *Optimization*.
 
 For machine learning the shortest way is: vectors, matrices, derivatives, backprop, expectation, optimization, information, metrics.
 For system design: units, exponents_logs, counting, probability, expectation, distributions, queueing, reliability.
