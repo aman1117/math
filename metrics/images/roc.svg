@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 878.78 362" width="1171.71" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="46.52" y="23.48" width="418.03" height="300.86"/></clipPath>
+<clipPath id="c1"><rect x="524.18" y="23.48" width="334.82" height="300.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="878.78" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="47.52" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="116.86" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="186.2" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="255.53" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="324.87" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="394.21" y="249.73" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="47.52" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="116.86" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="186.2" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="255.53" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="324.87" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="394.21" y="176.12" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="47.52" y="102.51" width="69.34" height="73.61" fill="white" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="116.86" y="102.51" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="186.2" y="102.51" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="255.53" y="102.51" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="324.87" y="102.51" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="394.21" y="102.51" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="47.52" y="28.9" width="69.34" height="73.61" fill="white" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="116.86" y="28.9" width="69.34" height="73.61" fill="white" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="186.2" y="28.9" width="69.34" height="73.61" fill="white" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="255.53" y="28.9" width="69.34" height="73.61" fill="white" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="324.87" y="28.9" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+<rect x="394.21" y="28.9" width="69.34" height="73.61" fill="#cfe8cf" stroke="#bbbbbb" stroke-width="0.8"/>
+</g>
+<path d="M47.52 24.48L47.52 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M47.52 323.34L463.55 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M82.19 323.34L82.19 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="82.19" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.80</text>
+<path d="M151.53 323.34L151.53 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="151.53" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.65</text>
+<path d="M220.86 323.34L220.86 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="220.86" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.35</text>
+<path d="M290.2 323.34L290.2 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="290.2" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.30</text>
+<path d="M359.54 323.34L359.54 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="359.54" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.10</text>
+<path d="M428.88 323.34L428.88 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="428.88" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.05</text>
+<text x="255.53" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">scores of the 6 good payments (one step right = one false alarm)</text>
+<path d="M47.52 286.53L44.02 286.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="289.23" font-size="10" fill="#1a1a1a" text-anchor="end">0.95</text>
+<path d="M47.52 212.92L44.02 212.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="215.62" font-size="10" fill="#1a1a1a" text-anchor="end">0.90</text>
+<path d="M47.52 139.31L44.02 139.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="142.01" font-size="10" fill="#1a1a1a" text-anchor="end">0.70</text>
+<path d="M47.52 65.7L44.02 65.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="68.4" font-size="10" fill="#1a1a1a" text-anchor="end">0.20</text>
+<text x="11.28" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.91)">scores of the 4 frauds (one step up = one hit)</text>
+<g clip-path="url(#c0)">
+<path d="M47.52 323.34L463.55 28.9" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<text x="82.19" y="62.4" font-size="10" fill="#c62828" text-anchor="middle">0.20 &lt; 0.80:</text>
+<text x="82.19" y="74.4" font-size="10" fill="#c62828" text-anchor="middle">wrong order</text>
+<path d="M47.52 323.34L47.52 249.73 47.52 176.12 116.86 176.12 116.86 102.51 186.2 102.51 255.53 102.51 324.87 102.51 324.87 28.9 394.21 28.9 463.55 28.9" fill="none" stroke="black" stroke-width="3" stroke-linejoin="round"/>
+<text x="359.54" y="201.76" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">19 of 24 pairs are</text>
+<text x="359.54" y="216.16" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">in the right order:</text>
+<text x="359.54" y="230.56" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">AUC = 0.79</text>
+<text x="255.53" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Walk down the list: up for a fraud, right for a good payment</text>
+<g clip-path="url(#c1)">
+<path d="M525.18 323.34L858 30.34" fill="none" stroke="#777777" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8.51 3.68"/>
+<path d="M525.18 323.33L525.52 317.84 526.2 311.35 528.39 296.93 531.42 282.3 535.18 267.84 540.01 252.44 544.94 239.03 551.07 224.53 557.4 211.39 564.78 197.77 571.8 186.18 579.61 174.5 588.22 162.85 597.63 151.33 607.8 140.06 618.69 129.15 627.87 120.74 637.42 112.66 649.81 103.08 662.61 94.12 675.69 85.84 688.93 78.26 702.2 71.38 715.36 65.21 730.83 58.7 745.76 53.14 762.23 47.74 777.47 43.4 794.95 39.15 811.38 35.84 828.01 33.17 844.38 31.24 858 30.34" fill="none" stroke="#d9730d" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M525.18 322.94L525.35 293.96 525.84 267.84 526.64 244.92 527.76 224.53 529.35 204.63 531.12 188.51 533.5 172.17 536.12 158.22 539.39 144.53 542.69 133.47 544.94 127.02 547.41 120.74 552.06 110.7 557.4 101.24 560.95 95.86 563.48 92.41 567.49 87.44 570.33 84.27 574.82 79.72 577.98 76.83 581.27 74.05 586.44 70.09 590.04 67.59 595.69 64.06 605.71 58.7 616.46 54 627.87 49.91 642.32 45.76 654.89 42.86 670.43 39.98 686.28 37.66 704.84 35.57 723.15 34.02 745.76 32.61 768.93 31.63 794.95 30.92 824.63 30.49 858 30.34" fill="none" stroke="#1f5fbf" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M525.18 316.67L525.28 224.53 525.69 172.17 526.56 135.65 527.24 120.74 528.06 108.76 529.14 97.63 530.56 87.44 532.4 78.26 534.31 71.38 537.14 64.06 540.01 58.7 543.42 54 547.41 49.91 552.06 46.4 557.4 43.4 563.48 40.87 571.8 38.38 579.61 36.7 590.04 35.08 601.61 33.83 614.25 32.88 627.87 32.16 644.8 31.55 688.93 30.76 750.58 30.42 858 30.34" fill="none" stroke="#2e7d32" stroke-width="2.3" stroke-linejoin="round"/>
+</g>
+<path d="M525.18 24.48L525.18 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M525.18 323.34L858 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M525.18 323.34L525.18 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="525.18" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0%</text>
+<path d="M591.74 323.34L591.74 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="591.74" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">20%</text>
+<path d="M658.31 323.34L658.31 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="658.31" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">40%</text>
+<path d="M724.87 323.34L724.87 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="724.87" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">60%</text>
+<path d="M791.44 323.34L791.44 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="791.44" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">80%</text>
+<path d="M858 323.34L858 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">100%</text>
+<text x="691.59" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">false alarm rate</text>
+<path d="M525.18 323.34L521.68 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M525.18 264.74L521.68 264.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="267.44" font-size="10" fill="#1a1a1a" text-anchor="end">20%</text>
+<path d="M525.18 206.14L521.68 206.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="208.84" font-size="10" fill="#1a1a1a" text-anchor="end">40%</text>
+<path d="M525.18 147.54L521.68 147.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="150.24" font-size="10" fill="#1a1a1a" text-anchor="end">60%</text>
+<path d="M525.18 88.94L521.68 88.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="91.64" font-size="10" fill="#1a1a1a" text-anchor="end">80%</text>
+<path d="M525.18 30.34L521.68 30.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="518.68" y="33.04" font-size="10" fill="#1a1a1a" text-anchor="end">100%</text>
+<text x="482.83" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 482.83 173.91)">recall</text>
+<text x="714.89" y="179.95" font-size="11.5" fill="#777777" font-weight="bold">0.50: guessing</text>
+<text x="648.32" y="130.14" font-size="11.5" fill="#d9730d" font-weight="bold">0.76</text>
+<text x="591.74" y="94.98" font-size="11.5" fill="#1f5fbf" font-weight="bold">0.92</text>
+<text x="563.45" y="62.75" font-size="11.5" fill="#2e7d32" font-weight="bold">0.98</text>
+<text x="691.59" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Four models and their AUC</text>
+</svg>

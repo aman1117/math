@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -1 864 302.4" width="1152" height="403.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="419" height="271.92"/></clipPath>
+<clipPath id="c1"><rect x="440" y="23.48" width="419" height="271.92"/></clipPath>
+</defs>
+<rect x="1" y="-1" width="864" height="302.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="37.52" y="34.93" width="181.54" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="219.06" y="34.93" width="187.49" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="37.52" y="78.46" width="184.47" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="221.99" y="78.46" width="181.54" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="37.52" y="122" width="187.49" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="37.52" y="165.53" width="184.47" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="37.52" y="209.07" width="178.7" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="37.52" y="252.61" width="178.7" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+</g>
+<text x="128.29" y="53.44" font-size="10.5" fill="white" text-anchor="middle">place 3</text>
+<text x="312.8" y="53.44" font-size="10.5" fill="white" text-anchor="middle">place 1</text>
+<text x="28.3" y="54.11" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">C</text>
+<text x="129.75" y="96.97" font-size="10.5" fill="white" text-anchor="middle">place 2</text>
+<text x="312.76" y="96.97" font-size="10.5" fill="white" text-anchor="middle">place 3</text>
+<text x="28.3" y="97.65" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">B</text>
+<text x="131.27" y="140.51" font-size="10.5" fill="white" text-anchor="middle">place 1</text>
+<text x="28.3" y="141.18" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">A</text>
+<text x="129.75" y="184.04" font-size="10.5" fill="white" text-anchor="middle">place 2</text>
+<text x="28.3" y="184.72" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">E</text>
+<text x="126.87" y="227.58" font-size="10.5" fill="white" text-anchor="middle">place 4</text>
+<text x="28.3" y="228.25" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">D</text>
+<text x="126.87" y="271.11" font-size="10.5" fill="white" text-anchor="middle">place 4</text>
+<text x="28.3" y="271.79" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">F</text>
+<text x="216.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">1 / (60 + place): two good places beat one first place</text>
+<rect x="285.76" y="255.72" width="133.24" height="32.68" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<rect x="290.99" y="262.09" width="19.95" height="6.84" fill="#1f5fbf"/>
+<text x="316.64" y="268.07" font-size="9.5" fill="#1a1a1a">keyword list: A, B, C, D</text>
+<rect x="290.99" y="275.2" width="19.95" height="6.84" fill="#d9730d"/>
+<text x="316.64" y="281.18" font-size="9.5" fill="#1a1a1a">vector list: C, E, B, F</text>
+<g clip-path="url(#c1)">
+<rect x="470.52" y="34.93" width="92.26" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="562.78" y="34.93" width="276.77" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="470.52" y="78.46" width="276.77" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="470.52" y="122" width="138.38" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="608.91" y="122" width="92.26" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="470.52" y="165.53" width="138.38" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+<rect x="470.52" y="209.07" width="69.19" height="31.35" fill="#1f5fbf" stroke="white" stroke-width="1.2"/>
+<rect x="470.52" y="252.61" width="69.19" height="31.35" fill="#d9730d" stroke="white" stroke-width="1.2"/>
+</g>
+<text x="516.65" y="53.44" font-size="10.5" fill="white" text-anchor="middle">place 3</text>
+<text x="701.16" y="53.44" font-size="10.5" fill="white" text-anchor="middle">place 1</text>
+<text x="461.3" y="54.11" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">C</text>
+<text x="608.91" y="96.97" font-size="10.5" fill="white" text-anchor="middle">place 1</text>
+<text x="461.3" y="97.65" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">A</text>
+<text x="539.71" y="140.51" font-size="10.5" fill="white" text-anchor="middle">place 2</text>
+<text x="655.04" y="140.51" font-size="10.5" fill="white" text-anchor="middle">place 3</text>
+<text x="461.3" y="141.18" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">B</text>
+<text x="539.71" y="184.04" font-size="10.5" fill="white" text-anchor="middle">place 2</text>
+<text x="461.3" y="184.72" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">E</text>
+<text x="505.12" y="227.58" font-size="10.5" fill="white" text-anchor="middle">place 4</text>
+<text x="461.3" y="228.25" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">D</text>
+<text x="505.12" y="271.11" font-size="10.5" fill="white" text-anchor="middle">place 4</text>
+<text x="461.3" y="271.79" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">F</text>
+<text x="649.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">1 / place: the first place beats two good places</text>
+</svg>
