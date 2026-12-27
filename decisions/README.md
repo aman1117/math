@@ -417,8 +417,8 @@ instead of 286, a little less than D. Then E is back, and D is out.
 **How do you choose on the curve?** There are three ways.
 
 1. **A limit.** A language model serves many users at once. A larger batch gives more tokens per second in total, but every user waits longer for his
-   next token. In the small model of the serving module it is about 0.1 ms with 4 users in the batch, 0.5 ms with 16 and 1.3 ms with 64. If the limit
-   is 1 ms, take 16: the largest batch that keeps the limit.
+   next token. In the small model of the serving module it is about 0.08 ms with 4 users in the batch, 0.2 ms with 16 and 0.8 ms with 64. If the limit
+   is 0.5 ms, take 16: the largest of these batches that keeps the limit.
 2. **A price.** Translate everything into one unit, dollars or points, and add up: a **weighted sum**. If all weights are above 0, the winner lies on
    the front, because an option that dominates it would have a better sum. But weights are opinions. So say when the answer flips. Two databases are
    compared for payments. Without the criterion "room to grow" the first one leads by 17 points. In that criterion the second one gets 3 points more

@@ -520,8 +520,9 @@ $\frac{1}{a_n}$ is more than $\frac{1}{4}$, and $a_n$ is less than 4. For an odd
 
 **Values worth knowing:** $\ln 2 = 0.69$, $\ln 10 = 2.30$, $\ln 100 = 4.61$, $e^{-1} = 0.37$, $e^{-2} = 0.14$, $e^{-3} = 0.05$. Together with
 the [rules](#rules-of-logarithms) they are enough for most formulas. An untrained model that guesses among 44 characters has the loss
-$\ln 44 = 3.78$. And backwards: a loss $L$ stands for the probability $e^{-L}$. So a loss of 18.7 for one character means
-$8 \cdot 10^{-9}$: the model was almost sure of something else.
+$\ln 44 = 3.78$. And backwards: a loss $L$ stands for the probability $e^{-L}$. So a loss of 19.4 for one character means
+$4 \cdot 10^{-9}$: the model was almost sure of something else
+([finetuning](https://github.com/aman1117/ml/blob/main/finetuning/README.md#loss-masking) meets exactly this case).
 
 **Careful.** *"One plus x is the same as e to the x."* Only for a small $x$: at $x = 1$ they are 2 and 2.72. In $(1 - p)^n \approx e^{-pn}$
 the single risk $p$ must be small, not $pn$. How large the error is:

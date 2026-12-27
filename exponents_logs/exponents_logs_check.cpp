@@ -242,7 +242,7 @@ int main() {
     checks.report("for 2% to 10% growth, 70 is closer than 69.3", seventy);
     checks.report("many small risks: (1 − p)^n ≈ e^(−pn), e^−0.7 = 0.50", near(std::exp(-0.7), 0.50, 5e-3) && near(std::pow(0.999, 700), std::exp(-0.7), 1e-3));
     checks.report("the values: 0.69, 2.30, 4.61, 0.37, 0.14, 0.05, ln 44 = 3.78", near(std::log(10), 2.30, 5e-3) && near(std::log(100), 4.61, 5e-3) && near(std::exp(-1), 0.37, 5e-3) && near(std::exp(-2), 0.14, 5e-3) && near(std::exp(-3), 0.05, 5e-3) && near(std::log(44), 3.78, 5e-3));
-    checks.report("a loss of 18.7 stands for the probability 8·10⁻⁹", close(std::exp(-18.7), 8e-9, 0.06));
+    checks.report("a loss of 19.4 stands for the probability 4·10⁻⁹", close(std::exp(-19.4), 4e-9, 0.07));
     checks.report("only 10% left after 2,300 picks", near(std::pow(0.999, 2300), 0.100, 5e-4) && near(std::log(10) * 1000, 2300, 5));
 
     checks.section("6. Decay and half-life");
