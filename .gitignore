@@ -4,5 +4,5 @@ build*/
 .idea/
 .cache/
 compile_commands.json
-# saved progress of the review program
-.review/
+# your practice progress
+*/out/
