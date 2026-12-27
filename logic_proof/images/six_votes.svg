@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 722 146" width="962.67" height="194.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="710" height="134"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="722" height="146" fill="#ffffff"/>
+<rect x="16.65" y="42.67" width="69.2" height="53.78" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="99.16" y="42.67" width="69.2" height="53.78" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="181.67" y="42.67" width="69.2" height="53.78" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="293.46" y="42.67" width="69.2" height="53.78" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="375.97" y="42.67" width="69.2" height="53.78" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="458.48" y="42.67" width="69.2" height="53.78" fill="white" stroke="#c62828" stroke-width="1.8" stroke-dasharray="6.66 2.88"/>
+<text x="51.25" y="72.66" font-size="11.5" fill="black" text-anchor="middle" font-weight="bold">vote 1</text>
+<text x="51.25" y="118.99" font-size="10.5" fill="#777777" text-anchor="middle">server 1</text>
+<text x="133.76" y="72.66" font-size="11.5" fill="black" text-anchor="middle" font-weight="bold">vote 2</text>
+<text x="133.76" y="118.99" font-size="10.5" fill="#777777" text-anchor="middle">server 2</text>
+<text x="216.27" y="72.66" font-size="11.5" fill="black" text-anchor="middle" font-weight="bold">vote 3</text>
+<text x="216.27" y="118.99" font-size="10.5" fill="#777777" text-anchor="middle">server 3</text>
+<text x="328.06" y="72.66" font-size="11.5" fill="black" text-anchor="middle" font-weight="bold">vote 4</text>
+<text x="328.06" y="118.99" font-size="10.5" fill="#777777" text-anchor="middle">server 4</text>
+<text x="410.57" y="72.66" font-size="11.5" fill="black" text-anchor="middle" font-weight="bold">vote 5</text>
+<text x="410.57" y="118.99" font-size="10.5" fill="#777777" text-anchor="middle">server 5</text>
+<text x="493.08" y="72.66" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">vote 6 ?</text>
+<text x="493.08" y="118.99" font-size="10.5" fill="#c62828" text-anchor="middle">nobody left</text>
+<text x="133.76" y="27.02" font-size="11" fill="#1f5fbf" text-anchor="middle">3 votes for the first winner</text>
+<text x="410.57" y="27.02" font-size="11" fill="#d9730d" text-anchor="middle">3 votes for the second winner</text>
+<text x="554.3" y="65.76" font-size="11.5" fill="#1a1a1a" font-weight="bold">two winners need 6 votes,</text>
+<text x="554.3" y="79.56" font-size="11.5" fill="#1a1a1a" font-weight="bold">five servers have 5</text>
+</svg>

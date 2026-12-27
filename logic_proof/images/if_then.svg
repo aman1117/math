@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902 347.6" width="1202.67" height="463.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="449.66" height="317.12"/></clipPath>
+<clipPath id="c1"><rect x="466.66" y="23.48" width="428.34" height="317.12"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902" height="347.6" fill="#ffffff"/>
+<rect x="16.66" y="153.02" width="53.29" height="41.46" fill="white" stroke="#555555" stroke-width="1.2"/>
+<rect x="69.95" y="153.02" width="53.29" height="41.46" fill="#dbe8fb" stroke="#555555" stroke-width="1.2"/>
+<rect x="123.24" y="153.02" width="53.29" height="41.46" fill="#dbe8fb" stroke="#555555" stroke-width="1.2"/>
+<rect x="176.54" y="153.02" width="53.29" height="41.46" fill="white" stroke="#555555" stroke-width="1.2"/>
+<rect x="229.83" y="153.02" width="53.29" height="41.46" fill="#dbe8fb" stroke="#555555" stroke-width="1.2"/>
+<rect x="283.12" y="153.02" width="53.29" height="41.46" fill="white" stroke="#555555" stroke-width="1.2"/>
+<rect x="336.41" y="153.02" width="53.29" height="41.46" fill="#dbe8fb" stroke="#555555" stroke-width="1.2"/>
+<rect x="389.71" y="153.02" width="53.29" height="41.46" fill="#dbe8fb" stroke="#555555" stroke-width="1.2"/>
+<rect x="104.59" y="46.25" width="79.94" height="31.1" fill="#d9efd9" rx="6" ry="6" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M144.01 79.22L99.97 145.84" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M97.15 150.11L98.01 143 103.35 146.53Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M145.4 78.93L251.34 147.61" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M255.64 150.4L248.53 149.6 252.01 144.23Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M145.51 78.7L357.25 149.01" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M362.11 150.63L355.03 151.65 357.05 145.57Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="275.13" y="46.25" width="79.94" height="31.1" fill="#d9efd9" rx="6" ry="6" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M314.18 78.78L155.49 148.48" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M150.81 150.54L155.38 145.04 157.95 150.9Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M314.47 79.16L260.32 146.18" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M257.1 150.16L258.64 143.18 263.62 147.2Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M315.91 78.96L411.38 147.38" fill="none" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M415.54 150.36L408.47 149.23 412.2 144.03Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="104.59" y="270.15" width="79.94" height="31.1" fill="#fde5cc" rx="6" ry="6" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M144.01 268.28L99.97 201.66" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M97.15 197.39L103.35 200.96 98.01 204.49Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M144.63 268.12L149.44 202.66" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M149.82 197.55L152.54 204.17 146.16 203.7Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M145.48 268.71L304.16 199.01" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<path d="M308.85 196.95L304.28 202.46 301.71 196.6Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="275.13" y="270.15" width="79.94" height="31.1" fill="#fde5cc" rx="6" ry="6" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M314.15 268.8L102.41 198.48" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M97.55 196.87L104.63 195.85 102.61 201.92Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M314.18 268.71L155.49 199.01" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M150.81 196.95L157.95 196.6 155.38 202.46Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M315.91 268.53L411.38 200.12" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M415.54 197.13L412.2 203.46 408.47 198.26Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="144.56" y="65.04" font-size="12" fill="#1a1a1a" text-anchor="middle">cat</text>
+<text x="315.1" y="65.04" font-size="12" fill="#1a1a1a" text-anchor="middle">dog</text>
+<text x="144.56" y="288.94" font-size="12" fill="#1a1a1a" text-anchor="middle">cow</text>
+<text x="315.1" y="288.94" font-size="12" fill="#1a1a1a" text-anchor="middle">hen</text>
+<text x="43.3" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="66.75" y="188.86" font-size="9" fill="#777777" text-anchor="end">0</text>
+<text x="96.6" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="120.05" y="188.86" font-size="9" fill="#777777" text-anchor="end">1</text>
+<text x="149.89" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="173.34" y="188.86" font-size="9" fill="#777777" text-anchor="end">2</text>
+<text x="203.18" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="226.63" y="188.86" font-size="9" fill="#777777" text-anchor="end">3</text>
+<text x="256.48" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="279.92" y="188.86" font-size="9" fill="#777777" text-anchor="end">4</text>
+<text x="309.77" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="333.22" y="188.86" font-size="9" fill="#777777" text-anchor="end">5</text>
+<text x="363.06" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="386.51" y="188.86" font-size="9" fill="#777777" text-anchor="end">6</text>
+<text x="416.35" y="177.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="439.8" y="188.86" font-size="9" fill="#777777" text-anchor="end">7</text>
+<text x="16.66" y="64.77" font-size="11" fill="#2e7d32" font-weight="bold">added:</text>
+<text x="16.66" y="288.67" font-size="11" fill="#d9730d" font-weight="bold">asked:</text>
+<text x="144.56" y="316.38" font-size="10.5" fill="#c62828" text-anchor="middle">bit 5 is 0:</text>
+<text x="144.56" y="328.98" font-size="10.5" fill="#c62828" text-anchor="middle">certainly never added</text>
+<text x="331.09" y="316.38" font-size="10.5" fill="#1a1a1a" text-anchor="middle">all three are 1:</text>
+<text x="331.09" y="328.98" font-size="10.5" fill="#1a1a1a" text-anchor="middle">maybe added</text>
+<text x="229.83" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A filter with 8 bits, 3 bits per key</text>
+<rect x="570.3" y="74.24" width="157.9" height="82.93" fill="#d9efd9" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="728.2" y="74.24" width="157.9" height="82.93" fill="#fbd5d5" stroke="#c62828" stroke-width="1.6"/>
+<rect x="570.3" y="157.16" width="157.9" height="82.93" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="728.2" y="157.16" width="157.9" height="82.93" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<text x="649.25" y="118.94" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">cat, dog</text>
+<text x="807.15" y="118.94" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">never happens</text>
+<text x="649.25" y="201.87" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">hen</text>
+<text x="807.15" y="201.87" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">cow</text>
+<text x="649.25" y="65.94" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">all its bits are 1</text>
+<text x="807.15" y="65.94" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">some bit is 0</text>
+<text x="562.4" y="118.67" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="bold">added</text>
+<text x="562.4" y="201.6" font-size="11" fill="#1a1a1a" text-anchor="end" font-weight="bold">never added</text>
+<text x="649.25" y="258.33" font-size="10.5" fill="#1a1a1a" text-anchor="middle">two boxes are possible:</text>
+<text x="649.25" y="270.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">maybe added</text>
+<text x="807.15" y="258.33" font-size="10.5" fill="#c62828" text-anchor="middle">only one box is left:</text>
+<text x="807.15" y="270.93" font-size="10.5" fill="#c62828" text-anchor="middle">never added</text>
+<text x="680.83" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">&quot;If added, then all bits are 1&quot; empties one box</text>
+</svg>

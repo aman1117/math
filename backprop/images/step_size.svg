@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 753.58 376.4" width="1004.77" height="501.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="50.51" y="23.48" width="693.29" height="315.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="753.58" height="376.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M725.52 70.27L719.76 74.92 714 79.91 708.24 84.85 702.47 89.75 696.71 94.62 690.95 99.47 685.19 104.32 679.43 109.15 673.67 113.96 667.91 118.76 662.15 123.56 656.39 128.45 650.63 132.88 644.87 137.96 639.11 142.69 633.35 148.74 627.58 154.51 621.82 148 616.06 150.79 610.3 178.3 604.54 153.81 598.78 156.88 593.02 166.5 587.26 150.53 581.5 145.77 575.74 136.72 569.98 136.94 564.22 146.03 558.46 133.69 552.69 164.08 546.93 124.81 541.17 121.42 535.41 121.98 529.65 168.29 523.89 116.84 518.13 124.48 512.37 122.26 506.61 110.53 500.85 122.68 495.09 104.68 489.33 128.94 483.56 123.76 477.8 103.68 472.04 116.53 466.28 101.4 460.52 102.3 454.76 94.55 449 95.74 443.24 85.17 437.48 86.26 431.72 78.64 425.96 81.12 420.2 86.26 414.44 70.69 408.67 119.51 402.91 68.36 397.15 65.78 391.39 83.33 385.63 72 379.87 76.13 374.11 47.91 368.35 57.84" fill="none" stroke="#8d6cab" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M725.52 47.74L719.76 49.59 714 51.6 708.24 53.72 702.47 55.92 696.71 58.18 690.95 60.49 685.19 62.82 679.43 65.17 673.67 67.54 667.91 69.92 662.15 72.3 656.39 74.69 650.63 77.09 644.87 79.49 639.11 81.89 633.35 84.29 627.58 86.7 621.82 89.1 616.06 91.51 610.3 93.91 604.54 96.32 598.78 98.73 593.02 101.14 587.26 103.55 581.5 105.96 575.74 108.37 569.98 110.77 564.22 113.18 558.46 115.59 552.69 118 546.93 120.41 541.17 122.82 535.41 125.23 529.65 127.64 523.89 130.05 518.13 132.46 512.37 134.87 506.61 137.28 500.85 139.69 495.09 142.1 489.33 144.51 483.56 146.92 477.8 149.33 472.04 151.74 466.28 154.15 460.52 156.56 454.76 158.97 449 161.38 443.24 163.79 437.48 166.2 431.72 168.61 425.96 171.02 420.2 173.43 414.44 175.83 408.67 178.24 402.91 180.65 397.15 183.06 391.39 185.47 385.63 187.89 379.87 190.29 374.11 192.73 368.35 195.14 362.59 197.55 356.83 199.96 351.07 202.36 345.31 204.93 339.55 207.1 333.78 210.09 328.02 212.56 322.26 214.63 316.5 217.71 310.74 224.74 304.98 222.72 299.22 237.2 293.46 227.19 287.7 229 281.94 223.36 276.18 254.36 270.42 220.82 264.66 217.09 258.89 214.73 253.13 209.58 247.37 207.28 241.61 220.45 235.85 214.61 230.09 231.26 224.33 218.78 218.57 198.87 212.81 209.46 207.05 190.3 201.29 195.93 195.53 199.56 189.77 177.95 184 192.01 178.24 221.85 172.48 203.54 166.72 185.23 160.96 186.46 155.2 194.05 149.44 177.31 143.68 168.63 137.92 169.86 132.16 155.3 126.4 172.79 120.64 151.22 114.87 152.94 109.11 166.59 103.35 151.42 97.59 142.03 91.83 169.1 86.07 139.17 80.31 162.37 74.55 138.52 68.79 139.8 63.03 141.48 57.27 134.54 51.51 125.61" fill="none" stroke="#b85c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M725.52 70.27L719.76 74.92 714 79.91 708.24 84.85 702.47 89.75 696.71 94.62 690.95 99.47 685.19 104.31 679.43 109.15 673.67 113.97 667.91 118.8 662.15 123.62 656.39 128.44 650.63 133.27 644.87 138.09 639.11 142.91 633.35 147.73 627.58 152.54 621.82 157.36 616.06 162.18 610.3 167 604.54 171.82 598.78 176.64 593.02 181.46 587.26 186.28 581.5 191.1 575.74 195.92 569.98 200.74 564.22 205.56 558.46 210.38 552.69 215.2 546.93 220.02 541.17 224.84 535.41 229.65 529.65 234.48 523.89 239.3 518.13 244.11 512.37 248.94 506.61 253.76 500.85 258.53 495.09 263.4 489.33 268.08 483.56 273.01 477.8 277.62 472.04 282.99 466.28 286.94 460.52 287.53 454.76 302.43 449 302.63 443.24 303.16 437.48 339.86 431.72 304.83 425.96 285.58 420.2 280.5 414.44 289.02 408.67 285.17 402.91 267.49 397.15 272.54 391.39 295.82 385.63 279.43 379.87 273.62 374.11 266.16 368.35 263.98 362.59 270.44 356.83 268.62 351.07 272.7 345.31 256.39 339.55 256.98 333.78 257.78 328.02 259.39 322.26 253.83 316.5 242.13 310.74 241.8 304.98 274.83 299.22 251.81 293.46 243.7 287.7 229 281.94 221.45 276.18 220.09 270.42 223.81 264.66 215.01 258.89 228.43 253.13 214.8 247.37 207.28 241.61 223.36 235.85 210.04 230.09 231.26 224.33 202.87 218.57 207.49 212.81 195.69 207.05 195.51 201.29 189.52 195.53 199.56 189.77 182.37 184 199.29 178.24 187.64 172.48 178.15 166.72 185.23 160.96 178.22 155.2 194.05 149.44 198.36 143.68 168.09 137.92 192.24 132.16 183.55 126.4 174.49 120.64 171 114.87 163.35 109.11 166.59 103.35 159.4 97.59 164.77 91.83 143.46 86.07 167.14 80.31 141.95 74.55 141.4 68.79 139.8 63.03 139.76 57.27 143.78 51.51 136.89" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M51.51 24.48L51.51 337.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.51 337.74L742.8 337.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.51 337.74L51.51 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="51.51" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−12</tspan></text>
+<path d="M166.72 337.74L166.72 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="166.72" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−10</tspan></text>
+<path d="M281.94 337.74L281.94 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="281.94" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−8</tspan></text>
+<path d="M397.15 337.74L397.15 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="397.15" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−6</tspan></text>
+<path d="M512.37 337.74L512.37 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="512.37" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−4</tspan></text>
+<path d="M627.58 337.74L627.58 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="627.58" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−2</tspan></text>
+<path d="M742.8 337.74L742.8 341.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="742.8" y="351.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="397.15" y="366.09" font-size="11" fill="#1a1a1a" text-anchor="middle">size of the nudge ε</text>
+<path d="M51.51 325.14L48.01 325.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="327.84" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−12</tspan></text>
+<path d="M51.51 301.04L48.01 301.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="303.74" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−11</tspan></text>
+<path d="M51.51 276.95L48.01 276.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="279.65" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−10</tspan></text>
+<path d="M51.51 252.85L48.01 252.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="255.55" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−9</tspan></text>
+<path d="M51.51 228.75L48.01 228.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="231.45" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−8</tspan></text>
+<path d="M51.51 204.66L48.01 204.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="207.36" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−7</tspan></text>
+<path d="M51.51 180.56L48.01 180.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="183.26" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−6</tspan></text>
+<path d="M51.51 156.46L48.01 156.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="159.16" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−5</tspan></text>
+<path d="M51.51 132.36L48.01 132.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="135.06" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−4</tspan></text>
+<path d="M51.51 108.27L48.01 108.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="110.97" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−3</tspan></text>
+<path d="M51.51 84.17L48.01 84.17" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="86.87" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−2</tspan></text>
+<path d="M51.51 60.07L48.01 60.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="62.77" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−1</tspan></text>
+<path d="M51.51 35.98L48.01 35.98" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="38.68" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">0</tspan></text>
+<text x="11.28" y="184.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 181.11)">error of the measured gradient</text>
+<text x="578.39" y="234.71" font-size="11" fill="#1f5fbf">both sides:</text>
+<text x="578.39" y="247.91" font-size="11" fill="#1f5fbf">error like ε²</text>
+<text x="344.11" y="150.92" font-size="11" fill="#b85c00" text-anchor="middle">one side:</text>
+<text x="344.11" y="164.12" font-size="11" fill="#b85c00" text-anchor="middle">error like ε</text>
+<text x="367.03" y="47.3" font-size="11" fill="#8d6cab" text-anchor="end">both sides, in float</text>
+<text x="132.04" y="261.82" font-size="11" fill="#666666" text-anchor="middle">rounding: the smaller</text>
+<text x="132.04" y="275.02" font-size="11" fill="#666666" text-anchor="middle">the step, the worse</text>
+<text x="482.25" y="316.61" font-size="11" fill="#1f5fbf">best step in double: about 10<tspan dy="-4.18" font-size="7.92">−5</tspan></text>
+<text x="397.15" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Too large: the curve bends. Too small: the computer rounds</text>
+</svg>

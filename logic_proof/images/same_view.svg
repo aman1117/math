@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 340.4" width="1154.67" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="421" height="309.92"/></clipPath>
+<clipPath id="c1"><rect x="438" y="23.48" width="421" height="309.92"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="340.4" fill="#ffffff"/>
+<rect x="9.41" y="56.7" width="139.67" height="193.35" fill="#dbe8fb"/>
+<path d="M128.63 242.89L128.63 74.61" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M350.06 242.89L350.06 74.61" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M128.63 92.51L236.02 113.03" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M241.05 113.99L234.16 115.93 235.36 109.65Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="128.63" y="47.75" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">sender</text>
+<text x="350.06" y="47.75" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">receiver</text>
+<text x="118.41" y="95.21" font-size="10" fill="#1a1a1a" text-anchor="end">sends the message</text>
+<text x="118.41" y="188.3" font-size="10" fill="#1a1a1a" text-anchor="end">hears nothing</text>
+<text x="118.41" y="231.27" font-size="10" fill="#1a1a1a" text-anchor="end" font-weight="bold">send it again?</text>
+<text x="252.97" y="121.72" font-size="22" fill="#c62828" text-anchor="middle" font-weight="bold">×</text>
+<text x="268.3" y="138.17" font-size="10" fill="#c62828" text-anchor="middle">message lost</text>
+<text x="9.41" y="283.45" font-size="11" fill="#1a1a1a">If it sends again:</text>
+<text x="9.41" y="319.26" font-size="11" fill="#1a1a1a">If it gives up:</text>
+<text x="183.14" y="283.45" font-size="11" fill="#2e7d32" font-weight="bold">the message arrives once</text>
+<text x="183.14" y="319.26" font-size="11" fill="#c62828" font-weight="bold">it NEVER arrives</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">World 1: the message is lost</text>
+<rect x="442.41" y="56.7" width="139.67" height="193.35" fill="#dbe8fb"/>
+<path d="M561.63 242.89L561.63 74.61" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M783.06 242.89L783.06 74.61" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M561.63 92.51L778 127.5" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M783.06 128.31L776.23 130.45 777.25 124.13Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M783.06 135.47L699.46 155.75" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M694.49 156.96L699.95 152.34 701.46 158.56Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="561.63" y="47.75" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">sender</text>
+<text x="783.06" y="47.75" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">receiver</text>
+<text x="551.41" y="95.21" font-size="10" fill="#1a1a1a" text-anchor="end">sends the message</text>
+<text x="551.41" y="188.3" font-size="10" fill="#1a1a1a" text-anchor="end">hears nothing</text>
+<text x="551.41" y="231.27" font-size="10" fill="#1a1a1a" text-anchor="end" font-weight="bold">send it again?</text>
+<text x="682.57" y="164.69" font-size="22" fill="#c62828" text-anchor="middle" font-weight="bold">×</text>
+<text x="680.86" y="182.93" font-size="10" fill="#c62828" text-anchor="middle">reply lost</text>
+<text x="791.57" y="131.01" font-size="10" fill="#1a1a1a">gets it</text>
+<text x="442.41" y="283.45" font-size="11" fill="#1a1a1a">If it sends again:</text>
+<text x="442.41" y="319.26" font-size="11" fill="#1a1a1a">If it gives up:</text>
+<text x="616.14" y="283.45" font-size="11" fill="#c62828" font-weight="bold">it can arrive TWICE</text>
+<text x="616.14" y="319.26" font-size="11" fill="#2e7d32" font-weight="bold">the message arrived once</text>
+<text x="648.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">World 2: the reply is lost</text>
+</svg>

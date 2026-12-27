@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 701.01 347.6" width="934.68" height="463.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="635.26" height="286.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="701.01" height="347.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M44.74 36.24L95.4 37.13 136.56 38.52 155.56 39.5 171.39 40.55 187.22 41.86 203.05 43.5 215.72 45.11 228.39 47.03 241.05 49.32 253.72 52.04 266.38 55.28 275.88 58.09 285.38 61.29 294.88 64.91 307.54 70.48 317.04 75.28 323.37 78.8 329.71 82.6 339.21 88.87 348.7 95.84 358.2 103.59 367.7 112.13 377.2 121.5 383.53 128.22 393.03 138.99 402.53 150.57 412.03 162.89 427.86 184.82 462.69 235.32 472.19 248.36 481.69 260.51 491.19 271.5 500.69 281.09 507.02 286.62 510.19 289.11 513.35 291.43 519.68 295.53 522.85 297.31 529.18 300.38 532.35 301.68 538.68 303.83 545.02 305.47 551.35 306.67 557.68 307.52 564.01 308.09 576.68 308.68 592.51 308.9 725.49 308.94" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M44.74 43.5L66.9 46.52 79.57 48.71 89.07 50.62 98.57 52.8 108.07 55.28 117.56 58.09 127.06 61.29 136.56 64.9 142.9 67.58 152.39 72.01 158.73 75.27 168.23 80.65 174.56 84.6 184.06 91.09 190.39 95.82 196.72 100.89 203.05 106.32 209.39 112.1 215.72 118.25 222.05 124.77 228.39 131.66 241.05 146.55 250.55 158.62 263.21 175.77 275.88 193.81 298.04 226.11 310.71 243.89 320.21 256.36 329.71 267.76 336.04 274.64 342.37 280.87 348.7 286.41 351.87 288.91 355.04 291.23 361.37 295.34 367.7 298.76 374.04 301.53 377.2 302.69 383.53 304.6 393.03 306.59 399.37 307.46 405.7 308.04 421.53 308.74 450.03 308.94 725.49 308.94" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M44.74 106.31L51.07 112.09 57.41 118.24 66.9 128.16 76.4 138.92 89.07 154.51 98.57 167.05 108.07 180.2 139.73 226.09 149.23 239.53 161.89 256.34 171.39 267.74 177.72 274.62 184.06 280.85 190.39 286.38 196.72 291.21 203.05 295.32 209.39 298.75 215.72 301.52 222.05 303.7 231.55 306.02 241.05 307.45 253.72 308.42 269.55 308.84 725.49 308.94" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M44.74 295.26L678 295.26" fill="none" stroke="#c62828" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M44.74 24.48L44.74 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 308.94L678 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 308.94L44.74 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="44.74" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1 in 100,000</text>
+<path d="M203.06 308.94L203.06 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="203.06" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1 in 10,000</text>
+<path d="M361.37 308.94L361.37 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="361.37" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1 in 1,000</text>
+<path d="M519.69 308.94L519.69 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="519.69" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1 in 100</text>
+<path d="M678 308.94L678 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="678" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1 in 10</text>
+<text x="361.37" y="337.29" font-size="11" fill="#1a1a1a" text-anchor="middle">how often the bug shows up in one run</text>
+<path d="M44.74 308.94L41.24 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="311.64" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 254.24L41.24 254.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="256.94" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M44.74 199.53L41.24 199.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="202.23" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M44.74 144.83L41.24 144.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="147.53" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M44.74 90.12L41.24 90.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="92.82" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M44.74 35.42L41.24 35.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="38.12" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="11.28" y="169.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 166.71)">chance that all runs are clean (%)</text>
+<text x="426.66" y="166.71" font-size="10.5" fill="#1f5fbf" font-weight="bold">300 runs</text>
+<text x="268.42" y="166.71" font-size="10.5" fill="#2e7d32" font-weight="bold">3,000 runs</text>
+<text x="110.11" y="166.71" font-size="10.5" fill="#d9730d" font-weight="bold">30,000 runs</text>
+<text x="54.35" y="288.96" font-size="10.5" fill="#c62828">5%</text>
+<path d="M442.89 93.38L362.85 106.11" fill="none" stroke="#444444" stroke-width="1.1"/>
+<path d="M367.94 102.46L362.85 106.11 368.82 107.99" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="532.22" y="75.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">a bug in 1 of 1,000 runs:</text>
+<text x="532.22" y="88.32" font-size="10.5" fill="#1a1a1a" text-anchor="middle">300 runs miss it with a chance of 74%</text>
+<path d="M581.6 249.94L520.89 294.64" fill="none" stroke="#444444" stroke-width="1.1"/>
+<path d="M523.74 289.06L520.89 294.64 527.06 293.57" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="601.77" y="231.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">a bug in 1 of 100 runs:</text>
+<text x="601.77" y="244.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle">only 5%</text>
+<g clip-path="url(#c0)">
+<circle cx="519.69" cy="295.53" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="361.37" cy="106.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="361.37" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Clean runs only rule out frequent bugs</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 23.77 937.92 326.87" width="1250.55" height="435.82" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="48.25" width="454.9" height="296.38"/></clipPath>
+<clipPath id="c1"><rect x="476.02" y="48.25" width="454.9" height="296.38"/></clipPath>
+</defs>
+<rect x="-1" y="23.77" width="937.92" height="326.87" fill="#ffffff"/>
+<path d="M79.6 169.48L177.38 97.19" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M181.5 94.14L178.25 100.52 174.45 95.38Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M381.53 169.42L280 96.12" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M275.85 93.12L282.92 94.27 279.17 99.46Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="183.39" y="65.29" width="90.58" height="43.4" fill="#e3edfb" rx="6.51" ry="6.51" stroke="#666666" stroke-width="1.2"/>
+<path d="M79.6 185.12L176.38 185.12" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M181.5 185.12L175.1 188.32 175.1 181.92Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M381.53 185.12L280.97 185.12" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M275.85 185.12L282.25 181.92 282.25 188.32Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="183.39" y="163.42" width="90.58" height="43.4" fill="#e3edfb" rx="6.51" ry="6.51" stroke="#666666" stroke-width="1.2"/>
+<path d="M79.6 200.76L177.38 273.05" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M181.5 276.09L174.45 274.86 178.25 269.71Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M381.53 200.82L280 274.12" fill="none" stroke="#bbbbbb" stroke-width="1.8" stroke-dasharray="6.66 2.88"/>
+<path d="M275.85 277.11L279.17 270.77 282.92 275.96Z" fill="#bbbbbb" stroke="#bbbbbb" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="183.39" y="261.54" width="90.58" height="43.4" fill="#e3edfb" rx="6.51" ry="6.51" stroke="#666666" stroke-width="1.2"/>
+<rect x="17.32" y="160.59" width="60.39" height="49.06" fill="#ffe08a" rx="7.36" ry="7.36" stroke="#666666" stroke-width="1.4"/>
+<rect x="383.42" y="162.47" width="52.84" height="45.29" fill="#eeeeee" rx="6.79" ry="6.79" stroke="#666666" stroke-width="1.4"/>
+<text x="228.68" y="83.36" font-size="11" fill="#1a1a1a" text-anchor="middle">example 1</text>
+<text x="228.68" y="96.56" font-size="11" fill="#1a1a1a" text-anchor="middle">z₁₁ = 3</text>
+<text x="228.68" y="181.49" font-size="11" fill="#1a1a1a" text-anchor="middle">example 2</text>
+<text x="228.68" y="194.69" font-size="11" fill="#1a1a1a" text-anchor="middle">z₂₁ = 1</text>
+<text x="228.68" y="279.62" font-size="11" fill="#1a1a1a" text-anchor="middle">example 3</text>
+<text x="228.68" y="292.82" font-size="11" fill="#1a1a1a" text-anchor="middle">z₃₁ = −3</text>
+<text x="47.52" y="180.83" font-size="13" fill="#1a1a1a" text-anchor="middle">w₂₁</text>
+<text x="47.52" y="196.43" font-size="13" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="409.84" y="188.49" font-size="12.5" fill="#1a1a1a" text-anchor="middle">loss</text>
+<text x="121.11" y="125.71" font-size="12" fill="#1f5fbf" text-anchor="middle">× 2</text>
+<text x="334.35" y="120.42" font-size="12" fill="#c62828" text-anchor="middle">4</text>
+<text x="121.11" y="176.28" font-size="12" fill="#1f5fbf" text-anchor="middle">× 2</text>
+<text x="334.35" y="176.28" font-size="12" fill="#c62828" text-anchor="middle">−1</text>
+<text x="111.68" y="255.92" font-size="12" fill="#1f5fbf" text-anchor="middle">× (−2)</text>
+<text x="334.35" y="256.29" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<text x="228.68" y="330.16" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">2·4 + 2·(−1) + (−2)·0 = 6</text>
+<text x="232.45" y="40.52" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One weight has one path per example</text>
+<rect x="518.53" y="102.09" width="37.74" height="37.74" fill="#e3edfb" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="556.27" y="102.09" width="37.74" height="37.74" fill="#e3edfb" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="594.02" y="102.09" width="37.74" height="37.74" fill="#e3edfb" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="518.53" y="139.83" width="37.74" height="37.74" fill="#a9c8f5" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="556.27" y="139.83" width="37.74" height="37.74" fill="#a9c8f5" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="594.02" y="139.83" width="37.74" height="37.74" fill="#a9c8f5" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="680.82" y="83.22" width="37.74" height="37.74" fill="#f6a9a9" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="718.56" y="83.22" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="680.82" y="120.96" width="37.74" height="37.74" fill="#f6a9a9" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="718.56" y="120.96" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="680.82" y="158.7" width="37.74" height="37.74" fill="#f6a9a9" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="718.56" y="158.7" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="809.14" y="102.09" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="846.88" y="102.09" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="809.14" y="139.83" width="37.74" height="37.74" fill="#ffe08a" stroke="#8a8a8a" stroke-width="0.9"/>
+<rect x="846.88" y="139.83" width="37.74" height="37.74" fill="#fde4e4" stroke="#8a8a8a" stroke-width="0.9"/>
+<text x="537.4" y="124.33" font-size="12.5" fill="#1f5fbf" text-anchor="middle">1</text>
+<text x="575.14" y="124.33" font-size="12.5" fill="#1f5fbf" text-anchor="middle">−1</text>
+<text x="612.89" y="124.33" font-size="12.5" fill="#1f5fbf" text-anchor="middle">−1</text>
+<text x="537.4" y="162.07" font-size="12.5" fill="#1f5fbf" text-anchor="middle">2</text>
+<text x="575.14" y="162.07" font-size="12.5" fill="#1f5fbf" text-anchor="middle">2</text>
+<text x="612.89" y="162.07" font-size="12.5" fill="#1f5fbf" text-anchor="middle">−2</text>
+<text x="575.14" y="91.16" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">Xᵀ</text>
+<text x="656.29" y="143.61" font-size="14" fill="#1a1a1a" text-anchor="middle">·</text>
+<text x="699.69" y="105.46" font-size="12.5" fill="#c62828" text-anchor="middle">4</text>
+<text x="737.43" y="105.46" font-size="12.5" fill="#c62828" text-anchor="middle">1</text>
+<text x="699.69" y="143.2" font-size="12.5" fill="#c62828" text-anchor="middle">−1</text>
+<text x="737.43" y="143.2" font-size="12.5" fill="#c62828" text-anchor="middle">0</text>
+<text x="699.69" y="180.94" font-size="12.5" fill="#c62828" text-anchor="middle">0</text>
+<text x="737.43" y="180.94" font-size="12.5" fill="#c62828" text-anchor="middle">4</text>
+<text x="718.56" y="72.29" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">dZ</text>
+<text x="782.72" y="143.61" font-size="14" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="828.01" y="124.33" font-size="12.5" fill="#c62828" text-anchor="middle">5</text>
+<text x="865.76" y="124.33" font-size="12.5" fill="#c62828" text-anchor="middle">−3</text>
+<text x="828.01" y="162.07" font-size="12.5" fill="#c62828" text-anchor="middle">6</text>
+<text x="865.76" y="162.07" font-size="12.5" fill="#c62828" text-anchor="middle">−6</text>
+<text x="846.88" y="91.16" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">dW</text>
+<text x="703.47" y="242.95" font-size="11.5" fill="#1f5fbf" text-anchor="middle">row 2 of Xᵀ: what w₂₁ was multiplied by</text>
+<text x="703.47" y="271.25" font-size="11.5" fill="#c62828" text-anchor="middle">column 1 of dZ: what arrived where its products went</text>
+<text x="703.47" y="299.56" font-size="11.5" fill="#1a1a1a" text-anchor="middle">row · column = the sum on the left</text>
+<text x="703.47" y="40.52" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The same sum, read as a matrix product</text>
+</svg>

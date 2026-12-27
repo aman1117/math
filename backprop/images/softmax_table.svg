@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17.57 -1 728.51 340.4" width="971.35" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="79.99" y="23.48" width="279.26" height="279.26"/></clipPath>
+<clipPath id="c1"><rect x="460.37" y="23.48" width="279.26" height="279.26"/></clipPath>
+</defs>
+<rect x="17.57" y="-1" width="728.51" height="340.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<g shape-rendering="crispEdges">
+<path d="M80.99 24.48H173.41V116.9H80.99Z" fill="#a51429"/>
+<path d="M173.41 24.48H265.83V116.9H173.41Z" fill="#6bacd1"/>
+<path d="M265.83 24.48H358.25V116.9H265.83Z" fill="#a7d0e4"/>
+<path d="M80.99 116.9H173.41V209.32H80.99Z" fill="#6bacd1"/>
+<path d="M173.41 116.9H265.83V209.32H173.41Z" fill="#c43b3c"/>
+<path d="M265.83 116.9H358.25V209.32H265.83Z" fill="#d1e5f0"/>
+<path d="M80.99 209.32H173.41V301.74H80.99Z" fill="#a7d0e4"/>
+<path d="M173.41 209.32H265.83V301.74H173.41Z" fill="#d1e5f0"/>
+<path d="M265.83 209.32H358.25V301.74H265.83Z" fill="#e17860"/>
+</g>
+<text x="127.2" y="74.2" font-size="13" fill="#ffffff" text-anchor="middle">0.25</text>
+<text x="219.62" y="74.2" font-size="13" fill="#111111" text-anchor="middle">−0.15</text>
+<text x="312.04" y="74.2" font-size="13" fill="#111111" text-anchor="middle">−0.10</text>
+<text x="127.2" y="166.62" font-size="13" fill="#111111" text-anchor="middle">−0.15</text>
+<text x="219.62" y="166.62" font-size="13" fill="#ffffff" text-anchor="middle">0.21</text>
+<text x="312.04" y="166.62" font-size="13" fill="#111111" text-anchor="middle">−0.06</text>
+<text x="127.2" y="259.04" font-size="13" fill="#111111" text-anchor="middle">−0.10</text>
+<text x="219.62" y="259.04" font-size="13" fill="#111111" text-anchor="middle">−0.06</text>
+<text x="312.04" y="259.04" font-size="13" fill="#111111" text-anchor="middle">0.16</text>
+</g>
+<path d="M80.99 24.48L80.99 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M80.99 301.74L358.25 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M80.99 24.48L358.25 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M358.25 24.48L358.25 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M127.2 301.74L127.2 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="127.2" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 1</text>
+<path d="M219.62 301.74L219.62 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="219.62" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 2</text>
+<path d="M312.04 301.74L312.04 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="312.04" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 3</text>
+<text x="219.62" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">nudge this score</text>
+<path d="M80.99 70.69L77.49 70.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="74.49" y="73.39" font-size="10" fill="#1a1a1a" text-anchor="end">p₁ = 0.5</text>
+<path d="M80.99 163.11L77.49 163.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="74.49" y="165.81" font-size="10" fill="#1a1a1a" text-anchor="end">p₂ = 0.3</text>
+<path d="M80.99 255.53L77.49 255.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="74.49" y="258.23" font-size="10" fill="#1a1a1a" text-anchor="end">p₃ = 0.2</text>
+<text x="29.85" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 29.85 163.11)">and see this output change</text>
+<text x="219.62" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Scores 1.61, 1.10, 0.69</text>
+<g clip-path="url(#c1)">
+<g shape-rendering="crispEdges">
+<path d="M461.37 24.48H553.79V116.9H461.37Z" fill="#f9efe9"/>
+<path d="M553.79 24.48H646.21V116.9H553.79Z" fill="#edf2f5"/>
+<path d="M646.21 24.48H738.63V116.9H646.21Z" fill="#f6f7f7"/>
+<path d="M461.37 116.9H553.79V209.32H461.37Z" fill="#edf2f5"/>
+<path d="M553.79 116.9H646.21V209.32H553.79Z" fill="#f9f0eb"/>
+<path d="M646.21 116.9H738.63V209.32H646.21Z" fill="#f6f7f7"/>
+<path d="M461.37 209.32H646.21V301.74H461.37Z" fill="#f6f7f7"/>
+<path d="M646.21 209.32H738.63V301.74H646.21Z" fill="#f7f6f6"/>
+</g>
+<text x="507.58" y="74.2" font-size="13" fill="#111111" text-anchor="middle">0.017</text>
+<text x="600" y="74.2" font-size="13" fill="#111111" text-anchor="middle">−0.016</text>
+<text x="692.42" y="74.2" font-size="13" fill="#111111" text-anchor="middle">−0.001</text>
+<text x="507.58" y="166.62" font-size="13" fill="#111111" text-anchor="middle">−0.016</text>
+<text x="600" y="166.62" font-size="13" fill="#111111" text-anchor="middle">0.016</text>
+<text x="692.42" y="166.62" font-size="13" fill="#111111" text-anchor="middle">0.000</text>
+<text x="507.58" y="259.04" font-size="13" fill="#111111" text-anchor="middle">−0.001</text>
+<text x="600" y="259.04" font-size="13" fill="#111111" text-anchor="middle">0.000</text>
+<text x="692.42" y="259.04" font-size="13" fill="#111111" text-anchor="middle">0.001</text>
+</g>
+<path d="M461.37 24.48L461.37 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M461.37 301.74L738.63 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M461.37 24.48L738.63 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M738.63 24.48L738.63 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M507.58 301.74L507.58 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="507.58" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 1</text>
+<path d="M600 301.74L600 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="600" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 2</text>
+<path d="M692.42 301.74L692.42 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="692.42" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">score 3</text>
+<text x="600" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">nudge this score</text>
+<path d="M461.37 70.69L457.87 70.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="454.87" y="73.39" font-size="10" fill="#1a1a1a" text-anchor="end">p₁ = 0.983</text>
+<path d="M461.37 163.11L457.87 163.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="454.87" y="165.81" font-size="10" fill="#1a1a1a" text-anchor="end">p₂ = 0.017</text>
+<path d="M461.37 255.53L457.87 255.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="454.87" y="258.23" font-size="10" fill="#1a1a1a" text-anchor="end">p₃ = 0.001</text>
+<text x="600" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The same scores, 8 times as large</text>
+</svg>

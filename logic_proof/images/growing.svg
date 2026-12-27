@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 304.4" width="1154.67" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="98.29" height="273.92"/></clipPath>
+<clipPath id="c1"><rect x="115.29" y="23.48" width="169.1" height="273.92"/></clipPath>
+<clipPath id="c2"><rect x="296.39" y="23.48" width="239.9" height="273.92"/></clipPath>
+<clipPath id="c3"><rect x="548.29" y="23.48" width="310.71" height="273.92"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="304.4" fill="#ffffff"/>
+<rect x="25.83" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="197.69" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="179.06" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="160.44" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="141.82" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="123.19" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="104.57" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="85.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="67.32" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="25.83" y="48.69" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<text x="54.15" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="54.15" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="54.15" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="54.15" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="54.15" y="190.38" font-size="9.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="54.15" y="171.76" font-size="9.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="54.15" y="153.13" font-size="9.5" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="54.15" y="134.51" font-size="9.5" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="54.15" y="115.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="54.15" y="97.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="54.15" y="78.64" font-size="9.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="54.15" y="60.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="54.15" y="40.31" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">12</text>
+<text x="54.15" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S1</text>
+<text x="54.15" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1 server</text>
+<rect x="136.12" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="136.12" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="136.12" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="136.12" y="197.69" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="136.12" y="179.06" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="136.12" y="160.44" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="206.92" y="253.56" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="206.92" y="234.94" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="206.92" y="216.31" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="206.92" y="197.69" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="206.92" y="179.06" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="206.92" y="160.44" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<text x="164.44" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="164.44" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="164.44" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="164.44" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="164.44" y="190.38" font-size="9.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="164.44" y="171.76" font-size="9.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="164.44" y="152.06" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">6</text>
+<text x="164.44" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S1</text>
+<text x="235.24" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="235.24" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="235.24" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="235.24" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="235.24" y="190.38" font-size="9.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="235.24" y="171.76" font-size="9.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="235.24" y="152.06" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<text x="235.24" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S2</text>
+<text x="199.84" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2 servers</text>
+<rect x="317.22" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="317.22" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="317.22" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="317.22" y="197.69" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="388.02" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="388.02" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="388.02" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="388.02" y="197.69" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="458.83" y="253.56" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="458.83" y="234.94" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="458.83" y="216.31" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="458.83" y="197.69" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<text x="345.54" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="345.54" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="345.54" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="345.54" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="345.54" y="189.31" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">4</text>
+<text x="345.54" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S1</text>
+<text x="416.34" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="416.34" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="416.34" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="416.34" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="416.34" y="189.31" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">4</text>
+<text x="416.34" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S2</text>
+<text x="487.15" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="487.15" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="487.15" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="487.15" y="209.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="487.15" y="189.31" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">4</text>
+<text x="487.15" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S3</text>
+<text x="416.34" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3 servers</text>
+<rect x="569.12" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="569.12" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="569.12" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="639.92" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="639.92" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="639.92" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="710.73" y="253.56" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="710.73" y="234.94" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="710.73" y="216.31" width="56.64" height="16.76" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="781.53" y="253.56" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="781.53" y="234.94" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<rect x="781.53" y="216.31" width="56.64" height="16.76" fill="#fde5cc" stroke="#d9730d" stroke-width="1"/>
+<text x="597.44" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="597.44" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="597.44" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="597.44" y="207.93" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">3</text>
+<text x="597.44" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S1</text>
+<text x="668.24" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="668.24" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="668.24" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="668.24" y="207.93" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">3</text>
+<text x="668.24" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S2</text>
+<text x="739.05" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="739.05" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="739.05" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="739.05" y="207.93" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">3</text>
+<text x="739.05" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S3</text>
+<text x="809.85" y="264.88" font-size="9.5" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="809.85" y="246.26" font-size="9.5" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="809.85" y="227.63" font-size="9.5" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="809.85" y="207.93" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">3</text>
+<text x="809.85" y="284.72" font-size="10.5" fill="#1a1a1a" text-anchor="middle">S4</text>
+<text x="703.65" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4 servers</text>
+</svg>

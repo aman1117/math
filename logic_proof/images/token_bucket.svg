@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 686.45 362" width="915.27" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23.48" width="640.82" height="300.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="686.45" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M39.18 24.48L543.51 24.48 543.51 67.17 39.18 237.95Z" fill="#fbd5d5" fill-opacity="0.55"/>
+<path d="M39.18 237.95L543.51 67.17" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M39.18 323.34L39.18 323.34 39.18 294.88 39.18 294.88 39.18 266.41 39.18 266.41 39.18 237.95 123.24 237.95 123.24 209.49 207.29 209.49 207.29 181.03 291.35 181.03 291.35 152.56 375.4 152.56 375.4 124.1 459.46 124.1 459.46 95.64 543.51 95.64 543.51 67.17 543.51 67.17" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M39.18 323.34L53.32 323.34 53.32 294.88 59.05 294.88 59.05 266.41 85.54 266.41 85.54 237.95 256.34 237.95 256.34 209.49 341.01 209.49 341.01 181.03 417.12 181.03 417.12 152.56 430.3 152.56 430.3 124.1 487.74 124.1 487.74 95.64 543.51 95.64" fill="none" stroke="#777777" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M39.18 323.34L72.8 323.34 72.8 294.88 156.86 294.88 156.86 266.41 240.91 266.41 240.91 237.95 324.97 237.95 324.97 209.49 409.02 209.49 409.02 181.03 493.08 181.03 493.08 152.56 543.51 152.56" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<path d="M39.18 24.48L39.18 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 323.34L678 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 323.34L39.18 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="39.18" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M123.24 323.34L123.24 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="123.24" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M207.29 323.34L207.29 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="207.29" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M291.35 323.34L291.35 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="291.35" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M375.4 323.34L375.4 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="375.4" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M459.46 323.34L459.46 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="459.46" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M543.51 323.34L543.51 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="543.51" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="358.59" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">seconds since the start of the window (bucket full at the start)</text>
+<path d="M39.18 323.34L35.68 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 266.41L35.68 266.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="269.11" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M39.18 209.49L35.68 209.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="212.19" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M39.18 152.56L35.68 152.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="155.26" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 95.64L35.68 95.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="98.34" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M39.18 38.71L35.68 38.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="41.41" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<text x="11.28" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.91)">requests let through so far</text>
+<path d="M162.09 108.03L206.5 179.75" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M201.17 176.46L206.5 179.75 205.93 173.52" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="152.65" y="89.33" font-size="10.5" fill="#c62828" text-anchor="middle">2 seconds:</text>
+<text x="152.65" y="101.93" font-size="10.5" fill="#c62828" text-anchor="middle">at most 3 + 1 · 2 = 5</text>
+<text x="341.78" y="89.94" font-size="11.5" fill="#c62828" text-anchor="middle" font-style="italic">impossible</text>
+<text x="539.31" y="61.91" font-size="11.5" fill="#c62828" text-anchor="end" font-weight="bold">3 + 1 · t</text>
+<text x="550.24" y="70.01" font-size="10.5" fill="#d9730d" font-weight="bold">the attack</text>
+<text x="550.24" y="98.47" font-size="10.5" fill="#777777">random requests</text>
+<text x="550.24" y="155.4" font-size="10.5" fill="#1f5fbf">one per second</text>
+<g clip-path="url(#c0)">
+<circle cx="207.29" cy="181.03" r="4.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+</g>
+<text x="358.59" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A bucket with 3 tokens, 1 new token per second</text>
+</svg>

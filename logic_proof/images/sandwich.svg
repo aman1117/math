@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 758.45 333.2" width="1011.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="707.26" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="758.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M44.74 246.88L750 246.88" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5.55 2.4"/>
+<rect x="64.33" y="46.72" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="113.31" y="181.75" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="162.28" y="191.28" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="211.26" y="205.58" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="260.24" y="224.64" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="309.21" y="238.94" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="358.19" y="242.12" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="407.17" y="245.29" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="456.14" y="243.71" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="505.12" y="245.29" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="554.09" y="246.88" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="603.07" y="246.88" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="652.05" y="243.71" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+<rect x="701.02" y="245.29" width="29.39" height="47.66" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.1"/>
+</g>
+<path d="M44.74 24.48L44.74 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 294.54L750 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M79.02 294.54L79.02 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="79.02" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">a</text>
+<path d="M128 294.54L128 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="128" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">b</text>
+<path d="M176.98 294.54L176.98 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="176.98" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">c</text>
+<path d="M225.95 294.54L225.95 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="225.95" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">d</text>
+<path d="M274.93 294.54L274.93 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="274.93" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">e</text>
+<path d="M323.91 294.54L323.91 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="323.91" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">f</text>
+<path d="M372.88 294.54L372.88 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="372.88" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">g</text>
+<path d="M421.86 294.54L421.86 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="421.86" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">h</text>
+<path d="M470.83 294.54L470.83 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="470.83" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">i</text>
+<path d="M519.81 294.54L519.81 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="519.81" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">j</text>
+<path d="M568.79 294.54L568.79 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="568.79" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">k</text>
+<path d="M617.76 294.54L617.76 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="617.76" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">l</text>
+<path d="M666.74 294.54L666.74 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="666.74" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">m</text>
+<path d="M715.72 294.54L715.72 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="715.72" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">n</text>
+<text x="397.37" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">key (the 14 most frequent of 40)</text>
+<path d="M44.74 294.54L41.24 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 262.77L41.24 262.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="265.47" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M44.74 231L41.24 231" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="233.7" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M44.74 199.22L41.24 199.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="201.92" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M44.74 167.45L41.24 167.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="170.15" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M44.74 135.68L41.24 135.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="138.38" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M44.74 103.91L41.24 103.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="106.61" font-size="10" fill="#1a1a1a" text-anchor="end">120</text>
+<path d="M44.74 72.14L41.24 72.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="74.84" font-size="10" fill="#1a1a1a" text-anchor="end">140</text>
+<path d="M44.74 40.37L41.24 40.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="43.07" font-size="10" fill="#1a1a1a" text-anchor="end">160</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">requests</text>
+<g clip-path="url(#c0)">
+<path d="M64.33 94.38L93.72 94.38" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M113.31 229.41L142.69 229.41" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M162.28 238.94L191.67 238.94" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M211.26 253.24L240.65 253.24" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M260.24 272.3L289.62 272.3" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M309.21 286.6L338.6 286.6" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M358.19 289.77L387.57 289.77" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M407.17 292.95L436.55 292.95" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M456.14 291.36L485.53 291.36" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M505.12 292.95L534.5 292.95" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M554.09 294.54L583.48 294.54" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M603.07 294.54L632.46 294.54" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M652.05 291.36L681.43 291.36" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M701.02 292.95L730.41 292.95" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linejoin="round"/>
+</g>
+<path d="M153.46 46.72L96.69 46.72" fill="none" stroke="#1f5fbf" stroke-width="1.1"/>
+<path d="M102.29 43.92L96.69 46.72 102.29 49.52" fill="none" stroke="#1f5fbf" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="221.06" y="49.56" font-size="10.5" fill="#1f5fbf" text-anchor="middle">counter + 30: never too low</text>
+<path d="M153.1 69.74L86.4 67.42" fill="none" stroke="#444444" stroke-width="1.1"/>
+<path d="M92.09 64.82L86.4 67.42 91.9 70.42" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="176.49" y="73.38" font-size="10.5" fill="#1a1a1a" text-anchor="middle">the truth</text>
+<path d="M153.01 94.38L96.69 94.38" fill="none" stroke="#1f5fbf" stroke-width="1.1"/>
+<path d="M102.29 91.58L96.69 94.38 102.29 97.18" fill="none" stroke="#1f5fbf" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="219.59" y="97.21" font-size="10.5" fill="#1f5fbf" text-anchor="middle">the counter: never too high</text>
+<text x="740.2" y="239.91" font-size="10.5" fill="#2e7d32" text-anchor="end">N/k = 30: every key above this line has a counter</text>
+<g clip-path="url(#c0)">
+<circle cx="79.02" cy="67.37" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="128" cy="202.4" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="176.98" cy="211.93" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="225.95" cy="226.23" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="274.93" cy="245.29" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="323.91" cy="261.18" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="372.88" cy="265.95" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="421.86" cy="270.71" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="470.83" cy="270.71" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="519.81" cy="270.71" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="568.79" cy="273.89" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="617.76" cy="275.48" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="666.74" cy="277.07" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="715.72" cy="278.65" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="397.37" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">600 requests counted with only 19 counters</text>
+</svg>

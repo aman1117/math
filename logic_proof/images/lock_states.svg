@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902 376.4" width="1202.67" height="501.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="890" height="364.4"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902" height="376.4" fill="#ffffff"/>
+<rect x="15.81" y="63.88" width="338.52" height="289.42" fill="#eef8ee" rx="12.27" ry="12.27" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="450" y="63.88" width="181.52" height="289.42" fill="#f1f1f1" rx="12.27" ry="12.27" stroke="#777777" stroke-width="1.4"/>
+<rect x="707.57" y="63.88" width="166.81" height="289.42" fill="#fdecec" rx="12.27" ry="12.27" stroke="#c62828" stroke-width="1.4"/>
+<rect x="31.76" y="182.17" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M118.84 179.65L196.36 121.77" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M193.14 128.16L196.36 121.77 189.31 123.03" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M122.05 173.26L118.84 179.65 125.88 178.38" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M118.84 235.02L196.36 292.9" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M189.31 291.63L196.36 292.9 193.14 286.51" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M125.88 236.28L118.84 235.02 122.05 241.41" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="198.56" y="96.6" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="198.56" y="267.73" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="473.3" y="96.6" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#777777" stroke-width="1.6"/>
+<path d="M610.43 121.77L716.34 148.21" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M721.31 149.45L714.32 151 715.87 144.79Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="473.3" y="267.73" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#777777" stroke-width="1.6"/>
+<path d="M610.43 292.9L717.8 178.35" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M721.31 174.62L719.26 181.47 714.59 177.1Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="473.3" y="182.17" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#777777" stroke-width="1.6"/>
+<rect x="723.51" y="136.87" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#c62828" stroke-width="1.6"/>
+<rect x="723.51" y="227.47" width="134.92" height="50.33" fill="white" rx="7.36" ry="7.36" stroke="#c62828" stroke-width="1.6"/>
+<path d="M334.71 121.77L466.96 121.77" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-dasharray="8.14 3.52"/>
+<path d="M472.08 121.77L465.68 124.97 465.68 118.57Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M334.71 292.9L466.96 292.9" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-dasharray="8.14 3.52"/>
+<path d="M472.08 292.9L465.68 296.1 465.68 289.7Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="99.22" y="203.87" font-size="10.5" fill="#1a1a1a" text-anchor="middle">nobody inside</text>
+<text x="99.22" y="216.47" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 0</text>
+<text x="266.02" y="118.3" font-size="10.5" fill="#1a1a1a" text-anchor="middle">A inside</text>
+<text x="266.02" y="130.9" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 1</text>
+<text x="266.02" y="289.44" font-size="10.5" fill="#1a1a1a" text-anchor="middle">B inside</text>
+<text x="266.02" y="302.04" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 1</text>
+<text x="540.76" y="118.3" font-size="10.5" fill="#1a1a1a" text-anchor="middle">A inside</text>
+<text x="540.76" y="130.9" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 0</text>
+<text x="540.76" y="289.44" font-size="10.5" fill="#1a1a1a" text-anchor="middle">B inside</text>
+<text x="540.76" y="302.04" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 0</text>
+<text x="540.76" y="203.87" font-size="10.5" fill="#1a1a1a" text-anchor="middle">nobody inside</text>
+<text x="540.76" y="216.47" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 1</text>
+<text x="790.97" y="158.57" font-size="10.5" fill="#1a1a1a" text-anchor="middle">A and B inside</text>
+<text x="790.97" y="171.17" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 1</text>
+<text x="790.97" y="249.17" font-size="10.5" fill="#1a1a1a" text-anchor="middle">A and B inside</text>
+<text x="790.97" y="261.77" font-size="10.5" fill="#1a1a1a" text-anchor="middle">busy = 0</text>
+<text x="185.07" y="53.82" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">threads inside = busy</text>
+<text x="540.76" y="40.62" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">at most one inside,</text>
+<text x="540.76" y="53.82" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">but not equal to busy</text>
+<text x="790.97" y="53.82" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">two inside</text>
+<text x="82.04" y="131.05" font-size="10" fill="#2e7d32" text-anchor="middle">A enters</text>
+<text x="82.04" y="143.05" font-size="10" fill="#2e7d32" text-anchor="middle">or leaves</text>
+<text x="82.04" y="279.53" font-size="10" fill="#2e7d32" text-anchor="middle">B enters</text>
+<text x="82.04" y="291.53" font-size="10" fill="#2e7d32" text-anchor="middle">or leaves</text>
+<text x="670.77" y="116.92" font-size="10" fill="#c62828" text-anchor="middle">B enters</text>
+<text x="673.23" y="272.95" font-size="10" fill="#c62828" text-anchor="middle">A enters</text>
+<text x="402.41" y="105.34" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">lease ends</text>
+<text x="402.41" y="314.73" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">lease ends</text>
+</svg>
