@@ -50,3 +50,12 @@ jobs:
       - uses: actions/checkout@v5
         with: { repository: aman1117/system-design, path: system-design }
       - run: cd math && ./run tools/docs_check --need-siblings
+
+  # Every diagram, parsed by the real Mermaid parser.
+  mermaid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: ./run tools/mermaid_check
