@@ -69,8 +69,9 @@ int main() {
                 const Problem x = k.make(rng);
                 versions.insert(x.question);
                 if (x.question.empty() || x.solution.empty()) say("empty text");
-                static const std::regex unfinished(R"(\{|\b(nan|inf)\b)");  // a placeholder that was not filled in, or a number that went wrong
-                if (std::regex_search(x.question + x.solution, unfinished)) say("broken text: " + x.question);
+                static const std::regex unfinished(R"(\{|\b(nan|inf)\b)");       // a placeholder that was not filled in, or a number that went wrong
+                static const std::regex empty_word(R"([A-Za-z,]  [A-Za-z]| [,;](\s|$))");  // "a  of milk": a word that is missing
+                if (std::regex_search(x.question + x.solution, unfinished) || std::regex_search(x.question, empty_word)) say("broken text: " + x.question);
                 if (!x.choices.empty()) {
                     if (std::set<std::string>(x.choices.begin(), x.choices.end()).size() != x.choices.size() || x.choices.size() < 2) say("bad choices");
                 } else if (!std::isfinite(x.answer)) {
