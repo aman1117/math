@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 10.55 974 410.9" width="1298.67" height="547.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="35.03" width="312.67" height="163.42"/></clipPath>
+<clipPath id="c1"><rect x="329.67" y="35.03" width="312.67" height="163.42"/></clipPath>
+<clipPath id="c2"><rect x="654.33" y="35.03" width="312.67" height="163.42"/></clipPath>
+<clipPath id="c3"><rect x="5" y="252.03" width="312.67" height="163.42"/></clipPath>
+<clipPath id="c4"><rect x="329.67" y="252.03" width="312.67" height="163.42"/></clipPath>
+<clipPath id="c5"><rect x="654.33" y="252.03" width="312.67" height="163.42"/></clipPath>
+</defs>
+<rect x="-1" y="10.55" width="974" height="410.9" fill="#ffffff"/>
+<path d="M63.87 103.03L124.71 59.58" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M127.83 57.35L125.32 62.09 122.53 58.18Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M63.87 103.03L85.76 129.03" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M88.24 131.97L83.31 129.84 86.98 126.75Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M182.65 57.35L255.5 101.06" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M258.8 103.03L253.45 102.62 255.92 98.51Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M143.06 131.97L167.36 114.42" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M170.47 112.17L167.98 116.93 165.17 113.04Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M143.06 131.97L167.76 156.67" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M170.47 159.38L165.38 157.68 168.77 154.29Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M225.29 112.17L255.09 104.04" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M258.8 103.03L254.8 106.61 253.54 101.98Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M225.29 159.38L256.83 106.33" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M258.8 103.03L258.41 108.39 254.28 105.93Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="9.81" y="88.11" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="128.59" y="42.42" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="89" y="117.04" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="171.23" y="97.25" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="171.23" y="144.46" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="259.56" y="88.11" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="161.33" y="192.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: nothing yet</text>
+<text x="36.46" y="99.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="36.46" y="112.43" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="155.24" y="53.96" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">lint</text>
+<text x="155.24" y="66.75" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="115.65" y="128.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">compile</text>
+<text x="115.65" y="141.37" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="197.88" y="108.78" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">test</text>
+<text x="197.88" y="121.57" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="197.88" y="155.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="197.88" y="168.78" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="286.21" y="99.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="286.21" y="112.43" font-size="10" fill="#1a1a1a" text-anchor="middle">3 missing</text>
+<text x="161.33" y="27.3" font-size="13" fill="#1a1a1a" text-anchor="middle">Start: only checkout has all its inputs</text>
+<path d="M388.54 103.03L449.37 59.58" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M452.5 57.35L449.99 62.09 447.2 58.18Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M388.54 103.03L410.43 129.03" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M412.9 131.97L407.97 129.84 411.65 126.75Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M507.32 57.35L580.17 101.06" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M583.46 103.03L578.11 102.62 580.58 98.51Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M467.73 131.97L492.02 114.42" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M495.14 112.17L492.65 116.93 489.84 113.04Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M467.73 131.97L492.42 156.67" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M495.14 159.38L490.05 157.68 493.44 154.29Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M549.96 112.17L579.76 104.04" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M583.46 103.03L579.46 106.61 578.2 101.98Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M549.96 159.38L581.5 106.33" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M583.46 103.03L583.07 108.39 578.95 105.93Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="334.47" y="88.11" width="53.3" height="29.85" fill="#cfe8cf" rx="4.48" ry="4.48" stroke="#2e7d32" stroke-width="3"/>
+<rect x="453.26" y="42.42" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="413.66" y="117.04" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="495.9" y="97.25" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="495.9" y="144.46" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="584.23" y="88.11" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="486" y="192.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: checkout</text>
+<text x="361.12" y="99.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="361.12" y="112.43" font-size="10" fill="#1a1a1a" text-anchor="middle">taken</text>
+<text x="479.91" y="53.96" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">lint</text>
+<text x="479.91" y="66.75" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="440.31" y="128.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">compile</text>
+<text x="440.31" y="141.37" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="522.55" y="108.78" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">test</text>
+<text x="522.55" y="121.57" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="522.55" y="155.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="522.55" y="168.78" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="610.88" y="99.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="610.88" y="112.43" font-size="10" fill="#1a1a1a" text-anchor="middle">3 missing</text>
+<text x="486" y="27.3" font-size="13" fill="#1a1a1a" text-anchor="middle">1. Take checkout</text>
+<path d="M713.2 103.03L774.04 59.58" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M777.16 57.35L774.65 62.09 771.86 58.18Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M713.2 103.03L735.1 129.03" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M737.57 131.97L732.64 129.84 736.31 126.75Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M831.99 57.35L904.84 101.06" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M908.13 103.03L902.78 102.62 905.25 98.51Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M792.39 131.97L816.69 114.42" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M819.8 112.17L817.32 116.93 814.51 113.04Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M792.39 131.97L817.09 156.67" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M819.8 159.38L814.71 157.68 818.11 154.29Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M874.63 112.17L904.43 104.04" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M908.13 103.03L904.13 106.61 902.87 101.98Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M874.63 159.38L906.17 106.33" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M908.13 103.03L907.74 108.39 903.61 105.93Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="659.14" y="88.11" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="777.92" y="42.42" width="53.3" height="29.85" fill="#cfe8cf" rx="4.48" ry="4.48" stroke="#2e7d32" stroke-width="3"/>
+<rect x="738.33" y="117.04" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="820.57" y="97.25" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="820.57" y="144.46" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="908.89" y="88.11" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="810.67" y="192.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: checkout, lint</text>
+<text x="685.79" y="99.64" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="685.79" y="112.43" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="804.58" y="53.96" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">lint</text>
+<text x="804.58" y="66.75" font-size="10" fill="#1a1a1a" text-anchor="middle">taken</text>
+<text x="764.98" y="128.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">compile</text>
+<text x="764.98" y="141.37" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="847.22" y="108.78" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">test</text>
+<text x="847.22" y="121.57" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="847.22" y="155.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="847.22" y="168.78" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="935.54" y="99.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="935.54" y="112.43" font-size="10" fill="#1a1a1a" text-anchor="middle">2 missing</text>
+<text x="810.67" y="27.3" font-size="13" fill="#1a1a1a" text-anchor="middle">2. Take lint</text>
+<path d="M63.87 320.03L124.71 276.58" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M127.83 274.35L125.32 279.09 122.53 275.18Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M63.87 320.03L85.76 346.03" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M88.24 348.97L83.31 346.84 86.98 343.75Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M182.65 274.35L255.5 318.06" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M258.8 320.03L253.45 319.62 255.92 315.51Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M143.06 348.97L167.36 331.42" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M170.47 329.17L167.98 333.93 165.17 330.04Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M143.06 348.97L167.76 373.67" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M170.47 376.38L165.38 374.68 168.77 371.29Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M225.29 329.17L255.09 321.04" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M258.8 320.03L254.8 323.61 253.54 318.98Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M225.29 376.38L256.83 323.33" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M258.8 320.03L258.41 325.39 254.28 322.93Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="9.81" y="305.11" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="128.59" y="259.42" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="89" y="334.04" width="53.3" height="29.85" fill="#cfe8cf" rx="4.48" ry="4.48" stroke="#2e7d32" stroke-width="3"/>
+<rect x="171.23" y="314.25" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="171.23" y="361.46" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="259.56" y="305.11" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="161.33" y="409.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: checkout, lint, compile</text>
+<text x="36.46" y="316.64" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="36.46" y="329.43" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="155.24" y="270.96" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">lint</text>
+<text x="155.24" y="283.75" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="115.65" y="345.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">compile</text>
+<text x="115.65" y="358.37" font-size="10" fill="#1a1a1a" text-anchor="middle">taken</text>
+<text x="197.88" y="325.78" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">test</text>
+<text x="197.88" y="338.57" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="197.88" y="372.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="197.88" y="385.78" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="286.21" y="316.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="286.21" y="329.43" font-size="10" fill="#1a1a1a" text-anchor="middle">2 missing</text>
+<text x="161.33" y="244.3" font-size="13" fill="#1a1a1a" text-anchor="middle">3. Take compile</text>
+<path d="M388.54 320.03L449.37 276.58" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M452.5 274.35L449.99 279.09 447.2 275.18Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M388.54 320.03L410.43 346.03" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M412.9 348.97L407.97 346.84 411.65 343.75Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M507.32 274.35L580.17 318.06" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M583.46 320.03L578.11 319.62 580.58 315.51Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M467.73 348.97L492.02 331.42" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M495.14 329.17L492.65 333.93 489.84 330.04Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M467.73 348.97L492.42 373.67" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M495.14 376.38L490.05 374.68 493.44 371.29Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M549.96 329.17L579.76 321.04" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M583.46 320.03L579.46 323.61 578.2 318.98Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M549.96 376.38L581.5 323.33" fill="none" stroke="#777777" stroke-width="1.5"/>
+<path d="M583.46 320.03L583.07 325.39 578.95 322.93Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="334.47" y="305.11" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="453.26" y="259.42" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="413.66" y="334.04" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="495.9" y="314.25" width="53.3" height="29.85" fill="#cfe8cf" rx="4.48" ry="4.48" stroke="#2e7d32" stroke-width="3"/>
+<rect x="495.9" y="361.46" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="584.23" y="305.11" width="53.3" height="29.85" fill="white" rx="4.48" ry="4.48" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="486" y="409.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: checkout, lint, compile, test</text>
+<text x="361.12" y="316.64" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="361.12" y="329.43" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="479.91" y="270.96" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">lint</text>
+<text x="479.91" y="283.75" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="440.31" y="345.58" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">compile</text>
+<text x="440.31" y="358.37" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="522.55" y="325.78" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">test</text>
+<text x="522.55" y="338.57" font-size="10" fill="#1a1a1a" text-anchor="middle">taken</text>
+<text x="522.55" y="372.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="522.55" y="385.78" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="610.88" y="316.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="610.88" y="329.43" font-size="10" fill="#1a1a1a" text-anchor="middle">1 missing</text>
+<text x="486" y="244.3" font-size="13" fill="#1a1a1a" text-anchor="middle">4. Take test</text>
+<path d="M713.2 320.03L774.04 276.58" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M777.16 274.35L774.65 279.09 771.86 275.18Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M713.2 320.03L735.1 346.03" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M737.57 348.97L732.64 346.84 736.31 343.75Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M831.99 274.35L904.84 318.06" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M908.13 320.03L902.78 319.62 905.25 315.51Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M792.39 348.97L816.69 331.42" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M819.8 329.17L817.32 333.93 814.51 330.04Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M792.39 348.97L817.09 373.67" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M819.8 376.38L814.71 374.68 818.11 371.29Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M874.63 329.17L904.43 321.04" fill="none" stroke="#dddddd" stroke-width="1.5" stroke-dasharray="5.55 2.4"/>
+<path d="M908.13 320.03L904.13 323.61 902.87 318.98Z" fill="#dddddd" stroke="#dddddd" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M874.63 376.38L906.17 323.33" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M908.13 320.03L907.74 325.39 903.61 322.93Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="659.14" y="305.11" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="777.92" y="259.42" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="738.33" y="334.04" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="820.57" y="314.25" width="53.3" height="29.85" fill="#e4e4e4" rx="4.48" ry="4.48" stroke="#777777" stroke-width="1.5"/>
+<rect x="820.57" y="361.46" width="53.3" height="29.85" fill="#cfe8cf" rx="4.48" ry="4.48" stroke="#2e7d32" stroke-width="3"/>
+<rect x="908.89" y="305.11" width="53.3" height="29.85" fill="#fde5cc" rx="4.48" ry="4.48" stroke="#d9730d" stroke-width="1.8"/>
+<text x="810.67" y="409.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">order: checkout, lint, compile, test, package</text>
+<text x="685.79" y="316.64" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">checkout</text>
+<text x="685.79" y="329.43" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="804.58" y="270.96" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">lint</text>
+<text x="804.58" y="283.75" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="764.98" y="345.58" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">compile</text>
+<text x="764.98" y="358.37" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="847.22" y="325.78" font-size="10" fill="#777777" text-anchor="middle" font-weight="bold">test</text>
+<text x="847.22" y="338.57" font-size="10" fill="#777777" text-anchor="middle">taken</text>
+<text x="847.22" y="372.99" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">package</text>
+<text x="847.22" y="385.78" font-size="10" fill="#1a1a1a" text-anchor="middle">taken</text>
+<text x="935.54" y="316.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">deploy</text>
+<text x="935.54" y="329.43" font-size="10" fill="#1a1a1a" text-anchor="middle">0 missing</text>
+<text x="810.67" y="244.3" font-size="13" fill="#1a1a1a" text-anchor="middle">5. Take package</text>
+</svg>

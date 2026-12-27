@@ -1,0 +1,422 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 10.05 974 610.15" width="1298.67" height="813.53" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="34.53" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c1"><rect x="329.67" y="34.53" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c2"><rect x="654.33" y="34.53" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c3"><rect x="5" y="241.6" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c4"><rect x="329.67" y="241.6" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c5"><rect x="654.33" y="241.6" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c6"><rect x="5" y="448.67" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c7"><rect x="329.67" y="448.67" width="312.67" height="154.48"/></clipPath>
+<clipPath id="c8"><rect x="654.33" y="437.61" width="312.67" height="176.59"/></clipPath>
+</defs>
+<rect x="-1" y="10.05" width="974" height="610.15" fill="#ffffff"/>
+<path d="M108.12 91.89L131.89 74.65" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M106.71 117.72L121.9 131.48" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M70.98 103.94L52.17 103.94" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M145.7 82.94L139.91 124.93" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M169.03 62.61L207.79 62.61" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M157.63 145.26L207.79 145.26" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M228.31 83.13L228.31 124.74" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M245.2 74.27L271.28 92.28" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M245.2 133.6L271.28 115.6" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="116.23" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="120.01" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="110.52" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="114.31" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="57.8" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="61.58" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="139.03" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="142.81" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="184.63" y="56.91" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="188.41" y="65.17" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="178.93" y="139.56" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="182.71" y="147.83" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="224.53" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="228.31" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="254.46" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="254.46" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="91.5" cy="103.94" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="148.51" cy="62.61" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="137.11" cy="145.26" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="228.31" cy="62.61" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="228.31" cy="145.26" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="31.65" cy="103.94" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="288.17" cy="103.94" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="159.91" y="182.3" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">nothing is final yet</text>
+<text x="91.5" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="91.5" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="148.51" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="148.51" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="137.11" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="137.11" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="228.31" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="228.31" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="228.31" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="228.31" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="31.65" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="31.65" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="288.17" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="288.17" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="161.33" y="26.8" font-size="13" fill="#1a1a1a" text-anchor="middle">Start: 0 minutes to S</text>
+<path d="M470.37 82.94L464.58 124.93" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M493.7 62.61L532.46 62.61" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M482.29 145.26L532.46 145.26" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M552.98 83.13L552.98 124.74" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M569.87 74.27L595.95 92.28" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M569.87 133.6L595.95 115.6" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M432.79 91.89L456.56 74.65" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M431.38 117.72L446.57 131.48" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M395.65 103.94L376.84 103.94" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="440.89" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="444.67" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="435.19" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="438.97" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="382.46" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="386.24" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="463.69" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="467.47" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="509.3" y="56.91" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="513.08" y="65.17" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="503.6" y="139.56" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="507.38" y="147.83" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="549.2" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="552.98" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="579.12" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="579.12" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="416.17" cy="103.94" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="473.17" cy="62.61" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="461.77" cy="145.26" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="552.98" cy="62.61" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="552.98" cy="145.26" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="356.32" cy="103.94" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="612.83" cy="103.94" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="484.57" y="182.3" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">better: A 4, B 1, E 2</text>
+<text x="416.17" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="416.17" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="473.17" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="473.17" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="461.77" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="461.77" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="552.98" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="552.98" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="552.98" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="552.98" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="356.32" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="356.32" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="612.83" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="612.83" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="486" y="26.8" font-size="13" fill="#1a1a1a" text-anchor="middle">1. Take S: 0 is the smallest</text>
+<path d="M757.45 91.89L781.23 74.65" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M720.32 103.94L701.51 103.94" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M818.36 62.61L857.12 62.61" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M877.65 83.13L877.65 124.74" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M894.53 74.27L920.61 92.28" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M894.53 133.6L920.61 115.6" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M756.04 117.72L771.23 131.48" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M795.04 82.94L789.24 124.93" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M806.96 145.26L857.12 145.26" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="765.56" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="769.34" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="759.86" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="763.64" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="707.13" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="710.91" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="788.36" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="792.14" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="833.96" y="56.91" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="837.74" y="65.17" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="828.26" y="139.56" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="832.04" y="147.83" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="873.86" y="98.24" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="877.65" y="106.5" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="903.79" y="77.57" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="907.57" y="85.84" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="903.79" y="118.9" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="907.57" y="127.16" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="740.84" cy="103.94" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="797.84" cy="62.61" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="786.44" cy="145.26" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="877.65" cy="62.61" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="877.65" cy="145.26" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="680.98" cy="103.94" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="937.5" cy="103.94" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="809.24" y="182.3" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">better: A 4 → 3, D 8</text>
+<text x="740.84" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="740.84" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="797.84" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="797.84" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="786.44" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="786.44" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="877.65" y="57.51" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="877.65" y="73.52" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="877.65" y="140.16" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="877.65" y="156.17" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="680.98" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="680.98" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="937.5" y="98.84" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="937.5" y="114.84" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="810.67" y="26.8" font-size="13" fill="#1a1a1a" text-anchor="middle">2. Take B: 1 is the smallest</text>
+<path d="M108.12 298.96L131.89 281.72" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M106.71 324.78L121.9 338.55" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M145.7 290L139.91 332" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M169.03 269.67L207.79 269.67" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M157.63 352.33L207.79 352.33" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M228.31 290.2L228.31 331.81" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M245.2 281.33L271.28 299.34" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M245.2 340.67L271.28 322.66" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M70.98 311L52.17 311" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="116.23" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="120.01" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="110.52" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="114.31" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="57.8" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="61.58" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="139.03" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="142.81" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="184.63" y="263.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="188.41" y="272.24" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="178.93" y="346.63" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="182.71" y="354.89" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="224.53" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="228.31" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="254.46" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="254.46" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="91.5" cy="311" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="148.51" cy="269.67" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="137.11" cy="352.33" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="228.31" cy="269.67" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="228.31" cy="352.33" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="31.65" cy="311" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="288.17" cy="311" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="159.91" y="389.37" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">nothing gets better</text>
+<text x="91.5" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="91.5" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="148.51" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="148.51" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="137.11" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="137.11" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="228.31" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="228.31" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="228.31" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="228.31" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="31.65" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="31.65" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="288.17" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="288.17" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="161.33" y="233.87" font-size="13" fill="#1a1a1a" text-anchor="middle">3. Take E: 2 is the smallest</text>
+<path d="M431.38 324.78L446.57 338.55" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M395.65 311L376.84 311" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M482.29 352.33L532.46 352.33" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M552.98 290.2L552.98 331.81" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M569.87 281.33L595.95 299.34" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M569.87 340.67L595.95 322.66" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M432.79 298.96L456.56 281.72" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M470.37 290L464.58 332" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M493.7 269.67L532.46 269.67" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="440.89" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="444.67" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="435.19" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="438.97" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="382.46" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="386.24" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="463.69" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="467.47" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="509.3" y="263.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="513.08" y="272.24" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="503.6" y="346.63" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="507.38" y="354.89" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="549.2" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="552.98" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="579.12" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="579.12" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="416.17" cy="311" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="473.17" cy="269.67" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="461.77" cy="352.33" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="552.98" cy="269.67" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="552.98" cy="352.33" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="356.32" cy="311" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="612.83" cy="311" r="20.52" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="484.57" y="389.37" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">better: C 6</text>
+<text x="416.17" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="416.17" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="473.17" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="473.17" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="461.77" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="461.77" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="552.98" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="552.98" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="552.98" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="552.98" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="356.32" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="356.32" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="612.83" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="612.83" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">∞</text>
+<text x="486" y="233.87" font-size="13" fill="#1a1a1a" text-anchor="middle">4. Take A: 3 is the smallest</text>
+<path d="M757.45 298.96L781.23 281.72" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M756.04 324.78L771.23 338.55" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M720.32 311L701.51 311" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M795.04 290L789.24 332" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M806.96 352.33L857.12 352.33" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M894.53 340.67L920.61 322.66" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M818.36 269.67L857.12 269.67" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M877.65 290.2L877.65 331.81" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M894.53 281.33L920.61 299.34" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="765.56" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="769.34" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="759.86" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="763.64" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="707.13" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="710.91" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="788.36" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="792.14" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="833.96" y="263.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="837.74" y="272.24" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="828.26" y="346.63" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="832.04" y="354.89" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="873.86" y="305.3" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="877.65" y="313.57" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="903.79" y="284.64" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="907.57" y="292.9" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="903.79" y="325.97" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="907.57" y="334.23" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="740.84" cy="311" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="797.84" cy="269.67" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="786.44" cy="352.33" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="877.65" cy="269.67" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="877.65" cy="352.33" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="680.98" cy="311" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="937.5" cy="311" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<text x="809.24" y="389.37" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">better: D 8 → 7, T 12</text>
+<text x="740.84" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="740.84" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="797.84" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="797.84" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="786.44" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="786.44" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="877.65" y="264.58" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="877.65" y="280.58" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="877.65" y="347.23" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="877.65" y="363.24" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="680.98" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="680.98" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="937.5" y="305.9" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="937.5" y="321.91" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="810.67" y="233.87" font-size="13" fill="#1a1a1a" text-anchor="middle">5. Take C: 6 is the smallest</text>
+<path d="M108.12 506.02L131.89 488.79" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M106.71 531.85L121.9 545.62" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M70.98 518.07L52.17 518.07" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M145.7 497.07L139.91 539.07" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M169.03 476.74L207.79 476.74" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M245.2 488.4L271.28 506.41" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M157.63 559.4L207.79 559.4" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M228.31 497.26L228.31 538.87" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M245.2 547.74L271.28 529.73" fill="none" stroke="#777777" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="116.23" y="491.71" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="120.01" y="499.97" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="110.52" y="533.03" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="114.31" y="541.3" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="57.8" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="61.58" y="520.63" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="139.03" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="142.81" y="520.63" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="184.63" y="471.04" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="188.41" y="479.31" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<rect x="178.93" y="553.7" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="182.71" y="561.96" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="224.53" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="228.31" y="520.63" font-size="9.5" fill="#777777" text-anchor="middle">1</text>
+<rect x="254.46" y="491.71" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="499.97" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="254.46" y="533.03" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="258.24" y="541.3" font-size="9.5" fill="#777777" text-anchor="middle">3</text>
+<circle cx="91.5" cy="518.07" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="148.51" cy="476.74" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="137.11" cy="559.4" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="228.31" cy="476.74" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="228.31" cy="559.4" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="31.65" cy="518.07" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="288.17" cy="518.07" r="20.52" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<text x="159.91" y="596.43" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">better: T 12 → 10</text>
+<text x="91.5" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="91.5" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="148.51" y="471.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="148.51" y="487.65" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="137.11" y="554.3" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="137.11" y="570.3" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="228.31" y="471.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="228.31" y="487.65" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="228.31" y="554.3" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="228.31" y="570.3" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="31.65" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="31.65" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="288.17" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="288.17" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="161.33" y="440.94" font-size="13" fill="#1a1a1a" text-anchor="middle">6. Take D: 7 is the smallest</text>
+<path d="M432.79 506.02L456.56 488.79" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M395.65 518.07L376.84 518.07" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M482.29 559.4L532.46 559.4" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M569.87 488.4L595.95 506.41" fill="none" stroke="#a8a8a8" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M431.38 531.85L446.57 545.62" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M470.37 497.07L464.58 539.07" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M493.7 476.74L532.46 476.74" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M552.98 497.26L552.98 538.87" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M569.87 547.74L595.95 529.73" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+<rect x="440.89" y="491.71" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="444.67" y="499.97" font-size="9.5" fill="#777777" text-anchor="middle">4</text>
+<rect x="435.19" y="533.03" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="438.97" y="541.3" font-size="9.5" fill="#2e7d32" text-anchor="middle">1</text>
+<rect x="382.46" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="386.24" y="520.63" font-size="9.5" fill="#777777" text-anchor="middle">2</text>
+<rect x="463.69" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="467.47" y="520.63" font-size="9.5" fill="#2e7d32" text-anchor="middle">2</text>
+<rect x="509.3" y="471.04" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="513.08" y="479.31" font-size="9.5" fill="#2e7d32" text-anchor="middle">3</text>
+<rect x="503.6" y="553.7" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="507.38" y="561.96" font-size="9.5" fill="#777777" text-anchor="middle">7</text>
+<rect x="549.2" y="512.37" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="552.98" y="520.63" font-size="9.5" fill="#2e7d32" text-anchor="middle">1</text>
+<rect x="579.12" y="491.71" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="499.97" font-size="9.5" fill="#777777" text-anchor="middle">6</text>
+<rect x="579.12" y="533.03" width="7.56" height="11.4" fill="white" rx="1.14" ry="1.14"/>
+<text x="582.91" y="541.3" font-size="9.5" fill="#2e7d32" text-anchor="middle">3</text>
+<circle cx="416.17" cy="518.07" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="473.17" cy="476.74" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="461.77" cy="559.4" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="552.98" cy="476.74" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="552.98" cy="559.4" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="356.32" cy="518.07" r="20.52" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="612.83" cy="518.07" r="20.52" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<text x="484.57" y="596.43" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">final: S–B–A–C–D–T in 10 minutes</text>
+<text x="416.17" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S</text>
+<text x="416.17" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="473.17" y="471.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="473.17" y="487.65" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="461.77" y="554.3" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="461.77" y="570.3" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="552.98" y="471.64" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+<text x="552.98" y="487.65" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="552.98" y="554.3" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D</text>
+<text x="552.98" y="570.3" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="356.32" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="356.32" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="612.83" y="512.97" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T</text>
+<text x="612.83" y="528.98" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="486" y="440.94" font-size="13" fill="#1a1a1a" text-anchor="middle">7. Take T: 10 is the smallest</text>
+<rect x="672.42" y="456.8" width="34.17" height="21.82" fill="#cfe8cf" rx="10.87" ry="10.87" stroke="#2e7d32" stroke-width="3"/>
+<rect x="672.42" y="493.17" width="34.17" height="21.82" fill="#dbe8fb" rx="10.87" ry="10.87" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="672.42" y="529.54" width="34.17" height="21.82" fill="#fde5cc" rx="10.87" ry="10.87" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="672.42" y="565.92" width="34.17" height="21.82" fill="white" rx="10.87" ry="10.87" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="720.57" y="470.68" font-size="11" fill="#1a1a1a">taken now: this time is final</text>
+<text x="720.57" y="507.05" font-size="11" fill="#1a1a1a">taken before: final</text>
+<text x="720.57" y="543.43" font-size="11" fill="#1a1a1a">a way is known, maybe not the best</text>
+<text x="720.57" y="579.8" font-size="11" fill="#1a1a1a">no way known yet</text>
+</svg>

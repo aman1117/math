@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44.59 -1 859.19 282.8" width="1145.58" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="50.59" y="23.48" width="328.06" height="221.66"/></clipPath>
+<clipPath id="c1"><rect x="475.76" y="23.48" width="419.24" height="221.66"/></clipPath>
+<pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+<pattern id="h3" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+<pattern id="h4" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+<pattern id="h5" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+<pattern id="h6" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+<pattern id="h7" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a8a8a8" stroke-width="0.8"/></pattern>
+</defs>
+<rect x="44.59" y="-1" width="859.19" height="282.8" fill="#ffffff"/>
+<path d="M147.01 72.53L172 72.53" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M175.84 72.53L171.04 74.93 171.04 70.13Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M127.1 86.95L127.1 116.05" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M127.1 119.89L124.7 115.09 129.5 115.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="108.22" y="58.8" width="37.75" height="27.46" fill="#bcd3f2" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<path d="M215.65 72.53L240.64 72.53" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M244.48 72.53L239.68 74.93 239.68 70.13Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M195.75 86.95L195.75 116.05" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M195.75 119.89L193.35 115.09 198.15 115.09Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="176.87" y="58.8" width="37.75" height="27.46" fill="#fbd0a3" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<path d="M284.3 72.53L309.29 72.53" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M313.13 72.53L308.33 74.93 308.33 70.13Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M264.39 86.95L264.39 116.05" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M264.39 119.89L261.99 115.09 266.79 115.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="245.51" y="58.8" width="37.75" height="27.46" fill="#bfe0bf" rx="4.12" ry="4.12" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M333.03 86.95L333.03 116.05" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M333.03 119.89L330.63 115.09 335.43 115.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="314.16" y="58.8" width="37.75" height="27.46" fill="#e3c7ee" rx="4.12" ry="4.12" stroke="#7b3fa0" stroke-width="1.4"/>
+<path d="M147.01 134.31L172 134.31" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M175.84 134.31L171.04 136.71 171.04 131.91Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M127.1 148.73L127.1 177.83" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M127.1 181.67L124.7 176.87 129.5 176.87Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="108.22" y="120.58" width="37.75" height="27.46" fill="#bcd3f2" rx="4.12" ry="4.12" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M215.65 134.31L240.64 134.31" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M244.48 134.31L239.68 136.71 239.68 131.91Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M195.75 148.73L195.75 177.83" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M195.75 181.67L193.35 176.87 198.15 176.87Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="176.87" y="120.58" width="37.75" height="27.46" fill="#fbd0a3" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<path d="M284.3 134.31L309.29 134.31" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M313.13 134.31L308.33 136.71 308.33 131.91Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M264.39 148.73L264.39 177.83" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M264.39 181.67L261.99 176.87 266.79 176.87Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="245.51" y="120.58" width="37.75" height="27.46" fill="#bfe0bf" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<path d="M333.03 148.73L333.03 177.83" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M333.03 181.67L330.63 176.87 335.43 176.87Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="314.16" y="120.58" width="37.75" height="27.46" fill="#e3c7ee" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<path d="M147.01 196.09L172 196.09" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M175.84 196.09L171.04 198.49 171.04 193.69Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="108.22" y="182.36" width="37.75" height="27.46" fill="#bcd3f2" rx="4.12" ry="4.12" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M215.65 196.09L240.64 196.09" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M244.48 196.09L239.68 198.49 239.68 193.69Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="176.87" y="182.36" width="37.75" height="27.46" fill="#fbd0a3" rx="4.12" ry="4.12" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M284.3 196.09L309.29 196.09" fill="none" stroke="#a8a8a8" stroke-width="1.4"/>
+<path d="M313.13 196.09L308.33 198.49 308.33 193.69Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="245.51" y="182.36" width="37.75" height="27.46" fill="#bfe0bf" rx="4.12" ry="4.12" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="314.16" y="182.36" width="37.75" height="27.46" fill="#e3c7ee" rx="4.12" ry="4.12" stroke="#c62828" stroke-width="2.4"/>
+<text x="127.1" y="75.23" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="195.75" y="75.23" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="264.39" y="75.23" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="333.03" y="75.23" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<text x="127.1" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="195.75" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="264.39" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="333.03" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<text x="127.1" y="198.79" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="195.75" y="198.79" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="264.39" y="198.79" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="333.03" y="198.79" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<text x="73.9" y="75.37" font-size="10.5" fill="#1a1a1a" text-anchor="middle">stage 1</text>
+<text x="73.9" y="137.14" font-size="10.5" fill="#1a1a1a" text-anchor="middle">stage 2</text>
+<text x="73.9" y="198.92" font-size="10.5" fill="#1a1a1a" text-anchor="middle">stage 3</text>
+<text x="214.62" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Every way takes 3 steps right and 2 down: 6 jobs</text>
+<g clip-path="url(#c1)">
+<rect x="754.92" y="32.27" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="754.92" y="32.27" width="69.54" height="62.36" fill="url(#h2)"/>
+<rect x="824.46" y="32.27" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="824.46" y="32.27" width="69.54" height="62.36" fill="url(#h3)"/>
+<rect x="476.76" y="103.13" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="476.76" y="103.13" width="69.54" height="62.36" fill="url(#h4)"/>
+<rect x="824.46" y="103.13" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="824.46" y="103.13" width="69.54" height="62.36" fill="url(#h5)"/>
+<rect x="476.76" y="173.99" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="476.76" y="173.99" width="69.54" height="62.36" fill="url(#h6)"/>
+<rect x="546.3" y="173.99" width="69.54" height="62.36" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="0.8"/>
+<rect x="546.3" y="173.99" width="69.54" height="62.36" fill="url(#h7)"/>
+<rect x="476.76" y="32.27" width="69.54" height="62.36" fill="#bcd3f2" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="546.3" y="32.27" width="69.54" height="62.36" fill="#fbd0a3" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="615.84" y="32.27" width="69.54" height="62.36" fill="#bfe0bf" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="685.38" y="32.27" width="69.54" height="62.36" fill="#e3c7ee" stroke="#7b3fa0" stroke-width="1.4"/>
+<rect x="546.3" y="103.13" width="69.54" height="62.36" fill="#bcd3f2" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="615.84" y="103.13" width="69.54" height="62.36" fill="#fbd0a3" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="685.38" y="103.13" width="69.54" height="62.36" fill="#bfe0bf" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="754.92" y="103.13" width="69.54" height="62.36" fill="#e3c7ee" stroke="#7b3fa0" stroke-width="1.4"/>
+<rect x="615.84" y="173.99" width="69.54" height="62.36" fill="#bcd3f2" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="685.38" y="173.99" width="69.54" height="62.36" fill="#fbd0a3" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="754.92" y="173.99" width="69.54" height="62.36" fill="#bfe0bf" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="824.46" y="173.99" width="69.54" height="62.36" fill="#e3c7ee" stroke="#7b3fa0" stroke-width="1.4"/>
+</g>
+<path d="M476.76 24.48L476.76 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M476.76 244.14L894 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M476.76 244.14L476.76 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="476.76" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M546.3 244.14L546.3 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="546.3" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M615.84 244.14L615.84 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="615.84" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M685.38 244.14L685.38 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="685.38" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M754.92 244.14L754.92 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="754.92" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M824.46 244.14L824.46 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="824.46" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M894 244.14L894 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="894" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="685.38" y="272.49" font-size="11" fill="#1a1a1a" text-anchor="middle">time steps</text>
+<path d="M476.76 63.45L473.26 63.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="470.26" y="66.42" font-size="11" fill="#1a1a1a" text-anchor="end">GPU 1</text>
+<path d="M476.76 134.31L473.26 134.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="470.26" y="137.28" font-size="11" fill="#1a1a1a" text-anchor="end">GPU 2</text>
+<path d="M476.76 205.17L473.26 205.17" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="470.26" y="208.14" font-size="11" fill="#1a1a1a" text-anchor="end">GPU 3</text>
+<text x="511.53" y="66.15" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="581.07" y="66.15" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="650.61" y="66.15" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="720.15" y="66.15" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<rect x="780.41" y="57.15" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="789.69" y="66.15" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<rect x="849.95" y="57.15" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="859.23" y="66.15" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<rect x="502.25" y="128.01" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="511.53" y="137.01" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<text x="581.07" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="650.61" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="720.15" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="789.69" y="137.01" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<rect x="849.95" y="128.01" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="859.23" y="137.01" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<rect x="502.25" y="198.87" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="511.53" y="207.87" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<rect x="571.79" y="198.87" width="18.56" height="12.6" fill="#f4f4f4" rx="1.5" ry="1.5"/>
+<text x="581.07" y="207.87" font-size="10" fill="#777777" text-anchor="middle">idle</text>
+<text x="650.61" y="207.87" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 1</text>
+<text x="720.15" y="207.87" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 2</text>
+<text x="789.69" y="207.87" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 3</text>
+<text x="859.23" y="207.87" font-size="10" fill="#1a1a1a" text-anchor="middle">piece 4</text>
+<text x="685.38" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">6 steps, and every GPU is idle in 2 of them</text>
+</svg>

@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.61 -1 934.77 477.2" width="1246.36" height="636.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="6.61" y="23.48" width="297.44" height="208.12"/></clipPath>
+<clipPath id="c1"><rect x="319.28" y="23.48" width="297.44" height="208.12"/></clipPath>
+<clipPath id="c2"><rect x="631.95" y="23.48" width="297.44" height="208.12"/></clipPath>
+<clipPath id="c3"><rect x="6.61" y="262.08" width="297.44" height="208.12"/></clipPath>
+<clipPath id="c4"><rect x="319.28" y="262.08" width="297.44" height="208.12"/></clipPath>
+<clipPath id="c5"><rect x="631.95" y="262.08" width="297.44" height="208.12"/></clipPath>
+</defs>
+<rect x="0.61" y="-1" width="934.77" height="477.2" fill="#ffffff"/>
+<path d="M53.01 95.74L78.78 109.31" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M82.46 111.24L76.65 111.12 79.07 106.52Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M116.05 107.88L146.73 82.84" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M149.96 80.21L147.57 85.52 144.28 81.49Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M113.23 136.29L132.95 160.24" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M135.6 163.45L130.28 161.09 134.3 157.78Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M165.57 168.26L193.11 150.87" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M196.62 148.65L193.61 153.63 190.84 149.23Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M193.72 134.81L124.49 124.32" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M120.38 123.7L125.91 121.91 125.13 127.05Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M257.88 113.32L235.06 126" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M231.43 128.02L234.71 123.22 237.23 127.77Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M53.01 76.89L78.78 63.33" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M82.46 61.39L79.07 66.11 76.65 61.51Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M120.06 56.63L141.9 61.8" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M145.95 62.76L140.29 64.09 141.49 59.03Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="35.1" cy="86.32" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="100.37" cy="51.96" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="100.37" cy="120.67" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="165.64" cy="67.42" r="19.24" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="148.46" cy="179.07" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="213.73" cy="137.85" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="275.57" cy="103.49" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="155.33" y="221.55" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">path: T1 → T2 → T4</text>
+<text x="35.1" y="89.29" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="100.37" y="54.93" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T2</text>
+<text x="100.37" y="123.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="165.64" y="70.39" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T4</text>
+<text x="148.46" y="182.04" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="213.73" y="140.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="275.57" y="106.46" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="155.33" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">1. Go deeper: T1, T2, T4</text>
+<path d="M365.67 76.89L391.44 63.33" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M395.13 61.39L391.74 66.11 389.31 61.51Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M365.67 95.74L391.44 109.31" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M395.13 111.24L389.31 111.12 391.74 106.52Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M432.73 56.63L454.56 61.8" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M458.61 62.76L452.95 64.09 454.15 59.03Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M428.72 107.88L459.4 82.84" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M462.62 80.21L460.24 85.52 456.95 81.49Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M425.9 136.29L445.62 160.24" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M448.26 163.45L442.95 161.09 446.97 157.78Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M478.24 168.26L505.77 150.87" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M509.29 148.65L506.28 153.63 503.5 149.23Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M506.39 134.81L437.16 124.32" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M433.04 123.7L438.57 121.91 437.8 127.05Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M570.55 113.32L547.73 126" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M544.09 128.02L547.37 123.22 549.9 127.77Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="347.76" cy="86.32" r="19.24" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="413.03" cy="51.96" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="413.03" cy="120.67" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="478.31" cy="67.42" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="461.13" cy="179.07" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="526.4" cy="137.85" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="588.24" cy="103.49" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="468" y="221.55" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">path: T1</text>
+<text x="347.76" y="89.29" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="413.03" y="54.93" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T2</text>
+<text x="413.03" y="123.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="478.31" y="70.39" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T4</text>
+<text x="461.13" y="182.04" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="526.4" y="140.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="588.24" y="106.46" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="468" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">2. T4 is finished, then T2: go back</text>
+<path d="M678.34 76.89L704.11 63.33" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M707.79 61.39L704.4 66.11 701.98 61.51Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M745.39 56.63L767.23 61.8" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M771.28 62.76L765.62 64.09 766.82 59.03Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M738.57 136.29L758.29 160.24" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M760.93 163.45L755.62 161.09 759.63 157.78Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M790.91 168.26L818.44 150.87" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M821.96 148.65L818.95 153.63 816.17 149.23Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M819.06 134.81L749.82 124.32" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M745.71 123.7L751.24 121.91 750.46 127.05Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M883.21 113.32L860.39 126" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M856.76 128.02L860.04 123.22 862.57 127.77Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M678.34 95.74L704.11 109.31" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M707.79 111.24L701.98 111.12 704.4 106.52Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M741.38 107.88L772.07 82.84" fill="none" stroke="#777777" stroke-width="2.6"/>
+<path d="M775.29 80.21L772.91 85.52 769.62 81.49Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="660.43" cy="86.32" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="725.7" cy="51.96" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="725.7" cy="120.67" r="19.24" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="790.97" cy="67.42" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="773.8" cy="179.07" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="839.07" cy="137.85" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="900.9" cy="103.49" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="780.67" y="221.55" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">path: T1 → T3</text>
+<text x="660.43" y="89.29" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="725.7" y="54.93" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T2</text>
+<text x="725.7" y="123.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="790.97" y="70.39" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T4</text>
+<text x="773.8" y="182.04" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="839.07" y="140.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="900.9" y="106.46" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="780.67" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">3. Go to T3. Its arrow to T4: no circle</text>
+<path d="M53.01 315.49L78.78 301.93" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M82.46 299.99L79.07 304.71 76.65 300.11Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M120.06 295.23L141.9 300.4" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M145.95 301.36L140.29 302.69 141.49 297.63Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M116.05 346.48L146.73 321.44" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M149.96 318.81L147.57 324.12 144.28 320.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M165.57 406.86L193.11 389.47" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M196.62 387.25L193.61 392.23 190.84 387.83Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M193.72 373.41L124.49 362.92" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M120.38 362.3L125.91 360.51 125.13 365.65Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M257.88 351.92L235.06 364.6" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M231.43 366.62L234.71 361.82 237.23 366.37Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M53.01 334.34L78.78 347.91" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M82.46 349.84L76.65 349.72 79.07 345.12Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M113.23 374.89L132.95 398.84" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M135.6 402.05L130.28 399.69 134.3 396.38Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="35.1" cy="324.92" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="100.37" cy="290.56" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="100.37" cy="359.27" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="165.64" cy="306.02" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="148.46" cy="417.67" r="19.24" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="213.73" cy="376.45" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<circle cx="275.57" cy="342.09" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="155.33" y="460.15" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">path: T1 → T3 → T5</text>
+<text x="35.1" y="327.89" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="100.37" y="293.53" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T2</text>
+<text x="100.37" y="362.24" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="165.64" y="308.99" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T4</text>
+<text x="148.46" y="420.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="213.73" y="379.42" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="275.57" y="345.06" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="155.33" y="254.35" font-size="13" fill="#1a1a1a" text-anchor="middle">4. Go deeper: T5</text>
+<path d="M365.67 315.49L391.44 301.93" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M395.13 299.99L391.74 304.71 389.31 300.11Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M432.73 295.23L454.56 300.4" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M458.61 301.36L452.95 302.69 454.15 297.63Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M428.72 346.48L459.4 321.44" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M462.62 318.81L460.24 324.12 456.95 320.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M506.39 373.41L437.16 362.92" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M433.04 362.3L438.57 360.51 437.8 365.65Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M570.55 351.92L547.73 364.6" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M544.09 366.62L547.37 361.82 549.9 366.37Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M365.67 334.34L391.44 347.91" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M395.13 349.84L389.31 349.72 391.74 345.12Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M425.9 374.89L445.62 398.84" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M448.26 402.05L442.95 399.69 446.97 396.38Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M478.24 406.86L505.77 389.47" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M509.29 387.25L506.28 392.23 503.5 387.83Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="347.76" cy="324.92" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="413.03" cy="290.56" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="413.03" cy="359.27" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="478.31" cy="306.02" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="461.13" cy="417.67" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="526.4" cy="376.45" r="19.24" fill="#cfe8cf" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="588.24" cy="342.09" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="468" y="460.15" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">path: T1 → T3 → T5 → T6</text>
+<text x="347.76" y="327.89" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="413.03" y="293.53" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T2</text>
+<text x="413.03" y="362.24" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="478.31" y="308.99" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T4</text>
+<text x="461.13" y="420.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="526.4" y="379.42" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="588.24" y="345.06" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="468" y="254.35" font-size="13" fill="#1a1a1a" text-anchor="middle">5. Go deeper: T6</text>
+<path d="M678.34 315.49L704.11 301.93" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M707.79 299.99L704.4 304.71 701.98 300.11Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M745.39 295.23L767.23 300.4" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M771.28 301.36L765.62 302.69 766.82 297.63Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M741.38 346.48L772.07 321.44" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M775.29 318.81L772.91 324.12 769.62 320.09Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M883.21 351.92L860.39 364.6" fill="none" stroke="#a8a8a8" stroke-width="1.5"/>
+<path d="M856.76 366.62L860.04 361.82 862.57 366.37Z" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M678.34 334.34L704.11 347.91" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M707.79 349.84L701.98 349.72 704.4 345.12Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M738.57 374.89L758.29 398.84" fill="none" stroke="#c62828" stroke-width="3"/>
+<path d="M760.93 402.05L755.62 399.69 759.63 396.38Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M790.91 406.86L818.44 389.47" fill="none" stroke="#c62828" stroke-width="3"/>
+<path d="M821.96 387.25L818.95 392.23 816.17 387.83Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M819.06 373.41L749.82 362.92" fill="none" stroke="#c62828" stroke-width="3"/>
+<path d="M745.71 362.3L751.24 360.51 750.46 365.65Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="660.43" cy="324.92" r="19.24" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="725.7" cy="290.56" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="725.7" cy="359.27" r="19.24" fill="#f7c1c1" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="790.97" cy="306.02" r="19.24" fill="#e4e4e4" stroke="#777777" stroke-width="1.5"/>
+<circle cx="773.8" cy="417.67" r="19.24" fill="#f7c1c1" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="839.07" cy="376.45" r="19.24" fill="#f7c1c1" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="900.9" cy="342.09" r="19.24" fill="white" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="780.67" y="460.15" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">path: T1 → T3 → T5 → T6 → T3</text>
+<text x="660.43" y="327.89" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T1</text>
+<text x="725.7" y="293.53" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T2</text>
+<text x="725.7" y="362.24" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T3</text>
+<text x="790.97" y="308.99" font-size="11" fill="#777777" text-anchor="middle" font-weight="bold">T4</text>
+<text x="773.8" y="420.64" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T5</text>
+<text x="839.07" y="379.42" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T6</text>
+<text x="900.9" y="345.06" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">T7</text>
+<text x="780.67" y="254.35" font-size="13" fill="#1a1a1a" text-anchor="middle">6. The arrow to T3: T3 is on the path!</text>
+</svg>

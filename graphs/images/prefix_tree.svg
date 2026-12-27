@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.61 -1 898.78 354.8" width="1198.37" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="6.61" y="23.48" width="435.78" height="324.32"/></clipPath>
+<clipPath id="c1"><rect x="457.61" y="23.48" width="435.78" height="324.32"/></clipPath>
+</defs>
+<rect x="0.61" y="-1" width="898.78" height="354.8" fill="#ffffff"/>
+<path d="M239.9 70.57L178.6 110.94" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M163.5 138.95L163.5 163.05" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M150.64 193.82L115.36 228.67" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M92.39 256.35L71.95 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M112.61 256.35L133.05 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M176.36 193.82L211.64 228.67" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M270.1 70.57L331.4 110.94" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M346.5 138.95L346.5 163.05" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M346.5 199.2L346.5 223.29" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M336.39 256.35L315.95 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M356.61 256.35L377.05 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="204.11" y="83.19" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="209.25" y="93.99" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">c</text>
+<rect x="158.36" y="143.44" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="163.5" y="154.24" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">a</text>
+<rect x="128.87" y="203.68" width="8.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="133" y="214.48" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">r</text>
+<rect x="76.7" y="263.93" width="10.93" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="82.17" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d</text>
+<rect x="117.7" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="122.83" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<rect x="190.2" y="203.68" width="7.6" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="194" y="214.48" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">t</text>
+<rect x="295.28" y="83.19" width="10.93" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="300.75" y="93.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d</text>
+<rect x="341.36" y="143.44" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="346.5" y="154.24" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a</text>
+<rect x="342.7" y="203.68" width="7.6" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="346.5" y="214.48" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">t</text>
+<rect x="321.03" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="326.17" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a</text>
+<rect x="361.7" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="366.83" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<circle cx="255" cy="60.63" r="18.07" fill="white" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="163.5" cy="120.87" r="18.07" fill="white" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="163.5" cy="181.12" r="18.07" fill="white" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="102.5" cy="241.37" r="18.07" fill="#cfe8cf" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="61.83" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="143.17" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="224.5" cy="241.37" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="346.5" cy="120.87" r="18.07" fill="white" stroke="#777777" stroke-width="1.6"/>
+<circle cx="346.5" cy="181.12" r="18.07" fill="white" stroke="#777777" stroke-width="1.6"/>
+<circle cx="346.5" cy="241.37" r="18.07" fill="white" stroke="#777777" stroke-width="1.6"/>
+<circle cx="305.83" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="387.17" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="282.11" y="60.45" font-size="10.5" fill="#777777">root</text>
+<text x="126.6" y="247.35" font-size="11" fill="#2e7d32">car</text>
+<text x="85.93" y="307.6" font-size="11" fill="#2e7d32">card</text>
+<text x="167.27" y="307.6" font-size="11" fill="#2e7d32">care</text>
+<text x="248.6" y="247.35" font-size="11" fill="#2e7d32">cat</text>
+<text x="329.93" y="307.6" font-size="11" fill="#2e7d32">data</text>
+<text x="411.26" y="307.6" font-size="11" fill="#2e7d32">date</text>
+<text x="224.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">One letter per step: 12 nodes</text>
+<path d="M695.07 75.02L625.43 166.73" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M601.64 193.82L566.36 228.67" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M543.39 256.35L522.95 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M563.61 256.35L584.05 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M627.36 193.82L662.64 228.67" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M714.16 76.75L789.34 225.24" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M787.39 256.35L766.95 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M807.61 256.35L828.05 286.63" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="651.78" y="113.31" width="16.94" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="660.25" y="124.11" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">ca</text>
+<rect x="579.87" y="203.68" width="8.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="584" y="214.48" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">r</text>
+<rect x="527.7" y="263.93" width="10.93" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="533.17" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d</text>
+<rect x="568.7" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="573.83" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<rect x="641.2" y="203.68" width="7.6" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="645" y="214.48" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">t</text>
+<rect x="740.95" y="143.44" width="21.6" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="751.75" y="154.24" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">dat</text>
+<rect x="772.03" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="777.17" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a</text>
+<rect x="812.7" y="263.93" width="10.27" height="15.12" fill="white" rx="1.8" ry="1.8"/>
+<text x="817.83" y="274.73" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<circle cx="706" cy="60.63" r="18.07" fill="white" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="614.5" cy="181.12" r="18.07" fill="white" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="553.5" cy="241.37" r="18.07" fill="#cfe8cf" stroke="#c62828" stroke-width="2.6"/>
+<circle cx="512.83" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="594.17" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="675.5" cy="241.37" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="797.5" cy="241.37" r="18.07" fill="white" stroke="#777777" stroke-width="1.6"/>
+<circle cx="756.83" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="838.17" cy="301.61" r="18.07" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="733.11" y="60.45" font-size="10.5" fill="#777777">root</text>
+<text x="577.6" y="247.35" font-size="11" fill="#2e7d32">car</text>
+<text x="536.93" y="307.6" font-size="11" fill="#2e7d32">card</text>
+<text x="618.27" y="307.6" font-size="11" fill="#2e7d32">care</text>
+<text x="699.6" y="247.35" font-size="11" fill="#2e7d32">cat</text>
+<text x="780.93" y="307.6" font-size="11" fill="#2e7d32">data</text>
+<text x="862.26" y="307.6" font-size="11" fill="#2e7d32">date</text>
+<text x="675.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Chains without a fork as one step: 9 nodes</text>
+</svg>
