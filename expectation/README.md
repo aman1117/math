@@ -1,8 +1,9 @@
 # Averages and spread
 
-An average tells you where the middle is. The standard deviation tells you how far things usually are from it.
-Together they answer most "how much, usually?" questions in both repos: the average latency of a cache, the
-swing of a server's load, the size of the first random weights of a network, the noise of a test score.
+An average tells you how much there is per request, per user or per day. The standard deviation tells you how
+far the single values usually are from it. Together they answer most "how much, usually?" questions in both
+repos: the average latency of a cache, the swing of a server's load, the size of the first random weights of a
+network, the noise of a test score.
 
 **After this module** you can compute an expected value and a standard deviation by hand, say in plain words
 what they mean, and prove why the standard deviation measures spread.
@@ -50,7 +51,7 @@ does a read take on average? Guess first: is it nearer to 1 ms or nearer to 50 m
 - Total time: $8 \cdot 1 + 2 \cdot 50 = 108$ ms.
 - Shared equally by 10 reads: $108 / 10 = 10.8$ ms.
 
-Two slow reads out of ten make the average ten times larger than a hit. Now write the same calculation differently.
+Two slow reads out of ten make the average more than ten times as long as a hit. Now write the same calculation differently.
 Divide first, then add: $\frac{8}{10} \cdot 1 + \frac{2}{10} \cdot 50 = 0.8 + 10 = 10.8$. The fractions $\frac{8}{10}$ and $\frac{2}{10}$ are
 the probabilities of a hit and a miss.
 
@@ -122,7 +123,9 @@ It is 60. The dependence changes *when* the time is spent, not how much there is
 
 **Why it is true.** Look at the table. You can first add along each row and then average the last column. Or you can first
 average each column and then add the results. Both ways add up the same eight numbers, only in a different order. Nothing in
-this argument asks whether A and B have anything to do with each other.
+this argument asks whether A and B have anything to do with each other. (If some days are more likely than others, write them
+into the table more often.) The second formula is even simpler: multiply every number of a column by $a$, and its average is
+multiplied by $a$. Add $b$ to every number, and the average grows by $b$.
 
 **A strong trick: count with zeros and ones.** You want the expected *number* of something. Write 1 for "it happened" and 0 for
 "it did not". The expected value of such a number is simply its probability $p$, because $1 \cdot p + 0 \cdot (1 - p) = p$. Add
@@ -130,8 +133,10 @@ them up and you are done: 500 calls that each fail with probability 0.02 give $5
 You don't need to know whether they fail independently.
 
 **Careful.** *"Then the average of a product is the product of the averages."* Not in general. In the table the average of
-$A \cdot B$ is $(200 + 200 + 200 + 5000) / 4 = 1400$, but $20 \cdot 40 = 800$. Products only work when the two are independent
-(or at least [uncorrelated](#covariance-and-correlation)).
+$A \cdot B$ is $(200 + 200 + 200 + 5000) / 4 = 1400$, but $20 \cdot 40 = 800$. Products only work in special cases. If $X$ and $Y$ are
+independent, $Y$ has its usual average whatever $X$ is. So for every single value $x$, the product $x \cdot Y$ is $x \cdot \mathbb{E}[Y]$
+on average, and over all $x$ this gives $\mathbb{E}[X] \cdot \mathbb{E}[Y]$. (A weaker condition is enough: the two must be
+[uncorrelated](#covariance-and-correlation).)
 
 **Your turn.** You give 1,000 users a random id between 0 and 999,999. How many pairs of users share an id, on average?
 
@@ -194,7 +199,7 @@ $\lvert x_i - \mu \rvert$ would not cancel either. But squares have two properti
 
    $$\frac{1}{N} \sum_i (x_i - c)^2 = \mathrm{Var}(X) + (\mu - c)^2$$
 
-   The extra part is never negative, so every other centre is worse. Mean and variance belong together.
+   The extra part is 0 only for $c = \mu$ and positive everywhere else, so every other centre is worse. Mean and variance belong together.
 2. **Variances of independent quantities add up.** That is the next big idea, in [Adding random quantities](#adding-random-quantities).
 
 **A shortcut.** Put $c = 0$ into the formula above and move the last term to the other side:
@@ -212,7 +217,7 @@ The mean is 4. The deviations are $-2, 0, 2$, the squares $4, 0, 4$. The average
 **Where it is used.**
 [attention: why scores are divided by √d](https://github.com/aman1117/ml/blob/main/attention/README.md#5-why-divide-by-d_k) ·
 [transformer: the same step inside a GPT](https://github.com/aman1117/ml/blob/main/transformer/README.md#why-divide-by-d_k) ·
-[estimation: why anyone waits when the server is only 80% busy](https://github.com/aman1117/system-design/blob/main/estimation/README.md#8-queueing-iii-variance-matters-pollaczek-khinchine-and-kingman)
+[estimation: the same mean and the same load, but five times the wait](https://github.com/aman1117/system-design/blob/main/estimation/README.md#8-queueing-iii-variance-matters-pollaczek-khinchine-and-kingman)
 
 ---
 
@@ -243,7 +248,7 @@ the bands have nothing in common.
 "Sigma is the root of the average squared distance." Programs call it `std` or `sd`. Two rules follow directly:
 
 - **Shift:** adding 5 to every value changes no distance, so $\sigma$ stays the same.
-- **Scale:** multiplying every value by 3 makes every distance 3 times as long, so $\sigma$ becomes $3\sigma$.
+- **Scale:** multiplying every value by 3 (or by $-3$) makes every distance 3 times as long, so $\sigma$ becomes $3\sigma$.
 
 **Why it is true** that this number measures spread: because it *limits* how much can be far away. Here is the proof with
 numbers. Take **any** 100 values with $\sigma = 10$.
@@ -253,7 +258,8 @@ numbers. Take **any** 100 values with $\sigma = 10$.
 3. If 25 values were that far away, they alone would need more than $25 \cdot 400 = 10{,}000$. That is more than there is.
 
 So fewer than 25 of the 100 values can be farther than $2\sigma$ from the mean. We used nothing about the values except $\sigma$.
-Repeat the three steps with $k$ instead of 2:
+The same three steps with $N$ values and $k$ instead of 2: the budget is $N \sigma^2$. Every value farther than $k\sigma$ needs more than
+$k^2 \sigma^2$ of it. So there are fewer than $N / k^2$ of them. (For $k \le 1$ this is no limit at all.)
 
 > **At most $1/k^2$ of all values are farther than $k$ standard deviations from the mean.**
 > At most 1/4 beyond $2\sigma$, at most 1/9 beyond $3\sigma$, at most 1/100 beyond $10\sigma$. (Chebyshev's inequality)
@@ -292,8 +298,8 @@ $1000 / 16 = 62.5$, so at most 62.
 **The question.** Some code divides the sum of squares by $N$, other code by $N - 1$. Which one is right?
 
 **Small example.** Make the world so small that we can list everything. Half of all values are 0, half are 10. The true mean is 5 and the
-true variance is $5^2 = 25$. Now somebody sees only *two* values and tries to guess the variance from them. There are four
-equally likely samples:
+true variance is $5^2 = 25$. Now somebody draws only *two* values, independently of each other, and tries to guess the variance
+from them. There are four equally likely samples:
 
 | Sample | Its mean | Sum of squares | Divided by 2 | Divided by 1 |
 |---|---|---|---|---|
@@ -311,28 +317,32 @@ Dividing by $N = 2$ finds only half of the truth on average. Dividing by $N - 1 
 s^2 = \frac{1}{N - 1} \sum_{i=1}^{N} (x_i - \bar{x})^2
 ```
 
-**Why it is true.** We don't know the true mean $\mu$, so we use the mean of the sample. But the sample's own mean always sits in the
-middle of the sample. The sample is closer to it than to $\mu$, so the squares come out too small.
+**Why it is true.** We don't know the true mean $\mu$, so we use the mean of the sample. But the squares of a sample are smallest around
+its *own* mean ([Variance](#variance), point 1). Around $\mu$ their sum is larger, unless both means happen to be equal. So the squares
+come out too small.
 
 ![A sample is closer to its own mean than to the true mean](images/n_minus_one.svg)
 
-**What to look at:** on the left the blue distances (to the sample's own mean) are shorter in total than the orange ones (to the true
-mean): 106 against 590. On the right the average result for many samples: dividing by $N$ is too small, above all for small $N$.
+**What to look at:** on the left every value has a blue distance (to the sample's own mean) and an orange one (to the true mean). The
+squares of the blue ones add up to 106, those of the orange ones to 590. On the right the average result for many samples: dividing by
+$N$ is too small, above all for small $N$.
 
 How much too small? Use the formula from the [variance](#variance) lesson with $c = \mu$, multiplied by $N$:
 
 $$\sum_i (x_i - \mu)^2 = \sum_i (x_i - \bar{x})^2 + N (\bar{x} - \mu)^2$$
 
-Take the average over many samples. The left side becomes $N \sigma^2$. The last term becomes $N \cdot \sigma^2 / N = \sigma^2$, because the mean
-of $N$ values has the variance $\sigma^2 / N$ ([next lesson](#adding-random-quantities)). So the middle sum is $(N - 1) \sigma^2$ on average, and
-dividing it by $N - 1$ gives $\sigma^2$. The number $N - 1$ is called the **degrees of freedom**: the deviations must add up to 0, so once
-you know $N - 1$ of them, the last one is no longer free.
+Take the average over many samples. The left side becomes $N \sigma^2$. In the last term, $(\bar{x} - \mu)^2$ becomes the variance of the sample
+mean. For $N$ independent values that is $\sigma^2 / N$ ([next lesson](#adding-random-quantities)), so the last term becomes
+$N \cdot \sigma^2 / N = \sigma^2$. That leaves $(N - 1) \sigma^2$ for the middle sum on average, and dividing it by $N - 1$ gives $\sigma^2$. The
+number $N - 1$ is called the **degrees of freedom**: the deviations must add up to 0, so once you know $N - 1$ of them, the last one is no longer
+free.
 
 **So which one?**
 
 - You have *all* the values, or you only describe these values: divide by $N$. LayerNorm does this: it describes the numbers of one token.
 - Your values are a *sample* that stands for something bigger: divide by $N - 1$. Error bars and tests do this.
 - For 1,000 values the difference is 0.1%. Then it does not matter.
+- For a single value the second formula is $0/0$. That is honest: one value says nothing about the spread.
 
 **Your turn.** You time three requests of a service that answers millions: 99, 104 and 106 ms. Estimate the variance of all requests.
 
@@ -343,8 +353,8 @@ The mean is 103. The squares are 16, 1 and 9, together 26. It is a sample, so di
 </details>
 
 **Where it is used.**
-[observability: degrees of freedom of an A/B test](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change) ·
-[serving: comparing a sampler with a chi-square curve](https://github.com/aman1117/ml/blob/main/serving/README.md#7-speculative-decoding) ·
+[llama: the spread of three training runs, divided by 2 and not by 3](https://github.com/aman1117/ml/blob/main/llama/README.md#8-training-results-and-the-ablation-honest) ·
+[architecture: 100 counts have 99 degrees of freedom](https://github.com/aman1117/system-design/blob/main/architecture/README.md#13-feature-flags-and-dynamic-configuration-release-without-a-deploy) ·
 [transformer: LayerNorm divides by N](https://github.com/aman1117/ml/blob/main/transformer/README.md#layernorm)
 
 ---
@@ -381,17 +391,20 @@ systems can run closer to their limit.
 
 $$(d_x + d_y)^2 = d_x^2 + 2 d_x d_y + d_y^2$$
 
-Take the average of each term. The first and the last give $\mathrm{Var}(X)$ and $\mathrm{Var}(Y)$. The middle one gives 0: if $X$ and $Y$ are independent,
-then for every $d_x$ the $d_y$ is as often above 0 as below it, and the products cancel. For the coins the four products are
-$+1, -1, -1, +1$.
+Take the average of each term. The first and the last give $\mathrm{Var}(X)$ and $\mathrm{Var}(Y)$. The middle one gives 0: for independent quantities the
+average of a product is the product of the averages ([Linearity](#linearity-of-expectation), under *Careful*), and deviations are 0 on average. For
+the coins the four products $d_x d_y$ are $+1, -1, -1, +1$. More than two quantities? Add them one after the other. The second formula is the
+shift and scale rule of the [standard deviation](#standard-deviation), squared.
 
 **Two famous uses.**
 
-- **Attention divides by $\sqrt{d}$.** A dot product of two random vectors adds $d$ products with variance 1 each. So its variance is $d$ and its
-  typical size is $\sqrt{d}$. Dividing by $\sqrt{d}$ brings it back to 1 for every $d$. Run `./run expectation/pooling` to see it.
-- **Starting weights.** A neuron adds $n$ terms $w_i x_i$. To give its output the same variance as its inputs, each weight needs
-  the variance $1/n$, that is a standard deviation of $1 / \sqrt{n}$. This is why the first weights of a network are *described* by a standard
-  deviation: it controls the size of everything that follows.
+- **Attention divides by $\sqrt{d}$.** Take two random vectors whose entries are independent, with mean 0 and variance 1. Their dot product adds $d$
+  products $q_i k_i$. Each product has the mean 0, so its variance is the average of $q_i^2 k_i^2$, and that is $1 \cdot 1 = 1$ (independent, so
+  the averages multiply). So the dot product has the variance $d$ and the typical size $\sqrt{d}$. Dividing by $\sqrt{d}$ brings it back to 1 for
+  every $d$. Run `./run expectation/pooling` to see it.
+- **Starting weights.** A neuron adds $n$ terms $w_i x_i$, and the same calculation holds for them. To give its output the same variance as its
+  inputs, each weight needs the variance $1/n$, that is a standard deviation of $1 / \sqrt{n}$. This is why the first weights of a network are
+  *described* by a standard deviation: it controls the size of everything that follows.
 
 **Careful.** *"Many servers always smooth the load."* Only if they swing independently. If all of them swing for the same reason (everybody
 watches the same match), then $X + X = 2X$ has the standard deviation $2\sigma$, not $\sqrt{2}\sigma$. Nothing cancels: 100 servers swing by 30%, like one.
@@ -436,23 +449,25 @@ the **correlation** $\rho$ ("rho"), a number between $-1$ and $+1$:
 \mathrm{Cov}(X, Y) = \mathbb{E}\big[(X - \mu_X)(Y - \mu_Y)\big] \qquad \rho = \frac{\mathrm{Cov}(X, Y)}{\sigma_X \sigma_Y}
 ```
 
-Here $\sigma_X = 11.2$ and $\sigma_Y = 3.16$, so $\rho = 35 / (11.2 \cdot 3.16) = 0.99$: almost a perfect straight line.
+Here $\sigma_X = 11.2$ and $\sigma_Y = 3.16$, so $\rho = 35 / (11.2 \cdot 3.16) = 0.99$: almost a perfect straight line. (If one of the two never
+changes, its $\sigma$ is 0, and there is no correlation to compute.)
 
 ![Signed rectangles for two data sets](images/covariance.svg)
 
 **What to look at:** each point makes a rectangle with the two mean lines. Green areas count as plus, red areas as minus. The covariance is their
 average. On the left everything is green. On the right green and red cancel almost completely.
 
-**Why it is true** that $\rho$ stays between $-1$ and $+1$: scale both quantities to the standard deviation 1 and look at the variance of their
-sum and of their difference. Multiplying out as in the [last lesson](#adding-random-quantities), but now *keeping* the middle term, gives $1 + 1 + 2\rho$
-for the sum and $1 + 1 - 2\rho$ for the difference. A variance is never negative. So $2 + 2\rho \ge 0$ and $2 - 2\rho \ge 0$, which means
-$-1 \le \rho \le 1$. The same calculation gives the full rule for sums:
+**Why it is true** that $\rho$ stays between $-1$ and $+1$: scale both quantities to the standard deviation 1. Their covariance is then $\rho$
+itself. Now look at the variance of their sum and of their difference. Multiplying out as in the [last lesson](#adding-random-quantities), but
+now *keeping* the middle term, gives $1 + 1 + 2\rho$ for the sum and $1 + 1 - 2\rho$ for the difference. A variance is never negative. So
+$2 + 2\rho \ge 0$ and $2 - 2\rho \ge 0$, which means $-1 \le \rho \le 1$. At $\rho = 1$ the difference has the variance 0. It never changes, so
+all points lie exactly on a rising straight line. The same calculation gives the full rule for sums:
 $\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2 \thinspace \mathrm{Cov}(X, Y)$.
 
 **Careful.** Two different traps:
 
-- *"Correlation 0 means independent."* No. Let $X$ be $-1$, 0 or 1 and $Y = X^2$. The covariance is 0, but $X$ decides $Y$ completely. Correlation only
-  sees straight lines.
+- *"Correlation 0 means independent."* No. Let $X$ be $-1$, 0 or 1, all equally likely, and $Y = X^2$. The covariance is 0, but $X$ decides $Y$
+  completely. Correlation only sees straight lines.
 - *"Correlation means one causes the other."* No. Something third can drive both. See [Cause or coincidence](../inference/README.md#cause-or-coincidence).
 
 **Your turn.** You measure latency in seconds instead of milliseconds. What happens to the covariance, and what to the correlation?
@@ -481,7 +496,7 @@ unusual? You can't compare milliseconds with errors.
 - Latency: $(250 - 200) / 20 = 2.5$ standard deviations above normal.
 - Errors: $(14 - 5) / 6 = 1.5$ standard deviations above normal.
 
-The latency is more unusual, although 14 looks almost three times as large as 5.
+Measured like this, the latency is more unusual, although 14 looks almost three times as large as 5.
 
 **In symbols.** The **z-score** says how many standard deviations a value is above ($+$) or below ($-$) the mean:
 
@@ -492,13 +507,14 @@ z = \frac{x - \mu}{\sigma}
 **Why it is true** that all z-scores live on the same scale: subtracting $\mu$ shifts the mean to 0. Dividing by $\sigma$ divides the standard deviation
 by $\sigma$, so it becomes 1. After this, every quantity has the mean 0 and the standard deviation 1, whatever its unit was.
 
-This is exactly what **LayerNorm** does to the numbers of one token. Take 2, 4, 6, 8: the mean is 5, the standard deviation is $\sqrt{5} = 2.24$, and
-the result is $-1.34, -0.45, 0.45, 1.34$. (It then multiplies and shifts with two learned numbers.)
+This is what **LayerNorm** does to the numbers of one token. Take 2, 4, 6, 8: the mean is 5, the standard deviation is $\sqrt{5} = 2.24$, and
+the result is $-1.34, -0.45, 0.45, 1.34$. (A tiny number under the root makes sure that it never divides by 0. At the end every position is
+multiplied by a learned number and shifted by another one.)
 
 **Coefficient of variation.** For quantities that are always positive, people often use $\sigma / \mu$: the spread in percent of the mean. Server
 B has $51 / 100 = 0.51$. Queueing formulas use it, because it does not depend on the unit.
 
-**Careful.** *"A z-score of 3 happens once in 370 times."* That is true for a bell curve only. Response times have
+**Careful.** *"A z-score above 3 or below −3 happens once in 370 times."* That is true for a bell curve only. Response times have
 a [long tail](../distributions/README.md#lognormal-products-of-many-factors): there a z-score of 3 is much more common. The only promise for *every* shape is
 the $1/k^2$ limit from above.
 
@@ -528,7 +544,8 @@ put the average load into this formula to get the average response time?
 - With the average load: $1 / (1 - 0.7) = 3.3$.
 - Honestly: at 50% the time is $1 / 0.5 = 2$, at 90% it is $1 / 0.1 = 10$. The average is $(2 + 10) / 2 = 6$.
 
-The shortcut is too optimistic by almost a factor of 2.
+The shortcut is too optimistic by almost a factor of 2. (Here every hour counts the same. More requests arrive in the busy half, so the
+average over all *requests* is even higher: 7.1.)
 
 ![A curve that bends upward, with a straight line between two of its points](images/jensen.svg)
 
@@ -550,9 +567,9 @@ linear. And at $\mu$ the line touches the curve, so its value is $f(\mu)$.
 
 **You already know one case.** For $f(x) = x^2$ it says $\mathbb{E}[X^2] \ge \mu^2$. The difference is exactly the variance.
 
-**Careful.** *"Average speed is the average of the speeds."* One worker does 10 jobs per second, another 1 job per second. The average of the rates is
-5.5, which suggests $1 / 5.5 = 0.18$ s per job. But the times are 0.1 s and 1 s, and their average is 0.55 s. The curve $1/x$ bends
-upward.
+**Careful.** *"Average speed is the average of the speeds."* One worker does 10 jobs per second, another 1 job per second, and each gets half of
+the jobs. The average of the rates is 5.5, which suggests $1 / 5.5 = 0.18$ s per job. But the times are 0.1 s and 1 s, and their average is 0.55
+s. The curve $1/x$ bends upward.
 
 **Your turn.** Is the average of $\log x$ larger or smaller than the $\log$ of the average?
 
@@ -565,7 +582,8 @@ log of the average is $\log_{10} 50.5 = 1.7$.
 
 **Where it is used.**
 [estimation: the hockey stick of waiting times](https://github.com/aman1117/system-design/blob/main/estimation/README.md#6-queueing-i-mm1-and-the-hockey-stick) ·
-[evals: why perplexity averages logarithms](https://github.com/aman1117/ml/blob/main/evals/README.md#6-error-bars-how-sure-is-one-number)
+[evals: with 20 tries the model finds 38% of the words, not the 99.9% that its average promises](https://github.com/aman1117/ml/blob/main/evals/README.md#8-passk-passk-and-sampling-variance) ·
+[maps: averaged speeds promise an arrival that is too early](https://github.com/aman1117/system-design/blob/main/interviews/41-maps-navigation.md#63-eta-from-live-probe-data)
 
 ---
 
@@ -585,8 +603,8 @@ Together the variance is 231.1, and the standard deviation is 15.2 ms. That is m
 
 ![Two separate groups of response times and their common mean](images/two_groups.svg)
 
-**What to look at:** almost no request takes 15 ms. The average lies in the gap between the groups. Whenever you see such a picture, report the groups
-separately.
+**What to look at:** almost no request takes 15 ms. The average lies in the gap between the groups. The green band, one standard deviation to both
+sides, describes neither of them. Whenever you see such a picture, report the groups separately.
 
 **In symbols.** Let $G$ be the group, and let $\mathbb{E}[X \mid G]$ ("the expected value of $X$ given $G$") be the average inside the group:
 
@@ -597,19 +615,23 @@ separately.
 \end{aligned}
 ```
 
-**Why it is true.** Sort all requests by group. The total time is the total of the reads plus the total of the writes. The total of a group is its number of
-requests times its average. Divide by the number of all requests, and the number of requests of a group becomes its share. The rule for the
-variance follows in the same way: measure each squared distance in two steps, from the value to its group mean and from there to the overall mean, as in
-the [variance](#variance) lesson with $c$ = the overall mean.
+"The average of everything is the average of the group averages, each weighted by its share. The variance of everything is the average variance inside
+the groups plus the variance between the group averages."
 
-**A strong trick: start again.** A job fails with probability 20% and is started again until it succeeds. How many starts does it need on average? Call the answer
-$E$. One start always happens. Then, with probability 0.2, you are back at the beginning and need $E$ more:
+**Why it is true.** Sort all requests by group. The total time is the total of the reads plus the total of the writes. The total of a group is its number of
+requests times its average. Divide by the number of all requests, and the number of requests of a group becomes its share. For the variance, take one group
+and measure from the overall mean $\mu$. The [variance](#variance) lesson with $c = \mu$ says: the average square is the variance of the group plus the
+squared distance from the group mean to $\mu$. Average this over the groups, weighted by their shares, and you have the two parts.
+
+**A strong trick: start again.** A job fails with probability 20%, every time, and is started again until it succeeds. How many starts does it
+need on average? Call the answer $E$. One start always happens. Then, with probability 0.2, you are back at the beginning and need $E$ more:
 
 $$E = 1 + 0.2 \cdot E \quad \Rightarrow \quad 0.8 \cdot E = 1 \quad \Rightarrow \quad E = 1.25$$
 
-In general $E = 1 / p$ for a success probability $p$.
+In general $E = 1 / p$ for a success probability $p$ above 0. (The trick assumes that the average is not infinite. Check it by adding up the chances that
+start number 1, 2, 3, ... is needed: $1 + 0.2 + 0.04 + \dots = 1.25$, a [geometric sum](../sequences_sums/README.md#geometric-sums).)
 
-**Careful.** *"The average of the averages is the average."* Only if all groups have the same size. See
+**Careful.** *"The average of the averages is the average."* You can rely on that only if all groups have the same size. See
 [Averages that mislead](../statistics/README.md#averages-that-mislead).
 
 **Your turn.** 70% of the traffic goes to region 1 with an error rate of 0.1%, 30% to region 2 with 2%. What is the overall error rate?
@@ -622,7 +644,8 @@ $0.7 \cdot 0.1 + 0.3 \cdot 2 = 0.07 + 0.6 = 0.67$ percent. Region 2 has less tha
 
 **Where it is used.**
 [caching: hits and misses are two groups](https://github.com/aman1117/system-design/blob/main/caching/README.md#4-the-hit-ratio-math-latency-backend-load-and-the-value-of-one-point) ·
-[estimation: waiting depends on the variance of all jobs together](https://github.com/aman1117/system-design/blob/main/estimation/README.md#8-queueing-iii-variance-matters-pollaczek-khinchine-and-kingman)
+[estimation: a mean of 29.8 ms that almost no call takes](https://github.com/aman1117/system-design/blob/main/estimation/README.md#91-why-averages-lie) ·
+[API design: 1.25 charges per payment if every fifth answer is lost](https://github.com/aman1117/system-design/blob/main/api_design/README.md#3-idempotency-keys-making-retry-the-post-safe)
 
 ---
 
@@ -667,8 +690,8 @@ cost less predictable: the variance is larger.
 
 </details>
 
-**4.** A neuron has 100 inputs with variance 1. All weights are drawn with a standard deviation of 0.5. How large is the standard deviation of the sum
-$\sum_i w_i x_i$? What should the standard deviation of the weights be to get 1?
+**4.** A neuron has 100 independent inputs with mean 0 and variance 1. All weights are drawn with mean 0 and a standard deviation of 0.5. How
+large is the standard deviation of the sum $\sum_i w_i x_i$? What should the standard deviation of the weights be to get 1?
 
 <details><summary>Answer</summary>
 
@@ -686,11 +709,11 @@ $0.91 \cdot 200 + 0.09 \cdot 20 = 182 + 1.8 = 183.8$ ms. The colleague gave the 
 
 </details>
 
-**6.** 10,000 files have a mean size of 4 MB and a standard deviation of 2 MB. At most how many can be larger than 24 MB?
+**6.** 10,000 files have a mean size of 4 MB and a standard deviation of 2 MB. Can 200 of them be larger than 24 MB?
 
 <details><summary>Answer</summary>
 
-24 MB is 20 MB above the mean, that is $k = 10$ standard deviations. At most $1/100$ of the files are that far away: 100 files.
+No. 24 MB is 20 MB above the mean, that is $k = 10$ standard deviations. At most $1/100$ of the files can be that far away: 100 files.
 
 </details>
 
@@ -713,7 +736,27 @@ it is weakest.
 
 </details>
 
-**9.** *(Explain it.)* A friend says: "Standard deviation is just a formula somebody made up." Answer in three sentences.
+**9.** *(Needs [Bayes' rule with counts](../probability/README.md#bayes-rule-with-counts).)* Only 8% of the alerts at night are real. Getting up costs you 10
+minutes. A real problem that nobody looks at costs 300 minutes of work the next day. Is it worth getting up for every alert?
+
+<details><summary>Answer</summary>
+
+Ignoring an alert costs $0.08 \cdot 300 + 0.92 \cdot 0 = 24$ minutes on average, getting up costs 10. So yes. It is worth it as long as more than
+$10 / 300 = 3.3$ percent of the alerts are real.
+
+</details>
+
+**10.** *(Needs [At least one](../probability/README.md#at-least-one).)* A page calls 100 servers. Each answer is slow with probability 1%, independently. How many
+slow answers does a page get on average? What share of the pages gets at least one? Why are the two numbers different?
+
+<details><summary>Answer</summary>
+
+On average $100 \cdot 0.01 = 1$ slow answer per page. At least one: $1 - 0.99^{100} = 0.63$, so 63% of the pages. Some pages get two or three slow
+answers. They count several times in the average, but only once in the share.
+
+</details>
+
+**11.** *(Explain it.)* A friend says: "Standard deviation is just a formula somebody made up." Answer in three sentences.
 
 <details><summary>One possible answer</summary>
 
@@ -788,5 +831,6 @@ those, weighted by the number of requests.
 
 - [Seeing Theory: Basic Probability](https://seeing-theory.brown.edu/basic-probability/index.html): expected value and variance as interactive pictures (Brown University).
 - [3Blue1Brown: But what is the Central Limit Theorem?](https://www.youtube.com/watch?v=zeJD6dqJ5lo): why adding random things makes standard deviations grow with a square root.
-- [Harvard Stat 110](https://projects.iq.harvard.edu/stat110/home), lectures 9–13: linearity, indicators and variance with many surprising examples.
+- [Harvard Statistics 110](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo), lectures 9–13: linearity, indicators and variance with many
+  surprising examples. Lecture 21: covariance and correlation.
 - Next in this repo: [Distributions](../distributions/README.md), then [Averages and tails](../averages_tails/README.md).

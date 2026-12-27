@@ -14,7 +14,6 @@ using namespace lab::plot;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc";
-const std::string NOTE = "#f4f4f4", NOTE_EDGE = "#bbbbbb";
 
 void save(Figure& fig, const std::string& name) { fig.save("expectation/images/" + name + ".svg"); }
 
@@ -196,7 +195,7 @@ void fig_n_minus_one() {
     Generator rng(0);
     for (const double n : sizes) {
         double ss = 0;
-        const int runs = 60000;
+        const int runs = 400000;
         for (int r = 0; r < runs; ++r) ss += var(randn(rng, {static_cast<i64>(n)})) * n;
         by_n.push_back(ss / runs / n), by_n1.push_back(ss / runs / (n - 1));
     }
@@ -262,7 +261,7 @@ void fig_covariance() {
     a.set_ylabel("latency (ms)");
     a.set_title(f("All areas count +: covariance {:g}", c));
     Axes& b = *ax[1];
-    Generator rng(4);
+    Generator rng(141);  // independent numbers; with this seed their plus and minus areas are almost equal, as they are on average
     std::vector<double> u, v;
     for (int i = 0; i < 24; ++i) u.push_back(rng.uniform(9, 41)), v.push_back(rng.normal(16, 1.9));
     const double mu = mean_of(u), mv = mean_of(v);
@@ -300,7 +299,7 @@ void fig_jensen() {
     ax.text(0.68, avg + 0.15, f("average of the times: {:.0f}", avg), ha("right"), fontsize(11), color(ORANGE), bold());
     ax.text(0.715, at - 0.35, f("time at the average load: {:.1f}", at), ha("left"), va("top"), fontsize(11), color(GREEN), bold());
     ax.text(0.5, fn(0.5) - 0.35, "half of the time:\nload 50%", ha("center"), va("top"), fontsize(10));
-    ax.text(0.885, fn(0.9), "half of the time:\nload 90%", ha("right"), va("center"), fontsize(10));
+    ax.text(0.885, fn(0.9) + 0.55, "half of the time:\nload 90%", ha("right"), va("center"), fontsize(10));
     ax.set_xlim(0, 1);
     ax.set_ylim(0, 12.5);
     ax.set_xlabel("load of the server (1 = completely busy)");

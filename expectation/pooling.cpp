@@ -20,6 +20,10 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "How spread behaves when random quantities are added.");
     const i64 minutes = args.integer("--minutes", 20000, "how many minutes are simulated");
     args.done();
+    if (minutes < 2 || minutes > 100000000) {
+        eprint("--minutes must be between 2 and 100,000,000: a single minute shows no spread");
+        return 2;
+    }
     Generator rng(0);
 
     print("1. The total load of n servers. Each has mean 100 and standard deviation 30.\n");

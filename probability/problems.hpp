@@ -81,7 +81,8 @@ inline Problem both_down(Random& rng) {
 }
 
 inline Problem shared_failure(Random& rng) {
-    const int copies = static_cast<int>(rng.randint(2, 4)), own = static_cast<int>(rng.randint(2, 9)), shared = static_cast<int>(rng.randint(1, 20));
+    // Numbers for which both parts matter: whoever forgets the second one is off by more than the tolerance.
+    const int copies = static_cast<int>(rng.randint(2, 3)), own = static_cast<int>(rng.randint(copies == 2 ? 2 : 6, 9)), shared = static_cast<int>(rng.randint(1, 8));
     const double c = shared / 1000.0, q = own / 100.0, x = 100 * all_down(copies, q, c);
     return {f("{} copies of a service run side by side. {:g}% of the time a bad config takes all of them down together. In the rest of the time each copy fails on its own, {}% of the time and independently. What share of the time are all copies down, in %?",
               copies, shared / 10.0, own), x, "%",
@@ -97,7 +98,7 @@ inline Problem are_they_independent(Random& rng) {
                 {"Their failures are not independent.", "Their failures are independent.", "Together they are never down in the future.", "One of them must be the cause of the other's failures."}};
     if (choice == 1)
         return {"Each of two copies is down 1% of the time. The log shows that both are down 0.5% of the time. What is the best next step?", 0, "",
-                "Independent copies would both be down 0.01 × 0.01 = 0.01% of the time. The log shows 50 times more, so half of the downtime has a common cause. More copies would share it.", 0.02,
+                "Independent copies would both be down 0.01 × 0.01 = 0.01% of the time. The log shows 50 times more, so about half of the downtime has a common cause. More copies would share it.", 0.02,
                 {"Find what the two copies share.", "Add a third copy.", "Nothing: 0.5% is what independent copies give.", "Buy better servers for both copies."}};
     return {"Five services are all needed for a request. Each is down 0.1% of the time. When is the request broken least often?", 0, "",
             "If all fail together, the bad times lie on top of each other: 0.1% in total. If they fail separately, the bad times add up to 0.5%. A common cause hurts copies, but it helps a chain.", 0.02,
@@ -131,8 +132,8 @@ inline Problem two_questions(Random& rng) {
     const int fails = static_cast<int>(rng.randint(10, 45)), sent = static_cast<int>(rng.randint(2, 9)) * 100;
     const int broken = sent * fails / 100, others = static_cast<int>(rng.randint(2, 9)) * broken;
     const double x = 100.0 * broken / (broken + others);
-    return {f("{}% of the {} requests from customer X fail. All other customers together have {} failed requests. What share of all failures belongs to X, in %?", fails, sent, others), x, "%",
-            f("The {}% are the failures given X. The question is about X given a failure.\nFailures of X: {}% of {} = {}. All failures: {} + {} = {}.\n{} / {} = {:.4g}%", fails, fails, sent, broken, broken, others, broken + others, broken, broken + others, x)};
+    return {f("{}% of the {} requests from customer X fail. All other customers together have {:,} failed requests. What share of all failures belongs to X, in %?", fails, sent, others), x, "%",
+            f("The {}% are the failures given X. The question is about X given a failure.\nFailures of X: {}% of {} = {}. All failures: {} + {:,} = {:,}.\n{} / {:,} = {:.4g}%", fails, fails, sent, broken, broken, others, broken + others, broken, broken + others, x)};
 }
 
 // ---------------------------------------------------------------- Bayes' rule

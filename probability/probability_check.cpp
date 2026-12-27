@@ -209,6 +209,9 @@ void birthdays(Checks& c) {
     bool below = true;
     for (double t = -5; t <= 5; t += 0.01) below &= 1 - t <= std::exp(-t) + 1e-15;
     c.report("1 − t ≤ e^(−t)", below);
+    c.report("for a small t they are almost equal: 0.99 and 0.99005", near(std::exp(-0.01), 0.99005, 1e-6));
+    const auto gap = [](double N) { const double n = std::sqrt(2 * N * std::log(2.0)); return 1 - all_different(static_cast<int>(n), N) / std::exp(-std::floor(n) * (std::floor(n) - 1) / 2 / N); };
+    c.report("at the 50% point the lower limit is almost exact: 1.5% for 23 people, less for larger N", near(all_different(23, 365), 0.493, 5e-4) && near(1 - all_different(23, 365) / std::exp(-x), 0.015, 5e-4) && gap(365) > gap(1e4) && gap(1e4) > gap(1e6) && gap(1e6) < 1e-3);
     const auto half = [](double bits) { return std::sqrt(2 * std::pow(2.0, bits) * std::log(2.0)); };
     const auto rare = [](double bits) { return std::sqrt(2 * std::pow(2.0, bits) * 1e-6); };
     c.report("50% at 1.18 √N: 5 billion ids of 64 bits, one in 3.6 billion of all", near(std::sqrt(2 * std::log(2.0)), 1.18, 5e-3) && near(half(64) / 1e9, 5.06, 0.01) && near(std::pow(2.0, 64) / half(64) / 1e9, 3.65, 0.01) && near(collision(half(64), std::pow(2.0, 64)), 0.5, 1e-6));
@@ -243,6 +246,7 @@ void bins(Checks& c) {
         ++ways[static_cast<std::size_t>(k)], used += k / 27.0;
     }
     c.report("3 rows on 3 pages: 6, 18 and 3 of 27 ways, 2.11 pages on average", ways == std::vector<int>({0, 3, 18, 6}) && near(used, 57 / 27.0) && near(used, 2.11, 5e-3));
+    c.report("the short form needs many bins: 1.1 for 3 pages, not 0.89", near(3 * std::exp(-1.0), 1.1, 5e-3) && near(1000 * std::exp(-1.0), 368, 0.5));
     c.report("the formula gives 8/9 empty pages; 22% are perfectly even", near(empty_bins(3, 3), 8 / 9.0) && near(3 - used, empty_bins(3, 3)) && near(6 / 27.0, 0.22, 5e-3));
     c.report("1,000 rows on 1,000 pages: 368 untouched, 632 read", near(empty_bins(1000, 1000), 368, 0.5) && near(1000 - empty_bins(1000, 1000), 632, 0.5));
     Generator rng(11);

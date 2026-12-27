@@ -46,34 +46,32 @@
 </g>
 <text x="217.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">All areas count +: covariance 35</text>
 <g clip-path="url(#c1)">
-<rect x="606.37" y="111.1" width="25.54" height="52.95" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="24.46" height="72.25" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="133.21" width="65.58" height="30.84" fill="#cfe8cf" opacity="0.45"/>
-<rect x="568.8" y="125.27" width="37.58" height="38.77" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="142.18" width="26.9" height="21.87" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="127.3" width="2.86" height="36.75" fill="#cfe8cf" opacity="0.45"/>
-<rect x="554.53" y="164.04" width="51.84" height="5.06" fill="#cfe8cf" opacity="0.45"/>
-<rect x="572.72" y="124.22" width="33.65" height="39.82" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="3.67" height="12.7" fill="#f7c1c1" opacity="0.45"/>
-<rect x="551.28" y="164.04" width="55.1" height="10.62" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="1.41" height="11.7" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="100.19" width="93.38" height="63.85" fill="#cfe8cf" opacity="0.45"/>
-<rect x="413.3" y="164.04" width="193.08" height="106.77" fill="#cfe8cf" opacity="0.45"/>
-<rect x="594.7" y="164.04" width="11.67" height="20.34" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="146.7" width="16.11" height="17.34" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="152.29" height="60.99" fill="#f7c1c1" opacity="0.45"/>
-<rect x="580.19" y="39.15" width="26.18" height="124.9" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="120.44" width="47.08" height="43.6" fill="#cfe8cf" opacity="0.45"/>
-<rect x="570.44" y="164.04" width="35.94" height="92.57" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="153.09" width="12.8" height="10.96" fill="#cfe8cf" opacity="0.45"/>
-<rect x="519.42" y="164.04" width="86.95" height="35.72" fill="#cfe8cf" opacity="0.45"/>
-<rect x="602.05" y="164.04" width="4.33" height="51.13" fill="#cfe8cf" opacity="0.45"/>
-<rect x="600.17" y="153.88" width="6.2" height="10.16" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="3.37" height="25.3" fill="#f7c1c1" opacity="0.45"/>
-<rect x="606.37" y="107" width="43.29" height="57.04" fill="#cfe8cf" opacity="0.45"/>
-<rect x="606.37" y="164.04" width="23.77" height="43.68" fill="#f7c1c1" opacity="0.45"/>
-<path d="M606.37 24.48L606.37 294.54" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
-<path d="M428.4 164.04L786 164.04" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+<rect x="603.42" y="76.65" width="71.38" height="86.61" fill="#cfe8cf" opacity="0.45"/>
+<rect x="464.69" y="163.26" width="138.73" height="21.19" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="15.12" height="27.88" fill="#f7c1c1" opacity="0.45"/>
+<rect x="574.07" y="110.32" width="29.36" height="52.94" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="13.63" height="18.07" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="157.22" width="71.17" height="6.04" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="93.93" height="66.74" fill="#f7c1c1" opacity="0.45"/>
+<rect x="524.95" y="162.42" width="78.48" height="0.84" fill="#f7c1c1" opacity="0.45"/>
+<rect x="507.36" y="163.26" width="96.06" height="86.91" fill="#cfe8cf" opacity="0.45"/>
+<rect x="547.28" y="148.04" width="56.14" height="15.21" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="101.54" width="130.37" height="61.71" fill="#cfe8cf" opacity="0.45"/>
+<rect x="511.28" y="60.91" width="92.14" height="102.34" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="152.74" width="62.75" height="10.52" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="128.97" height="89.18" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="157.12" width="54.36" height="6.13" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="57.9" height="36.47" fill="#f7c1c1" opacity="0.45"/>
+<rect x="603.42" y="135.7" width="7.98" height="27.56" fill="#cfe8cf" opacity="0.45"/>
+<rect x="508.23" y="163.26" width="95.2" height="6.36" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="145.02" width="37.23" height="18.24" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="163.26" width="21.9" height="42" fill="#f7c1c1" opacity="0.45"/>
+<rect x="518.84" y="104.38" width="84.58" height="58.88" fill="#f7c1c1" opacity="0.45"/>
+<rect x="514.7" y="163.26" width="88.73" height="80.92" fill="#cfe8cf" opacity="0.45"/>
+<rect x="603.42" y="126.85" width="34.16" height="36.41" fill="#cfe8cf" opacity="0.45"/>
+<rect x="561.99" y="163.26" width="41.43" height="7.71" fill="#cfe8cf" opacity="0.45"/>
+<path d="M603.42 24.48L603.42 294.54" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+<path d="M428.4 163.26L786 163.26" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
 </g>
 <path d="M428.4 24.48L428.4 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="M428.4 294.54L786 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
@@ -97,32 +95,30 @@
 <path d="M428.4 61.31L424.9 61.31" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="421.9" y="64.01" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
 <g clip-path="url(#c1)">
-<circle cx="631.92" cy="111.1" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="630.83" cy="236.29" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="671.95" cy="133.21" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="568.8" cy="125.27" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="633.27" cy="142.18" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="609.23" cy="127.3" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="554.53" cy="169.11" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="572.72" cy="124.22" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="610.04" cy="176.74" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="551.28" cy="174.66" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="607.78" cy="175.75" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="699.75" cy="100.19" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="413.3" cy="270.81" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="594.7" cy="184.39" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="622.48" cy="146.7" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="758.67" cy="225.03" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="580.19" cy="39.15" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="653.45" cy="120.44" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="570.44" cy="256.62" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="619.18" cy="153.09" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="519.42" cy="199.77" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="602.05" cy="215.18" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="600.17" cy="153.88" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="609.75" cy="189.34" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="649.66" cy="107" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
-<circle cx="630.15" cy="207.72" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="674.8" cy="76.65" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="464.69" cy="184.45" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="618.54" cy="191.14" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="574.07" cy="110.32" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="617.05" cy="181.33" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="674.59" cy="157.22" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="697.35" cy="230" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="524.95" cy="162.42" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="507.36" cy="250.17" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="547.28" cy="148.04" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="733.79" cy="101.54" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="511.28" cy="60.91" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="666.17" cy="152.74" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="732.4" cy="252.44" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="657.79" cy="157.12" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="661.33" cy="199.72" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="611.4" cy="135.7" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="508.23" cy="169.61" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="640.65" cy="145.02" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="625.32" cy="205.26" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="518.84" cy="104.38" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="514.7" cy="244.18" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="637.58" cy="126.85" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="561.99" cy="170.96" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
 </g>
-<text x="607.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Green (+) and red (−) cancel: covariance 4.4</text>
+<text x="607.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Green (+) and red (−) cancel: covariance −0.2</text>
 </svg>

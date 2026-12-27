@@ -43,24 +43,24 @@
 <text x="190.01" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A sample sits closer to its own mean</text>
 <g clip-path="url(#c1)">
 <path d="M421.98 64.69L786 64.69" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.47"/>
-<path d="M438.53 61.38L480.21 63.19 509.79 63.58 532.73 65.02 567.32 65.19 603.99 65.19 675.25 64.82 769.45 64.81" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="438.53" cy="61.38" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="480.21" cy="63.19" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="509.79" cy="63.58" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="532.73" cy="65.02" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="567.32" cy="65.19" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="603.99" cy="65.19" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="675.25" cy="64.82" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="769.45" cy="64.81" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<path d="M438.53 230.58L480.21 175.38 509.79 147.63 532.73 131.97 567.32 112.98 603.99 98.65 675.25 81.57 769.45 71.51" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="438.53" cy="230.58" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="480.21" cy="175.38" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="509.79" cy="147.63" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="532.73" cy="131.97" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="567.32" cy="112.98" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="603.99" cy="98.65" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="675.25" cy="81.57" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
-<circle cx="769.45" cy="71.51" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<path d="M438.53 63.7L480.21 65.1 509.79 65.15 532.73 64.87 567.32 65.41 603.99 64.7 675.25 64.81 769.45 64.6" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="438.53" cy="63.7" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="480.21" cy="65.1" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="509.79" cy="65.15" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="532.73" cy="64.87" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="567.32" cy="65.41" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="603.99" cy="64.7" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="675.25" cy="64.81" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="769.45" cy="64.6" r="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<path d="M438.53 231.74L480.21 176.66 509.79 148.81 532.73 131.85 567.32 113.18 603.99 98.21 675.25 81.56 769.45 71.3" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="438.53" cy="231.74" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="480.21" cy="176.66" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="509.79" cy="148.81" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="532.73" cy="131.85" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="567.32" cy="113.18" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="603.99" cy="98.21" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="675.25" cy="81.56" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="769.45" cy="71.3" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
 </g>
 <path d="M421.98 24.48L421.98 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="M421.98 265.74L786 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>

@@ -35,21 +35,26 @@ std::string on_a_line(double x, const std::string& mark) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Expected value, variance and standard deviation, built from dice rolls.");
-    const int rolls = static_cast<int>(args.integer("--rolls", 10000, "how often the die is rolled"));
+    const i64 rolls = args.integer("--rolls", 10000, "how often the die is rolled");
     const i64 seed = args.integer("--seed", 1, "another seed gives other rolls");
     args.done();
+    if (rolls < 1 || rolls > 1000000000) {
+        eprint("--rolls must be between 1 and 1,000,000,000");
+        return 2;
+    }
     Random rng(seed);
 
     print("STEP 1: roll a die again and again and keep the average of all rolls so far.\n");
     print("  Before you go on: what number will the average settle at?\n");
     print("  {:>8s} {:>6s} {:>12s}", "roll", "face", "average");
     double sum = 0, squares = 0;
-    int next = 1;
-    for (int n = 1; n <= rolls; ++n) {
+    i64 next = 1;
+    for (i64 n = 1; n <= rolls; ++n) {
         const double x = static_cast<double>(rng.randint(1, 6));
         sum += x;
         squares += (x - 3.5) * (x - 3.5);
-        if (n <= 5 || n == next || n == rolls) print("  {:>8,} {:>6d} {:>12.4f}   {}", n, static_cast<int>(x), sum / n, on_a_line(sum / n, "●"));
+        const double average = sum / static_cast<double>(n);
+        if (n <= 5 || n == next || n == rolls) print("  {:>8,} {:>6d} {:>12.4f}   {}", n, static_cast<int>(x), average, on_a_line(average, "●"));
         while (next <= n) next *= 10;
     }
     print("\n  It jumps around at first and then settles near {}. We can predict that number", green("3.5"));
@@ -76,7 +81,7 @@ int main(int argc, char** argv) {
     print("  Why divide by 6? Because it is an average. Write every face down twice and the sum");
     print("  doubles, although the die is just as spread out as before. Dividing by the number of");
     print("  values makes the result independent of how many values you wrote down.");
-    print("  Your {:,} rolls give {:.3f}.", rolls, squares / rolls);
+    print("  Your {:,} roll{} give{} {:.3f}.", rolls, rolls == 1 ? "" : "s", rolls == 1 ? "s" : "", squares / static_cast<double>(rolls));
     next_step();
 
     const double sd = std::sqrt(total / 6);

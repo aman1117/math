@@ -30,7 +30,7 @@ inline Problem expected_failures(Random& rng) {
 }
 
 inline Problem variance_by_hand(Random& rng) {
-    const int m = static_cast<int>(rng.randint(5, 60)), a = static_cast<int>(rng.randint(1, 9)), b = static_cast<int>(rng.randint(1, 9));
+    const int m = static_cast<int>(rng.randint(10, 60)), a = static_cast<int>(rng.randint(1, 9)), b = static_cast<int>(rng.randint(1, 9));
     const std::vector<int> v = {m - a, m + b, m + a, m - b};
     const double x = (2.0 * a * a + 2.0 * b * b) / 4;
     return {f("What is the variance of these four numbers (they are all the data there is)?  {}, {}, {}, {}", v[0], v[1], v[2], v[3]), x, "",
@@ -38,11 +38,11 @@ inline Problem variance_by_hand(Random& rng) {
 }
 
 inline Problem far_away(Random& rng) {
-    const int k = static_cast<int>(rng.randint(2, 6)), mean = static_cast<int>(rng.randint(5, 20)) * 10, sd = static_cast<int>(rng.randint(5, 30)), n = static_cast<int>(rng.randint(1, 40)) * 500;
-    const double x = n / static_cast<double>(k * k);
-    return {f("{:,} response times have the mean {} ms and the standard deviation {} ms. You know nothing else about them. At most how many of them can be farther than {} ms from {} ms?", n, mean, sd,
-              k * sd, mean), x, "",
-            f("{} ms is {} standard deviations ({} / {}).\nAt most 1/k² = 1/{} of all values can be that far away: {:,} / {} = {:.4g}", k * sd, k, k * sd, sd, k * k, n, k * k, x)};
+    const int k = static_cast<int>(rng.randint(2, 6)), sd = static_cast<int>(rng.randint(5, 30)), x = static_cast<int>(rng.randint(5, 60)) * 10;
+    const int n = x * k * k, mean = ((k * sd + 9) / 10 + static_cast<int>(rng.randint(0, 9))) * 10;  // the limit is a whole number, and no time can be negative
+    return {f("{:,} response times have the mean {} ms and the standard deviation {} ms. You know nothing else about them. At most how many of them can be {} ms or more away from the mean?", n, mean, sd,
+              k * sd), static_cast<double>(x), "",
+            f("{} ms is {} standard deviations ({} / {}).\nAt most 1/k² = 1/{} of all values can be that far away: {:,} / {} = {}", k * sd, k, k * sd, sd, k * k, n, k * k, x)};
 }
 
 inline Problem sd_after_change(Random& rng) {
@@ -55,7 +55,7 @@ inline Problem sd_after_change(Random& rng) {
 inline Problem sample_variance(Random& rng) {
     const int m = static_cast<int>(rng.randint(10, 60)), a = static_cast<int>(rng.randint(1, 8)), n = 3;
     const double x = 2.0 * a * a / (n - 1);
-    return {f("You time three requests out of millions: {}, {} and {} ms. What is your best estimate for the variance of ALL requests?", m - a, m, m + a), x, "",
+    return {f("You time three requests out of millions: {}, {} and {} ms. Estimate the variance of ALL requests, so that the estimate is right on average.", m - a, m, m + a), x, "",
             f("The mean of the sample is {}. The squares are {}, 0 and {}, together {}.\nIt is a sample that stands for something bigger, so divide by N − 1 = 2: {} / 2 = {:.4g}", m, a * a, a * a,
               2 * a * a, 2 * a * a, x)};
 }
@@ -104,7 +104,7 @@ inline Problem average_on_a_curve(Random& rng) {
     const int lo = static_cast<int>(rng.randint(2, 12)) * 5, hi = static_cast<int>(rng.randint(16, 19)) * 5;
     const double a = 1 / (1 - lo / 100.0), b = 1 / (1 - hi / 100.0), x = (a + b) / 2, at = 1 / (1 - (lo + hi) / 200.0);
     return {f("The response time of a server is 1/(1 − load), where 1 means an empty server. It runs at {}% load during half of the day and at {}% during the other half. What is the average "
-              "response time over the day?", lo, hi), x, "",
+              "response time over the day, if every hour counts the same?", lo, hi), x, "",
             f("Average the times, not the loads:\n1/(1 − {:.2f}) = {:.2f} and 1/(1 − {:.2f}) = {:.2f}, average {:.2f}.\n(At the average load of {:g}% the formula gives only {:.2f}: a curve that bends upward "
               "punishes the busy half.)", lo / 100.0, a, hi / 100.0, b, x, (lo + hi) / 2.0, at)};
 }

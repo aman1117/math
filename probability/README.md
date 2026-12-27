@@ -231,7 +231,7 @@ P(\text{at least one}) = 1 - (1 - p)^n
 ![Pages that are left after each server, and the chance of at least one slow answer for many servers](images/at_least_one.svg)
 
 **What to look at:** on the left, every server removes 10% of what is *left*, not 10% of the start. On the right, solid lines are the formula and
-dashed lines are the shortcut $np$ from below. They agree at first and separate when $np$ comes near 1.
+dashed lines are the shortcut $np$ (explained in a moment). They agree at first and separate when $np$ comes near 1.
 
 **Why it is true.** "At least one is slow" and "none is slow" are exact opposites, so their probabilities add up to 1 ([Not, or, and](#not-or-and)).
 Counting "at least one" directly is hard: one slow, two slow, three slow, in all combinations. "None" is a single case. It is a chain of filters:
@@ -245,15 +245,16 @@ probability 0.0001 give $50 \cdot 0.0001 = 0.005$. The exact value is 0.004988. 
 
 1. *It is never too small.* That is the union bound: the true value is at most $np$.
 2. *It is not much too large.* $n$ servers that are each slow in the share $p$ of the pages make $np$ slow answers per page on average. This counts a
-   page with $k$ slow answers $k$ times. Take away 1 for every *pair* of slow answers on the page, that is $k(k-1)/2$. What is left is 1 for $k = 1$,
-   1 for $k = 2$, and 0 or less for more. Now no page counts more than once, so the result is at most the true value. And we did not take away much:
-   two given servers are both slow with probability $p^2$, and there are fewer than $n^2/2$ pairs of servers. Together that is less than $(np)^2/2$.
+   page with $k$ slow answers $k$ times. Take away 1 for every *pair* of slow answers on the page, that is $k(k-1)/2$. What is left is 0 for $k = 0$,
+   1 for $k = 1$ and $k = 2$, and 0 or less for more. So a slow page now counts at most once and a fast page not at all, and the result is at most
+   the true value. And we did not take away much: two given servers are both slow with probability $p^2$, and there are fewer than $n^2/2$ pairs of
+   servers. Together that is less than $(np)^2/2$.
 
 So the true value lies between $np - (np)^2/2$ and $np$. For $np = 0.1$ the shortcut says 10%, and the truth is at least 9.5%.
 
 In words: **for something rare, the average number of times it happens is almost the chance that it happens at all.** This also works with time. Other
-programs place 400 jobs per second on 10,000 machines, so your machine gets 0.04 of them per second. If your own decision takes one second, somebody
-interferes with a chance of about 4%
+programs place 400 jobs per second on 10,000 machines, so your machine gets 0.04 of them per second. If your own decision takes one second, another
+job lands on your machine in the meantime with a chance of about 4%
 ([cluster scheduler](https://github.com/aman1117/system-design/blob/main/interviews/43-cluster-scheduler.md#64-scheduler-architecture-throughput-and-gang-scheduling)).
 
 If $np$ is not small, use $1 - e^{-np}$ instead. For small $p$ it is very accurate
@@ -366,8 +367,8 @@ apart ([attention](https://github.com/aman1117/ml/blob/main/attention/README.md#
   receivers, so the reads follow from the writes.
 - **i.i.d.**, *independent and identically distributed*: all draws come from the same distribution, and none influences another. Error bars of test
   scores assume it. But ten questions about the same text are not ten independent questions.
-- **Conditionally independent**: independent inside each group, but not overall. Our copies are like that: as long as no bad config is out, they fail
-  independently.
+- **Conditionally independent**: independent inside each group, but often not overall. Our copies are like that: as long as no bad config is out, they
+  fail independently.
 
 **Careful.** *"They never fail at the same time, so they are independent."* The opposite is true. If $A$ excludes $B$, then knowing that $A$ happened
 tells you that $B$ did not. Disjoint events depend on each other very strongly.
@@ -416,7 +417,8 @@ is twice as high: 20% of the column instead of 10% of everything.
 P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{0.4}{0.5} = 0.8
 ```
 
-Read the bar as "given that" or "if we already know". Two more rules follow:
+Read the bar as "given that" or "if we already know". (It needs $P(A) > 0$. If the small cache never misses, the shared cache sees no read at all, and
+its hit ratio is 0/0.) Two more rules follow:
 
 ```math
 \begin{aligned}
@@ -528,9 +530,10 @@ $0.9 / 0.01 = 90$:
 The factor is called the **likelihood ratio**: how much more often the alert fires when something is broken. (Why it works: write Bayes' rule for $B$
 and for "not $B$" and divide one by the other. $P(A)$ cancels.) To go back, the odds $90 : 999$ mean the probability $90 / (90 + 999) = 0.083$.
 
-Odds make the next piece of evidence easy. A second, *independent* signal of the same quality fires too? Multiply by 90 again: $8100 : 999$, about
-$8 : 1$, that is 89%. That is one reason why many alerts ask for two signals. But two alerts on the same metric are not independent. They are one
-signal, seen twice.
+Odds make the next piece of evidence easy. A second signal of the same quality fires too, and it is
+[conditionally independent](#independence-and-when-it-fails) of the first: inside the broken minutes, and also inside the healthy ones. Then multiply by
+90 again: $8100 : 999$, about $8 : 1$, that is 89%. That is one reason why many alerts ask for two signals. But two alerts on the same metric are not
+independent. They are one signal, seen twice.
 
 ![Share of real alerts for different base rates and false-alarm rates](images/base_rate.svg)
 
@@ -589,8 +592,9 @@ P(\text{all different}) = \left(1 - \frac{1}{N}\right)\left(1 - \frac{2}{N}\righ
 P(\text{collision}) \approx 1 - e^{-n^2/(2N)}
 ```
 
-"Every new value must avoid all values before it." (The short form is good when $n$ is much smaller than $N$.) As long as $n^2/(2N)$ is small, it is
-itself the chance of a collision. The chance reaches 50% at $n \approx 1.18 \sqrt{N}$.
+"Every new value must avoid all values before it." (The short form is good when $n$ is much smaller than $N$. For only a few values, take the exact
+number of pairs, $n(n-1)/2$, instead of $n^2/2$.) As long as $n^2/(2N)$ is small, it is itself the chance of a collision. The chance reaches 50% at
+$n \approx 1.18 \sqrt{N}$.
 
 So the answer to the question is $1.18 \cdot 2^{32}$, about **5 billion** events. By then you have used only one in 3.6 billion of the possible ids.
 
@@ -610,12 +614,15 @@ For 23 people, $x = 253/365 = 0.693$. Twice as many ids form four times as many 
 
 1. *At most* $x$. That is the [union bound](#not-or-and), added up over all pairs.
 2. *At least* $1 - e^{-x}$. For every number $t$ we have $1 - t \le e^{-t}$: the curve $e^{-t}$ bends upward and touches the straight line $1 - t$ at
-   $t = 0$, so it never falls below the line. Replace every factor of the product by such a power. Powers are multiplied by adding their exponents,
-   and $1 + 2 + \dots + (n-1) = n(n-1)/2$ ([Adding 1 + 2 + ... + n](../sequences_sums/README.md#adding-1--2----n)). So the chance that all are
-   different is at most $e^{-x}$.
+   $t = 0$, so it never falls below the line ([The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm)). Replace every
+   factor of the product by such a power. Powers are multiplied by adding their exponents, and $1 + 2 + \dots + (n-1) = n(n-1)/2$
+   ([Adding 1 + 2 + ... + n](../sequences_sums/README.md#adding-1--2----n)). So the chance that all are different is at most $e^{-x}$.
 
 For 23 people this gives a chance between 50.0% and 69.3%. The exact value is 50.7%. While $x$ is small, both limits are almost equal, so you can
-simply use $x$. And the 50% point: $1 - e^{-x} = 1/2$ means $x = \ln 2 = 0.69$, so $n^2 \approx 2 \cdot 0.69 \cdot N$ and $n \approx 1.18 \sqrt{N}$.
+simply use $x$. When $x$ is not small, the lower limit is the good one: each $t$ is at most $n/N$, which is tiny, and for a tiny $t$ the numbers
+$1 - t$ and $e^{-t}$ are almost the same (0.99 and 0.99005 for $t = 0.01$). For 23 people even all 22 factors together are only 1.5% apart (0.493 and
+0.500), and at the 50% point of a larger $N$ it is still less. So for the 50% point solve $1 - e^{-x} = 1/2$. That means $x = \ln 2 = 0.69$, so
+$n^2 \approx 2 \cdot 0.69 \cdot N$ and $n \approx 1.18 \sqrt{N}$.
 
 | Random bits | 50% chance of a collision at | One in a million at |
 |---|---|---|
@@ -681,8 +688,9 @@ row on every page, happens in only 6 of 27 ways: 22%.
 ```
 
 "One ball misses a given bin with probability $1 - 1/m$, all $n$ balls miss it with that number to the power $n$, and there are $m$ bins." In the
-example: $3 \cdot (2/3)^3 = 8/9 = 0.89$ empty pages. For the question: $1000 \cdot 0.999^{1000} = 368$ pages are not touched, so the database reads
-**632 pages**. In databases the second line is called *Cardenas' formula*.
+example: $3 \cdot (2/3)^3 = 8/9 = 0.89$ empty pages. (The short form with $e$ needs many bins. For 3 pages it would say 1.1.) For the question:
+$1000 \cdot 0.999^{1000} = 368$ pages are not touched, so the database reads **632 pages**. In databases the second line is called *Cardenas'
+formula*.
 
 The same picture under other names:
 
@@ -716,9 +724,10 @@ are at most $n^k / k!$ groups of this size ("k factorial", $k! = 1 \cdot 2 \cdot
 [Choices: combinations](../counting/README.md#choices-combinations)), and each lands there with probability $1/m^k$. For $n = m$ that is at most
 $1/k!$ for one bin and $m/k!$ for all bins together. For $k = 8$: $1000 / 40320 = 0.025$.
 
-With many balls per bin, the counts spread by about $\sqrt{n/m}$ around the average. 1,000 writes on 16 partitions give $62.5 \pm 8$, and the busiest
-partition gets about 77: 23% more than its fair share. With 100,000 writes it gets only 2% more. So "random" becomes even, but only for large numbers.
-([Adding random quantities](../expectation/README.md#adding-random-quantities))
+With many balls per bin, the counts spread by about $\sqrt{n/m}$ around the average. (For one bin, every ball counts 1 with probability $1/m$ and 0
+otherwise. That number has a variance of almost $1/m$, and [variances add](../expectation/README.md#adding-random-quantities): $n/m$ for $n$ balls.) 1,000
+writes on 16 partitions give $62.5 \pm 8$, and the busiest partition gets about 77: 23% more than its fair share. With 100,000 writes it gets only 2%
+more. So "random" becomes even, but only for large numbers.
 
 **How long until every bin is hit?** When $j$ bins are still empty, a ball hits one of them with probability $j/m$. Something with probability $j/m$
 takes $m/j$ tries on average ([Geometric: waiting for a success](../distributions/README.md#geometric-waiting-for-a-success)). Add up all the waits,
@@ -854,8 +863,8 @@ with that. A bank could not, and would use 128 or 256 bits.
 
 </details>
 
-**9.** A tracing system keeps every trace with an error (1.5% of all traces) and 1% of the others. What share of all traces does it store? How many of
-the stored ones have an error?
+**9.** A tracing system keeps every trace with an error (1.5% of all traces) and 1% of the others. What share of all traces does it store? What share
+of the stored ones has an error?
 
 <details><summary>Answer</summary>
 

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 326" width="1251.27" height="434.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23.48" width="279.73" height="264.86"/></clipPath>
+<clipPath id="c1"><rect x="357.53" y="23.48" width="279.73" height="264.86"/></clipPath>
+<clipPath id="c2"><rect x="651.27" y="23.48" width="279.73" height="264.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="326" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M33.62 287.34L193.85 287.34 193.85 103.95 33.62 287.34Z" fill="#dbe8fb"/>
+<path d="M193.85 287.34L215.21 287.34 215.21 79.5 193.85 103.95Z" fill="#f9c48f"/>
+<path d="M33.62 287.34L247.26 42.82" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M190.11 287.34L190.11 103.95" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M193.31 110.35L190.11 103.95 186.91 110.35" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M186.91 280.94L190.11 287.34 193.31 280.94" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M33.62 24.48L33.62 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 287.34L311.35 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 287.34L33.62 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="33.62" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M87.03 287.34L87.03 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="87.03" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M140.44 287.34L140.44 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="140.44" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M193.85 287.34L193.85 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="193.85" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M247.26 287.34L247.26 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="247.26" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="172.49" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">t in seconds</text>
+<path d="M33.62 287.34L30.12 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="290.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M33.62 256.77L30.12 256.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="259.47" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 226.21L30.12 226.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="228.91" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 195.64L30.12 195.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="198.34" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 165.08L30.12 165.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="167.78" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M33.62 134.51L30.12 134.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="137.21" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M33.62 103.95L30.12 103.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="106.65" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M33.62 73.38L30.12 73.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="76.08" font-size="10" fill="#1a1a1a" text-anchor="end">7</text>
+<path d="M33.62 42.82L30.12 42.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="45.52" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<text x="11.28" y="158.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 155.91)">messages per second</text>
+<text x="185.31" y="192.5" font-size="11" fill="#c62828" text-anchor="end" font-weight="bold">height 6</text>
+<text x="137.77" y="238.03" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area so far:</text>
+<text x="137.77" y="250.63" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3 · 6 / 2 = 9</text>
+<path d="M238.3 214.05L206.01 208.14" fill="none" stroke="#a4540a" stroke-width="1.1"/>
+<path d="M212.02 206.4L206.01 208.14 211.01 211.9" fill="none" stroke="#a4540a" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="271.3" y="210.33" font-size="10.5" fill="#a4540a" text-anchor="middle">new strip:</text>
+<text x="271.3" y="222.93" font-size="10.5" fill="#a4540a" text-anchor="middle">h wide,</text>
+<text x="271.3" y="235.53" font-size="10.5" fill="#a4540a" text-anchor="middle">about 6 high</text>
+<text x="172.49" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The curve 2t</text>
+<g clip-path="url(#c1)">
+<path d="M358.53 287.34L365.78 287.12 373.02 286.45 380.27 285.34 388.72 283.47 395.97 281.4 403.21 278.87 411.66 275.37 418.91 271.88 426.16 267.94 434.61 262.79 441.85 257.89 449.1 252.55 457.55 245.75 464.8 239.44 472.04 232.69 479.29 225.49 487.74 216.53 494.98 208.36 502.23 199.76 509.48 190.7 516.72 181.2 523.97 171.25 532.42 159.09 539.66 148.18 554.15 125.02 562.61 110.69 569.85 97.93 578.3 82.47 585.55 68.74 600.04 39.94" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M473.25 250.23L597.02 60.04" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M358.53 24.48L358.53 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M358.53 287.34L636.27 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M358.53 287.34L358.53 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="358.53" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M418.91 287.34L418.91 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="418.91" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M479.29 287.34L479.29 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="479.29" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M539.66 287.34L539.66 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.66" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M600.04 287.34L600.04 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="600.04" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="497.4" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">t in seconds</text>
+<path d="M358.53 287.34L355.03 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="290.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M358.53 256.42L355.03 256.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="259.12" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M358.53 225.49L355.03 225.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="228.19" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M358.53 194.57L355.03 194.57" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="197.27" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M358.53 163.64L355.03 163.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="166.34" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M358.53 132.72L355.03 132.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="135.42" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M358.53 101.79L355.03 101.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="104.49" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<path d="M358.53 70.87L355.03 70.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="73.57" font-size="10" fill="#1a1a1a" text-anchor="end">14</text>
+<path d="M358.53 39.94L355.03 39.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.03" y="42.64" font-size="10" fill="#1a1a1a" text-anchor="end">16</text>
+<text x="330.63" y="158.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 330.63 155.91)">messages so far</text>
+<g clip-path="url(#c1)">
+<path d="M539.66 148.18L563.81 148.18 563.81 108.6" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="539.66" cy="148.18" r="4" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="568.04" y="133.87" font-size="10" fill="#a4540a">new area</text>
+<text x="491.36" y="240.83" font-size="11" fill="#c62828" font-weight="bold">slope 6</text>
+<text x="533.63" y="140.45" font-size="10.5" fill="#1a1a1a" text-anchor="end">area 9</text>
+<text x="497.4" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The area so far: t²</text>
+<g clip-path="url(#c2)">
+<rect x="749.47" y="107.73" width="92.58" height="179.61" fill="white" stroke="#d9730d" stroke-width="1.4" stroke-dasharray="5.18 2.24"/>
+<path d="M652.27 287.34L749.47 287.34 749.47 159.74 736.84 166.47 725.17 172.17 713.51 177.31 701.84 181.88 690.18 185.88 678.03 189.46 665.39 192.61 652.27 195.33Z" fill="#dbe8fb"/>
+<path d="M749.47 287.34L842.05 287.34 842.05 107.73 827.24 114.85 811.04 123.56 796.69 131.86 764.29 151.27 749.47 159.74Z" fill="#f9c48f"/>
+<path d="M842.05 159.74L876.3 159.74" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="1.4 2.31"/>
+<path d="M842.05 107.73L876.3 107.73" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="1.4 2.31"/>
+</g>
+<path d="M749.47 299.47L842.05 299.47" fill="none" stroke="#a4540a" stroke-width="1.6"/>
+<path d="M835.65 302.67L842.05 299.47 835.65 296.27" fill="none" stroke="#a4540a" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M755.87 296.27L749.47 299.47 755.87 302.67" fill="none" stroke="#a4540a" stroke-width="1.6" stroke-linejoin="round"/>
+<g clip-path="url(#c2)">
+<rect x="749.47" y="159.74" width="92.58" height="127.6" fill="none" stroke="#a4540a" stroke-width="1.8"/>
+</g>
+<path d="M652.27 24.48L652.27 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M652.27 287.34L930 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<g clip-path="url(#c2)">
+<path d="M652.27 195.33L661.99 193.37 670.32 191.45 680.04 188.91 688.37 186.45 698.09 183.23 706.42 180.16 714.76 176.79 723.09 173.13 736.98 166.4 752.25 158.19 767.53 149.35 800.85 129.41 818.91 119.22 828.63 114.15 836.96 110.08 845.29 106.29 853.62 102.79 861.96 99.59 871.68 96.22 880.01 93.64 889.73 90.97 899.45 88.63 909.17 86.6 918.89 84.85 930 83.15" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<text x="795.76" y="314.54" font-size="12" fill="#a4540a" text-anchor="middle" font-weight="bold">h</text>
+<text x="700.41" y="239.63" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area so far</text>
+<text x="795.76" y="233.33" font-size="10.5" fill="#1a1a1a" text-anchor="middle">new</text>
+<text x="795.76" y="245.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">strip</text>
+<text x="749.47" y="313.79" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="843.9" y="313.79" font-size="11" fill="#1a1a1a">x + h</text>
+<rect x="878.69" y="153.14" width="20.98" height="13.2" fill="white" rx="1.32" ry="1.32"/>
+<text x="880.01" y="162.71" font-size="11" fill="#1a1a1a" font-weight="bold">low</text>
+<rect x="878.69" y="101.13" width="25.86" height="13.2" fill="white" rx="1.32" ry="1.32"/>
+<text x="880.01" y="110.7" font-size="11" fill="#1a1a1a" font-weight="bold">high</text>
+<text x="791.13" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Any curve: low · h ≤ strip ≤ high · h</text>
+</svg>

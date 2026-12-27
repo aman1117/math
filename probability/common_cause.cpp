@@ -33,13 +33,14 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "Three copies that are each down 1% of the time: how often are all of them down?");
     const double p = args.real("--down", 1, "percent of the time that each copy is down") / 100;
     const double c = args.real("--shared", 0.1, "percent of the time that a common cause takes all copies down (part of --down)") / 100;
-    const int copies = static_cast<int>(args.integer("--copies", 5, "how many copies, at most"));
+    const i64 most = args.integer("--copies", 5, "how many copies, at most");
     const i64 minutes = args.integer("--minutes", 20000000, "how many minutes are simulated");
     args.done();
-    if (!(p > 0 && p < 1 && c >= 0 && c <= p && copies >= 1 && minutes >= 1)) {
-        eprint("--down must lie between 0 and 100, and --shared between 0 and --down.");
+    if (!(p > 0 && p < 1 && c >= 0 && c <= p && most >= 1 && most <= 100 && minutes >= 1)) {
+        eprint("need --down above 0 and below 100, --shared from 0 to --down, --copies from 1 to 100 and --minutes of at least 1");
         return 2;
     }
+    const int copies = static_cast<int>(most);
     // Each copy is down p of the time in total: c of it together with the others, the rest alone.
     const double q = (p - c) / (1 - c);
 
@@ -69,8 +70,10 @@ int main(int argc, char** argv) {
         const double worse = probability::all_down(n, q, c) / probability::all_down(n, p);
         print("\nWith {} copies the common cause makes the result {} times worse than the product says.", n, f(worse < 10 ? "{:.1f}" : "{:,.0f}", worse));
         print("More copies make the second part of  c + (1 - c) · q^n  smaller. They never touch the {:g}% in front.", 100 * c);
+    } else if (n == 1) {
+        print("\nWith one copy there is nothing to multiply. Try --copies 5.");
     } else {
-        print("\nWithout a common cause the product is right. Try --copies 5 --shared 0.1.");
+        print("\nWithout a common cause the product is right. Try --shared 0.1.");
     }
     print("({:,} simulated minutes. What happens less than once in that time shows up as 0.)", minutes);
 }

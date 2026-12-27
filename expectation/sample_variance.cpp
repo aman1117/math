@@ -27,7 +27,7 @@ int main() {
     print("  {:>4s} {:>16s} {:>18s} {:>14s}", "N", "divided by N", "divided by N - 1", "(N - 1) / N");
     Generator rng(0);
     for (const i64 N : {2, 5, 10, 30, 100}) {
-        const int samples = N <= 30 ? 200000 : 60000;
+        const int samples = 200000;
         double total = 0;
         for (int s = 0; s < samples; ++s) {
             const ArrD x = randn(rng, {N});

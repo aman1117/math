@@ -48,6 +48,7 @@
 <text x="379.97" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10,000</text>
 <text x="199.4" y="197.88" font-size="10.5" fill="#1a1a1a" text-anchor="middle">all 100 squared distances together: 100 × 10² = 10,000</text>
 <text x="199.4" y="77.78" font-size="10.5" fill="#1a1a1a" text-anchor="middle">a value more than 20 away needs MORE than 20² = 400</text>
+<rect x="96.68" y="109.2" width="205.44" height="15.33" fill="white" rx="2.62" ry="2.62"/>
 <text x="199.4" y="119.7" font-size="10.5" fill="#1a1a1a" text-anchor="middle">25 pieces of 400 already use up everything</text>
 <text x="199.4" y="251.32" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">so fewer than 25 of the 100 values can be that far away</text>
 <text x="206.62" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Why: the squares have a fixed budget (σ = 10)</text>
