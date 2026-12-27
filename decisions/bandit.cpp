@@ -29,15 +29,15 @@ int main(int argc, char** argv) {
     const double epsilon = args.real("--epsilon", 0.1, "share of random views of the epsilon rule");
     const i64 seed = args.integer("--seed", 1, "another seed gives other viewers");
     args.done();
-    if (rates.size() < 2 || rates.size() > 26 || views < 100 || runs < 1 || epsilon < 0 || epsilon > 1 || *std::min_element(rates.begin(), rates.end()) < 0 || *std::max_element(rates.begin(), rates.end()) > 1) {
-        eprint("need 2 to 26 rates between 0 and 1, --views >= 100, --runs >= 1, and --epsilon between 0 and 1");
+    if (rates.size() < 2 || rates.size() > 26 || views < 100 || views > 10'000'000 || runs < 1 || epsilon < 0 || epsilon > 1 || *std::min_element(rates.begin(), rates.end()) < 0 || *std::max_element(rates.begin(), rates.end()) > 1) {
+        eprint("need 2 to 26 rates between 0 and 1, --views from 100 to 10,000,000, --runs >= 1, and --epsilon between 0 and 1");
         return 2;
     }
     const auto name = [](std::size_t k) { return std::string(1, static_cast<char>('A' + static_cast<int>(k))); };
     const double best = *std::max_element(rates.begin(), rates.end());
 
     print("1. The first 12 views of the rule \"highest upper end\" (UCB). It shows the option with the");
-    print("   largest sum: observed rate + bonus √(2 · ln(views so far) / views of this option).\n");
+    print("   largest sum: observed rate + bonus √(2 · ln(views so far) / views of this option).{}\n", rates.size() > 4 ? "\n   (There is room for the first four options only.)" : "");
     Random rng(seed);
     std::vector<decisions::Arm> arms(rates.size());
     for (int t = 0; t < 12; ++t) {
@@ -55,7 +55,7 @@ int main(int argc, char** argv) {
     at.push_back(views);
     std::string truth;
     for (std::size_t k = 0; k < rates.size(); ++k) truth += (k ? ", " : "") + f("{} {:g}", name(k), rates[k]);
-    print("\n2. The truth: {}. Views lost by each rule after ..., averaged over {:,} runs:\n", truth, runs);
+    print("\n2. The truth: {}. Views lost by each rule after ..., averaged over {:,} run{}:\n", truth, runs, runs == 1 ? "" : "s");
     std::string head = f("   {:<26s}", "rule");
     for (const int n : at) head += f(" {:>9,}", n);
     print("{} {:>24s}", head, "best one shown less");
@@ -81,7 +81,11 @@ int main(int argc, char** argv) {
     }
     print("\n   Lost after {:,} views:", views);
     for (std::size_t i = 0; i < rules.size(); ++i) print("   {:<26s} {} {:.0f}", rules[i].second, bar(final_loss[i], most, 40), final_loss[i]);
-    print("\nThe first three never stop paying: in the long run every further 1,000 views cost the same.");
+    if (most == 0) {
+        print("\nAll options are equally good here, so no rule can lose anything. Try --rates 0.6 0.4.");
+        return 0;
+    }
+    print("\nThe first three don't get better with time: in the long run every further 1,000 views cost the same.");
     print("UCB and Thompson sampling learn. The longer they run, the more rarely they show an option that");
     print("is clearly worse, so further views cost less and less.");
 }

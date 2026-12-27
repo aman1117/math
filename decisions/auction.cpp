@@ -26,8 +26,8 @@ int main(int argc, char** argv) {
     const int rounds = static_cast<int>(args.integer("--rounds", 400000, "how many auctions are simulated"));
     const i64 seed = args.integer("--seed", 1, "another seed gives other rivals");
     args.done();
-    if (value <= 0 || most < value || rivals < 1 || rivals > 100 || rounds < 1000) {
-        eprint("need 0 < --value <= --most, 1 to 100 rivals and at least 1000 rounds");
+    if (value <= 0 || most < value || rivals < 1 || rivals > 100 || rounds < 1000 || rounds > 10'000'000) {
+        eprint("need 0 < --value <= --most, 1 to 100 rivals and 1,000 to 10,000,000 rounds");
         return 2;
     }
 
@@ -67,16 +67,22 @@ int main(int argc, char** argv) {
         }
         rows.push_back(r);
     }
-    std::size_t best2 = 0, best1 = 0;
+    // Start with the honest bid: another one is marked only if it brought more. With the second price
+    // that never happens, because no other bid is better in any single auction.
+    const std::size_t honest = 2 * steps / 3 - 1;
+    std::size_t best2 = honest, best1 = honest;
     for (std::size_t i = 0; i < rows.size(); ++i) {
         if (rows[i][1] > rows[best2][1]) best2 = i;
         if (rows[i][3] > rows[best1][3]) best1 = i;
     }
+    const bool won = rows[best1][3] > 0;
     for (std::size_t i = 0; i < rows.size(); ++i) {
         const auto cell = [&](double gain, bool best) { return best ? green(f("{:>13.3f}", gain)) : f("{:>13.3f}", gain); };
-        print("   {:>9.3f} | {:>10.0%} {} | {:>10.0%} {} {}", value * 1.5 * static_cast<double>(i + 1) / steps, rows[i][0], cell(rows[i][1], i == best2), rows[i][2], cell(rows[i][3], i == best1),
-              i == best2 && i == best1 ? "← best in both" : i == best2 ? "← best with second price: your value" : i == best1 ? "← best with first price" : "");
+        print("   {:>9.3f} | {:>10.0%} {} | {:>10.0%} {} {}", value * 1.5 * static_cast<double>(i + 1) / steps, rows[i][0], cell(rows[i][1], i == best2), rows[i][2], cell(rows[i][3], won && i == best1),
+              i == best2 ? i == honest ? "← best with second price: your value" : "← best with second price" : won && i == best1 ? "← best with first price" : "");
     }
+    if (const double wins = std::round(rows[honest][0] * rounds); wins < 1000)
+        print("\n   Careful: with an honest bid you won only {:,.0f} of these {:,} auctions, so the averages say little.\n   Take fewer rivals or more --rounds.", wins, rounds);
     print("\n   First price: the best bid is {}/{} of your value, here {:.4g}. More rivals push it up towards {:g}.", rivals, rivals + 1, part * value, value);
     print("   Second price: the best bid is {:g}, for any number of rivals and whatever they bid.", value);
 }

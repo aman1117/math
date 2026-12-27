@@ -46,7 +46,7 @@ inline Problem error_or_erasure(Random& rng) {
                 "The checksum tells you WHICH block is bad. Ignore its content: the value is missing at a known place, exactly as if the disk were dead.", 0.02,
                 {"An erasure: a missing value at a known place.", "An error: a wrong value at an unknown place.", "Nothing: the block can still be used.", "Two errors, because the checksum is wrong too."}};
     if (choice == 1)
-        return {"A line flips two bits of a message, and nobody knows where. The code has distance 4. What can the receiver do?", 0, "",
+        return {"A bad connection flips two bits of a message, and nobody knows where. The code has distance 4. What can the receiver do?", 0, "",
                 "Distance 4 notices up to 3 flips and repairs 1. After 2 flips the word can be equally near to two code words.", 0.02,
                 {"Notice that something is wrong, but not repair it.", "Repair both bits.", "Nothing, the damage stays invisible.", "Repair one of the two bits."}};
     return {"You want to know if two pictures are almost the same. Which numbers do you compare?", 0, "",
@@ -105,10 +105,10 @@ inline Problem lost_height(Random& rng) {
 inline Problem shares_of_a_key(Random& rng) {
     const int need = pick(rng, 2, 6), people = need + pick(rng, 1, 6);
     if (pick(rng, 0, 1))
-        return {f("A key is the height at x = 0 of a random polynomial of degree {} in a finite field. {} people get one point each. How many of them can lose their point before the key is lost?", need - 1, people),
-                static_cast<double>(people - need), "people", f("A polynomial of degree {} has {} coefficients, so {} points fix it.\n{} − {} = {}", need - 1, need, need, people, need, people - need), EXACT};
-    return {f("A key is the height at x = 0 of a random polynomial of degree {} in a finite field. {} people get one point each. How many of them can meet and still know nothing about the key?", need - 1, people),
-            static_cast<double>(need - 1), "people", f("{} points fix the polynomial. With {}, every key still fits with exactly one polynomial.", need, need - 1), EXACT};
+        return {f("A key is the height at x = 0 of a random polynomial of degree at most {} in a finite field. {} people get one point each. How many of them may lose their point, if the others must still be able to find the key?", need - 1, people),
+                static_cast<double>(people - need), "", f("A polynomial of degree at most {} has {} coefficients, so {} points fix it.\n{} − {} = {}", need - 1, need, need, people, need, people - need), EXACT};
+    return {f("A key is the height at x = 0 of a random polynomial of degree at most {} in a finite field. {} people get one point each. How many of them can meet and still know nothing about the key?", need - 1, people),
+            static_cast<double>(need - 1), "", f("{} points fix the polynomial. With {}, every key still fits with exactly one polynomial.", need, need - 1), EXACT};
 }
 
 // ---------------------------------------------------------------- Reed-Solomon
@@ -117,7 +117,7 @@ inline Problem bytes_on_disk(Random& rng) {
     const int k = pick(rng, 4, 20), m = pick(rng, 2, 6), data = pick(rng, 2, 90);
     const double x = static_cast<double>(data) * (k + m) / k;
     return {f("{} PB of data are cut into {} data shards with {} extra shards, RS({}, {}). How many PB of disk do you need?", data, k, m, k, m), x, "PB",
-            f("Bytes per byte: ({} + {}) / {} = {:.4g}.\n{} · {:.4g} = {:.4g} PB. Copies that survive the same {} losses would need {} PB.", k, m, k, static_cast<double>(k + m) / k, data, static_cast<double>(k + m) / k, x, m,
+            f("Bytes per byte: ({} + {}) / {} = {:.4g}.\n{} · {} / {} = {:.4g} PB. Copies that survive the same {} losses would need {} PB.", k, m, k, static_cast<double>(k + m) / k, data, k + m, k, x, m,
               data * (m + 1))};
 }
 
@@ -130,7 +130,7 @@ inline Problem two_more_disks(Random& rng) {
 
 inline Problem a_zone_is_gone(Random& rng) {
     const int zones = pick(rng, 3, 6), each = pick(rng, 2, 5), more = pick(rng, 0, 4), m = std::min(each + more, zones * each - 2), k = zones * each - m, x = m - each;
-    return {f("RS({}, {}) is spread evenly over {} zones. One whole zone burns down. How many more disks may die before data is lost?", k, m, zones), static_cast<double>(x), "disks",
+    return {f("RS({}, {}) is spread evenly over {} zones. One whole zone burns down. How many more disks may die without any data being lost?", k, m, zones), static_cast<double>(x), "",
             f("{} shards in {} zones: {} per zone.\nThe code survives {} losses, and the zone has used {} of them. {} − {} = {}", k + m, zones, each, m, each, m, each, x), EXACT};
 }
 
@@ -138,7 +138,7 @@ inline Problem rotten_shards(Random& rng) {
     const int k = pick(rng, 4, 20), m = pick(rng, 2, 9);
     const bool known = pick(rng, 0, 2) == 0;
     return {f("Data is stored with RS({}, {}). Some shards come back with wrong bytes, {}. How many wrong shards can always be repaired?", k, m, known ? "and a checksum tells you which ones" : "and there are no checksums"),
-            static_cast<double>(known ? m : m / 2), "shards",
+            static_cast<double>(known ? m : m / 2), "",
             known ? f("Shards with a wrong checksum are erasures. The code fills in as many as it has extra shards: {}.", m)
                   : f("The distance of the code is {} + 1 = {}. Errors at unknown places cost twice as much as erasures: {} / 2, rounded down, is {}.", m, m + 1, m, m / 2), EXACT};
 }
@@ -161,7 +161,7 @@ inline Problem repair_hours(Random& rng) {
 inline Problem parts_from_helpers(Random& rng) {
     const int k = pick(rng, 4, 16), m = pick(rng, 2, 6), d = k + m - 1;
     const double x = static_cast<double>(d) / (d - k + 1);
-    return {f("A regenerating code has {} data and {} extra shards. One shard is lost, and all {} other disks help. How many shards must travel, at least? (Together, measured in whole shards.)", k, m, d), x, "shards",
+    return {f("A regenerating code has {} data and {} extra shards. One shard is lost, and all {} other disks help. How much must travel, at least? (All parts together, in shards. It need not be a whole number.)", k, m, d), x, "shards",
             f("The limit is d / (d − k + 1) with d = {} helpers:\n{} / ({} − {} + 1) = {} / {} = {:.4g}. Plain Reed-Solomon needs {}.", d, d, d, k, d, d - k + 1, x, k)};
 }
 

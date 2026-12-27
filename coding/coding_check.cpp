@@ -66,6 +66,12 @@ void hamming(Checks& checks) {
     for (const int copies : {3, 4, 5}) table &= smallest_distance({0, (u64{1} << copies) - 1}) == copies && keeps_promises({0, (u64{1} << copies) - 1}, copies);
     checks.report("the table for d = 3, 4, 5: all patterns, and one step more fails", table);
     checks.report("Hamming's codes keep the same promises", smallest_distance(hamming7) == 3 && smallest_distance(hamming8) == 4 && keeps_promises(hamming7, 7) && keeps_promises(hamming8, 8));
+    bool noticed = true;
+    for (const u64 w : hamming8) for (int p = 0; p < 8; ++p) for (int q = 0; q < p; ++q) {
+        const u64 read = w ^ (u64{1} << p | u64{1} << q);
+        noticed &= distance(nearest(hamming8, read)[0], read) == 2;
+    }
+    checks.report("d = 4: after two flips every code word is two steps away or more", noticed);
     checks.report("errors and erasures together: 2t + e < d", repairs_mixed_damage(hamming7, 7) && repairs_mixed_damage({0, 31}, 5));
     bool triangle = true;
     for (u64 a = 0; a < 64; ++a) for (u64 b = 0; b < 64; ++b) for (u64 r = 0; r < 64; ++r) triangle &= distance(a, b) <= distance(a, r) + distance(r, b);
@@ -185,6 +191,7 @@ void fields(Checks& checks) {
     checks.report("a product is 0 only if a factor is 0", zero);
     int tried = 0, tried_small = 0;
     checks.report("0x11D has no divisor among the 30 polynomials of degree 1 to 4", irreducible(0x11D, tried) && tried == 30);
+    checks.report("1011 divided by x or by x + 1 leaves 1", polynomial_mod(0b1011, 0b10) == 1 && polynomial_mod(0b1011, 0b11) == 1);
     checks.report("0x11B and 1011 are irreducible too, 0x11C is not", irreducible(0x11B, tried) && irreducible(0b1011, tried_small) && !irreducible(0x11C, tried));
     checks.report("x³ + x + 1 = (x + 1)(x² + x) + 1, so 1/6 = 3", (polynomial_times(0b011, 0b110) ^ 1) == 0b1011 && TINY.inverse(6) == 3);
 
@@ -414,6 +421,17 @@ void repair(Checks& checks, Random& rng) {
     checks.report("a disk with 20 TB: 200 TB for RS(10, 4)", 20 * 10 == 200);
     checks.report("100 helpers with 50 MB/s: 1.1 hours for 20 TB, 11 hours for 200 TB", near(20e12 / (100 * 50e6) / 3600, 1.1, 0.02) && near(20e12 / (100 * 50e6), 4000) && near(200e12 / (100 * 50e6) / 3600, 11, 0.2));
     checks.report("d / (d − k + 1): 13 / 4 = 3.25, 3 / 2 = 1.5, and k helpers send k shards", near(parts(13, 10), 3.25) && near(parts(3, 2), 1.5) && near(parts(10, 10), 10));
+
+    bool unequal = true;  // parts of different sizes: scale them so that the d - k + 1 smallest ones bring just one shard
+    for (int run = 0; run < 2000; ++run) {
+        const int k = static_cast<int>(rng.randint(1, 12)), d = k + static_cast<int>(rng.randint(0, 6));
+        std::vector<double> part;
+        for (int i = 0; i < d; ++i) part.push_back(rng.random() + 0.01);
+        std::sort(part.begin(), part.end());
+        const double smallest = std::accumulate(part.begin(), part.begin() + (d - k + 1), 0.0), all = std::accumulate(part.begin(), part.end(), 0.0);
+        unequal &= all / smallest >= parts(d, k) - 1e-9;
+    }
+    checks.report("parts of different sizes never send less than d / (d − k + 1)", unequal);
 
     const Matrix azure = local_groups_code();
     List data, stored;

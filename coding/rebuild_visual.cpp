@@ -276,8 +276,8 @@ void a_secret(int secret) {
     const int climb = 3;
     const std::vector<int> y = line_heights(m, secret, climb, 4);
     print("STEP 8: a key for three people. Any two of them can open the safe, one alone can't. (Modulo 7 again.)\n");
-    print("  The secret is {}: the height at x = 0. The climb is chosen by chance, here {}. Everybody gets one", secret, climb);
-    print("  point:  Ana (x = 1) gets {}   Ben (x = 2) gets {}   Cem (x = 3) gets {}", y[1], y[2], y[3]);
+    print("  The secret is {}: the height at x = 0. The climb is chosen by chance from 0 to 6, here {}. Everybody", secret, climb);
+    print("  gets one point:  Ana (x = 1) gets {}   Ben (x = 2) gets {}   Cem (x = 3) gets {}", y[1], y[2], y[3]);
     guess(f("what does Ana know about the secret, now that she has the {}?", y[1]));
     print("  She tries every secret:\n");
     for (int s = 0; s < 7; ++s) {

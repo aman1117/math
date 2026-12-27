@@ -54,7 +54,7 @@ mistakes cost, compared with the right choice?
   dollars for this. Together you lose $42 + 15 = 57$ dollars.
 - *You block an honest customer.* You miss the profit of 18 dollars.
 
-Take 100 such payments. If the model is right, 40 of them are fraud and 60 are honest:
+Take 100 such payments. If the model is right, 40 of them are fraud on average, and 60 are honest:
 
 | All 100 payments | Mistakes | Cost |
 |---|---|---|
@@ -114,8 +114,11 @@ get rid of it.
 **The same average, another risk.** You keep 10 million blocks of data on 1,000 machines, three copies of each. A power failure kills 10 machines at
 the same moment. A block is lost if all three copies were on them.
 
-- *Each block on three random machines.* There are so many blocks that almost every such failure destroys some of them: 7.2 on average.
-- *Fixed groups of three machines.* A whole group dies in only one of 4,158 failures. But then all its 30,030 blocks are gone.
+- *Each block on three random machines.* The 10 dead machines contain 120 groups of three, and all 1,000 machines contain 166,167,000
+  ([combinations](../counting/README.md#choices-combinations)). So a block is lost with probability $120 / 166{,}167{,}000$, and of 10 million blocks
+  7.2 are lost on average. Almost every such failure destroys some.
+- *Fixed groups of three machines.* There are only 333 groups, and each one dies with this same small probability. So a group dies in one of 4,158
+  failures. But then all its 30,030 blocks are gone.
 
 The averages are equal: $30{,}030 / 4{,}158 = 7.2$. So the expected number of lost blocks can't decide. Ask what one *event* costs: the night shift,
 the search for old backups, the letters to the customers. Most of this is the same for 7 blocks and for 30,000, so it is better to pay it rarely. That
@@ -123,8 +126,8 @@ is why many operators prefer the groups ([Cidon and others, 2013](https://www.us
 
 ![Blocks lost so far, for random machines and for fixed groups](images/same_average.svg)
 
-**What to look at:** both lines climb equally fast on average. The blue one means a bad day after every failure. The orange one means two very bad
-days in 10,000 failures.
+**What to look at:** both lines climb equally fast on average. The blue one means a bad day after almost every failure. The orange one means two very
+bad days in 10,000 failures.
 
 And a loss that ends the company? You can't repeat it a million times, so its average tells you nothing. First cross out every choice that can ruin
 you. Then compare averages.
@@ -132,13 +135,13 @@ you. Then compare averages.
 **Careful.** Two traps:
 
 - *"A missed fraud costs the 60 dollars and the fee."* No. The 60 dollars came and went again. If you block the thief, you keep the shoes and earn
-  nothing. If you don't, you lose the shoes and the fee. The difference is 57. With 75 the border falls to 19% (you will meet this version, too), and
-  you send away good customers. A cost is always a difference between two choices, so measure both from the same zero.
+  nothing. If you don't, you lose the shoes and the fee. The difference is 57. With 75 the border falls to 19% (a common shortcut), and you send away
+  good customers. A cost is always a difference between two choices, so measure both from the same zero.
 - *"The model says 0.4, so 40 of 100 are fraud."* Only if the model is **calibrated** ([Calibration](../metrics/README.md#calibration)). Many models
   return a score that is good for sorting and for nothing else. If "0.4" happens to mean 10%, this rule blocks the wrong people.
 
-**The decision.** Block shoes above 24% and game keys above 72%. *What would change it:* the profit; the price (for shoes of 1,000 dollars with the
-same margin the fee hardly matters, and the border is 30%); and most of all a third choice. You can ask the customer's bank to check him. Suppose the
+**The decision.** Block shoes above 24% and game keys above 72%. *What would change it:* the profit; the price (for shoes of 1,000 dollars, again with
+30% profit, the fee hardly matters, and the border is 30%); and most of all a third choice. You can ask the customer's bank to check him. Suppose the
 bank then carries the risk, and 10% of the honest customers give up at this step. At $p = 0.4$ that costs $0.6 \cdot 0.1 \cdot 18 = 1.08$ dollars
 instead of 10.80. A better option beats a better threshold.
 
@@ -160,7 +163,7 @@ decisions.
 [fraud detection: a threshold made of money](https://github.com/aman1117/system-design/blob/main/interviews/38-fraud-detection.md#64-the-decision-rules-model-review-thresholds-and-explanations) ·
 [content moderation: posts with many readers get a lower threshold](https://github.com/aman1117/system-design/blob/main/interviews/40-content-moderation.md#62-classifiers-and-thresholds-per-policy) ·
 [notification system: duplicates or losses, decided for each kind of message](https://github.com/aman1117/system-design/blob/main/interviews/07-notification-system.md#61-delivery-semantics-duplicates-vs-losses-decided-per-category) ·
-[blob storage: fixed groups lose data rarely, but then a lot](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means) ·
+[blob storage: fixed groups lose data rarely, but then a lot (question 23)](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#19-interview-check) ·
 [principal: which risks deserve a monthly look](https://github.com/aman1117/system-design/blob/main/principal/README.md#14-risk-influence-and-the-organization)
 
 ---
@@ -207,7 +210,7 @@ ahead, because every further unit adds to the lead. So there is one point, and o
 |---|---|---|
 | 1 dollar to encode one hour of video in a smaller format | 0.00027 dollars per hour that somebody watches | 3,700 watched hours |
 | 3 minutes to restart a training job without its slow GPU | 10% of every minute that is left | 30 minutes of remaining work |
-| 0.000041 dollars a month to keep an object in memory | 0.30 dollars a month for each read per second that the database is spared | one read every 2 hours |
+| 0.000041 dollars a month to keep an object in memory | 0.30 dollars a month for each read per second that the database is spared | 0.00014 reads per second: one every 2 hours |
 | 1 million dollars a year for a spare zone ([reliability](https://github.com/aman1117/system-design/blob/main/reliability/README.md#17-principal-level-lens)) | 7.9 hours of downtime a year | 127,000 dollars per hour of downtime |
 
 With more than two options, compute every total for your own number of units and take the lowest.
@@ -273,10 +276,11 @@ again: is *one more* worth it?
 | number 10 | 1 day (10) | 7 | 9 days | 9 | no, −2 |
 
 So start **eight**. That is 60% more than the average, and most of the time some machines have nothing to do. But the ten days cost 46 dollars instead
-of 72.
+of 72. (With five machines, 9 are missing in the ten days and 9 are idle: $9 \cdot 7 + 9 \cdot 1 = 72$. With eight it is
+$2 \cdot 7 + 32 \cdot 1 = 46$.)
 
-**In symbols.** Let $D$ be the demand, the number that is needed. Let $c_u$ ("c under") be the cost of one too few, and $c_o$ ("c over") the cost of
-one too many:
+**In symbols.** Let $D$ be the demand, the number that is needed, and $Q$ the number that you prepare. Let $c_u$ ("c under") be the cost of one too
+few, and $c_o$ ("c over") the cost of one too many:
 
 ```math
 \text{take the smallest } Q \text{ with} \quad P(D \le Q) \;\ge\; \frac{c_u}{c_u + c_o} = \frac{7}{7 + 1} = 0.875
@@ -314,8 +318,8 @@ Step 4 is the reason why you may stop at the first "no". You have found the best
 | start one more machine | it is needed | $1 / (1 + 7) = 0.125$ |
 
 **A hotel with more bookings than rooms** asks the same question for one more booking. It has 100 rooms, and each guest comes with probability 95%. A
-guest brings 200 dollars. A guest without a room costs 1,000 dollars: a taxi, another hotel, an apology. So accept the next booking while the house is
-already full with a chance below $200 / (200 + 1{,}000) = 1/6 = 16.7$ percent:
+guest brings 200 dollars. A guest without a room costs 1,000 dollars: a taxi, another hotel, an apology. (A guest who stays away changes nothing.) So
+accept the next booking while the house is already full with a chance below $200 / (200 + 1{,}000) = 1/6 = 16.7$ percent:
 
 | Bookings so far | 100 | 101 | 102 | 103 | 104 |
 |---|---|---|---|---|---|
@@ -413,12 +417,13 @@ instead of 286, a little less than D. Then E is back, and D is out.
 **How do you choose on the curve?** There are three ways.
 
 1. **A limit.** A language model serves many users at once. A larger batch gives more tokens per second in total, but every user waits longer for his
-   next token. In the small model of the serving module it is 0.30 ms with 4 users in the batch, 0.72 ms with 16 and 2.36 ms with 64. If the limit is
-   1 ms, take 16: the best of those that keep the limit.
-2. **A price.** Translate everything into one unit, dollars or points, and add up: a **weighted sum**. The winner always lies on the front, because an
-   option that dominates it would have a better sum. But weights are opinions. So say when the answer flips. Two databases are compared for payments.
-   Without the criterion "room to grow" the first one leads by 17 points. In that criterion the second one gets 3 points more for every unit of
-   weight. So it wins if the weight is above $17 / 3 = 5.67$, and today it is 3. This is the **flip point**, a break-even point for opinions
+   next token. In the small model of the serving module it is about 0.1 ms with 4 users in the batch, 0.5 ms with 16 and 1.3 ms with 64. If the limit
+   is 1 ms, take 16: the largest batch that keeps the limit.
+2. **A price.** Translate everything into one unit, dollars or points, and add up: a **weighted sum**. If all weights are above 0, the winner lies on
+   the front, because an option that dominates it would have a better sum. But weights are opinions. So say when the answer flips. Two databases are
+   compared for payments. Without the criterion "room to grow" the first one leads by 17 points. In that criterion the second one gets 3 points more
+   for every unit of weight. So it wins if the weight is above $17 / 3 = 5.67$, and today it is 3. This is the **flip point**, a break-even point
+   for opinions
    ([principal](https://github.com/aman1117/system-design/blob/main/principal/README.md#6-decision-matrices-and-sensitivity-what-would-have-to-be-true)).
 3. **The knee.** Look at what the next step buys. A program counts events in windows of 5 seconds, but some events from phones arrive late. How long
    should it wait for them?
@@ -436,7 +441,7 @@ of the machines in the last lesson: stop when the next step is not worth its pri
 **What to look at:** on the left the table as a curve. On the right **hedging**: if a request has no answer after a while, send a second copy and take
 the first answer. (A simulation. 2% of the requests meet a pause of 100 to 500 ms, as in
 [reliability](https://github.com/aman1117/system-design/blob/main/reliability/README.md#11-hedged-requests-and-tail-tolerance).) A copy after 25 ms
-costs 2% more requests and brings the p99 (99% of the requests are faster) from 300 to 35 ms. A copy after 12 ms costs 28% more requests, for only 12
+costs 2% more requests and brings the p99 (99% of the requests are faster) from 300 to 35 ms. A copy after 12 ms costs 29% more requests, for only 12
 ms less.
 
 **A better point, or a better curve?** Turning a knob (a timeout, a batch size, the buffer of a video call) moves you *along* the curve: one cost
@@ -472,7 +477,7 @@ a B+tree (D) if you mostly read ranges, and nobody has to discuss E, unless it m
 
 <details><summary>Answer</summary>
 
-(a) T: the setting R finds more in less time. (b) None. Nobody needs less memory than T. (c) R and S keep the limit, and R is four times faster. Take
+(a) T: P, Q and R all find more in less time. (b) None. Nobody needs less memory than T. (c) R and S keep the limit, and R is four times faster. Take
 R.
 
 </details>
@@ -513,7 +518,8 @@ as many viewers ([Errors, power and sample size](../inference/README.md#errors-p
 view.
 
 **In symbols.** Each option $k$ has a true rate $\mu_k$ ("mew k") that you don't know. The best one is $\mu^\ast$. The gap is
-$\Delta_k = \mu^\ast - \mu_k$ ("delta k"), and $n_k$ says how often you have shown the option. Then
+$\Delta_k = \mu^\ast - \mu_k$ ("delta k"), and $n_k$ says how often you have shown the option. The rate that you have *seen* so far is written with a
+hat: $\hat{\mu}_k$ ("mew hat k"). Then
 
 ```math
 \text{regret} = \sum_k \Delta_k \, n_k
@@ -531,14 +537,15 @@ $\Delta_k = \mu^\ast - \mu_k$ ("delta k"), and $n_k$ says how often you have sho
 | **UCB** (upper confidence bound) | the highest score: observed rate plus a bonus for few views | too careful if all rates are small |
 | **Thompson sampling** | a draw: one believable rate for each option, the highest wins | needs a probability model |
 
-Here $t$ is the number of all views so far. In our question $t = 45$. Video A gets $0.75 + 0.44 = 1.19$ and video B $0.60 + 1.23 = 1.83$. **UCB shows
-B.** (A score may be larger than 1. It is only used to compare.)
+Here $t$ is the number of all views so far. (UCB shows every option once before it starts, so $n_k$ is never 0.) In our question $t = 45$. Video A
+gets $0.75 + 0.44 = 1.19$ and video B $0.60 + 1.23 = 1.83$. **UCB shows B.** (A score may be larger than 1. It is only used to compare.)
 
 ![How believable each rate is, for both videos](images/beliefs.svg)
 
 **What to look at:** how believable is each rate, after what you have seen
-([Updating beliefs with data](../inference/README.md#updating-beliefs-with-data))? Thompson sampling draws one rate from each curve and shows the
-video with the higher one. B wins 20% of the draws. So B gets every fifth view, exactly as often as it is plausible that B is better.
+([Updating beliefs with data](../inference/README.md#updating-beliefs-with-data))? (Before the first view, all rates from 0 to 1 were equally
+believable.) Thompson sampling draws one rate from each curve and shows the video with the higher one. B wins 20% of the draws. So B gets every fifth
+view, exactly as often as it is plausible that B is better.
 
 Greedy asks "which one looks best?". The two good rules ask "which one *could* be the best?".
 
@@ -552,7 +559,7 @@ bonus". Suppose that it does, and suppose that the rule shows the worse video, a
 4. But the bonus shrinks with every view of this video. $\sqrt{2 \ln t / n} \ge \Delta / 2$ is only possible while $n \le 8 \ln t / \Delta^2$.
 
 So after $t$ views the worse video was shown at most about $8 \ln t / \Delta^2$ times. For $\Delta = 0.2$ that is 1,842 times in 10,000 views and
-2,763 times in a million. **A hundred times as many viewers, but only 1.5 times as many wasted views.** That is what a
+2,763 times in a million. **A hundred times as many viewers, but the limit for the wasted views grows only 1.5 times.** That is what a
 [logarithm](../exponents_logs/README.md#logarithms) does.
 
 What does "almost always" mean? By [Hoeffding's inequality](../averages_tails/README.md#exponentially-small-tails) the observed rate of $n$ views is
@@ -562,7 +569,7 @@ exceptions are added up. The result: on average at most 4.3 more views of the wo
 ![Finished views lost so far, for five rules](images/regret.svg)
 
 **What to look at:** the straight lines never stop losing. The red one is an average over two kinds of runs: 71% of them lose almost nothing, and 29%
-stay with the wrong video and lose 2,000 views. UCB and Thompson sampling become flat. Try other rates with
+stay with the wrong video and lose 2,000 views. UCB and Thompson sampling become almost flat. Try other rates with
 `./run decisions/bandit --rates 0.05 0.04`.
 
 **When the situation matters.** A video player chooses the picture quality again and again. The best choice depends on the state $s$ (the network, the
@@ -626,9 +633,9 @@ and $c$ the highest bid of the others:
 \text{gain}(v) = \max(v - c, \, 0) \;\ge\; \text{gain}(b) \text{ for every } b
 ```
 
-"If you win, you gain your value minus the price. With an honest bid you win exactly when that is good for you." A choice that is at least as good as
-every other one, whatever the others do, is called a **dominant strategy**. A rule that makes honesty dominant is called **strategy-proof**, or
-truthful.
+"If you win, you gain your value minus the price. With an honest bid you win exactly when that is good for you." (At $b = c$ chance decides, and you
+get one of these two results.) A choice that is at least as good as every other one, whatever the others do, is called a **dominant strategy**. A rule
+that makes honesty dominant is called **strategy-proof**, or truthful.
 
 ![Gain for each highest rival bid, and average gain for each own bid](images/second_price.svg)
 
@@ -644,17 +651,18 @@ side is about the next rule, below.
 
 **Pay your own bid: the first-price auction.** Now an honest bid brings nothing, even if you win. You must bid less, and how much less depends on the
 others. Suppose there is one rival. His value lies somewhere between 0 and 4 dollars, every value equally likely, and he bids half of it. So his bid
-lies somewhere between 0 and 2. A bid $b$ beats it with probability $b / 2$ and then brings $v - b$. On average that is
+lies somewhere between 0 and 2, and you never need more than 2. A bid $b$ beats his with probability $b / 2$ and then brings $v - b$. On average:
 
 $$\frac{b}{2} \cdot (v - b)$$
 
 This is a parabola. It is 0 at $b = 0$ and at $b = v$, so its top is in the middle, at $b = v / 2$. Your best answer to "half" is "half", and the same
-is true for him. When nobody can gain by changing his own choice alone, we have a **Nash equilibrium**. It is weaker than a dominant strategy, because
-it needs the right guess about the others.
+is true for him if your value is just as random for him. When nobody can gain by changing his own choice alone, we have a **Nash equilibrium**. It is
+weaker than a dominant strategy, because it needs the right guess about the others.
 
-With $n$ bidders of this kind you must beat $n - 1$ others, and the chance for that is proportional to $b^{n-1}$. The product $b^{n-1} \cdot (v - b)$
-is largest at $b = \frac{n - 1}{n} v$ ([Finding a minimum](../optimization/README.md#finding-a-minimum)). So the more rivals you have, the closer you
-go to your value: half of it against one rival, three quarters against three. Try it: `./run decisions/auction --rivals 3`.
+With $n$ bidders who all bid the same share of their value, you must beat $n - 1$ others, and the chance for that is proportional to $b^{n-1}$. The
+product $b^{n-1} \cdot (v - b)$ is largest where its slope is 0 ([Finding a minimum](../optimization/README.md#finding-a-minimum)):
+$(n - 1)(v - b) = b$, so $b = \frac{n - 1}{n} v$. The more rivals you have, the closer you go to your value: half of it against one rival, three
+quarters against three. Try it: `./run decisions/auction --rivals 3`.
 
 Is the first price better for the seller, because winners pay their own bid? Of two random values between 0 and 4 the larger one is $8/3$ on average
 and the smaller one $4/3$ ([The fastest, the slowest, the k-th](../distributions/README.md#the-fastest-the-slowest-the-k-th)). With the first price
@@ -676,9 +684,12 @@ A gets the first place and B the second. There are two ways to continue "second 
   per click. B pays $0.040 / 0.03 = 1.33$.
 - **VCG** (named after Vickrey, Clarke and Groves): pay what the others lose because you are there. Without A, B would be first and C second. That is
   worth $0.090 + 0.5 \cdot 0.040 = 0.110$ dollars per page. With A, they get only $0.5 \cdot 0.090 = 0.045$. So A pays 0.065 per page, and
-  $0.065 / 0.05 = 1.30$ dollars per click. B pays 1.33 again.
+  $0.065 / 0.05 = 1.30$ dollars per click. Because of B, C loses the second place, worth $0.5 \cdot 0.040 = 0.020$ dollars per page. B gets
+  $0.5 \cdot 0.03 = 0.015$ clicks per page there, so it pays $0.020 / 0.015 = 1.33$ again.
 
-With one place both are the simple second-price auction. With several places only VCG keeps honesty dominant.
+With one place both are the simple second-price auction. With several places honesty stays dominant in VCG, but not in GSP. The reason for VCG: your
+gain is the value of the page for all ads together, minus what the others would get without you. Your bid can't change the second number. And if you
+bid honestly, the auction makes the first number as large as possible.
 
 **Careful.** *"GSP is a second-price auction, so I bid my true value."* Let 2 dollars be A's true value. The first place brings
 $0.05 \cdot (2.00 - 1.80) = 0.010$ dollars per page. If A bids less and takes the second place, a click costs only $0.040 / 0.05 = 0.80$ dollars, and
@@ -827,7 +838,7 @@ and again, the average is a bad guide. Put in only a small part each time.
 
 | Second copy | never | after 25 ms | after 17.5 ms | after 12 ms |
 |---|---|---|---|---|
-| extra requests | 0% | 2% | 5% | 28% |
+| extra requests | 0% | 2% | 5% | 29% |
 | p99 | 300 ms | 35 ms | 28 ms | 23 ms |
 
 Is any of them dominated? Your servers can carry 10% more requests. Which one do you take? What would you say to somebody who wants the last one?
@@ -835,7 +846,7 @@ Is any of them dominated? Your servers can carry 10% more requests. Which one do
 <details><summary>Answer</summary>
 
 None is dominated: every step to the right costs more requests and saves time. Within the limit of 10%, "after 17.5 ms" has the best p99. If extra
-requests cost money, "after 25 ms" is the knee: the next step buys 7 ms for 3% more requests. The last setting pays 23% more requests for 5 ms, and it
+requests cost money, "after 25 ms" is the knee: the next step buys 7 ms for 3% more requests. The last setting pays 24% more requests for 5 ms, and it
 adds this load exactly when the servers are slow already.
 
 </details>
@@ -918,7 +929,7 @@ If 5% of the views explore and are 30% worse, that costs 1.5% of the engagement.
 
 A bandit if the choice is short-lived, results come at once, and I only want to lose as little as possible: headlines, thumbnails. A test with equal
 halves if the decision stays, if I need to know how sure we are, or if several metrics matter. A bandit loses less while it runs, but its data are
-lopsided and need the stored propensities.
+uneven and need the stored propensities.
 
 </details>
 

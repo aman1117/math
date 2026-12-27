@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
         print("  {:>2d} needed   {}{}{}", d, blue(repeat("■ ", std::min(d, usual))), yellow(repeat("□ ", over)), red(repeat("✗ ", under)));
     }
     print("\n  {} = idle: {:g} in total, costs {:g}.   {} = missing: {:g} in total, costs {:g}.", yellow("□"), idle, idle * many, red("✗"), missing, missing * few);
-    print("  Together {} for these {} days.", bold(f("{:g}", decisions::stock_cost(need, usual, few, many))), n);
+    print("  Together {} for {}.", bold(f("{:g}", decisions::stock_cost(need, usual, few, many))), plural(n, "day", "days"));
     next_step();
 
     print("STEP 3: look at ONE more machine, and ask only this: is it worth it?\n");
@@ -78,13 +78,16 @@ int main(int argc, char** argv) {
     print("  \"no\", it stays \"no\", and you can stop there: {}.", bold(plural(best, "machine", "machines")));
     next_step();
 
-    print("STEP 4: check it. The total cost of these {} days for every number of machines:\n", n);
+    print("STEP 4: check it. The total cost of {} for every number of machines:\n", plural(n, "day", "days"));
+    const double lowest = decisions::stock_cost(need, best, few, many);
     double worst = 0;
     for (int q = 0; q <= most + 1; ++q) worst = std::max(worst, decisions::stock_cost(need, q, few, many));
     for (int q = 0; q <= most + 1; ++q) {
         const double cost = decisions::stock_cost(need, q, few, many);
         const std::string line = f("{:>4d}  {:>6g}  ", q, cost) + bar(cost, worst, 46);
-        print("  {}{}", q == best ? green(line) : line, q == best ? bold("  ← the lowest") : q == usual ? "  ← the average day" : "");
+        std::string note = q == best ? bold("  ← the lowest") : cost < lowest + 1e-9 ? "  ← just as low" : "";
+        if (q == usual && q != best) note += "  ← the average day";
+        print("  {}{}", q == best ? green(line) : line, note);
     }
     next_step();
 
@@ -94,7 +97,7 @@ int main(int argc, char** argv) {
     print("      stop when it reaches  {:g} / ({:g} + {:g}) = {}   (the critical ratio)\n", few, few, many, bold(f("{:.4g}", ratio)));
     for (int q = std::max(0, best - 3); q <= best + 1; ++q) {
         const double enough = 1 - static_cast<double>(decisions::days_needed(need, q + 1)) / n;
-        print("  {:>2d} machines are enough on {:>4.0f}% of the days   {}", q, 100 * enough, q == best ? green("← the first one that reaches it") : enough < ratio ? "too few" : "more than you need");
+        print("  {:>2d} {:<22s} {:>4.0f}% of the days   {}", q, q == 1 ? "machine is enough on" : "machines are enough on", 100 * enough, q == best ? green("← the first one that reaches it") : enough < ratio ? "too few" : "more than you need");
     }
     print("\n  The average does not appear in this rule. Only the two costs and the days do.");
     next_step();
@@ -111,9 +114,13 @@ int main(int argc, char** argv) {
     next_step();
 
     print("STEP 7: what would change the decision? Change the cost of a missing machine.\n");
-    for (const double c : {0.25 * many, 1.0 * many, 2.0 * many, 4.0 * many, few, 30.0 * many, 1000.0 * many}) {
+    const auto same = [](double a, double b) { return std::abs(a - b) <= 1e-9 * b; };
+    std::vector<double> costs = {0.25 * many, many, 2 * many, 4 * many, 30 * many, 1000 * many, few};
+    std::sort(costs.begin(), costs.end());
+    costs.erase(std::unique(costs.begin(), costs.end(), same), costs.end());
+    for (const double c : costs) {
         const int q = decisions::best_stock(need, c, many);
-        print("  missing {:>6g}, idle {:g}: ratio {:.3f}  → {:>2d} machines  {}{}", c, many, c / (c + many), q, blue(repeat("■ ", q)), c == few ? bold("  ← your case") : "");
+        print("  missing {:>6g}, idle {:g}: ratio {:.3f}  → {:>2d} {:<8s}  {}{}", c, many, c / (c + many), q, q == 1 ? "machine" : "machines", blue(repeat("■ ", q)), same(c, few) ? bold("  ← your case") : "");
     }
     print("\n  If both mistakes cost the same, the answer is the middle day (the median). The more a");
     print("  missing machine hurts, the more machines wait. In practice the costs are only guesses, so");

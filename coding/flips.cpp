@@ -3,7 +3,7 @@
 ///
 /// 1. Every pattern of flipped bits, and every pattern of missing bits, compared with the rule from the
 ///    smallest distance d: notice d - 1, repair (d - 1) / 2, fill in d - 1.
-/// 2. A noisy line that flips each bit with a small probability: how often do the 4 bits arrive wrong?
+/// 2. A bad connection that flips each bit with a small probability: how often do the 4 bits arrive wrong?
 ///
 ///     ./run coding/flips
 ///     ./run coding/flips --copies 5 --noise 0.05
@@ -62,11 +62,11 @@ template <class Promise> int largest(const Code& code, Promise holds) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Flip bits in stored words and see what a code can do about it.");
-    const int copies = static_cast<int>(args.integer("--copies", 3, "how many copies the last code keeps (2 to 4)"));
+    const int copies = static_cast<int>(args.integer("--copies", 3, "how many copies the last code keeps (2 to 5)"));
     const double p = args.real("--noise", 0.01, "part 2: the probability that a bit flips");
     args.done();
-    if (copies < 2 || copies > 4 || p < 0 || p > 0.5) {
-        eprint("need 2 to 4 copies and a noise between 0 and 0.5");
+    if (copies < 2 || copies > 5 || p < 0 || p > 0.5) {
+        eprint("need 2 to 5 copies and a noise between 0 and 0.5");
         return 2;
     }
     const std::vector<Code> codes = all_codes(copies);
@@ -84,7 +84,7 @@ int main(int argc, char** argv) {
     }
     print("\n   A flipped bit at an unknown place is twice as expensive as a missing bit.\n");
 
-    print("2. A line flips each bit with the probability {:g}. The receiver takes the nearest code word.\n", p);
+    print("2. A connection flips each bit with the probability {:g}. The receiver takes the nearest code word.\n", p);
     print("   {:<22s} {:>5s} {:>22s} {:>22s}", "code", "bits", "4 bits arrive wrong", "noticed, ask again");
     for (const Code& code : codes) {
         double wrong = 0, noticed = 0;
@@ -94,7 +94,10 @@ int main(int argc, char** argv) {
             const Result r = after(code, code.words[0], damage);
             (r == Result::wrong ? wrong : noticed) += r == Result::right ? 0 : chance;
         }
-        const auto once_in = [](double x) { return x > 0 ? f("once in {:,.0f}", 1 / x) : std::string("never"); };
+        const auto once_in = [](double x) {
+            if (x == 0) return std::string("never");
+            return x > 0.1 ? f("in {:.0f}% of all cases", 100 * x) : 1 / x < 1e12 ? f("once in {:,.0f}", 1 / x) : f("once in {:.1e}", 1 / x);
+        };
         print("   {:<22s} {:>5d} {:>22s} {:>22s}", code.name, code.length, once_in(wrong), once_in(noticed));
     }
     print("\n   Hamming's code repairs one flip, as three copies do, but with 3 extra bits and not 8. One more bit");

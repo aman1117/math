@@ -78,12 +78,12 @@ smallest Hamming distance between two different code words. For 000 and 111 it i
 
 ![Eight patterns of three bits as corners of a cube, and the steps between two code words](images/corners.svg)
 
-**What to look at:** on the left every edge flips one bit, so the Hamming distance is the number of edges that you walk. Blue corners are nearer to
-000, orange corners are nearer to 111. On the right, damage moves you step by step away from A. As long as you stay in the blue zone, A is the nearest
-code word. For $d = 4$ there is a point in the middle: you see that something is wrong, but not what was stored.
+**What to look at:** on the left every edge flips one bit, so the Hamming distance is the number of edges on the shortest way. Blue corners are nearer
+to 000, orange corners are nearer to 111. On the right, damage moves you step by step away from A. As long as you stay in the blue zone, A is the
+nearest code word. For $d = 4$ there is a point in the middle: you see that something is wrong, but not what was stored.
 
-With $d = 3$ you must choose. Either you only notice, up to two flips. Or you repair one flip, and then two flips lead you to a wrong code word. With
-$d = 4$ you can repair one flip *and* notice two.
+With $d = 3$ you must choose. Either you only notice, up to two flips. Or you repair one flip, and then two flips can lead you to a wrong code word.
+With $d = 4$ you can repair one flip *and* notice two: after two flips every code word is at least two steps away, so you never repair by mistake.
 
 **Why it is true.**
 
@@ -94,8 +94,8 @@ $d = 4$ you can repair one flip *and* notice two.
    $a$ and $b$ differ, $r$ differs from at least one of them. So this place is counted in $d_H(a, r) = t$ or in $d_H(r, b)$, and
    $d \le d_H(a, b) \le t + d_H(r, b)$. This means $d_H(r, b) \ge d - t$, and $d - t$ is larger than $t$. So $a$ is $t$ steps away from $r$, and every
    other code word is farther away. Choose the nearest one.
-4. *Not more.* Take two code words that differ in exactly $d$ places, and flip half of these places (rounded up). Now the wrong word is at least as
-   near as the right one.
+4. *Not more.* Take two code words that differ in exactly $d$ places. Flip all $d$, and you read the other word: nobody notices. Lose all $d$, and
+   both words fit. Flip half of them (rounded up), and the wrong word is at least as near as the right one.
 
 So an error costs twice as much as an erasure. That is why storage systems keep a checksum with every piece of data: it turns errors into erasures.
 (Both at once: $t$ errors and $e$ erasures can be repaired if $2t + e < d$. Without the $e$ missing places, code words still differ in at least
@@ -234,16 +234,18 @@ is called GF(256) or GF($2^8$), read "G F two to the eight". GF stands for Galoi
 a + b = a - b = a \oplus b \qquad\qquad a \cdot b = a(x) \, b(x) \bmod \left( x^8 + x^4 + x^3 + x^2 + 1 \right)
 ```
 
-"Add with XOR. To multiply, read both bytes as polynomials, multiply them, and keep the remainder." The bits of a byte are the coefficients of its
-polynomial: 6 is 110, that is $x^2 + x$, and 3 is $x + 1$. Their product is $x^3 + x^2 + x^2 + x = x^3 + x$, because $1 + 1 = 0$. That is 1010, as
-above. And `0x11D` is the polynomial in the formula.
+"Add with XOR. To multiply, read both bytes as polynomials (sums of powers of $x$), multiply them, and keep the remainder." The bits of a byte are the
+coefficients of its polynomial: 6 is 110, that is $x^2 + x$, and 3 is $x + 1$. Their product is $x^3 + x^2 + x^2 + x = x^3 + x$, because $1 + 1 = 0$.
+That is 1010, as above. And `0x11D` is the polynomial in the formula.
 
 **Why it is true** that you can always divide. Follow it with 3 bits: $a = x^2 + x$ (the 6) and the pattern $g = x^3 + x + 1$ (1011).
 
-1. *The pattern is like a prime.* It is not the product of two smaller polynomials. The word for this is **irreducible**. (With the pattern 1010,
-   which is $2 \cdot 5$, the product $2 \cdot 5$ would be 0 again.) The same is true for `0x11D`: a product would need a factor of degree 1 to 4,
-   where the **degree** is the highest power. There are only 30 such polynomials, and none of them divides it.
-2. *So* $g$ *and* $a$ *have no common divisor except 1.* A divisor of $g$ is 1 or $g$ itself, and $g$ is too long to divide $a$.
+1. *The pattern is like a prime.* It is not the product of two smaller polynomials. One of them would have to be $x$ or $x + 1$, and dividing $g$ by
+   these leaves the remainder 1 both times. The word for this is **irreducible**. (With the pattern 1010, which is $2 \cdot 5$, the product
+   $2 \cdot 5$ would be 0 again.) The same is true for `0x11D`: a product would need a factor of degree 1 to 4, where the **degree** is the highest
+   power. There are only 30 such polynomials, and none of them divides it.
+2. *So* $g$ *and* $a$ *have no common divisor except 1.* A divisor of $g$ is 1 or $g$ itself, and $g$ is too long to divide $a$. (Here $a$ is any
+   number except 0.)
 3. *Euclid's algorithm finds the inverse.* Divide with remainder until the remainder is 1, then read the steps
    [backwards](../number_theory/README.md#primes-common-factors-and-full-cycles). This works for polynomials too, because the long division makes the
    degree smaller in every step. Here one step is enough: $x^3 + x + 1 = (x + 1)(x^2 + x) + 1$. So $(x + 1)(x^2 + x)$ differs from a multiple of $g$
@@ -254,7 +256,7 @@ above. And `0x11D` is the polynomial in the formula.
 
 **Faster: a table of powers.** Start with 1 and multiply by 2 again and again: 1, 2, 4, 8, 16, 32, 64, 128, 29, 58, 116, 232, 205, … After 255 steps
 you are back at 1, and you have met every byte except 0 exactly once. A number whose powers reach everything except 0 is a **generator** (or
-*primitive element*). So every byte except 0 is a power of 2, and to multiply you add exponents, as with
+*primitive element*). So every byte $a$ except 0 is a power of 2. Its exponent is called $\log a$. To multiply you add exponents, as with
 [logarithms](../exponents_logs/README.md#rules-of-logarithms):
 
 ```math
@@ -262,13 +264,13 @@ a \cdot b = 2^{(\log a + \log b) \bmod 255} \qquad\qquad a^{-1} = 2^{255 - \log 
 ```
 
 Example: $71 = 2^{253}$ and $69 = 2^{221}$. The sum is $474 = 255 + 219$, so $71 \cdot 69 = 2^{219} = 86$. That is three look-ups in tables and one
-addition, and it is how blob storage multiplies two bytes.
+addition, and it is how blob storage multiplies two bytes. (0 has no logarithm, but a product with 0 is 0 anyway.)
 
 **Why 255?** The number of steps until the powers of $a$ come back to 1 is the **order** of $a$. For every byte except 0, $a^{255} = 1$. The proof is
 the one of [Fermat's little theorem](../number_theory/README.md#public-keys). Multiply all 255 bytes except 0 by $a$. No two results are equal,
-because you can divide by $a$ again. So you get the same 255 bytes in another order, with the same product $P$. This means $a^{255} \cdot P = P$, and
-dividing by $P$ gives 1. The order also divides $255 = 3 \cdot 5 \cdot 17$. With the order $e$, the powers are back at 1 after $e$, $2e$, $3e$ steps
-and so on, and at no other time. They are at 1 after 255 steps, so 255 is a multiple of $e$.
+because you can divide by $a$ again, and none is 0. So you get the same 255 bytes in another order, with the same product $P$. This means
+$a^{255} \cdot P = P$, and dividing by $P$ gives 1. The order also divides $255 = 3 \cdot 5 \cdot 17$. With the order $e$, the powers are back at 1
+after $e$, $2e$, $3e$ steps and so on, and at no other time. They are at 1 after 255 steps, so 255 is a multiple of $e$.
 
 ![The powers of 2 with the pattern 0x11D and with the pattern 0x11B](images/powers.svg)
 
@@ -352,7 +354,7 @@ because the places are different and a field has no zero divisors.
 *There is no second one:*
 
 1. *A zero takes one degree away.* Let $p(r) = 0$. Divide $p$ by $x - r$, as in the long division: $p(x) = (x - r) \cdot q(x) + c$ with a constant
-   rest $c$. Put in $x = r$: this gives $0 = 0 + c$. So $p(x) = (x - r) \cdot q(x)$, and the degree of $q$ is one smaller.
+   remainder $c$. Put in $x = r$: this gives $0 = 0 + c$. So $p(x) = (x - r) \cdot q(x)$, and the degree of $q$ is one smaller.
 2. *The next zero is a zero of q.* Let $s$ be another place with $p(s) = 0$. Then $(s - r) \cdot q(s) = 0$. The first factor is not 0. In a field, a
    product is 0 only if one factor is 0, so $q(s) = 0$. Go on with $q$.
 3. *So a polynomial of degree n has at most n zeros.* After $n$ zeros the degree is 0, and what is left is a constant. It is not 0, because it is
@@ -374,20 +376,20 @@ The theorem says that any $k$ rows with different $x$ give the coefficients back
 [independent](../matrices/README.md#independence-and-rank).
 
 **Secret sharing.** The same curve can hide a secret. Three people should be able to open a safe, but only if at least two of them agree. The secret
-is 3, and we work modulo 7 again. Take the secret as the height of a line at $x = 0$ and choose the climb by chance, say 3 as well. Ana gets the point
-$x = 1$ with the height 6, Ben $x = 2$ with 2, and Cem $x = 3$ with 5. (These are the four disks of the last lesson.)
+is 3, and we work modulo 7 again. Take the secret as the height of a line at $x = 0$ and choose the climb by chance (0 to 6, all equally likely), say
+3 as well. Ana gets the point $x = 1$ with the height 6, Ben $x = 2$ with 2, and Cem $x = 3$ with 5. (These are the four disks of the last lesson.)
 
 ![Seven lines through one point, and the only line through two points](images/secret.svg)
 
-**What to look at:** on the left Ana is alone. For every secret from 0 to 6 there is exactly one line through her point. On the right Ben has come,
-and only one line is left.
+**What to look at:** on the left Ana is alone. For every secret from 0 to 6 there is exactly one line through her point. (The lines look bent, because
+0 comes after 6.) On the right Ben has come, and only one line is left.
 
 Two people have two points, so they know the line and its height at 0. One person knows **nothing**, not even a little. Every secret is still
 possible, and because the climb was chosen by chance, none of them has become more likely than before. (This needs a field. With ordinary whole
-numbers Ben's height would be the secret plus 2 times the climb, and he would know if the secret is even.) In general, take a random curve of degree
-$k - 1$. Then $k$ people can open the safe. To $k - 1$ points you can add any secret as the last point, and exactly one curve fits. Adi Shamir
-[published this](https://web.mit.edu/6.857/OldStuff/Fall03/ref/Shamir-HowToShareASecret.pdf) in 1979. The program Vault, which keeps the passwords of
-other programs, cuts the key that opens it into
+numbers Ben's height would be the secret plus 2 times the climb, and he would know if the secret is even.) In general, take the secret as $c_0$ and
+choose $c_1$ to $c_{k-1}$ by chance (0 is allowed). Then $k$ people can open the safe. To $k - 1$ points you can add any secret as the last point, and
+exactly one curve fits. Adi Shamir [published this](https://web.mit.edu/6.857/OldStuff/Fall03/ref/Shamir-HowToShareASecret.pdf) in 1979. The program
+Vault, which keeps the passwords of other programs, cuts the key that opens it into
 [5 shares by default, and any 3 are enough](https://developer.hashicorp.com/vault/docs/commands/operator/init).
 
 **Careful.** *"A quadratic equation has at most two solutions."* Only in a field. Modulo 8 the equation $x^2 = 1$ has four: 1, 3, 5 and 7. Step 2 of
@@ -414,8 +416,8 @@ Check with Ben: $1 + 5 \cdot 3 = 16$, which is 5. Alone, Ana knows nothing: each
 
 **The question.** To survive any four dead disks with copies, you need five copies. That is 5 bytes on disk for every byte of data. Facebook's store
 for older photos and videos, f4, cuts the data into 10 pieces, adds 4, and
-[survives any four losses](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-muralidhar.pdf) with 1.4 bytes per byte. How is this
-possible? And could somebody clever do it with 1.3, with the same 10 pieces of data?
+[survives any four losses](https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-muralidhar.pdf) inside a data centre with 1.4 bytes per
+byte. How is this possible? And could somebody clever do it with 1.3, with the same 10 pieces of data?
 
 **Small example.** Two bytes on four disks: 69 ("E") and 101 ("e"). They are the heights of a line at $x = 0$ and $x = 1$. We calculate in GF(256), so
 plus and minus are XOR.
@@ -483,10 +485,10 @@ With 10 data shards and any 4 losses you need at least 14 shards: 1.4 is the lim
 Codes that reach this limit are called **MDS** (*maximum distance separable*).
 
 The name comes from the [Hamming distance](#hamming-distance). Two different curves of degree below $k$ meet in at most $k - 1$ places. So two stored
-columns differ in at least $n - (k - 1) = m + 1$ bytes, and this is the distance of the code. It fills in $m$ erasures, or it repairs
-$\lfloor m / 2 \rfloor$ errors at unknown places. A storage system has checksums, so all $m$ shards count. A QR code uses Reed-Solomon with
-[the same field, `0x11D`](https://www.thonky.com/qr-code-tutorial/error-correction-coding), but the camera does not know which bytes are dirty. So it
-needs [two extra bytes for every wrong one](https://www.qrcode.com/en/about/error_correction.html).
+columns differ in at least $n - (k - 1) = m + 1$ bytes, and some differ in exactly that many. This is the distance of the code. It fills in $m$
+erasures, or it repairs $\lfloor m / 2 \rfloor$ errors at unknown places. A storage system has checksums, so all $m$ shards count. A QR code uses
+Reed-Solomon with [the same field, `0x11D`](https://www.thonky.com/qr-code-tutorial/error-correction-coding), but the camera does not know which bytes
+are dirty. So it needs [two extra bytes for every wrong one](https://www.qrcode.com/en/about/error_correction.html).
 
 **What the programs really store: the table 1 / (x + y).** In the picture the first column gets the extra bytes 94 and 73. Blob storage stores 15 and
 213 instead. Look at Lagrange's formula for an extra disk at the place $x$. The data $d_j$ sit at the places $y_j$:
@@ -531,8 +533,8 @@ This is the lost "e".
 **Careful.** *"Store the k coefficients of the curve and m heights. That is also any k of n."* The theorem speaks about $k$ *heights*, not about
 coefficients. A counterexample modulo 7 with $c_0 + c_1 x + c_2 x^2$: the heights at $x = 1$ and $x = 6$ are $c_0 + c_1 + c_2$ and
 $c_0 + 6 c_1 + c_2$, because $6^2 = 36$ is 1. If $c_0$ and $c_2$ are lost, both heights know only the sum $c_0 + c_2$. With bytes the mistake is
-harder to see: RS(4, 2) and RS(6, 3) work, but RS(10, 4) loses data in 15 of 1,001 cases. `./run coding/any_k_of_n` finds them. It also shows what
-`uint8_t` would do: 857 of 1,001.
+harder to see: RS(4, 2) and RS(6, 3) work, but RS(10, 4) with the heights at $x = 10$ to 13 loses data in 15 of 1,001 cases. `./run coding/any_k_of_n`
+finds them. It also shows what `uint8_t` would do: 857 of 1,001.
 
 **Your turn.** (a) The data bytes are 10 and 7. Calculate the two extra bytes, as in the small example. (b) Disks 0 and 3 die. Rebuild the 10. (c) You
 must survive any 3 losses and may pay 1.25 bytes per byte. How many data shards do you need?
@@ -549,7 +551,7 @@ $7 \oplus 13 = 10$. (c) $1 + 3 / k \le 1.25$, so $k \ge 12$: RS(12, 3).
 [blob storage: any k of n shards rebuild the data](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#5-reed-solomon-any-k-of-n-shards-rebuild-the-data) ·
 [object storage: which code survives a lost zone](https://github.com/aman1117/system-design/blob/main/interviews/42-object-storage.md#63-data-placement-and-erasure-coding-across-azs) ·
 [file sync: 10 unknown pieces need 10 equations](https://github.com/aman1117/system-design/blob/main/interviews/11-file-sync.md#8-reliability-and-failure-modes) ·
-[video streaming: 1.4 times the originals instead of 3 times](https://github.com/aman1117/system-design/blob/main/interviews/10-video-streaming.md#2-back-of-the-envelope-estimates) ·
+[video streaming: 1.4 bytes on disk per byte instead of 3](https://github.com/aman1117/system-design/blob/main/interviews/10-video-streaming.md#2-back-of-the-envelope-estimates) ·
 [replication: 6 copies, 3 are enough to read](https://github.com/aman1117/system-design/blob/main/replication/README.md#amazon-aurora-quorums-under-a-relational-database)
 
 ---
@@ -562,8 +564,9 @@ travel with RS(10, 4)? Guess: less than 20, because the pieces are small? About 
 **Small example.** Take RS(4, 2) and one byte per shard. One byte is lost. Its curve has four coefficients, so you must read four other bytes to find
 it: 4 bytes read for 1 byte rebuilt. With RS(10, 4) it is 10 for 1. The dead disk held 20 TB of shards, so **200 TB** travel.
 
-It also takes time. Let 100 helpers read 50 MB/s each, together 5 GB/s. Then 20 TB take 4,000 s, about 1.1 hours. 200 TB take 11 hours, and during
-these hours the data has [less protection](../reliability/README.md#durability-failure-against-repair).
+It also takes time. Let 100 other disks help with the repair (the **helpers**). Each of them reads 50 MB/s, together 5 GB/s. Then 20 TB take 4,000 s,
+about 1.1 hours. 200 TB take 11 hours, and during these hours the data has
+[less protection](../reliability/README.md#durability-failure-against-repair).
 
 **In symbols.** Count in shards. To rebuild one lost shard, this much must travel:
 
@@ -623,7 +626,9 @@ using more disk are called **regenerating codes**, more exactly MSR codes (*mini
 3. *The limit for parts.* Each of $d$ helpers sends a part of the size $\beta$ ("beta"), measured in shards. After the repair, the new shard must
    again work with any $k - 1$ others. Take $k - 1$ of the helpers as these others. They miss exactly one shard of information, so the new shard must
    bring one whole shard that they don't have. What they sent themselves is nothing new for them. So it must come from the other $d - (k - 1)$
-   helpers: $(d - k + 1) \cdot \beta \ge 1$. All helpers together send $d \cdot \beta$, and this is at least $\frac{d}{d - k + 1}$.
+   helpers: $(d - k + 1) \cdot \beta \ge 1$. All helpers together send $d \cdot \beta$, and this is at least $\frac{d}{d - k + 1}$. (Parts of
+   different sizes don't help. The $d - k + 1$ smallest ones must also bring one whole shard, so the average part is again at least
+   $\frac{1}{d - k + 1}$.)
 
 Proof 3 says that nobody can do better. It does not say how to build such a code. For four disks you have seen one. For larger $k$ it is much harder;
 [blob storage](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#6-local-reconstruction-codes-making-the-common-case-cheap)
@@ -648,7 +653,7 @@ $16 \cdot 8 / 3 = 42.7$ TB.
 
 **Where it is used.**
 [blob storage: local groups, and codes that read less of each shard](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#6-local-reconstruction-codes-making-the-common-case-cheap) ·
-[blob storage: the interview question about repair traffic](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#19-interview-check) ·
+[blob storage: the interview questions about repair traffic (10 and 11)](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#19-interview-check) ·
 [object storage: repairs move 1 PB per day](https://github.com/aman1117/system-design/blob/main/interviews/42-object-storage.md#2-back-of-the-envelope-estimates) ·
 [blob storage: Azure's groups in practice](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#microsoft-azure-storage-local-reconstruction-codes)
 
@@ -763,8 +768,8 @@ key lost? Two other people sell their shares to a thief. Does the thief know the
 
 <details><summary>Answer</summary>
 
-Three points must fix the curve, so its degree is 2, a parabola. Three shares are left, and that is exactly enough: the key is not lost. The thief has
-two points. He knows nothing.
+Three points must fix the curve, so its degree is at most 2: a parabola. Three shares are left, and that is exactly enough: the key is not lost. The
+thief has two points. He knows nothing.
 
 </details>
 
@@ -802,7 +807,7 @@ In practice a product is a few look-ups in tables of powers of 2.
 <details><summary>3. What is the difference between an error and an erasure? What does a checksum buy you?</summary>
 
 An error is a wrong value at an unknown place, an erasure is a missing value at a known place. A code with distance $d$ fills in $d - 1$ erasures but
-repairs only half as many errors, because it must also find the place. A checksum on every shard finds the place. So 10 + 4 survives 4 rotten shards
+repairs only half as many errors, because it must also find the place. A checksum on every shard finds the place. So 10 + 4 survives 4 wrong shards
 instead of 2.
 
 </details>

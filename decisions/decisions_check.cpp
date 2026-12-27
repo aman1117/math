@@ -63,7 +63,7 @@ int main() {
     checks.report("100 payments with 40% fraud: 2,280 dollars if they pass, 1,080 if they are blocked", near(40 * (42 + 15), 2280) && near(60 * (60 - 42), 1080));
     checks.report("with 10% fraud: 570 against 1,620", near(10 * 57, 570) && near(90 * 18, 1620));
     checks.report("per payment: 22.80 against 10.80", near(0.4 * 57, 22.8) && near(0.6 * 18, 10.8));
-    checks.report("thresholds: 24% for shoes, 72% for a game key, 30% for 1,000 dollars with the same margin", near(shoes, 0.24) && near(key, 0.72) && near(threshold(300, 700 + 15), 0.30, 5e-3), f("{:.4f} {:.4f} {:.4f}", shoes, key, threshold(300, 715)));
+    checks.report("thresholds: 24% for shoes, 72% for a game key, 30% for 1,000 dollars with 30% profit", near(shoes, 0.24) && near(key, 0.72) && near(threshold(300, 700 + 15), 0.30, 5e-3), f("{:.4f} {:.4f} {:.4f}", shoes, key, threshold(300, 715)));
     checks.report("counting the 60 dollars as a loss gives 19%", near(threshold(18, 75), 0.19, 5e-3));
     {
         // Bookkeeping without the word "loss": what does the shop have after n payments, for each border?
@@ -105,7 +105,7 @@ int main() {
     checks.report("posts: 91% with 100 readers, 1% with 100,000", near(threshold(10, 1), 0.91, 1e-3) && near(threshold(10, 1000), 0.01, 1e-3));
     checks.report("risks: 50,000 and 30,000 dollars a year", near(0.01 * 5e6, 50000) && near(0.3 * 1e5, 30000));
     const double one_block = choose(10, 3) / choose(1000, 3), group_dies = 333 * one_block, per_group = 1e7 / 333;
-    checks.report("random machines: 7.2 blocks per failure, and almost every failure hits one", near(1e7 * one_block, 7.2, 0.03) && 1 - std::pow(1 - one_block, 1e7) > 0.999, f("{:.3f}", 1e7 * one_block));
+    checks.report("random machines: 7.2 blocks per failure, and almost every failure hits one", near(choose(10, 3), 120) && near(choose(1000, 3), 166167000) && near(1e7 * one_block, 7.2, 0.03) && 1 - std::pow(1 - one_block, 1e7) > 0.999, f("{:.3f}", 1e7 * one_block));
     checks.report("fixed groups: 30,030 blocks once in 4,158 failures, the same average", near(per_group, 30030, 0.5) && near(1 / group_dies, 4158, 0.5) && near(group_dies * per_group, 1e7 * one_block));
     {
         double lost = 0;  // the average by brute force: throw blocks on 30 machines, kill 6 of them
@@ -132,7 +132,7 @@ int main() {
     checks.report("A is cheaper below, B above, and B stays ahead (5,000 random pairs)", one_crossing);
     checks.report("video: 3,700 watched hours", near(break_even(1, 0.00027), 3700, 10));
     checks.report("slow GPU: 30 minutes", near(break_even(3, 0.1), 30));
-    checks.report("cache: one read every 2 hours", near(1 / break_even(0.000041, 0.30) / 3600, 2, 0.05), f("{:.2f} hours", 1 / break_even(0.000041, 0.30) / 3600));
+    checks.report("cache: 0.00014 reads per second, one every 2 hours", near(break_even(0.000041, 0.30), 0.00014, 5e-6) && near(1 / break_even(0.000041, 0.30) / 3600, 2, 0.05), f("{:.2f} hours", 1 / break_even(0.000041, 0.30) / 3600));
     checks.report("spare zone: 127,000 dollars per hour", near(1e6 / 7.9, 127000, 500));
     const auto crossover = [](double n) { return std::sqrt(300 / n); };
     checks.report("filter: 0.32 for 3,000 items, 0.0017 for 100 million, and equal costs there", near(crossover(3000), 0.32, 5e-3) && near(crossover(1e8), 0.0017, 5e-5) && near(300 / crossover(3000), crossover(3000) * 3000, 1e-9));
@@ -155,7 +155,7 @@ int main() {
         table &= d * 7 - (10 - d) == gains[static_cast<std::size_t>(k - 1)] && near(stock_cost(need, k - 1, 7, 1) - stock_cost(need, k, 7, 1), gains[static_cast<std::size_t>(k - 1)]);
     }
     checks.report("the gain of each further machine: +14, +6, +6, −2, −2", table);
-    checks.report("ten days cost 72 dollars with five machines and 46 with eight", near(stock_cost(need, 5, 7, 1), 72) && near(stock_cost(need, 8, 7, 1), 46));
+    checks.report("ten days cost 72 dollars with five machines and 46 with eight", near(stock_cost(need, 5, 7, 1), 9 * 7 + 9 * 1) && 9 * 7 + 9 == 72 && near(stock_cost(need, 8, 7, 1), 2 * 7 + 32 * 1) && 2 * 7 + 32 == 46);
     checks.report("the rule says eight: 0.8 < 0.875 ≤ 0.9", best_stock(need, 7, 1) == 8 && days_needed(need, 8) == 2 && days_needed(need, 9) == 1);
     bool rule = true, falling = true;
     for (int run = 0; run < 3000; ++run) {
@@ -249,12 +249,13 @@ int main() {
     const auto none = hedge(1e9), h25 = hedge(25), h17 = hedge(17.5), h12 = hedge(12);
     checks.report("no second copy: p99 300 ms (half of the pauses, which are 1% of the requests, are longer)", near(none.second, 300, 12), f("{:.0f} ms", none.second));
     checks.report("after 25 ms: 2% more requests, p99 35 ms", near(h25.first, 0.02, 0.003) && near(h25.second, 35, 1.5), f("{:.1%} {:.1f} ms", h25.first, h25.second));
-    checks.report("after 17.5 ms: 5%, 28 ms; after 12 ms: 28%, 23 ms", near(h17.first, 0.05, 0.004) && near(h17.second, 28, 1) && near(h12.first, 0.285, 0.006) && near(h12.second, 23, 1), f("{:.1%} {:.1f} ms, {:.1%} {:.1f} ms", h17.first, h17.second, h12.first, h12.second));
-    checks.report("the four settings are all on the front", pareto_front({{0, 300}, {2, 35}, {5, 28}, {28, 23}}).size() == 4);
+    const double late = 0.02 + 0.98 * normal_cdf(-std::log(1.2) / 0.3);  // the exact share of requests that take more than 12 ms
+    checks.report("after 17.5 ms: 5%, 28 ms; after 12 ms: 29%, 23 ms", near(h17.first, 0.05, 0.004) && near(h17.second, 28, 1) && near(late, 0.29, 5e-3) && near(h12.first, late, 0.004) && near(h12.second, 23, 1), f("{:.1%} {:.1f} ms, {:.1%} {:.1f} ms", h17.first, h17.second, h12.first, h12.second));
+    checks.report("the four settings are all on the front", pareto_front({{0, 300}, {2, 35}, {5, 28}, {29, 23}}).size() == 4);
     const Costs index = {{100 - 78, 0.011, 512}, {100 - 86, 0.048, 512}, {100 - 97, 0.34, 512}, {0, 1.44, 512}, {100 - 46, 0.5, 16}};
     Costs index2;
     for (const auto& o : index) index2.push_back({o[0], o[1]});
-    checks.report("picture index: T is dominated by R in two criteria, by nobody in three", pareto_front(index2) == std::vector<std::size_t>{0, 1, 2, 3} && dominates(index2[2], index2[4]) && pareto_front(index).size() == 5 && near(1.44 / 0.34, 4, 0.3));
+    checks.report("picture index: T is dominated by P, Q and R in two criteria, by nobody in three", pareto_front(index2) == std::vector<std::size_t>{0, 1, 2, 3} && dominates(index2[0], index2[4]) && dominates(index2[1], index2[4]) && dominates(index2[2], index2[4]) && pareto_front(index).size() == 5 && near(1.44 / 0.34, 4, 0.3));
 
     checks.section("5. Explore or exploit");
     checks.report("one view each: wrong in 0.16 + 0.24 = 40% of the cases", near(picks_worse(1, 0.6, 0.4), 0.40) && near(0.4 * 0.4 + 0.48 / 2, 0.40));
@@ -350,7 +351,7 @@ int main() {
     const std::vector<Ad> ads = {{"A", 2, 0.05}, {"B", 3, 0.03}, {"C", 1, 0.04}};
     const std::vector<double> gsp = gsp_prices(ads, 2), vcg = vcg_prices(ads, {1, 0.5});
     checks.report("scores 0.100, 0.090, 0.040; GSP 1.80 and 1.33; VCG 1.30 and 1.33", near(ads[0].score(), 0.1) && near(ads[1].score(), 0.09) && near(ads[2].score(), 0.04) && near(gsp[0], 1.8) && near(gsp[1], 1.33, 5e-3) && near(vcg[0], 1.3) && near(vcg[1], 1.33, 5e-3));
-    checks.report("VCG: 0.110 without A, 0.045 with A, 0.065 per page", near(0.09 + 0.5 * 0.04, 0.110) && near(0.5 * 0.09, 0.045) && near(0.065 / 0.05, 1.3));
+    checks.report("VCG: 0.110 without A, 0.045 with A, 0.065 per page; B: 0.020 / 0.015", near(0.09 + 0.5 * 0.04, 0.110) && near(0.5 * 0.09, 0.045) && near(0.065 / 0.05, 1.3) && near(0.5 * 0.04, 0.020) && near(0.5 * 0.03, 0.015) && near(0.020 / 0.015, vcg[1]));
     checks.report("with one place both are the second price", near(gsp_prices(ads, 1)[0], vcg_prices(ads, {1})[0]));
     checks.report("GSP rewards a lie: 0.010 for the first place, 0.030 for the second", near(0.05 * (2 - gsp[0]), 0.010) && near(0.05 * 0.5 * (2 - 0.04 / 0.05), 0.030));
     bool truthful = true;
