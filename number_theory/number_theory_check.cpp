@@ -200,7 +200,7 @@ void fixed_width(Checks& checks) {
     }
     for (int x = 1; x < 65536; ++x) lowest &= (x & -x) == 1 << std::countr_zero(static_cast<unsigned>(x));
     for (int n = 0; n < 16; ++n) nibble &= (n ^ 8) - 8 == as_signed(n, 4);
-    checks.report("8 bits: one adder is right for signed numbers too (all pairs that fit)", adder);
+    checks.report("8 bits: one adder is right for signed numbers too (all pairs that fit); 4 bits: 7 + 1 → −8", adder && as_signed((7 + 1) % 16, 4) == -8);
     checks.report("8 bits: −x = ~x + 1, and the signed value is what the compiler says", negate);
     checks.report("x & −x is the lowest 1 (all numbers up to 65,535); 0110 & 1010 = 0010", lowest && (0b0110 & 0b1010) == 0b0010);
     checks.report("32 bits: −2,147,483,648 to 2,147,483,647, unsigned up to 4,294,967,295", -(i64{1} << 31) == INT32_MIN && (i64{1} << 31) - 1 == INT32_MAX && (u64{1} << 32) - 1 == UINT32_MAX);
@@ -391,7 +391,10 @@ void hashes(Checks& checks) {
     checks.report("four rounds on 16 bits: all 65,536 results are different, and all come back", results.size() == 65536 && back);
     checks.report("cycle walking keeps 0 to 49,999 inside the range, one to one", small.size() == 50000 && walks_back);
     checks.report("10^10 phone numbers at 10^10 hashes per second: 1 second", near(1e10 / 1e10, 1));
-    checks.report("your turn: 40 bits collide after 1.3 million links; 2^40 is a million times more", near(1.2533 * std::pow(2, 20) / 1e6, 1.31, 5e-3) && near(std::pow(2, 40) / std::pow(2, 20) / 1e6, 1.05, 5e-3));
+    checks.report("your turn: 40 bits collide after 1.3 million links; 2^40 is almost a million times more", near(1.2533 * std::pow(2, 20) / 1e6, 1.31, 5e-3) && near(std::pow(2, 40) / (1.2533 * std::pow(2, 20)) / 1e6, 0.84, 5e-3));
+    double unequal = 1, texts = 0;
+    while (unequal > 0.5) unequal *= 1 - texts++ / 65536;  // the chance that all texts have different hashes of 16 bits
+    checks.report("a chance of 50% is reached at 1.18 · 2^(b/2) texts", near(texts, 1.1774 * 256, 1.5), f("{:.0f} of {:.0f}", texts, 1.1774 * 256));
 }
 
 void public_keys(Checks& checks) {
@@ -495,6 +498,7 @@ void check_digits(Checks& checks) {
     }
     checks.report("8-bit CRC, all damage of up to 8 bits: never missed", short_damage);
     checks.report("8-bit CRC, longer damage: missed once in 128 (9 bits) or 256 times (more)", long_damage);
+    checks.report("two wrong bits, 7 places apart, are missed by the divisor 1011", xor_remainder(0b10000001, 8, 0b1011) == 0);
     checks.report("CRC-32 of \"123456789\" is cbf43926, the value of the standard", crc32("123456789") == 0xcbf43926u);
     Random rng(5);
     bool noticed = true;

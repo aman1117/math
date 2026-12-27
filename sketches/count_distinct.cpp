@@ -49,8 +49,12 @@ void many_groups(i64 visitors, int runs) {
         const double root = std::sqrt(static_cast<double>(m)), n = static_cast<double>(visitors);
         print("  {:>8d} | {:>21.2%} {:>8.2%} | {:>20.2%} {:>9.2%} {:>4d} bytes", m, typical_error(exact, n), 1 / root, typical_error(zeros, n), 1.04 / root, m * 6 / 8);
     }
-    print("\n  Four times as many groups halve the error. Keeping 6 bits per group instead of the whole");
-    print("  number costs almost nothing. (For few groups both are a little worse than the rule.)\n");
+    if (visitors < 5 * 1024) {
+        print("\n  Careful: a row with fewer than about 5 visitors per group shows a formula that fails, because");
+        print("  many groups are empty. Then one counts the empty groups: \"Few visitors\" in sketches/README.md.");
+    }
+    print("\n  With enough visitors, four times as many groups halve the error, and keeping 6 bits per group instead");
+    print("  of the whole number costs almost nothing. (For few groups both are a little worse than the rule.)\n");
 }
 
 void where_1_04_comes_from() {
@@ -78,13 +82,13 @@ void where_1_04_comes_from() {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Counting different visitors with their smallest hash numbers.");
     const i64 visitors = args.integer("--visitors", 20000, "different visitors");
-    const int runs = static_cast<int>(args.integer("--runs", 400, "how often part 2 is repeated"));
+    const i64 runs = args.integer("--runs", 400, "how often part 2 is repeated");
     args.done();
-    if (visitors < 1 || runs < 1) {
-        eprint("--visitors and --runs must be at least 1");
+    if (visitors < 1 || visitors > 10000000 || runs < 1 || runs > 10000) {
+        eprint("Use 1 to 10,000,000 visitors and 1 to 10,000 runs.");
         return 2;
     }
     one_group(visitors);
-    many_groups(visitors, runs);
+    many_groups(visitors, static_cast<int>(runs));
     where_1_04_comes_from();
 }

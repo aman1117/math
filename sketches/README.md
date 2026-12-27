@@ -95,11 +95,12 @@ factor**, often written $\alpha$ ("alpha"). In the example $n = m = 8$ and $\alp
 empty and one holds four keys ([Balls into bins](../probability/README.md#balls-into-bins)). With 100 keys per bucket (right) it is 10%.
 With 100,000 keys per bucket it would be 0.3%.
 
-**Why tables have empty slots.** Some tables store one key per slot and try another slot when the first one is taken. If a share $\alpha$ of
-all slots is taken, each try fails with probability $\alpha$. So a new key needs $1 + \alpha + \alpha^2 + \dots = \frac{1}{1 - \alpha}$
-tries on average ([Geometric sums](../sequences_sums/README.md#geometric-sums)): 2 tries in a half-full table, 10 at 90%, 100 at 99%. That
-is why such tables stay about half empty, and why 80 GB of data need 160 GB of memory. (Clever tables with four slots per bucket can be
-filled to about 95%.)
+**Why tables have empty slots.** Some tables store one key per slot and try another random slot when the first one is taken. If a share
+$\alpha$ of all slots is taken, each try fails with probability $\alpha$. So a new key needs
+$1 + \alpha + \alpha^2 + \dots = \frac{1}{1 - \alpha}$ tries on average ([Geometric sums](../sequences_sums/README.md#geometric-sums)): 2
+tries in a half-full table, 10 at 90%, 100 at 99%. That is why such tables stay about half empty, and why 80 GB of data need 160 GB of
+memory. (Trying simply the *next* slot is worse, because taken slots grow into long groups: about 50 tries at 90%. Clever tables with four
+slots per bucket can be filled to about 95%.)
 
 **One number, many computers.** A hash number needs no messages. "Keep this trace if its number is below 0.01" keeps 1% of all traces, and
 every server keeps the *same* 1%. Another seed is another die. If each experiment has its own seed (called a **salt**), each one splits the
@@ -209,9 +210,10 @@ Rendezvous hashing needs no memory, but $N$ hashes per lookup. Jump hashing need
 $\ln N$ times in total ([Harmonic sums](../sequences_sums/README.md#harmonic-sums)). But you can only add or remove the *last* server.
 
 **Careful.** *"Consistent hashing balances the load."* It limits how many keys *move*. With one point per server, the fullest of ten servers
-has 2.9 times its fair share on average (measured). More points repair that, but they don't help against one very popular key. For that,
-real systems give every server a limit of $1 + \varepsilon$ times the average load, for example 1.25 times, and a key walks on when its
-server is full. There is always a server with room, because not all of them can be above the average.
+has 2.9 times its fair share on average (measured; the formula is $1 + \frac{1}{2} + \dots + \frac{1}{10}$). More points repair that, but
+they don't help against one very popular key. For that, real systems give every server a limit of $1 + \varepsilon$ times the average load,
+for example 1.25 times, and a key walks on when its server is full. There is always a server with room, because not all of them can be above
+the average.
 
 **Your turn.** 40 chat servers hold their users on a ring, with 100 points per server. One server dies. What share of the users must connect
 again? What share would it be with `hash % 40` → `hash % 39`? How far is a typical server from its fair share?
@@ -282,8 +284,8 @@ wins, write everything with $z$. From $z = e^{-kn/m}$ follows $k = -\frac{m}{n} 
 ```
 
 We want a small $p$, so the product $\ln z \cdot \ln(1 - z)$ must be as large as possible. Swap $z$ and $1 - z$, and the product stays the
-same. So its curve is symmetric, and its peak is in the middle: $z = \frac{1}{2}$. **A filter is best when exactly half of its bits are 1.**
-Then $e^{-kn/m} = \frac{1}{2}$, and that means $k = \frac{m}{n} \ln 2$.
+same. So its curve is symmetric. It also has only one peak (the box below shows why), so this peak is in the middle: $z = \frac{1}{2}$.
+**A filter is best when exactly half of its bits are 1.** Then $e^{-kn/m} = \frac{1}{2}$, and that means $k = \frac{m}{n} \ln 2$.
 
 ![The false-positive rate for different numbers of hash functions, and the symmetric curve](images/bloom_best.svg)
 
@@ -305,11 +307,14 @@ curve that bends downward between two zeros lies above 0. So $g$ rises all the w
 number of halvings from 1 down to $p$. And $\frac{m}{n} = \frac{k}{\ln 2} = 1.44 \thinspace k$. For 1% you need 6.6 halvings and 9.6 bits
 per key, for 0.1% 10 halvings and 14.4 bits. The length of the key plays no role.
 
-**Two details.** First, the share of ones is itself a bit random, and this makes the true rate slightly larger than the formula
-([Jensen's inequality](../expectation/README.md#jensens-inequality)): 22.6% instead of 20.4% for tiny filters like the one above, but no
-visible difference for thousands of bits. Second, a **cuckoo filter** stores a short fingerprint of $f$ bits per key instead. A question
-compares it with at most 8 stored ones, and each is equal by accident with probability $2^{-f}$. So $p$ is at most $8 / 2^f$, or 0.2% for 12
-bits ([Not, or, and](../probability/README.md#not-or-and)).
+**Two details.** First, the formula is a little too low. For tiny filters like the one above it says 20.4%, and the truth is 22.6%. Most of
+this comes from writing $e^{-kn/m}$ for $(1 - \frac{1}{m})^{kn}$: without that step you get 22.0%. The rest comes from the share of ones,
+which is itself slightly random ([Jensen's inequality](../expectation/README.md#jensens-inequality)). For thousands of bits you see no
+difference.
+
+Second, a **cuckoo filter** stores a short fingerprint of $f$ bits per key instead. A question compares it with at most 8 stored ones, and
+each is equal by accident with probability $2^{-f}$. So $p$ is at most $8 / 2^f$, or 0.2% for 12 bits
+([Not, or, and](../probability/README.md#not-or-and)).
 
 **Careful.** *"A 1% filter means that 1% of its 'maybe' answers are wrong."* No: 1% of the *strangers* get a "maybe". Ask about 1,000 pages,
 10 of them known. You get 10 right and about 10 wrong "maybe" answers, so half of them are wrong
@@ -487,10 +492,11 @@ with probability $e^{-t} - e^{-2t}$. If $n$ is a power of two, then $t$ is one o
 | times $t$ | 0.003 | 0.072 | 0.234 | 0.233 | 0.119 | 0.043 | 0.013 | 0.004 | 0.001 | **0.721** |
 | times $t^2$ | 0.021 | 0.288 | 0.468 | 0.233 | 0.060 | 0.011 | 0.002 | 0.000 | 0.000 | **1.082** |
 
-The average of $t$ is 0.721. With the exact numbers it would be 1. So the visitors per group are 0.721 divided by the average of all
-$2^{-M_j}$, and that is the formula from above. The variance is $1.082 - 0.721^2 = 0.562$, and its root is 0.749. Compared with the average
-that is $0.749 / 0.721 = 1.04$. So one group is now 104% off instead of 100%, and $m$ groups are $\frac{1.04}{\sqrt{m}}$ off. **Forgetting
-everything except the leading zeros makes the error only 4% larger**, and each group needs 6 bits instead of 64.
+(The sums were made with more digits than the table shows.) The average of $t$ is 0.721. With the exact numbers it would be 1. So the
+visitors per group are 0.721 divided by the average of all $2^{-M_j}$, and that is the formula from above. The variance is
+$1.082 - 0.721^2 = 0.562$, and its root is 0.750. Compared with the average that is $0.750 / 0.721 = 1.04$. So one group is now 104% off
+instead of 100%, and $m$ groups are $\frac{1.04}{\sqrt{m}}$ off. **Forgetting everything except the leading zeros makes the error only 4%
+larger**, and each group needs 6 bits instead of 64.
 
 ![What HyperLogLog remembers of one group, and the error with and without the exact numbers](images/hll_error.svg)
 
@@ -503,7 +509,7 @@ $\sqrt{3 \ln 2 - 1}$.) (2) The groups don't all get the same number of visitors.
 the average only if the error is small ([Small changes](../derivatives/README.md#small-changes-linear-approximation)). With 16 groups the
 factor is 1.11, not 1.04. The paper by Flajolet and others (see [Resources](#resources)) closes all three gaps.
 
-**Few visitors.** If there are fewer visitors than groups, most groups are empty and the formula fails. Then count the empty groups. A group
+**Few visitors.** If there are fewer visitors than groups, many groups are empty and the formula fails. Then count the empty groups. A group
 stays empty with probability $e^{-n/m}$, like a bit in a [Bloom filter](#bloom-filters). If $V$ of the $m$ groups are empty, then
 $V \approx m \thinspace e^{-n/m}$, and so $n \approx m \ln \frac{m}{V}$. This is **linear counting**. With 512 of 1,024 groups empty, there
 were about $1024 \cdot \ln 2 = 710$ visitors. For $x = n/m$ visitors per group its typical error is $\sqrt{e^x - x - 1} / x$ divided by
@@ -515,7 +521,7 @@ servers become a fleet ([Commutative, associative, idempotent](../sets_orders/RE
 
 **Careful.** *"Then I also know how many people saw both pages: add the two counts and subtract the merged one."* The formula is right
 ([Inclusion and exclusion](../counting/README.md#inclusion-and-exclusion)), but the errors belong to the large numbers. Take two pages with
-100,000 visitors each and 2,000 people who saw both. With 12 KB per page, the answer for these 2,000 is typically 1,000 off.
+100,000 visitors each and 2,000 people who saw both. With 12 KB per page, the answer for these 2,000 is typically 1,200 off.
 
 **Your turn.** A fraud system counts the different cards per shop with 1,024 groups of 6 bits. How many bytes is that, and how large is the
 typical error? How many groups do you need for 0.5%, if their number must be a power of two?
@@ -566,7 +572,8 @@ P\big(\min h(A) = \min h(B)\big) = \frac{\lvert A \cap B \rvert}{\lvert A \cup B
 "The probability that both sets have the same smallest hash number is the size of the common part divided by the size of everything."
 Searching with these numbers is called **MinHash**.
 
-**Why it is true.** Put all six words in one line, ordered by their hash numbers. Every word is equally likely to be the first.
+**Why it is true.** Put all six words in one line, ordered by their hash numbers. Every word is equally likely to be the first. (Two words
+with the same number are so rare that we ignore them.)
 
 - If the first word is in both sets (4 of 6 words), it is the smallest in A *and* the smallest in B. Equal.
 - If the first word is only in A (mat), then the smallest number of A is below every number of B. Not equal. The same holds for sofa.
@@ -655,8 +662,9 @@ more than 20% off.
 
 ![Ten values in buckets that grow, and one bucket in detail](images/log_buckets.svg)
 
-**What to look at:** left, the buckets are narrow where the numbers are small and wide where they are large. Right, the answer is not in the
-middle of the bucket. It is where both ends have the same error *in percent*.
+**What to look at:** left, the buckets are narrow where the numbers are small and wide where they are large. (The tenth value, 100 ms, lies
+far to the right, in bucket 12.) Right, the answer is not in the middle of the bucket. It is where both ends have the same error
+*in percent*.
 
 **In symbols.** You choose $\alpha$ ("alpha"), the relative error that you accept. The borders grow by the factor $\gamma$ ("gamma").
 
@@ -893,7 +901,8 @@ $s = 400 / (500 + 500 - 400) = 0.67$. One band agrees with probability $0.67^5 =
 
 </details>
 
-**9.** A hash table with one key per slot is 75% full. How many tries does a new key need on average? And after you have doubled the table?
+**9.** A hash table with one key per slot is 75% full, and a new key tries random slots until one is free. How many tries does it need on
+average? And after you have doubled the table?
 
 <details><summary>Answer</summary>
 

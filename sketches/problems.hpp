@@ -20,7 +20,7 @@ inline Problem uneven_partitions(Random& rng) {
     const i64 per = static_cast<i64>(root) * root, n = per * m;
     const double x = 100.0 / root;
     return {f("A good hash function spreads {:,} keys over {} partitions. How far is a partition typically from the average, in % of the average?", n, m), x, "%",
-            f("Average: {:,} / {} = {:,} keys. The typical deviation is about the root of that: {} keys.\n{} / {:,} = {:.4g}%", n, m, per, root, root, per, x)};
+            f("Average: {:,} / {} = {:,} keys. The typical deviation is about the root of that: {} keys.\n{} / {:,} = {:.4g}%", n, m, per, root, root, per, x), 0.04};  // also right: √(n/m · (1 − 1/m))
 }
 
 inline Problem tries_in_a_full_table(Random& rng) {
@@ -33,18 +33,19 @@ inline Problem tries_in_a_full_table(Random& rng) {
 // ---------------------------------------------------------------- consistent hashing
 
 inline Problem one_more_server(Random& rng) {
-    const int n = static_cast<int>(rng.randint(3, 60));
     const bool ring = rng.below(2) == 0;
+    const int n = static_cast<int>(rng.randint(3, ring ? 40 : 12));  // for more servers "mod" always moves about 97%, and a guess would be right
     const double x = 100.0 * (ring ? 1 : n) / (n + 1);
     return {ring ? f("{} servers share their keys on a hash ring. One more server joins. What share of the keys moves to another server, on average (in %)?", n)
                  : f("{} servers share their keys with \"hash mod {}\". One more server joins, so the rule becomes \"hash mod {}\". What share of the keys moves to another server (in %)?", n, n, n + 1),
             x, "%",
             ring ? f("Only the new server takes keys, and it takes its fair share: 1/{} = {:.4g}%", n + 1, x)
-                 : f("Of {} · {} neighbouring hash numbers only {} have the same remainder both times. So 1/{} stays and {}/{} = {:.4g}% move.", n, n + 1, n, n + 1, n, n + 1, x)};
+                 : f("Of {} · {} neighbouring hash numbers only {} have the same remainder both times. So 1/{} stays and {}/{} = {:.4g}% move.", n, n + 1, n, n + 1, n, n + 1, x),
+            ring ? 0.02 : 0.005};
 }
 
 inline Problem ring_deviation(Random& rng) {
-    const int n = static_cast<int>(rng.randint(5, 80)), v = static_cast<int>(rng.randint(2, 60)) * 10;
+    const int n = static_cast<int>(rng.randint(10, 80)), v = static_cast<int>(rng.randint(2, 60)) * 10;
     const double x = 100 * std::sqrt((n - 1.0) / (static_cast<double>(n) * v + 1));
     return {f("{} servers have {} random points each on a hash ring. How far is a server typically from its fair share, in % of the fair share?", n, v), x, "%",
             f("√((N − 1) / (N·v + 1)) = √({} / {}) = {:.4g}%. (The short form 1/√v gives {:.3g}%.)", n - 1, n * v + 1, x, 100 / std::sqrt(static_cast<double>(v))), 0.06};
@@ -116,8 +117,12 @@ inline Problem similarity(Random& rng) {
 }
 
 inline Problem bands(Random& rng) {
-    const int s = static_cast<int>(rng.randint(4, 9)), r = static_cast<int>(rng.randint(3, 6)), b = static_cast<int>(rng.randint(2, 8)) * 5;
-    const double one = std::pow(s / 10.0, r), x = 100 * (1 - std::pow(1 - one, b));
+    int s = 0, r = 0, b = 0;
+    double one = 0, x = 100;
+    while (x < 5 || x > 95) {  // "almost 100%" would be easy to guess
+        s = static_cast<int>(rng.randint(2, 9)), r = static_cast<int>(rng.randint(3, 6)), b = static_cast<int>(rng.randint(2, 8)) * 5;
+        one = std::pow(s / 10.0, r), x = 100 * (1 - std::pow(1 - one, b));
+    }
     return {f("Signatures are cut into {} bands of {} numbers. Two pages have the similarity 0.{}. How likely is it that they share at least one band (in %)?", b, r, s), x, "%",
             f("One band agrees with probability 0.{}^{} = {:.4g}. No band agrees with probability (1 − {:.4g})^{} = {:.4g}.\nThe rest: {:.4g}%", s, r, one, one, b, 1 - x / 100, x)};
 }

@@ -68,6 +68,20 @@ void hashing(Checks& checks, Generator& rng) {
         while (rng.random() < 0.9);
     }
     checks.report("a table that is 90% full: 1/(1 − 0.9) = 10 tries, half full: 2, 99% full: 100", close(tries / 100000, 10, 0.02) && near(1 / (1 - 0.5), 2) && near(1 / (1 - 0.99), 100), f("{:.2f}", tries / 100000));
+    // The same table, but a taken slot sends the key to the NEXT slot. A search costs 1 + (length of the taken run from here on).
+    const std::size_t slots = 200000;
+    std::vector<bool> taken(slots);
+    for (std::size_t key = 0; key < slots * 9 / 10; ++key) {
+        auto at = static_cast<std::size_t>(rng.integers(static_cast<i64>(slots)));
+        while (taken[at]) at = (at + 1) % slots;
+        taken[at] = true;
+    }
+    double steps = 0;
+    for (std::size_t start = 0; start < slots; ++start) {
+        std::size_t at = start;
+        for (++steps; taken[at]; at = (at + 1) % slots) ++steps;
+    }
+    checks.report("trying the next slot instead: about 50 tries at 90%", close(steps / static_cast<double>(slots), 50, 0.12), f("{:.1f}", steps / static_cast<double>(slots)));
     checks.report("ten billion 8-byte numbers in a half-full table: 160 GB", near(1e10 * 8 / 0.5, 160e9));
 
     int kept = 0, both = 0, a = 0, b = 0;
@@ -178,7 +192,7 @@ void bloom(Checks& checks) {
     double exact = 0;
     for (std::size_t x = 0; x <= 10; ++x) exact += ones[x] * static_cast<double>(x * x) / 100;
     const auto rate = [](double bits_per_key, double k) { return std::pow(1 - std::exp(-k / bits_per_key), k); };
-    checks.report("tiny filters: 22.6% exactly, 20.4% by the formula", near(exact, 0.226, 5e-4) && near(rate(10 / 3.0, 2), 0.204, 5e-4));
+    checks.report("tiny filters: 22.6% exactly, 22.0% with (1 − 1/m)^kn, 20.4% by the formula", near(exact, 0.226, 5e-4) && near(std::pow(1 - std::pow(0.9, 6), 2), 0.220, 5e-4) && near(rate(10 / 3.0, 2), 0.204, 5e-4));
 
     const u64 keys = 5000, asked = 100000;
     Bloom filter(static_cast<int>(10 * keys), seeds_from(50, 7));
@@ -311,7 +325,7 @@ void distinct(Checks& checks, Generator& rng) {
     for (std::size_t i = 0; i < 3; ++i) rows &= near(rest[i], shown[i][8], 5.1e-4);
     checks.report("the table: all cells, and the sums 1, 0.721 and 1.082", rows && near(p_sum, 1, 1e-9) && near(mean, 0.721, 5e-4) && near(square, 1.082, 5e-4), f("{:.4f} {:.4f}", mean, square));
     const double sd = std::sqrt(square - mean * mean);
-    checks.report("variance 0.562, standard deviation 0.749, relative 1.04 = √(3 ln 2 − 1)", near(sd * sd, 0.562, 5e-4) && near(sd, 0.749, 6e-4) && near(sd / mean, 1.04, 2e-3) && near(sd / mean, std::sqrt(3 * std::log(2) - 1), 2e-4), f("{:.4f}", sd / mean));
+    checks.report("variance 0.562, standard deviation 0.750, relative 1.04 = √(3 ln 2 − 1)", near(sd * sd, 0.562, 5e-4) && near(sd, 0.750, 5e-4) && near(sd / mean, 1.04, 2e-3) && near(sd / mean, std::sqrt(3 * std::log(2) - 1), 2e-4), f("{:.4f}", sd / mean));
     double lo1 = 9, hi1 = 0, lo2 = 9, hi2 = 0;
     for (double shift = 0; shift < 1; shift += 0.01) {
         double m1 = 0, m2 = 0;
@@ -354,14 +368,14 @@ void distinct(Checks& checks, Generator& rng) {
     checks.report("merging two sketches gives exactly the sketch of all visitors, also if everybody comes twice", a.smallest == together.smallest);
 
     std::vector<double> overlap;
-    for (u64 seed = 0; seed < 150; ++seed) {  // 100,000 visitors each, 2,000 of them common, 2^14 groups
+    for (u64 seed = 0; seed < 600; ++seed) {  // 100,000 visitors each, 2,000 of them common, 2^14 groups
         Distinct x(16384), y(16384);
         for (u64 v = 0; v < 100000; ++v) x.see(spot(v, seed)), y.see(spot(v + 98000, seed));
         const double nx = x.from_zeros(), ny = y.from_zeros();
         for (std::size_t j = 0; j < x.smallest.size(); ++j) x.smallest[j] = std::min(x.smallest[j], y.smallest[j]);
         overlap.push_back(nx + ny - x.from_zeros());
     }
-    checks.report("2,000 common visitors of two pages with 100,000 each: typically about 1,000 off", near(typical_error(overlap, 2000) * 2000, 1000, 200), f("{:,.0f} off", typical_error(overlap, 2000) * 2000));
+    checks.report("2,000 common visitors of two pages with 100,000 each: typically about 1,200 off", near(typical_error(overlap, 2000) * 2000, 1160, 120), f("{:,.0f} off", typical_error(overlap, 2000) * 2000));
     checks.report("1,024 groups: 768 bytes, 3.25%. 0.5% needs 43,264, so 65,536 groups: 48 KB", 1024 * 6 / 8 == 768 && near(1.04 / 32, 0.0325) && near(std::pow(1.04 / 0.005, 2), 43264, 0.5) && 65536 * 6 / 8 == 48 * 1024);
 }
 

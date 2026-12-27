@@ -61,13 +61,14 @@ std::string years_at_ten_billion_per_second(double tries) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Mixing and collisions: what a good hash has to do.");
-    const int bits = static_cast<int>(args.integer("--bits", 20, "SHA-256 is cut to this many bits (8 to 24)"));
-    const int keys = static_cast<int>(args.integer("--keys", 500, "random keys for the mixing test"));
+    const i64 wanted_bits = args.integer("--bits", 20, "SHA-256 is cut to this many bits (8 to 24)");
+    const i64 wanted_keys = args.integer("--keys", 500, "random keys for the mixing test");
     args.done();
-    if (bits < 8 || bits > 24 || keys < 1) {
-        eprint("Use 8 to 24 bits and at least one key.");
+    if (wanted_bits < 8 || wanted_bits > 24 || wanted_keys < 1 || wanted_keys > 100000) {
+        eprint("Use 8 to 24 bits and 1 to 100,000 keys.");
         return 2;
     }
+    const int bits = static_cast<int>(wanted_bits), keys = static_cast<int>(wanted_keys);
 
     print("1. MIXING: flip one bit of a 64-bit key.\n");
     print("{:28s} {:>14s} {:>12s} {:>12s} | {:>20s}", "", "output bits", "lowest bit", "highest bit", "keys 0, 256, 512, ...");

@@ -17,6 +17,8 @@ using namespace sketches;
 
 namespace {
 
+std::string choices_text(int n) { return n == 1 ? "1 choice" : f("{} choices", n); }
+
 /// share[k]: the part of the servers that have at least k requests, averaged over some runs.
 std::vector<double> shares_at_least(i64 servers, int choices, int runs, Generator& rng) {
     std::vector<double> share(12);
@@ -29,7 +31,7 @@ std::vector<double> shares_at_least(i64 servers, int choices, int runs, Generato
 void levels(i64 servers, int choices, Generator& rng) {
     const int runs = static_cast<int>(std::max<i64>(3, 2000000 / servers));
     print("1. {:,} requests on {:,} servers. Which share of the servers gets at least k requests?\n", servers, servers);
-    print("  {:>2s} | {:>12s} {:>16s} | {:>12s} {:>26s}", "k", "one choice", "at most 1/k!", f("{} choices", choices), f("at most (share before)^{}", choices));
+    print("  {:>2s} | {:>12s} {:>16s} | {:>12s} {:>26s}", "k", "one choice", "at most 1/k!", choices_text(choices), f("at most (share before)^{}", choices));
     const std::vector<double> one = shares_at_least(servers, 1, runs, rng), more = shares_at_least(servers, choices, runs, rng);
     double factorial = 1;
     for (std::size_t k = 1; k <= 7; ++k) {
@@ -46,7 +48,7 @@ void levels(i64 servers, int choices, Generator& rng) {
 
 void growing(int choices, Generator& rng) {
     print("2. The fullest server when n requests go to n servers (average of several runs)\n");
-    print("  {:>10s} {:>12s} {:>12s}", "n", "one choice", f("{} choices", choices));
+    print("  {:>10s} {:>12s} {:>12s}", "n", "one choice", choices_text(choices));
     for (const i64 n : {100, 1000, 10000, 100000, 1000000}) {
         const int runs = static_cast<int>(std::max<i64>(3, 2000000 / n));
         double one = 0, more = 0;
@@ -94,15 +96,15 @@ void old_information(int refresh, Generator& rng) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "The power of two choices, level by level.");
     const i64 servers = args.integer("--servers", 10000, "servers in part 1 (and as many requests)");
-    const int choices = static_cast<int>(args.integer("--choices", 2, "random servers that each request looks at"));
-    const int refresh = static_cast<int>(args.integer("--refresh", 50, "requests between two updates of the load table in part 3"));
+    const i64 choices = args.integer("--choices", 2, "random servers that each request looks at");
+    const i64 refresh = args.integer("--refresh", 50, "requests between two updates of the load table in part 3");
     args.done();
-    if (servers < 1 || choices < 1 || refresh < 1) {
-        eprint("--servers, --choices and --refresh must be at least 1");
+    if (servers < 1 || servers > 10000000 || choices < 1 || choices > 20 || refresh < 1 || refresh > 1000000) {
+        eprint("Use 1 to 10,000,000 servers, 1 to 20 choices, and a refresh after 1 to 1,000,000 requests.");
         return 2;
     }
     Generator rng(1);
-    levels(servers, choices, rng);
-    growing(choices, rng);
-    old_information(refresh, rng);
+    levels(servers, static_cast<int>(choices), rng);
+    growing(static_cast<int>(choices), rng);
+    old_information(static_cast<int>(refresh), rng);
 }

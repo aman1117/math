@@ -112,7 +112,8 @@ void multiply() {
     print("  3x mod 7     {}", row(y));
     print("\n  The same six numbers in another order! (They are the stops of the walk you just saw.)");
     print("  So both rows have the same product:   3^6 · (1·2·3·4·5·6)  =  1·2·3·4·5·6   (mod 7).");
-    print("  Cancel 1·2·3·4·5·6 on both sides:     {}. Check: 3^6 = 729 = 104 · 7 + 1.\n", green("3^6 = 1   (mod 7)"));
+    print("  Cancel 1·2·3·4·5·6 on both sides:     {}. Check: 3^6 = 729 = 104 · 7 + 1.", green("3^6 = 1   (mod 7)"));
+    print("  (You may cancel a number here only if it has no common factor with 7. None of 1 to 6 has one.)\n");
     std::string powers;
     for (u64 a = 1; a < 7; ++a) powers += f("  {}^6 = {}", a, pow_mod(a, 6, 7));
     print("  The same works for every number that 7 does not divide:\n  {}", powers);

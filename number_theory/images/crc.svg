@@ -129,7 +129,7 @@
 <text x="809.61" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
 <path d="M865.22 294.54L865.22 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="865.22" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">14</text>
-<text x="684.49" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">length of the damaged piece in bits</text>
+<text x="684.49" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">length of the damaged piece in bits (first to last wrong bit)</text>
 <path d="M474.98 294.54L471.48 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="468.48" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
 <path d="M474.98 237.69L471.48 237.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
@@ -143,5 +143,5 @@
 <text x="444.3" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 444.3 159.51)">errors that are not noticed (%)</text>
 <text x="503.76" y="176.39" font-size="10.5" fill="#777777">1 in 256</text>
 <text x="601.08" y="277.48" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">never missed</text>
-<text x="684.49" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">An 8-bit CRC notices all damage of up to 8 bits</text>
+<text x="684.49" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">An 8-bit CRC notices every damaged piece of up to 8 bits</text>
 </svg>

@@ -110,7 +110,9 @@ void step_bloom(int bits, int hashes, int keys) {
     int maybe = 0;
     const int strangers = 20000;
     for (int i = 0; i < strangers; ++i) maybe += filter.maybe(f("stranger {}", i));
-    print("  A stranger gets {} random bits. All of them are 1 with probability {:.2f}^{} = {}.", hashes, ones, hashes, green(f("{:.1%}", std::pow(ones, hashes))));
+    const std::string chance = green(f("{:.1%}", std::pow(ones, hashes)));
+    if (hashes == 1) print("  A stranger gets one random bit. It is 1 with probability {}.", chance);
+    else print("  A stranger gets {} random bits. All of them are 1 with probability {:.2f}^{} = {}.", hashes, ones, hashes, chance);
     print("  Test: {:,} strangers asked, {} got a wrong \"maybe\".", strangers, bold(f("{:.1%}", static_cast<double>(maybe) / strangers)));
     print("  Formula for {} keys: (1 − e^(−{}·{}/{}))^{} = {:.1%}", keys, hashes, keys, bits, hashes, std::pow(1 - std::exp(-static_cast<double>(hashes * keys) / bits), hashes));
     print("  Best number of hashes for {:.1f} bits per key: {:.1f} × ln 2 = {:.1f}. Try --hashes 1 and --hashes 12.", static_cast<double>(bits) / keys, static_cast<double>(bits) / keys,
@@ -174,12 +176,12 @@ void step_similar() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "One hash function, five tricks: buckets, rings, filters, counting, similarity.");
-    const int bits = static_cast<int>(args.integer("--bits", 64, "size of the Bloom filter in step 4"));
-    const int hashes = static_cast<int>(args.integer("--hashes", 3, "hash functions of the Bloom filter"));
-    const int keys = static_cast<int>(args.integer("--keys", 16, "names added to the Bloom filter"));
+    const i64 bits = args.integer("--bits", 64, "size of the Bloom filter in step 4");
+    const i64 hashes = args.integer("--hashes", 3, "hash functions of the Bloom filter");
+    const i64 keys = args.integer("--keys", 16, "names added to the Bloom filter");
     args.done();
-    if (bits < 1 || hashes < 1 || keys < 1) {
-        eprint("--bits, --hashes and --keys must be at least 1");
+    if (bits < 1 || bits > 200 || hashes < 1 || hashes > 100 || keys < 1 || keys > 100000) {
+        eprint("Use 1 to 200 bits, 1 to 100 hash functions and 1 to 100,000 keys.");
         return 2;
     }
     step_die();
@@ -188,7 +190,7 @@ int main(int argc, char** argv) {
     next_step();
     step_ring();
     next_step();
-    step_bloom(bits, hashes, keys);
+    step_bloom(static_cast<int>(bits), static_cast<int>(hashes), static_cast<int>(keys));
     next_step();
     step_smallest();
     next_step();

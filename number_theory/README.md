@@ -141,7 +141,7 @@ both divide. They are equal only for 0 to 7. So $8 / 24 = 1/3$ of the keys stay,
 
 ## Binary, hexadecimal and other bases
 
-**The question.** In 2012 Instagram gave every photo a 64-bit number as its id. From the id alone, every server could tell *when* the photo was made
+**The question.** In 2011 Instagram gave every photo a 64-bit number as its id. From the id alone, every server could tell *when* the photo was made
 and *on which shard* it was stored, without asking a database. How can one number hold several numbers?
 
 **Small example.** You already know the trick. The number 523 holds a 5, a 2 and a 3, because every place is worth ten times the place to its right:
@@ -293,8 +293,8 @@ its bits.
 
 ![Two pairs of similar numbers as 64 bits, and their XOR](images/xor_floats.svg)
 
-**What to look at:** 120 and 121 differ in a single bit, so one bit and its position say everything. 40.3 and 40.4 are just as close, but 0.1 never
-ends in base 2, and the differences are spread over 45 places. That is why monitoring systems like whole numbers.
+**What to look at:** 120 and 121 differ in a single bit, so one bit and its position say everything. 40.3 and 40.4 are even closer, but 0.1 never ends
+in base 2, and the 23 bits that differ are spread over 45 places. That is why monitoring systems like whole numbers.
 
 **Careful.** Two wrong ideas:
 
@@ -317,7 +317,7 @@ $1100 \oplus 0101 = 1001$ and $1001 \oplus 1110 = 0111$. Check: the columns of 1
 [blob storage: the XOR of two datacentres instead of a third copy](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means) ·
 [networking: parity packets for video](https://github.com/aman1117/system-design/blob/main/networking/README.md#15-real-time-media-webrtc-sfus-simulcast-and-jitter-buffers) ·
 [observability: Gorilla compression](https://github.com/aman1117/system-design/blob/main/observability/README.md#7-storing-time-series-gorilla-compression) ·
-[security: what happens when a nonce is used twice](https://github.com/aman1117/system-design/blob/main/security/README.md#11-cryptography-for-system-designers-hash-mac-signature-aead) ·
+[security: what happens when the same secret bits are used twice](https://github.com/aman1117/system-design/blob/main/security/README.md#11-cryptography-for-system-designers-hash-mac-signature-aead) ·
 [probabilistic: the two buckets of a cuckoo filter](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#5-cuckoo-filters-and-the-rest-of-the-filter-family)
 
 ---
@@ -354,8 +354,8 @@ if `int32_t(a - b) > 0`.
 **Why it is true.**
 
 - **One adder is enough for both.** Losing the high bits means keeping the remainder modulo $2^w$ ([masks](#binary-hexadecimal-and-other-bases)), and
-  remainders may be taken at any time ([fact 2](#remainders-and-modular-arithmetic)). The two names $u$ and $u - 2^w$ are congruent, so every sum
-  comes out right under both names.
+  remainders may be taken at any time ([fact 2](#remainders-and-modular-arithmetic)). The two names $u$ and $u - 2^w$ are congruent, so a sum comes
+  out right under both names, as long as the true result fits. (With 4 signed bits, $7 + 1$ is 8, which has no name there. You get $-8$.)
 - **Changing the sign.** In $x + \mathord{\sim}x$ every place has exactly one 1. So the sum is $11 \dots 1 = 2^w - 1$, and
   $\mathord{\sim}x + 1 = 2^w - x$, which is congruent to $-x$.
 - **The lowest 1.** Take $x = 0110$. Flipped it is 1001, and adding 1 gives 1010. The zeros at the end became ones, and the $+1$ turns them back and
@@ -395,7 +395,7 @@ number?
 [messaging: Kafka makes the hash positive](https://github.com/aman1117/system-design/blob/main/messaging/README.md#5-partitioning-and-ordering-the-key-is-the-design) ·
 [serving: two 4-bit weights in one byte](https://github.com/aman1117/ml/blob/main/serving/README.md#6-quantization) ·
 [API design: folding signed numbers](https://github.com/aman1117/system-design/blob/main/api_design/README.md#9-versioning-and-compatibility-changing-an-api-you-cant-change) ·
-[id generator: why the epoch is never reset](https://github.com/aman1117/system-design/blob/main/interviews/04-unique-id-generator.md#7-scaling-and-evolution)
+[id generator: why the start of the clock is never moved](https://github.com/aman1117/system-design/blob/main/interviews/04-unique-id-generator.md#7-scaling-and-evolution)
 
 ---
 
@@ -434,9 +434,9 @@ everything.
 
 **Why it is true.** Four steps. The third one is used again and again, also for public keys.
 
-1. **Euclid's algorithm.** $\gcd(a, b) = \gcd(b, a \bmod b)$, repeated until the second number is 0. For 48 and 18: $48 \bmod 18 = 12$,
-   $18 \bmod 12 = 6$, $12 \bmod 6 = 0$, so the answer is 6. It works because a number that divides $a$ and $b$ also divides $a - q b = a \bmod b$, and
-   the other way round. The common divisors never change.
+1. **Euclid's algorithm.** $\gcd(a, b) = \gcd(b, a \bmod b)$, repeated until the second number is 0. Then the first one is the answer. For 48 and 18:
+   $48 \bmod 18 = 12$, $18 \bmod 12 = 6$, $12 \bmod 6 = 0$, so the answer is 6. It works because a number that divides $a$ and $b$ also divides
+   $a - q b = a \bmod b$, and the other way round. The common divisors never change.
 2. **Backwards.** Read the steps from the end. For 7 and 5 we have $7 = 1 \cdot 5 + 2$ and $5 = 2 \cdot 2 + 1$, so
    $1 = 5 - 2 \cdot 2 = 5 - 2 \cdot (7 - 5) = 3 \cdot 5 - 2 \cdot 7$. In the same way you always find whole numbers $x$ and $y$ with
    $a x + b y = \gcd(a, b)$.
@@ -444,9 +444,9 @@ everything.
    $\gcd(a, n) = 1$. By step 2 there are $x$ and $y$ with $a x + n y = 1$. Multiply by $b$: $(a b) x + n (b y) = b$. Both parts on the left are
    multiples of $n$, so $b$ is one too.
 4. **The walk.** After $k$ jumps you stand on slot $k s \bmod M$. You are back at 0 when $M$ divides $k s$. Divide both by $g = \gcd(s, M)$: now
-   $M / g$ divides $k \cdot (s / g)$. The numbers $M / g$ and $s / g$ are coprime, because we took out everything that $s$ and $M$ have in common. By
-   step 3, $M / g$ divides $k$. So the walk closes after $k = M / g$ jumps and not earlier. Until then no slot comes twice, because two visits after
-   $i$ and $j$ jumps would close the walk after only $j - i$ jumps.
+   $M / g$ divides $k \cdot (s / g)$. The numbers $M / g$ and $s / g$ are coprime: if both had a divisor $t$ above 1, then $g t$ would divide $s$ and
+   $M$, but $g$ is the largest number that does. By step 3, $M / g$ divides $k$. So the walk closes after $k = M / g$ jumps and not earlier. Until
+   then no slot comes twice, because two visits after $i$ and $j$ jumps would close the walk after only $j - i$ jumps.
 
 **Two clocks at once.** Write every number into a table: its row is the remainder modulo $m$, its column the remainder modulo $n$.
 
@@ -504,7 +504,7 @@ a tiny one. Let a = 1, b = 2, c = 3 and so on, read a word as a number in base 1
 - "cat" is $3 \cdot 100 + 1 \cdot 10 + 20 = 330$, and $330 \bmod 97 = 39$.
 - "bae" is 215, and $215 \bmod 97 = 21$: the same as "cab". This is a **collision**.
 
-With 97 possible results, two of any 98 words must collide ([The pigeonhole principle](../counting/README.md#the-pigeonhole-principle)).
+With 97 possible results, two of any 98 different words must collide ([The pigeonhole principle](../counting/README.md#the-pigeonhole-principle)).
 
 This hash can **roll**. Move a window of three letters over the text "cabd". The first window is "cab" = 312, the next one is "abd" = 124. Don't start
 again: take away the c (300), move one place to the left (times 10), add the d (4). With remainders, $100 \equiv 3$, so
@@ -524,10 +524,11 @@ h = \left( s_1 B^{n-1} + s_2 B^{n-2} + \dots + s_{n-1} B + s_n \right) \bmod M
 "Every letter times a power of the base, all added up, then the remainder." We had $B = 10$, $M = 97$, $n = 3$. Java's `String.hashCode` is this
 **polynomial hash** with $B = 31$ and $M = 2^{32}$.
 
-**Why it is true** that different texts rarely collide, if $M$ is a prime and the base is drawn at random. Take two different texts of the same length
-and subtract their hashes. For "cab" and "bae" the letters differ by 1, 0 and $-3$, so $B^2 - 3$ is left. The texts collide exactly when this is 0
-modulo $M$. With $B = 10$ it is 97: that was our bad luck. Of the 97 possible bases only 10 and 87 have this problem. In general a polynomial in $B$
-is left, with $n - 1$ as its highest power, and such a polynomial has at most $n - 1$ zeros, also modulo a prime
+**Why it is true** that different texts rarely collide, if $M$ is a prime above every letter number and the base is drawn at random. Take two
+different texts of the same length and subtract their hashes. For "cab" and "bae" the letters differ by 1, 0 and $-3$, so $B^2 - 3$ is left. The texts
+collide exactly when this is 0 modulo $M$. With $B = 10$ it is 97: that was our bad luck. Of the 97 possible bases only 10 and 87 have this problem.
+In general a polynomial in $B$ is left, with $n - 1$ as its highest power or less. At least one of the numbers in front of its powers is not 0 modulo
+$M$, because at least one letter is different and both letters are smaller than $M$. Such a polynomial has at most $n - 1$ zeros, also modulo a prime
 ([Polynomials through points](../coding/README.md#polynomials-through-points)). So at most $n - 1$ of the $M$ possible bases are bad. For windows of
 48 bytes and the prime $M = 2^{61} - 1$ the chance is at most $47 / 2^{61} \approx 2 \cdot 10^{-17}$.
 
@@ -559,7 +560,8 @@ for every choice of $a$ and $c$ (**multiply-shift**). A Count-Min sketch takes o
 - To hit a *given* hash (a second text for the same name), each try has the chance $2^{-b}$. This takes about $2^b$ tries
   ([Geometric: waiting for a success](../distributions/README.md#geometric-waiting-for-a-success)).
 - To find *any two* equal hashes, all pairs count, and $n$ texts make about $n^2 / 2$ pairs. The first collision comes after about
-  $1.25 \cdot 2^{b/2}$ texts ([The birthday problem](../probability/README.md#the-birthday-problem)).
+  $1.25 \cdot 2^{b/2}$ texts on average, and a chance of 50% is reached a little earlier, at $1.18 \cdot 2^{b/2}$ texts
+  ([The birthday problem](../probability/README.md#the-birthday-problem)).
 
 ![Number of texts to try against the length of the hash, measured and calculated](images/hash_work.svg)
 
@@ -602,7 +604,7 @@ first collision?
 <details><summary>Answer</summary>
 
 (a) "bee" is 255, and $255 = 2 \cdot 97 + 61$: the hash is 61. (b) $1.25 \cdot 2^{20} \approx 1.3$ million links. That is early, although $2^{40}$ is
-a million times larger.
+almost a million times larger.
 
 </details>
 
@@ -654,6 +656,9 @@ the remainder 1 when you divide it by $(3 - 1) \cdot (11 - 1) = 20$.
 \end{aligned}
 ```
 
+Here $p$ and $q$ are two different primes, and the message $m$ is a number from 0 to $n - 1$. (Real systems lock only a short key this way. A faster
+cipher does the rest.)
+
 A **signature** is the same lock used the other way round. The owner computes $s = m^d \bmod n$, where $m$ is the hash of a document. Everybody can
 check that $s^e \bmod n = m$, but only the owner of $d$ can make $s$.
 
@@ -679,8 +684,8 @@ With $p$ and $a$ instead of 7 and 3 every step is the same.
 **What to look at:** on the left every number is hit exactly once, so the product can't change. On the right you see the result: after 6
 multiplications you are back at 1.
 
-*RSA gives the message back.* The rule for $d$ says $e d = 1 + k (p - 1)(q - 1)$ for some whole number $k$. In the example,
-$21 = 1 + 1 \cdot 2 \cdot 10$.
+*RSA gives the message back.* Opening $c$ gives the remainder of $(m^e)^d = m^{ed}$, because remainders may be taken at any time. The rule for $d$
+says $e d = 1 + k (p - 1)(q - 1)$ for some whole number $k$. In the example, $21 = 1 + 1 \cdot 2 \cdot 10$.
 
 1. Look at the remainder modulo $p$. If $p$ does not divide $m$, then $m^{ed} = m \cdot (m^{p-1})^{k (q-1)} \equiv m \cdot 1 = m$ by Fermat.
 2. If $p$ divides $m$, then $m^{ed}$ and $m$ both have the remainder 0. Equal again.
@@ -705,10 +710,10 @@ whoever sees the 8 tries $5^1, 5^2, \dots$ and stops at $5^6$. The safety comes 
 - **This is experience, not a theorem.** Nobody has proved that a fast method is impossible. A large quantum computer would have one. So browsers add
   ML-KEM, which rests on another problem: linear equations with small errors. Its usual public key has 1,184 bytes: 768 numbers of 12 bits, and 32
   bytes to rebuild the equations.
-- **Finding large primes** is easy: draw an odd number and test it with Fermat. If $a^{n-1} \bmod n$ is not 1, $n$ is not a prime. A few numbers like
-  561 pass although they are not prime. The **Miller-Rabin** test closes this gap: it also looks for a number that is not 1 or $-1$ but has the square 1.
-  A prime $p$ has no such number: if it divides $x^2 - 1 = (x - 1)(x + 1)$, it divides one of the two factors. A number that is not a prime passes one
-  round with a chance of at most 1/4 (we only tested this up to 1,500), and you do many rounds.
+- **Finding large primes** is easy: draw an odd number $n$ and test it with Fermat. If $a^{n-1} \bmod n$ is not 1 for some $a$ from 1 to $n - 1$, then
+  $n$ is not a prime. A few numbers like 561 pass although they are not prime. The **Miller-Rabin** test closes this gap: it also looks for a number
+  that is not 1 or $-1$ but has the square 1. A prime $p$ has no such number: if it divides $x^2 - 1 = (x - 1)(x + 1)$, it divides one of the two
+  factors. A number that is not a prime passes one round with a chance of at most 1/4 (we only tested this up to 1,500), and you do many rounds.
 - **Real RSA adds random filling** ("padding") to the message, because this textbook version always locks equal messages in the same way. Use a
   library.
 
@@ -774,7 +779,8 @@ zeros to the message. Then put the divisor under the first 1 and XOR, again and 
 ![A long division with XOR, and the share of errors that an 8-bit CRC misses](images/crc.svg)
 
 **What to look at:** on the left the remainder 001 replaces the three zeros, and 1101001 is sent. The receiver divides again; the remainder must be 0.
-On the right the share of missed errors for a CRC with 8 bits: damage of up to 8 bits is never missed, longer damage about once in 256 times.
+On the right the share of missed errors for a CRC with 8 bits. The length counts from the first wrong bit to the last one. Up to 8 bits nothing is
+missed, 9 bits are missed once in 128 times, and longer damage once in 256 times.
 
 In symbols, bits are the coefficients of a polynomial: 1101 is $x^3 + x^2 + 1$ and the divisor 1011 is $g(x) = x^3 + x + 1$. Coefficients are added
 modulo 2, so $1 + 1 = 0$. With $r$ check bits,
@@ -786,9 +792,10 @@ modulo 2, so $1 + 1 = 0$. With $r$ check bits,
 **Why it works.** What is sent is a multiple of $g$. Damage flips some bits, which is an XOR with an error pattern $E$. So the receiver's remainder is
 the remainder of $E$ alone, and an error is missed only if $E$ itself is a multiple of $g$. Now multiply $g$ by any other row of bits. The first 1 of
 the result comes only from the first 1 of both, and its last 1 only from the last 1 of both, so nothing can cancel them. From its first 1 to its last
-1, a multiple of $g$ is therefore never shorter than $g$, which starts and ends with a 1 and has $r + 1$ bits. **Damage of up to $r$ bits is always
-noticed.** Anything else goes unnoticed about once in $2^r$ times: for CRC-32, once in 4.3 billion. This also helps in another way: GitHub's tokens
-end with a CRC-32, so a program that searches for leaked tokens almost never takes a random text for one.
+1, a multiple of $g$ is therefore never shorter than $g$, which starts and ends with a 1 and has $r + 1$ bits. **Damage inside $r$ neighbouring bits
+is always noticed.** (Wrong bits that are far apart can be missed, even if there are only two: 1000 0001 is a multiple of 1011.) Longer random damage
+goes unnoticed about once in $2^r$ times: for CRC-32, once in 4.3 billion. This also helps in another way: GitHub's tokens end with a CRC-32, so a
+program that searches for leaked tokens almost never takes a random text for one.
 
 **Careful.** *"The CRC is right, so nobody has changed the file."* A CRC contains no secret. Whoever changes the file can compute a new CRC and write
 that too. It protects you from broken cables and disks, not from people:
@@ -1017,6 +1024,6 @@ vacuuming falls too far behind, the database stops accepting new transactions to
 - [Julia Evans: Examples of problems with integers](https://jvns.ca/blog/2023/01/18/examples-of-problems-with-integers/): overflow, negative
   remainders and byte order in real programs.
 - [Ross Williams: A painless guide to CRC error detection algorithms](https://www.zlib.net/crc_v3.txt): from the long division to the fast table code.
-- [Crypto 101](https://www.crypto101.io/): a free book about ciphers, hashes, MACs and signatures, and how they are broken.
+- [Crypto 101](https://www.crypto101.io/): a free book about ciphers, hashes, message tags and signatures, and how they are broken.
 - Next in this repo: [Error-correcting codes](../coding/README.md), which repair what this module only detects, and
   [Hashing and approximate counting](../sketches/README.md).

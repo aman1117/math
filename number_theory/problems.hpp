@@ -43,10 +43,13 @@ inline Problem ring_slot(Random& rng) {
 }
 
 inline Problem one_server_more(Random& rng) {
-    const int n = pick(rng, 2, 60);
-    const double x = 100.0 * n / (n + 1);
-    return {f("A key lives on server hash % {}. You add one server and write hash % {}. What percentage of all keys changes the server?", n, n + 1), x, "%",
-            f("Of {} · {} neighbouring hash values only the first {} have the same remainder twice.\nSo 1/{} of the keys stay and {}/{} = {:.4g}% move.", n, n + 1, n, n + 1, n, n + 1, x)};
+    const bool stay = rng.random() < 0.6;
+    const int n = pick(rng, 2, stay ? 40 : 12);  // for more servers "move" is always about 97%, and a guess would be right
+    const double x = 100.0 * (stay ? 1 : n) / (n + 1);
+    return {f("A key lives on server hash % {}. You add one server and write hash % {}. What percentage of all keys {}?", n, n + 1, stay ? "STAYS on its server" : "changes the server"), x, "%",
+            f("Of {} · {} neighbouring hash values only the first {} have the same remainder twice.\n", n, n + 1, n) +
+                (stay ? f("So 1/{} = {:.4g}% of the keys stay.", n + 1, x) : f("So 1/{} of the keys stay and {}/{} = {:.4g}% move.", n + 1, n, n + 1, x)),
+            stay ? 0.02 : 0.005};
 }
 
 inline Problem grow_partitions(Random& rng) {
@@ -97,8 +100,8 @@ inline Problem code_length(Random& rng) {
     int length = 1;
     for (; codes < wanted; ++length) codes *= base;
     return {f("You need {:,} different codes, written with {} different characters. How many characters must a code have at least?", wanted, base), static_cast<double>(length), "",
-            f("{} characters give {}^{} = {:.3g} codes: not enough.\n{} characters give {:.3g}: enough. (Or: log({:,}) / log({}) = {:.2f}, rounded up.)", length - 1, base, length - 1,
-              static_cast<double>(codes / base), length, static_cast<double>(codes), wanted, base, std::log(static_cast<double>(wanted)) / std::log(static_cast<double>(base))), EXACT};
+            f("{} characters give {}^{} = {:,} codes: not enough.\n{} characters give {:,}: enough. (Or: log({:,}) / log({}) = {:.2f}, rounded up.)", length - 1, base, length - 1, codes / base, length, codes,
+              wanted, base, std::log(static_cast<double>(wanted)) / std::log(static_cast<double>(base))), EXACT};
 }
 
 // ---------------------------------------------------------------- XOR
@@ -135,13 +138,16 @@ inline Problem steps_ahead(Random& rng) {
 // ---------------------------------------------------------------- common factors
 
 inline Problem slots_visited(Random& rng) {
-    const int g = pick(rng, 1, 12), slots = g * pick(rng, 3, 12), jump = g * pick(rng, 1, slots / g - 1), d = std::gcd(slots, jump);
+    const int g = pick(rng, 1, 12), slots = g * pick(rng, 3, 12), jump = g * pick(rng, g == 1 ? 2 : 1, slots / g - 1), d = std::gcd(slots, jump);  // a jump of 1 is no question
     return {f("A table has {} slots. A search starts anywhere and always jumps {} slots further, around the table. How many different slots can it reach?", slots, jump), static_cast<double>(slots / d), "",
             f("The largest number that divides {} and {} is {}.\nThe walk closes after {} / {} = {} slots.{}", jump, slots, d, slots, d, slots / d, d == 1 ? " They are coprime, so it sees everything." : ""), EXACT};
 }
 
 inline Problem start_together(Random& rng) {
-    const int g = pick(rng, 2, 6), a = g * pick(rng, 2, 9), b = g * pick(rng, 2, 9) + (rng.random() < 0.3 ? 1 : 0), d = std::gcd(a, b), x = std::lcm(a, b);
+    const int g = pick(rng, 2, 6), a = g * pick(rng, 2, 9);
+    int b = a;
+    while (b == a) b = g * pick(rng, 2, 9) + (rng.random() < 0.3 ? 1 : 0);
+    const int d = std::gcd(a, b), x = std::lcm(a, b);
     return {f("One job starts every {} minutes, another one every {} minutes. Now they start together. After how many minutes do they start together again?", a, b), static_cast<double>(x), "minutes",
             f("The smallest number that {} and {} both divide is wanted.\nTheir largest common divisor is {}, so it is {} · {} / {} = {}.", a, b, d, a, b, d, x), EXACT};
 }
@@ -161,7 +167,7 @@ inline Problem first_collision_after(Random& rng) {
     const int half = pick(rng, 8, 31);
     const double x = 1.25 * std::pow(2.0, half);
     return {f("A service names its files by a good hash that is cut to {} bits. After about how many files do you expect the first two different files with the same name?", 2 * half), x, "files",
-            f("n files make about n²/2 pairs, so the first collision comes after about 1.25 · √(2^{}) files.\n1.25 · 2^{} = {:,.0f}. Only half of the bits count.", 2 * half, half, x), 0.03};
+            f("n files make about n²/2 pairs, so the first collision comes after about 1.25 · √(2^{}) files.\n1.25 · 2^{} = {:,.0f}. Only half of the bits count. (With 1.18 instead of 1.25 it is the point where the chance reaches 50%.)", 2 * half, half, x), 0.07};
 }
 
 inline Problem which_check(Random& rng) {
@@ -186,7 +192,7 @@ inline Problem which_check(Random& rng) {
 inline Problem shared_key(Random& rng) {
     const u64 primes[] = {11, 13, 17, 19, 23, 29};
     u64 p = 0, g = 0, b = 0, A = 1, key = 1;
-    while (A == 1 || key == 1) {  // a secret of 1 would be no secret
+    while (A == 1 || A == p - 1 || key == 1 || key == A) {  // the powers of 1 and of p - 1 = -1 give the answer away
         p = primes[rng.below(6)], g = static_cast<u64>(pick(rng, 2, 6)), b = static_cast<u64>(pick(rng, 4, 11));
         A = pow_mod(g, static_cast<u64>(pick(rng, 3, 9)), p), key = pow_mod(A, b, p);
     }
@@ -197,8 +203,11 @@ inline Problem shared_key(Random& rng) {
 inline Problem private_exponent(Random& rng) {
     const i64 primes[] = {3, 5, 7, 11, 13, 17, 19, 23};
     i64 p = 0, q = 0, e = 0;
-    while (p == q || std::gcd(e, (p - 1) * (q - 1)) != 1) p = primes[rng.below(8)], q = primes[rng.below(8)], e = primes[rng.below(5)];
-    const i64 phi = (p - 1) * (q - 1), d = inverse_mod(e, phi);
+    i64 phi = 1, d = 0;
+    while (p == q || e >= phi || std::gcd(e, phi) != 1 || d == e) {  // d = e would be no secret
+        p = primes[rng.below(8)], q = primes[rng.below(8)], e = primes[rng.below(5)], phi = (p - 1) * (q - 1);
+        if (std::gcd(e, phi) == 1) d = inverse_mod(e, phi);
+    }
     std::string tries;
     for (i64 k = 1; k * phi + 1 <= e * d; ++k) tries += (k > 1 ? ", " : "") + std::to_string(k * phi + 1);
     return {f("A toy RSA key uses the primes {} and {} and the public exponent e = {}. What is the secret exponent d (between 1 and {})?", p, q, e, phi), static_cast<double>(d), "",
@@ -250,7 +259,7 @@ inline Problem false_alarms(Random& rng) {
     const int bits = pick(rng, 4, 8) * 4, millions = pick(rng, 1, 90) * 100;
     const double x = millions * 1e6 / std::pow(2.0, bits);
     return {f("Your tokens end with a checksum of {} bits. A scanner looks at {:,} million random texts of the same length. How many of them have a correct checksum by chance, on average?", bits, millions), x, "",
-            f("A random checksum is right with probability 1/2^{} = 1/{:,}.\n{:,} million / {:,} = {:.4g}", bits, i64{1} << bits, millions, i64{1} << bits, x)};
+            f("A random checksum is right with probability 1/2^{} = 1/{:,}.\n{:,} million / {:,} = {}", bits, i64{1} << bits, millions, i64{1} << bits, x < 1000 ? f("{:.4g}", x) : f("{:,.0f}", x))};
 }
 
 inline std::vector<review::Kind> problems() {

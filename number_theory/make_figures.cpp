@@ -464,9 +464,9 @@ void fig_crc() {
     b.text(4.5, 0.06, "never missed", ha("center"), fontsize(12), color(GREEN), bold());
     b.set_xticks({1, 2, 4, 6, 8, 10, 12, 14});
     b.set_ylim(0, 0.95);
-    b.set_xlabel("length of the damaged piece in bits");
+    b.set_xlabel("length of the damaged piece in bits (first to last wrong bit)");
     b.set_ylabel("errors that are not noticed (%)");
-    b.set_title("An 8-bit CRC notices all damage of up to 8 bits");
+    b.set_title("An 8-bit CRC notices every damaged piece of up to 8 bits");
     save(fig, "crc");
 }
 

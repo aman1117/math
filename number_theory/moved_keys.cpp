@@ -53,8 +53,8 @@ int main(int argc, char** argv) {
     const i64 to = args.integer("--to", 11, "number of servers after");
     const i64 keys = args.integer("--keys", 20000, "how many real keys are hashed");
     args.done();
-    if (from < 1 || to < 1 || from > 2000 || to > 2000 || keys < 1) {
-        eprint("Use 1 to 2000 servers and at least one key.");
+    if (from < 1 || to < 1 || from > 2000 || to > 2000 || keys < 1 || keys > 10000000) {
+        eprint("Use 1 to 2,000 servers and 1 to 10,000,000 keys.");
         return 2;
     }
 
