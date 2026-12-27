@@ -33,7 +33,7 @@
 <text x="387.76" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
 <path d="M437.16 294.54L437.16 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="437.16" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
-<text x="239.56" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">T: number of requests</text>
+<text x="239.56" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">T: time, measured in requests</text>
 <path d="M41.96 294.54L38.46 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="35.46" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
 <path d="M41.96 253.62L38.46 253.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>

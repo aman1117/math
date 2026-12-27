@@ -19,15 +19,17 @@ using namespace stochastic;
 
 namespace {
 
+std::string times(i64 n) { return f("{:,} time{}", n, n == 1 ? "" : "s"); }
+
 /// The night in `columns` pieces: a sparkline of the average length, and one row that shows where the alert is on.
-void draw(const std::vector<int>& path, Alert one, Alert two, int columns) {
+void draw(const std::vector<int>& path, Alert one, Alert two, std::size_t columns) {
     std::vector<double> length;
     std::string on_one, on_two;
-    const std::size_t piece = path.size() / static_cast<std::size_t>(columns);
-    for (std::size_t c = 0; c < static_cast<std::size_t>(columns); ++c) {
+    for (std::size_t c = 0; c < columns; ++c) {
+        const std::size_t from = c * path.size() / columns, to = (c + 1) * path.size() / columns, piece = to - from;
         double sum = 0;
         i64 with_one = 0, with_two = 0;
-        for (std::size_t i = c * piece; i < (c + 1) * piece; ++i) {
+        for (std::size_t i = from; i < to; ++i) {
             one.see(path[i]), two.see(path[i]);
             sum += path[i], with_one += one.on, with_two += two.on;
         }
@@ -36,8 +38,8 @@ void draw(const std::vector<int>& path, Alert one, Alert two, int columns) {
         on_one += mark(with_one), on_two += mark(with_two);
     }
     print("  queue length  {}", blue(sparkline(length)));
-    print("  one limit     {}  on {} times", red(on_one), one.fired);
-    print("  two limits    {}  on {} times", yellow(on_two), two.fired);
+    print("  one limit     {}  on {}", red(on_one), times(one.fired));
+    print("  two limits    {}  on {}", yellow(on_two), times(two.fired));
 }
 
 }  // namespace
@@ -50,18 +52,18 @@ int main(int argc, char** argv) {
     const int steps = static_cast<int>(args.integer("--steps", 6000, "arrivals and departures in one night"));
     const i64 seed = args.integer("--seed", 11898, "another seed gives another night");
     args.done();
-    if (distance < 1 || line < 1 || line + distance > 1000000 || load <= 0 || load > 1.5 || steps < 100) {
-        eprint("need --distance and --line of at least 1, --load between 0 and 1.5 and --steps of at least 100");
+    if (distance < 1 || distance > 1000000 || line < 1 || line > 1000000 || load <= 0 || load > 1.5 || steps < 100 || steps > 10000000) {
+        eprint("need --distance and --line between 1 and 1,000,000, --load above 0 and up to 1.5, and --steps between 100 and 10,000,000");
         return 2;
     }
-    const int full = 2 * std::max(line, distance);  // the queue has room for this many
+    const int full = std::max(2 * std::max(line, distance), line + 20);  // the queue has room for this many
     const double up = load / (1 + load);
 
     Random rng(seed);
     QueueWalk queue{load, full, line};
     std::vector<int> night;
     for (int i = 0; i < steps; ++i) night.push_back(queue.step(rng));
-    print("One night with {:,} arrivals and departures at {:.0f}% load. The line is at {} requests.\n", steps, 100 * load, line);
+    print("One night with {:,} arrivals and departures at {:g}% load. The line is at {} request{}.\n", steps, 100 * load, line, line == 1 ? "" : "s");
     draw(night, {line + 1, line}, {line + distance, line}, 84);
     print("\n  One limit: on at {}, off at {}. Two limits: on at {}, off at {}.", line + 1, line, line + distance, line);
 
@@ -83,6 +85,7 @@ int main(int argc, char** argv) {
         const double left = alerts[0].fired ? static_cast<double>(alerts[k].fired) / static_cast<double>(alerts[0].fired) : 0;
         print("  {:>9d} {:>9d} {:>9.3g} {:>14.1%} {:>26.1%}  {}", distances[k], line + distances[k], static_cast<double>(alerts[k].fired) / nights, left, reaches_top(1, distances[k], up), red(bar(left, 1, 24)));
     }
+    if (alerts[0].fired < 1000) print("\nThe line was crossed only {} in all these nights. That is too few to compare the two columns: move --load closer to 1 or make --line smaller.", times(alerts[0].fired));
     if (load == 1) print("\nAt 100% load the walk is fair, and the chance is 1/w. The price: the alert comes w − 1 steps higher.");
     else print("\nWith a drift the chance is (r − 1) / (r^w − 1) with r = down / up = {:.3g}.", (1 - up) / up);
 }

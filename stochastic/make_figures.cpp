@@ -212,7 +212,7 @@ void fig_lru() {
     a.set_xlim(0, 8);
     a.set_ylim(0, 3.3);
     a.set_xticks({0, 1, 2, 3, 4, 5, 6, 7, 8});
-    a.set_xlabel("T: number of requests");
+    a.set_xlabel("T: time, measured in requests");
     a.set_ylabel("chance to be asked for");
     a.set_title("Four keys: at T = 3 the sum is 2");
     Axes& b = *ax[1];
@@ -381,7 +381,7 @@ void fig_forget() {
         const std::vector<double> mean = mean_inside(load, 0, t);
         c.plot(t, map_to(mean, [&](double v) { return 100 * v / normal; }), color(col), lw(2.4));
         c.text(load == 0.5 ? 1.0 : 72, load == 0.5 ? 79 : 45, name, color(col), fontsize(11), bold());
-        const double at = load == 0.5 ? 10.4 : 274.8;
+        const double at = load == 0.5 ? 10.25 : 274.7;
         c.plot({at, at}, {0, 90}, color(col), ls(":"), lw(1.4));
         c.plot({at}, {90}, "o", color(col), ms(7), zorder(4));
         c.text(at * 1.09, 4, load == 0.5 ? "10" : "275", color(col), fontsize(11), bold());

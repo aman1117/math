@@ -4,8 +4,8 @@ Requests arrive, copies in a cache expire, alerts go on and off, disks die and a
 random event follows another, and you want to know what comes out in the long run. This module has one simple tool for each of them.
 
 **After this module** you can say how many requests hit the database while a cached value is missing, calculate a hit ratio from an expiry time, stop
-an alert from flapping, describe a system by its states and find out where it ends up, and explain why a service can stay down after the cause is
-repaired.
+an alert from *flapping* (going on and off all the time), describe a system by its states and find out where it ends up, and explain why a service can
+stay down after the cause is repaired.
 
 **Before you start:** you need waiting without memory ([Exponential](../distributions/README.md#exponential-waiting-without-memory)), averages over
 cases ([Averages of averages](../expectation/README.md#averages-of-averages-total-expectation)) and the rule that variances add up
@@ -81,7 +81,7 @@ probability $1 - e^{-0.2} = 0.18$.
 **Three views of the same thing.** You will meet all of them:
 
 - *The count* in a window of length $t$ has a [Poisson distribution](../distributions/README.md#poisson-counting-rare-events) with the mean
-  $\lambda t$. So it is $\lambda t \pm \sqrt{\lambda t}$, here $400 \pm 20$. Windows that do not overlap are independent.
+  $\lambda t$. So it is $\lambda t \pm \sqrt{\lambda t}$ (mean ± standard deviation), here $400 \pm 20$. Windows that do not overlap are independent.
 - *The gaps* between arrivals are independent and [exponential](../distributions/README.md#exponential-waiting-without-memory) with the mean
   $1 / \lambda$. This is how programs make random traffic: `now += rng.expovariate(rate)`.
 - *Darts.* If you only know that 400 reads came during the 0.2 s, their moments are like 400 darts thrown at that time. So on average a read still
@@ -90,7 +90,8 @@ probability $1 - e^{-0.2} = 0.18$.
 **Merge and split.** Two rules make this process so useful:
 
 - **Merge:** two independent streams with the rates $\lambda_A$ and $\lambda_B$ are together a Poisson process with the rate $\lambda_A + \lambda_B$.
-  (Books call this *superposition*.) So the first of $n$ healthy disks dies after $1/n$ of the life of a single disk, on average.
+  (Books call this *superposition*.) So if disks do not wear out and die at random moments, the first of $n$ healthy disks dies after $1/n$ of the life
+  of a single disk, on average.
 - **Split:** throw a die for each request to choose its server, so that server 1 gets it with probability $p$. Then server 1 sees a Poisson process
   with the rate $p \lambda$, and what one server sees is independent of what the others see. (To keep only a random part of the arrivals is called
   **thinning**.)
@@ -116,7 +117,8 @@ $401 \pm 20$ equal queries.
 5. *Split.* A request comes ($\lambda \Delta$) and the die says "server 1" ($p$): $p \lambda \Delta$ in every slot. Are the servers independent? They
    never get something in the same slot, and independent streams would do that with a chance of the size $\lambda^2 \Delta^2$. Over all $t / \Delta$
    slots this makes a difference of about $\lambda^2 t \Delta$, and it goes to 0 with $\Delta$.
-6. *Darts.* All slots have the same chance. So one arrival is equally likely to lie in any of them.
+6. *Darts.* All slots have the same chance. So every result with exactly 400 "yes" is equally likely, wherever they lie. The same is true for 400
+   darts, because two darts in one slot get rarer and rarer when the slots get shorter.
 
 **Where do Poisson processes come from?** Nobody tosses coins on a website. But take 1,000 users. Each of them sends one request every 1,000 s, as
 regular as a clock, only with a random starting time. In a window of 2 s each user sends something with probability $2 / 1{,}000$, independently of
@@ -129,9 +131,10 @@ are $4{,}800 + 48{,}000 = 52{,}800$ orders. To simulate such traffic, draw it at
 divided by highest rate". This is thinning again, with a probability that changes.
 
 **Careful.** *"Random arrivals are spread evenly."* No. 39% of the gaps are shorter than half of the average gap, and 5% are more than three times as
-long as the average. Three errors in one minute after a quiet hour can be pure chance. The opposite mistake is just as common: *"traffic is always a
-Poisson process."* Not if the users react to the same event: a goal in a match, the full hour, the end of an outage. Then the arrivals depend on each
-other, and the real crowds are much larger ([Independence and when it fails](../probability/README.md#independence-and-when-it-fails)).
+long as the average. Take 3 errors per hour. 3 or 4 times a day the next error comes within one minute, and 3 or 4 times a day there is none for more
+than an hour. Both are pure chance. The opposite mistake is just as common: *"traffic is always a Poisson process."* Not if the users react to the
+same event: a goal in a match, the full hour, the end of an outage. Then the arrivals depend on each other, and the real crowds are much larger
+([Independence and when it fails](../probability/README.md#independence-and-when-it-fails)).
 
 **Your turn.** 1,500 cars per hour use a road, independently of each other. 5% of them have an app that reports their speed. (a) How many reports come
 per minute? (b) How often does a whole minute pass without a report?
@@ -211,7 +214,7 @@ $10 + 10 = 20$. For the same reason a request waits longer behind jobs of unequa
 | Groups | Plain average | Seen from inside |
 |---|---|---|
 | 30% of all meetings have 2 people; the average meeting has 5 | 30% of the *meetings* | $0.3 \cdot 2 / 5 = 0.12$: only 12% of the *people* |
-| 80%, 10% and 10% of the open documents have 1, 2 and 3 editors | 1.3 editors | an edit is seen by $(0.1 \cdot 2 \cdot 1 + 0.1 \cdot 3 \cdot 2) / 1.3 = 0.6$ *others*, not by 0.3 |
+| 80%, 10% and 10% of the open documents have 1, 2 and 3 editors, who all type equally much | 1.3 editors | an edit is seen by $(0.1 \cdot 2 \cdot 1 + 0.1 \cdot 3 \cdot 2) / 1.3 = 0.6$ *others*, not by 0.3 |
 | one block of 4 MiB and 32 blocks of 128 KiB | 0.24 MiB | a random byte lies in a block of 2.1 MiB |
 
 **Careful.** *"So the plain average is wrong."* No, the two averages answer different questions. Ask what you pay for. One index entry per block: use
@@ -283,8 +286,9 @@ $R$. (The "reward" is whatever you count: hits, seconds of downtime, dollars.) T
 1. *Watch many cycles.* After $n$ of them the rewards add up to about $n \cdot \mathbb{E}[R]$ and the times to about $n \cdot \mathbb{E}[C]$, because
    averages settle ([The law of large numbers](../averages_tails/README.md#the-law-of-large-numbers)). Divide, and $n$ cancels.
 2. *The last cycle is cut off* when you stop watching. It is one of $n$, so its part of the result goes to 0.
-3. *What it needs:* the cycles must be independent and of the same kind, with a finite average length. The cache has this. After each miss there is a
-   fresh copy, and the requests are a [Poisson process](#the-poisson-process), so the future does not know what came before.
+3. *What it needs:* the cycles must be independent and of the same kind, with a finite average length and a finite average reward. The cache has this.
+   After each miss there is a fresh copy, and the requests are a [Poisson process](#the-poisson-process), so the future does not know what came
+   before.
 4. *One cycle of the cache.* It starts with 1 miss. During the next $T$ seconds $\lambda T$ hits come on average. Then the copy is gone, and the next
    request comes after $1 / \lambda$ on average. (No memory: it does not matter when the last one came.) So a cycle has $1 + \lambda T$ requests in
    $T + 1 / \lambda$ seconds. For the hit ratio divide the hits per second by the requests per second: the time cancels.
@@ -296,8 +300,9 @@ second instead of 0.09. That is why large networks put one common cache, a *shie
 
 **A cache that is full.** Many caches have no TTL but limited room. When they are full, they throw out the key that was not used for the longest time
 (*least recently used*, **LRU**). How long does an unused key survive? Until enough other keys were asked for. **Che's approximation** pretends that
-this takes the same number $T$ of requests for every key. Key $i$ gets the share $p_i$ of the requests. It is in the cache if it was asked for at
-least once within the last $T$ requests, and that has the probability $1 - e^{-p_i T}$. And $T$ is the time in which $K$ different keys are asked for,
+this takes the same time $T$ for every key. Measure the time in requests: during the time $T$, $T$ requests come on average, at random moments. Key
+$i$ gets the share $p_i$ of them. It is in the cache if it was asked for at least once within the last $T$, and for
+[random arrivals](#the-poisson-process) that has the probability $1 - e^{-p_i T}$. And $T$ is the time in which $K$ different keys are asked for,
 where $K$ is the room of the cache:
 
 ```math
@@ -306,25 +311,28 @@ where $K$ is the room of the cache:
 
 "Add up the chances of all keys to be there: that is the room of the cache. The hit ratio is the same chance, averaged over the requests." Example:
 four keys get 40, 30, 20 and 10% of the requests, and there is room for two. Try $T = 3$: the four chances are 0.70, 0.59, 0.45 and 0.26, together
-2.0. So $T = 3$ is right. The hit ratio is $0.4 \cdot 0.70 + 0.3 \cdot 0.59 + 0.2 \cdot 0.45 + 0.1 \cdot 0.26 = 0.57$. The exact value is 0.58.
+2.0. So $T = 3$ is right. The hit ratio is $0.4 \cdot 0.70 + 0.3 \cdot 0.59 + 0.2 \cdot 0.45 + 0.1 \cdot 0.26 = 0.57$. The exact value is 0.58. (Why
+0.70 for the first key and not $1 - 0.6^3 = 0.78$? That would be the chance within *exactly* three requests. Here three come *on average*. For keys
+with a small share there is almost no difference.)
 
-![The chance of each of four keys to be asked for within T requests, their sum, and simulated LRU caches against the formula](images/lru.svg)
+![The chance of each of four keys to be asked for within the time T, their sum, and simulated LRU caches against the formula](images/lru.svg)
 
 **What to look at:** on the left the green sum of the four curves reaches 2, the room of the cache, at $T = 3$. On the right 1,000 keys with
 [Zipf](../distributions/README.md#zipf-pareto-and-the-8020-rule) popularity: the simulated caches (dots) lie on Che's curve. It is an approximation,
 because in truth $T$ is a little different each time. In a large cache these differences almost cancel. (It also assumes that every request chooses
 its key independently of the others, the *independent reference model*.)
 
-Two special cases need no formula. If all $N$ keys are equally popular, the hit ratio is $K / N$, whatever the cache throws out. And if a program
-reads $n$ keys in a loop, with $n > K$, then LRU always throws out the one of its keys that would be needed first, and it never hits. Even a perfect
-cache gets at most $\frac{K - 1}{n - 1}$: to give a hit, a key must stay for the $n - 1$ steps between two of its uses, and only $K - 1$ places are
-free for that, because one always holds the key in use.
+Two special cases need no formula. If all $N$ keys are equally popular, the hit ratio is $K / N$, whatever the cache throws out, as long as it can't
+see the future. And if a program reads $n$ keys in a loop, with $n > K$, then LRU always throws out the one of its keys that would be needed first,
+and it never hits. Even a perfect cache gets at most $\frac{K - 1}{n - 1}$: to give a hit, a key must stay for the $n - 1$ steps between two of its
+uses, and only $K - 1$ places are free for that, because one always holds the key in use. (A cache that may refuse to store a key can do a little
+better: it keeps the same $K$ keys for ever and gets $K / n$.)
 
 **A job that starts again.** One hour of work runs on a cheap machine that can be taken away at any moment, on average once per hour of work. Then all
 is lost, and a restart takes 0.1 hours. How long does the job take?
 
-- One hour without an interruption has the probability $e^{-1} = 0.37$. So the job needs $1 / 0.37 = 2.72$ tries on average, and 1.72 of them are
-  interrupted.
+- One hour without an interruption has the probability $e^{-1} = 0.37$. So the job needs $1 / e^{-1} = e = 2.72$ tries on average, and 1.72 of them
+  are interrupted.
 - Interruptions come once per hour of work. So 1.72 interruptions mean 1.72 hours of work, on average. (That is the theorem again: the cycle is the
   work for one finished job, and the reward is the number of interruptions.)
 - With 1.72 restarts that makes $1.72 + 0.17 = 1.89$ hours.
@@ -336,7 +344,7 @@ If you save the result every 15 minutes, and saving takes almost no time, you ha
 
 | System | The average, by cycles |
 |---|---|
-| a server runs for MTTF and is repaired for MTTR on average (an *alternating renewal process*) | it is up for the share MTTF / (MTTF + MTTR) of the time ([Availability and nines](../reliability/README.md#availability-and-nines)) |
+| a server runs for MTTF (*mean time to failure*) and is repaired for MTTR (*mean time to repair*), again and again (an *alternating renewal process*) | it is up for the share MTTF / (MTTF + MTTR) of the time ([Availability and nines](../reliability/README.md#availability-and-nines)) |
 | a training job saves its state every $\tau$ ("tau") minutes, which takes $c$ minutes, and breaks once in $M$ minutes | it loses about the share $c / \tau + \tau / (2M)$: one save per $\tau$, and half an interval per break |
 
 **Careful.** *"Average the hit ratios of the cycles."* They are 3/4 and 2/3, on average 0.708. The truth is $5 / 7 = 0.714$. Add up the hits, add up
@@ -383,8 +391,9 @@ between "on" and "off", **one third** of the alerts is left. With a distance of 
 **What to look at:** the same night twice. The upper bar shows the alert with one limit: 40 times on, often for a moment only. The lower bar shows it
 with two limits: 4 times on. It misses none of the long crowds.
 
-**In symbols.** A **random walk** adds up random steps: $S_n = X_1 + X_2 + \dots + X_n$. The average step $d$ is its **drift**, and $\sigma$ is the
-standard deviation of one step. If the steps are +1 and −1 with equal chances, the walk is *fair*: $d = 0$ and $\sigma = 1$.
+**In symbols.** A **random walk** adds up random steps that are independent and of the same kind: $S_n = X_1 + X_2 + \dots + X_n$. The average step $d$
+is its **drift**, and $\sigma$ is the standard deviation of one step. If the steps are +1 and −1 with equal chances, the walk is *fair*: $d = 0$ and
+$\sigma = 1$.
 
 ```math
 \begin{aligned}
@@ -415,14 +424,14 @@ it again. (In books this problem is called the *gambler's ruin*.)
 *3. How long?* Let $t_i$ be the average number of steps until the end. (This is called a *hitting time*.) One step is always made, and then you stand
 at a neighbour: $t_i = 1 + \frac{1}{2} t_{i+1} + \frac{1}{2} t_{i-1}$, with $t_0 = t_w = 0$. Test $t_i = i (w - i)$. The average of the two neighbours
 is $\frac{1}{2} (i + 1)(w - i - 1) + \frac{1}{2} (i - 1)(w - i + 1) = i (w - i) - 1$. Add 1, and it fits. (Can there be a second solution? The average
-is finite, because sooner or later $w$ steps up in a row end the walk. And the difference of two finite solutions would be a straight line, as in step
-2, with 0 at both ends. So it is 0 everywhere.)
+is finite: $w$ steps up in a row always end the walk, and in every $w$ steps this has a chance of $1/2^w$, so on average the end comes after at most
+$w \cdot 2^w$ steps. And the difference of two finite solutions would be a straight line, as in step 2, with 0 at both ends. So it is 0 everywhere.)
 
 *4. With a drift.* Up with probability $p$, down with $q = 1 - p$: $h_i = p h_{i+1} + q h_{i-1}$. Write the left side as $p h_i + q h_i$ and sort:
 $p (h_{i+1} - h_i) = q (h_i - h_{i-1})$. So each difference is $r = q / p$ times the one before it, and $h_i$ is the sum of the first $i$ differences:
-a geometric sum. All $w$ of them together must give $h_w = 1$. So $h_i = \frac{r^i - 1}{r^w - 1}$. The queue of a server at 80% load goes down more
-often than up: $r = 1 / 0.8 = 1.25$. From +1 it reaches +10 before 0 with probability $0.25 / (1.25^{10} - 1) = 0.03$. So two limits help even more
-than in the fair case.
+a geometric sum. All $w$ of them together must give $h_w = 1$. So $h_i = \frac{r^i - 1}{r^w - 1}$. (Without a drift, $r = 1$, this would be 0/0. Then
+all differences are equal, and step 2 has the answer.) The queue of a server at 80% load goes down more often than up: $r = 1 / 0.8 = 1.25$. From +1 it
+reaches +10 before 0 with probability $0.25 / (1.25^{10} - 1) = 0.03$. So two limits help even more than in the fair case.
 
 **Two limits for every switch.** Different limits for "on" and "off" are called **hysteresis**. The same cure helps wherever something changes its
 state at a limit: a circuit breaker, or a user with a million followers whose posts are handled differently (switch at 1,000,000, switch back at
@@ -507,7 +516,8 @@ x'_j = \sum_i x_i P_{ij} \qquad\qquad \text{two states: distance after } n \text
 
 "The new share of j (read *x prime j*): add up what comes from every state." Here $a = 0.1$ and $b = 0.3$ are the two chances to change, and
 $1 - a - b = 0.6$. (The first formula is a row of numbers times a table: [Matrix multiplication](../matrices/README.md#matrix-multiplication). For $n$
-steps multiply $n$ times: [Powers of a matrix](../eigen_svd/README.md#powers-of-a-matrix-and-power-iteration).)
+steps multiply $n$ times: [Powers of a matrix](../eigen_svd/README.md#powers-of-a-matrix-and-power-iteration). That lesson turns the table on its
+side: there the chances of one state stand in a *column*.)
 
 ![Two states with arrows, fast servers from two starts, and the average queue of a server that starts empty](images/forget.svg)
 
@@ -527,23 +537,25 @@ times without memory, as in [M/M/1](../queueing/README.md#why-waiting-explodes-n
 \frac{1}{(1 - \sqrt{\rho})^2} \text{ service times}
 ```
 
-That is 12 service times at 50% load and 380 at 90%. We do not prove this one, because the table has no end and needs more mathematics.
+That is 12 service times at 50% load and 380 at 90%. (An empty queue comes closer much faster at first, so it is 90% there after 275 already. The
+relaxation time is the pace of the last part.) We do not prove this one, because the table has no end and needs more mathematics.
 (`stochastic_check.cpp` calculates it from a table with 4,000 rows and finds the same numbers.) So near full load a queue is not only long. It also
-remembers for 33 times as long: how the test started, and every burst.
+remembers 33 times as long as at 50%: how the test started, and every burst.
 
 **What this means for measurements.**
 
 - *Throw the beginning away*, until the start is forgotten. Experiments that switch between two algorithms every hour throw away the first minutes of
   every hour.
-- *Neighbours are alike.* The state now and the state $k$ steps later have the correlation $r^k$ with $r = 1 - a - b$: 0.6, 0.36, 0.22 and so on. This
-  is called **autocorrelation**. So measurements in a row repeat each other. In the variance of their sum every pair counts with its
-  [covariance](../expectation/README.md#covariance-and-correlation), and for a long row this multiplies the variance by
-  $1 + 2 (r + r^2 + r^3 + \dots) = \frac{1 + r}{1 - r}$, here by 4. A row of 1,000 measurements is worth only 250 independent ones.
+- *Neighbours are alike.* Each step keeps the share $r = 1 - a - b$ of the distance from the average. So the state now and the state $k$ steps later
+  have the correlation $r^k$: 0.6, 0.36, 0.22 and so on. This is called **autocorrelation**. So measurements in a row repeat each other. In the
+  variance of their sum every pair counts with its [covariance](../expectation/README.md#covariance-and-correlation), and for a long row this
+  multiplies the variance by $1 + 2 (r + r^2 + r^3 + \dots) = \frac{1 + r}{1 - r}$, here by 4. A row of 1,000 measurements is worth only 250
+  independent ones.
 
 **Put the past into the state.** An alert goes on after three failed checks *in a row*. The last check alone does not decide. Is this still a Markov
-chain? Yes, if you choose the state well: "how many failures in a row", 0, 1, 2 or 3. Say that a check fails by chance in 5% of the cases, and let
-$E_k$ be the average number of checks until there are $k$ failures in a row. First you need $k - 1$ in a row. Then one more check. If it is good
-(95%), you start again:
+chain? Yes, if you choose the state well: "how many failures in a row", 0, 1, 2 or 3. Say that each check fails by chance with probability 5%,
+independently of the others, and let $E_k$ be the average number of checks until there are $k$ failures in a row. First you need $k - 1$ in a row.
+Then one more check. If it is good (95%), you start again:
 
 $$E_k = E_{k-1} + 1 + 0.95 \cdot E_k \quad \Rightarrow \quad E_k = \frac{E_{k-1} + 1}{0.05}$$
 
@@ -576,7 +588,7 @@ not to believe the result.
 
 **States that you can't see.** A phone sends noisy positions. Which road is the car on? The road is the hidden state. Say that a signal names the
 right one of two roads in 60% of the cases, and that a car stays on its road from one signal to the next in 90%. The signals say: motorway, side road,
-motorway. Compare two stories:
+motorway. Compare two stories. (Both start on the motorway, so the chance of the start is the same and can be left out.)
 
 - The car was always on the motorway, and the second signal was wrong: $0.6 \cdot 0.9 \cdot 0.4 \cdot 0.9 \cdot 0.6 = 0.117$.
 - It left the motorway and came back, and all signals were right: $0.6 \cdot 0.1 \cdot 0.6 \cdot 0.1 \cdot 0.6 = 0.002$.
@@ -609,8 +621,8 @@ distance between the two shrink per minute?
 ## Steady states and balance
 
 **The question.** Nothing happens in memory when a key expires. A store like Redis has to look for such dead keys. In our simple version it looks at
-200 random keys per second and deletes the dead ones among them. There are 5,000 keys in memory, and 5 more die in every second. How many dead keys
-are in memory in the long run: about 5, about 125, or more and more?
+200 random keys per second and deletes the dead ones among them. There are always 5,000 keys in memory (new ones keep coming), and 5 more of them die
+in every second. How many dead keys are in memory in the long run: about 5, about 125, or more and more?
 
 **Small example.** Suppose that $S$ of the 5,000 keys are dead. Each look finds a dead key with probability $S / 5{,}000$. So 200 looks delete
 $200 \cdot S / 5{,}000 = 0.04 \cdot S$ keys per second.
@@ -628,7 +640,7 @@ the number does not change any more. This is called a **steady state** or an *eq
 ![Inflow and outflow of dead keys against their number, and the number over time from two starts](images/balance.svg)
 
 **What to look at:** on the left, the inflow is the same at every level, and the outflow grows with the level. Below 125 more comes in than goes out,
-above it is the other way round. So both arrows point to the crossing. On the right a simulation from two starts.
+above it is the other way round. So both arrows point to the crossing. On the right a simulation from two starts (dashed: the average you expect).
 
 **In symbols.** In a steady state **flow in = flow out**. For the dead keys: $5 = 0.04 \cdot S$, so $S = 5 / 0.04 = 125$. For a Markov chain let
 $\pi_j$ ("pi") be the share of the time that it spends in state $j$. The flow from $i$ to $j$ is $\pi_i P_{ij}$, "how often it is in $i$, times the
@@ -652,7 +664,7 @@ servers 75 become slow in every second, and 75 become fast.
 
 *1. The flows across a cut are equal.* Watch one server for a long time. When it has gone from the left side to the right, it must come back before it
 can go again. So the two numbers of crossings differ by at most 1. Divide them by the time, and the difference disappears. (Put the line around a
-single state $j$, and you get the first formula: what comes in is what goes out.)
+single state $j$: what comes in is what goes out. Add what stays, $\pi_j P_{jj}$, on both sides, and you have the first formula.)
 
 *2. The shares exist, and the start does not matter.* Choose one state, say "slow". Whenever the chain comes there, everything begins again, because
 the future depends only on this state. So the visits to "slow" cut the time into [cycles](#cycles-renewal-reward), and
@@ -671,9 +683,9 @@ and fro between A and B spends half of its time in each, but after an even numbe
 **Up and down by one.** If the states are numbers and each step leads one up or one down, every line between $n$ and $n + 1$ is a cut. So neighbours
 balance, $\pi_n \cdot (\text{rate up from } n) = \pi_{n+1} \cdot (\text{rate down from } n + 1)$, and each share follows from the one before it. Such
 a chain is called a **birth-death process**, and the equation between two states is called **detailed balance**. This is how you get
-[the length of a queue](../queueing/README.md#why-waiting-explodes-near-full-load). Another example: two machines each break once in 10 days, and a
-repair takes 1 day. Give "none broken" the weight 1. "One broken" gets $\frac{2 \cdot 0.1}{1} = 0.2$, and "both broken" gets
-$0.2 \cdot \frac{0.1}{2} = 0.01$. Divide by the sum 1.21: 82.6%, 16.5% and 0.8%.
+[the length of a queue](../queueing/README.md#why-waiting-explodes-near-full-load). Another example: two machines each break once in 10 days on
+average, and a repair takes 1 day on average. Both can be repaired at the same time. Give "none broken" the weight 1. "One broken" gets
+$\frac{2 \cdot 0.1}{1} = 0.2$, and "both broken" gets $0.2 \cdot \frac{0.1}{2} = 0.01$. Divide by the sum 1.21: 82.6%, 16.5% and 0.8%.
 
 **A surfer who clicks at random.** Which web page is important? Let a surfer click on random links for ever. With probability 0.85 he follows a random
 link of the page, and with probability 0.15 he jumps to any page. His share of the time on a page is its **PageRank**. With $N$ pages that all have
@@ -695,13 +707,14 @@ began.
 *Why is the start forgotten?* Let two surfers start on different pages and use the same dice. With probability 0.15 per click both of them jump, and
 to the same page. From then on they stay together for ever. After $n$ clicks they are still apart with a probability of at most $0.85^n$: 4% after 20
 clicks, 0.03% after 50. So their chances to be on any page differ by no more than that. (In the picture it goes even faster.) If one of the two
-started in the steady state, the other one is practically in it, too. (This trick is called **coupling**. It proves claim 3 for all connected chains
-with finitely many states, except the periodic ones.)
+started in the steady state, the other one is practically in it, too. (This trick is called **coupling**. In a chain without such jumps, let the two
+walk independently until they meet. So it proves claim 3 for all connected chains with finitely many states, except the periodic ones.)
 
-A **random walk on a graph** whose links go both ways is even simpler. The walker always steps to a random neighbour, and his share of the time at a
-node is proportional to its number of neighbours. Check it with flows. A node with $g$ neighbours has the weight $g$ and sends
-$g \cdot \frac{1}{g} = 1$ over each of its links. So each link carries the same flow in both directions, and everything balances. Recommendation
-systems start many short walks at one user and count which items they visit most often.
+A **random walk on a graph** whose links go both ways is even simpler. The walker always steps to a random neighbour. If all nodes are connected, his
+share of the time at a node is proportional to its number of neighbours. Check it with flows. A node with $g$ neighbours has the weight $g$ and sends
+$g \cdot \frac{1}{g} = 1$ over each of its links. So each link carries the same flow in both directions, and everything balances.
+[Recommendation systems](https://github.com/aman1117/system-design/blob/main/interviews/29-recommendation-system.md#61-candidate-generation-two-tower--ann-collaborative-filtering-and-heuristics)
+start many short walks at the items that a user likes, and count which other items the walks visit most often.
 
 **Stable or not?** A balance alone is not enough. When there are too many dead keys, more of them are deleted, and the number falls back. This balance
 is **stable**, like a ball in a bowl. If too many would make the inflow grow faster than the outflow, then a small push would grow and grow. Such a
@@ -767,7 +780,7 @@ x_{t+1} = g\,x_t \qquad\qquad \text{all rounds together} = \frac{x_0}{1 - g} \qu
 "Each round is $g$ times the round before. All together: the first round divided by one minus the gain."
 
 Nothing grows for ever. If there are only $n$ members to reach, the growth slows down when most of them are reached. Let one member have a piece of
-news, and let everybody who has it tell $\beta$ ("beta") random members per second. Then after $t$ seconds
+news, and let everybody who has it tell $\beta$ ("beta") random members per second. Leave chance out for a moment. Then after $t$ seconds
 
 ```math
 i(t) = \frac{n}{1 + (n - 1)\, e^{-\beta t}}
@@ -775,7 +788,8 @@ i(t) = \frac{n}{1 + (n - 1)\, e^{-\beta t}}
 
 members have it: "all members, divided by one plus a part that shrinks exponentially". With $n = 1{,}000$ and $\beta = 1$ that is 129 members after 5
 s, 523 after 7 s and 957 after 10 s. This S-shaped curve is called **logistic growth**: at first almost exponential, at the end flat. Epidemics grow
-like this, too.
+like this, too. (With real dice the first few calls come earlier or later. That moves the whole curve by about a second to the left or to the right.
+Once 50 members know the news, chance hardly matters any more.)
 
 **Why it is true.** *The sum* is a [geometric sum](../sequences_sums/README.md#geometric-sums): $x_0 (1 + g + g^2 + \dots)$.
 
@@ -796,9 +810,9 @@ chosen at random. How many rounds until all of 1,000 servers know it?
 
 Together about $\log_2 n + \ln n = 17$ rounds; a simulation needs 18.0 on average. (B. Pittel proved in 1987 that the rest, here about 1 round, does
 not grow with $n$.) For a million servers the formula gives 34. A thousand times as many servers need only twice as many rounds. In the protocol SWIM
-the answer to a call carries the news, too. So a member also learns it when it calls somebody who knows it. That doubles $\beta$, and after
-$\lambda \ln n$ rounds only about $n^{2 - 2\lambda}$ members have missed it. ($\lambda$ is a number that you choose here, not a rate. For $n = 128$
-and $\lambda = 2$ this is 0.00006.)
+the answer to a call carries the news, too. So a member also learns it when it calls somebody who knows it. That doubles $\beta$. For a large $t$ the
+formula of the S-curve leaves about $n^2 e^{-\beta t}$ members without the news. Put in $\beta = 2$ and $t = \lambda \ln n$ rounds, and
+$n^{2 - 2\lambda}$ are left. ($\lambda$ is a number that you choose here, not a rate. For $n = 128$ and $\lambda = 2$ this is 0.00006.)
 
 ![The number of servers that know a rumour after each round, and the rounds needed for clusters of different size](images/rumour.svg)
 
@@ -821,12 +835,13 @@ second recovers. The one with 70 does not, unless it has a retry budget.
 - **93:** unstable. This is the **tipping point**. A little more load creates still more load.
 - **280** (4 times 70): stable, too, but every answer comes too late. The server works all the time, and nobody gets anything.
 
-Both stable states belong to the *same* server with the same traffic. The pause of one second only pushes it from one to the other. Below
-$100 / 4 = 25$ new calls per second there is only the good balance. Between 25 and 80 there are both: such a system is called *vulnerable*. Above 80
-the good balance is gone, although the server could do 100. The bad state is called a **metastable failure**. To get out, push the load below the
-tipping point: stop the retries, or turn clients away. To make it impossible, limit the gain. With at most one retry per ten new calls the curve never
-rises above 77, and then there is only one balance. ([Retries and storms](../reliability/README.md#retries-and-storms) has the arithmetic of the
-retries.)
+Both stable states belong to the *same* server with the same traffic. The pause of one second only pushes it from one to the other. Chance can do this,
+too: without any pause, 30% of our simulated servers with 70 new calls per second tipped over within the first minute. "Stable" only means that small
+pushes die out. Below $100 / 4 = 25$ new calls per second there is only the good balance. Between 25 and about 80 there are both: such a system is
+called *vulnerable*. Above that the good balance is gone, although the server could do 100. The bad state is called a **metastable failure**. To get
+out, push the load below the tipping point: stop the retries, or turn clients away. To make it impossible, limit the gain. With at most one retry per
+ten new calls the curve never rises above 77, and then there is only one balance. ([Retries and storms](../reliability/README.md#retries-and-storms)
+has the arithmetic of the retries.)
 
 **Why pages are 69% full.** A database keeps its keys in pages. A page that is full is cut into two halves. How full is a page on average? Not 75%,
 the middle between half and full. New keys come at random places, so a full page gets twice as many as a half-full one: every page grows by the same
@@ -860,8 +875,8 @@ are mixed, it settles at 69%.
 
 **Careful.** *"The cause is repaired, so the service will recover by itself."* Only if the gain is below 1 without the cause. Ask this question in
 every design: if the trigger disappears after five minutes, does the system come back? The second trap: *"it doubles every day, so in a month it is a
-billion times as much."* The start of an S-curve looks exactly like exponential growth. You can't see the limit in the early data. (Feedback can also
-*calm* a system: [Feedback control](../signals/README.md#feedback-control).)
+billion times as much."* The start of an S-curve looks almost exactly like exponential growth. You can't see the limit in the early data. (Feedback can
+also *calm* a system: [Feedback control](../signals/README.md#feedback-control).)
 
 **Your turn.** A service can do 900 calls per second. Clients try each call up to 3 times. (a) Up to how many new calls per second is it safe from a
 storm that feeds itself? (b) There is a storm at 600 new calls per second. The operator turns away half of the clients. Does the storm end?
@@ -889,7 +904,7 @@ operator must turn away clearly more than half, or switch off the retries.
 |---|---|---|
 | "Random arrivals are spread evenly." | 39% of the gaps are shorter than half of the average gap. | Crowds and holes are normal. Expect $\lambda t \pm \sqrt{\lambda t}$. |
 | "A bus comes every 10 minutes, so I wait 5." | You land in long gaps more often. | Only if the gaps are equal. For random buses you wait 10. |
-| "Ten caches answer more than one." | Each sees a tenth of the traffic, so $\lambda T$ is ten times smaller. | More locations mean fewer hits, unless a shield stands behind them. |
+| "Ten caches answer more than one." | Each sees a tenth of the traffic, so $\lambda T$ is ten times smaller. | More locations mean fewer hits. A shield behind them protects the origin. |
 | "One limit for the alert is enough." | Noise crosses it again and again. | Two limits. A distance of $w$ leaves about $1/w$ of the alerts. |
 | "It has been rising for days, so there is a trend." | A sum of pure noise wanders, too. | Compare the distance with $2 \sqrt{n} \sigma$. |
 | "The test ran for ten minutes, so the numbers are right." | Near full load a queue remembers its start for a long time. | Count in relaxation times, not in minutes. |
@@ -928,8 +943,8 @@ $e^{-2 t} = 0.05$, so $t = \ln(20) / 2 = 3.0 / 2 = 1.5$ days. A useful rule: wai
 
 </details>
 
-**4.** 1,000 disks run, and each one dies once in 50 years on average, independently of the others. How long is it until the next one dies? How likely
-is a month (30 days) without a dead disk?
+**4.** 1,000 disks run, and each one dies once in 50 years on average, whatever its age and independently of the others. How long is it until the next
+one dies? How likely is a month (30 days) without a dead disk?
 
 <details><summary>Answer</summary>
 
@@ -991,7 +1006,7 @@ $0.2 / (0.2 + 0.05) = 0.8$, so 80%. The correlation of neighbours is $r = 1 - 0.
 </details>
 
 **10.** A cache holds 2 keys, LRU. A program reads the keys 1, 2, 3, 1, 2, 3, … in a loop. What is the hit ratio? What would be the best possible hit
-ratio for such a loop?
+ratio for such a loop, if every key that is read must go into the cache?
 
 <details><summary>Answer</summary>
 
@@ -1061,16 +1076,16 @@ instead of once in 20.
 <details><summary>5. What is a Markov chain? Give an example from storage.</summary>
 
 A system with states, in which the next state depends only on the present one. A file with three copies: the state is the number of lost copies. It
-goes up with the rate (copies left) × (failure rate of a disk) and down with the repair rate. The average time until all copies are lost follows from
-first-step analysis. The model needs independent failures, and real disks sometimes fail together.
+goes up with the rate (copies left) × (failure rate of a disk) and down with the rate (copies lost) × (repair rate). The average time until all copies
+are lost follows from first-step analysis. The model needs independent failures, and real disks sometimes fail together.
 
 </details>
 
 <details><summary>6. Your load test runs at 90% load for one minute. Do you believe its p99, the time that 99% of the requests stay below?</summary>
 
 Not without a calculation. A queue near full load remembers its start for a long time: about $1 / (1 - \sqrt{\rho})^2 = 380$ service times at 90%,
-against 12 at 50%. With requests of 100 ms that is 38 s, so half of the minute is only the beginning. I throw the first part away and run for many
-relaxation times.
+against 12 at 50%. With requests of 100 ms that is 38 s, so more than half of the minute is only the beginning. I throw the first part away and run
+for many relaxation times.
 
 </details>
 

@@ -47,14 +47,14 @@ inline Problem idle_server(Random& rng) {
 inline Problem first_of_many(Random& rng) {
     const int years = static_cast<int>(rng.randint(10, 60)), disks = static_cast<int>(rng.randint(2, 40)) * 25;
     const double x = 365.0 * years / disks;
-    return {f("A disk dies once in {} years on average. You run {:,} of them, and they die independently. After how many days does the first one die, on average? (1 year = 365 days)", years, disks), x, "days",
+    return {f("A disk dies once in {} years on average, at a random moment, whatever its age. You run {:,} of them, and they die independently. After how many days does the first one die, on average? (1 year = 365 days)", years, disks), x, "days",
             f("Merge the {:,} clocks: their rates add up, so the first one rings {:,} times as soon.\n{} × 365 / {:,} = {:.4g} days", disks, disks, years, disks, x)};
 }
 
 // ---------------------------------------------------------------- the inspection paradox
 
 inline Problem edited_chunk(Random& rng) {
-    const int small = static_cast<int>(rng.randint(1, 8)), large = small + static_cast<int>(rng.randint(3, 30)), n = static_cast<int>(rng.randint(2, 5));
+    const int small = static_cast<int>(rng.randint(1, 8)), large = small + static_cast<int>(rng.randint(6, 30)), n = static_cast<int>(rng.randint(2, 5));
     std::vector<double> size(static_cast<std::size_t>(n), small);
     size.push_back(large);
     const double x = seen_from_inside(size), all = total(size);
@@ -71,7 +71,7 @@ inline Problem running_requests(Random& rng) {
 }
 
 inline Problem wait_for_the_bus(Random& rng) {
-    const int a = static_cast<int>(rng.randint(1, 9)), b = a + static_cast<int>(rng.randint(3, 40));
+    const int a = static_cast<int>(rng.randint(1, 9)), b = a + static_cast<int>(rng.randint(5, 40));
     const double x = (a * a + b * b) / (2.0 * (a + b));
     return {f("The gaps between two buses are {} and {} minutes in turn. You come to the stop at a random moment. How long do you wait on average?", a, b), x, "minutes",
             f("You land in the long gap with probability {}/{} and in the short one with {}/{}. Half of the gap is still to come.\n({}² + {}²) / (2 × {}) = {:.4g} minutes. (Half of the average gap would be only {:.4g}.)", b, a + b, a, a + b, a, b, a + b, x,
@@ -93,6 +93,7 @@ inline Problem which_average(Random& rng) {
 inline Problem ttl_ratio(Random& rng) {
     const int per_hour = static_cast<int>(rng.randint(2, 60)), minutes = static_cast<int>(rng.randint(1, 24)) * 5;
     const double x = per_hour * minutes / 60.0, h = 100 * x / (1 + x);
+    if (x < 0.2 || x > 7) return ttl_ratio(rng);  // near 100% every guess would be right
     return {f("A key is asked for {} times per hour, at random moments. The cache keeps a copy for {} minutes after each miss. What is the hit ratio, in %?", per_hour, minutes), h, "%",
             f("One cycle: 1 miss, then rate × TTL = {} × {} / 60 = {:.4g} hits on average.\n{:.4g} / (1 + {:.4g}) = {:.4g}%", per_hour, minutes, x, x, x, h)};
 }
@@ -100,13 +101,15 @@ inline Problem ttl_ratio(Random& rng) {
 inline Problem more_locations(Random& rng) {
     const int per_ttl = static_cast<int>(rng.randint(2, 60)), places = static_cast<int>(rng.randint(2, 40));
     const double x = static_cast<double>(per_ttl) / places, h = 100 * x / (1 + x);
+    if (x < 0.1 || x > 7) return more_locations(rng);
     return {f("A cache gets {} requests for a page per TTL, so its hit ratio is {:.0f}%. Now the same requests are spread over {} locations at random, with a cache each. What is the hit ratio at one location, in %?", per_ttl,
               100.0 * per_ttl / (1 + per_ttl), places), h, "%",
             f("Each location sees {} / {} = {:.4g} requests per TTL.\n{:.4g} / (1 + {:.4g}) = {:.4g}%", per_ttl, places, x, x, x, h)};
 }
 
 inline Problem starts_again(Random& rng) {
-    const int work = static_cast<int>(rng.randint(1, 6)), every = static_cast<int>(rng.randint(2, 20)), restart = static_cast<int>(rng.randint(1, 6)) * 5;
+    const int work = static_cast<int>(rng.randint(1, 8)), every = static_cast<int>(rng.randint(2, 12)), restart = static_cast<int>(rng.randint(2, 12)) * 5;
+    if (work < 0.4 * every || work > 2 * every || restart < 3 * every) return starts_again(rng);  // both the lost work and the restarts must count
     const double rate = 1.0 / every, x = time_with_restarts(work, rate, restart / 60.0), broken = std::expm1(rate * work);
     return {f("A job needs {} hour{} without an interruption. Its machine is taken away at random moments, on average once in {} hours of work. Then all work is lost, and a restart takes {} minutes. How many hours does the job take on "
               "average?", work, work == 1 ? "" : "s", every, restart), x, "hours",
@@ -142,6 +145,7 @@ inline Problem drift_or_noise(Random& rng) {
 
 inline Problem two_steps(Random& rng) {
     const int a = static_cast<int>(rng.randint(1, 8)) * 5, b = static_cast<int>(rng.randint(2, 12)) * 5;
+    if (a + b == 100) return two_steps(rng);  // then one step is enough to forget the start
     const double p = a / 100.0, q = b / 100.0, x = 100 * (q * (1 - p) + (1 - q) * q);
     return {f("A connection is good or bad. In each minute a good one becomes bad with probability {}%, and a bad one becomes good with probability {}%. It is bad now. How likely is it good in two minutes, in %?", a, b), x, "%",
             f("After one minute it is good with {:.2f} and bad with {:.2f}.\nAfter two: {:.2f} × {:.2f} + {:.2f} × {:.2f} = {:.4g}%", q, 1 - q, q, 1 - p, 1 - q, q, x)};
@@ -167,7 +171,7 @@ inline Problem failures_in_a_row(Random& rng) {
 // ---------------------------------------------------------------- steady states
 
 inline Problem broken_servers(Random& rng) {
-    const int breaks = static_cast<int>(rng.randint(1, 9)), repaired = static_cast<int>(rng.randint(10, 80)), n = static_cast<int>(rng.randint(2, 40)) * 100;
+    const int breaks = static_cast<int>(rng.randint(1, 9)), repaired = static_cast<int>(rng.randint(10, 45)), n = static_cast<int>(rng.randint(2, 40)) * 100;
     const double x = static_cast<double>(n) * breaks / (breaks + repaired);
     return {f("Every day {}% of the healthy servers of a fleet break, and {}% of the broken ones are repaired. The fleet has {:,} servers. How many of them are broken in the long run?", breaks, repaired, n), x, "servers",
             f("Flow in = flow out: {:.2f} × healthy = {:.2f} × broken.\nSo the broken share is {} / ({} + {}) = {:.4g}, and {:,} × {:.4g} = {}", breaks / 100.0, repaired / 100.0, breaks, breaks, repaired, x / n, n, x / n, number(x))};
@@ -181,21 +185,23 @@ inline Problem dead_keys(Random& rng) {
 }
 
 inline Problem stable_or_not(Random& rng) {
-    if (rng.random() < 0.5)
-        return {"A system is in balance at 1,000 calls per second. If the load rises by 10 for a moment, the retries that follow add only 4 calls in the next second. What happens?", 0, "",
-                "Each round multiplies the surplus by 0.4: 10, 4, 1.6, ... It dies out. The slope at the balance is below 1.", 0.02,
-                {"The load comes back to 1,000: the balance is stable.", "The load grows further and further: the balance is unstable.", "The load stays at 1,010.", "The load falls below 1,000 and stays there."}};
-    return {"A system is in balance at 1,000 calls per second. If the load rises by 10 for a moment, the retries that follow add 13 calls in the next second. What happens?", 0, "",
-            "Each round multiplies the surplus by 1.3: 10, 13, 16.9, ... The slope at the balance is above 1, so this is a tipping point.", 0.02,
-            {"The surplus grows: the balance is unstable, a tipping point.", "The load comes back to 1,000: the balance is stable.", "The load stays at 1,013.", "It depends on what caused the first 10 calls."}};
+    const int balance = static_cast<int>(rng.randint(5, 40)) * 100, push = static_cast<int>(rng.randint(1, 5)) * 10;
+    const double factor = static_cast<double>(rng.random() < 0.5 ? rng.randint(2, 8) : rng.randint(12, 19)) / 10;
+    const std::string question = f("A system is in balance at {:,} calls per second. For one second {} calls more than that arrive. They cause retries, so in the next second the load is {:g} calls above the balance. What happens then?", balance,
+                                   push, push * factor);
+    const std::string rounds = f("Each round multiplies the surplus by {:g}: {}, {:g}, {:g}, ...", factor, push, push * factor, push * factor * factor);
+    const std::string back = f("The load comes back to {:,}: the balance is stable.", balance), grows = "The surplus grows: the balance is unstable, a tipping point.";
+    const std::string stays = f("The load stays at {:,.0f}.", balance + push * factor);
+    if (factor < 1) return {question, 0, "", rounds + " It dies out. The slope at the balance is below 1.", 0.02, {back, grows, stays, f("The load falls below {:,} and stays there.", balance)}};
+    return {question, 0, "", rounds + " The slope at the balance is above 1, so this is a tipping point.", 0.02, {grows, back, stays, "It depends on what caused the first calls."}};
 }
 
 // ---------------------------------------------------------------- feedback
 
 inline Problem loop_total(Random& rng) {
     const int start = static_cast<int>(rng.randint(1, 40)) * 50, pct = static_cast<int>(rng.randint(5, 95));
-    const double g = pct / 100.0, x = start / (1 - g);
-    return {f("{:,} jobs fail. Every failed job is started once more, and a restarted job fails again with probability {}%. How many restarts follow in total, on average?", start, pct), x, "restarts",
+    const double g = pct / 100.0, x = start * 100.0 / (100 - pct);
+    return {f("{:,} jobs fail. A job that fails is started again, as often as it fails, and each new start fails with probability {}%. How many restarts follow in total, on average?", start, pct), x, "restarts",
             f("The gain is {:.2f}: {:,} + {:,} × {:.2f} + {:,} × {:.2f}² + ...\n= {:,} / (1 − {:.2f}) = {}", g, start, start, g, start, g, start, g, number(x))};
 }
 
@@ -210,13 +216,13 @@ inline Problem rumour_rounds(Random& rng) {
     const int n = static_cast<int>(rng.randint(3, 99)) * rng.choice(std::vector<int>{10, 100, 1000});
     const double x = std::log2(n) + std::log(n);
     return {f("In a cluster of {:,} servers each one that knows the news calls one other server per round, chosen at random. About how many rounds does it take until all of them know it? (Use the formula.)", n), x, "rounds",
-            f("At first the number doubles: log₂ {:,} = {:.3g} rounds.\nAt the end each round leaves 37% of the rest: ln {:,} = {:.3g} rounds. Together {:.3g}.\n(A simulation needs about one round more.)", n, std::log2(n), n, std::log(n), x), 0.05};
+            f("At first the number doubles: log₂ {:,} = {:.1f} rounds.\nAt the end each round leaves 37% of the rest: ln {:,} = {:.1f} rounds. Together about {:.0f}.\n(A simulation needs about one round more.)", n, std::log2(n), n, std::log(n), x), 0.05};
 }
 
 inline Problem pages_needed(Random& rng) {
     const int per_page = static_cast<int>(rng.randint(1, 20)) * 50, pages = static_cast<int>(rng.randint(5, 90)) * 100, keys = per_page * pages;
     const double x = pages / std::log(2.0);
-    return {f("{:,} keys arrive in random order. A page has room for {:,} keys, and a full page is cut into two halves. About how many pages does the tree have at the end?", keys, per_page), x, "pages",
+    return {f("{:,} keys arrive in random order. A page has room for {:,} keys, and a page that is too full is cut into two halves. About how many of these pages are there at the end?", keys, per_page), x, "pages",
             f("The pages are ln 2 = 69.3% full on average, because there are always more young pages than old ones.\n{:,} / ({:,} × 0.693) = {}. (Full pages would need only {:,}.)", keys, per_page, number(x), pages)};
 }
 

@@ -95,13 +95,14 @@ inline Answers lru_cache(const std::vector<int>& keys, std::size_t room, std::si
     return a;
 }
 
-/// Che's approximation: how many different keys are asked for within T requests, on average?
+/// Che's approximation: how many different keys are asked for in the time T, on average? Time is measured in
+/// requests: in the time T, T requests come on average, at random moments.
 inline double different_keys(const std::vector<double>& popularity, double T) {
     double n = 0;
     for (const double p : popularity) n += 1 - std::exp(-p * T);
     return n;
 }
-/// A key stays in a full LRU cache for the T requests in which `room` different keys are asked for.
+/// A key that nobody asks for stays in a full LRU cache for the time T in which `room` different keys are asked for.
 inline double che_time(const std::vector<double>& popularity, double room) {
     double lo = 0, hi = 1;
     while (different_keys(popularity, hi) < room) hi *= 2;

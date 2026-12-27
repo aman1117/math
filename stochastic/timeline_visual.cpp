@@ -258,7 +258,7 @@ void a_tipping_point() {
     RetryLoop careful;
     careful.budget = 0.1;
     print("  {:>16s} {:>10s} {:>12s}", "calls arriving", "too late", "calls sent");
-    for (const double x : {75.0, 85.0, 90.0, 93.0, 94.0, 96.0, 100.0}) print("  {:>16.0f} {:>10.1%} {:>12.0f}   {}", x, loop.too_late(x), loop.created(x, 70), loop.created(x, 70) < x ? green("less than before: the load falls") : red("more than before: the load grows"));
+    for (const double x : {75.0, 85.0, 90.0, 93.0, 94.0, 96.0, 100.0}) print("  {:>16.0f} {:>10.1%} {:>12.1f}   {}", x, loop.too_late(x), loop.created(x, 70), loop.created(x, 70) < x ? green("less than before: the load falls") : red("more than before: the load grows"));
     print("\n  Now follow the load. A short pause pushes it up. Does it come back?");
     pause("\n  [Enter] ");
     const auto follow = [](const RetryLoop& l, double x) {

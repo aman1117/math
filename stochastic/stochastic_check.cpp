@@ -58,6 +58,10 @@ void poisson_process(Checks& checks) {
     const std::vector<double> gap = gaps_of(moments);
     checks.report("the gaps are exponential: mean 1/λ, standard deviation the same", about(average(gap), 0.5, 0.01) && about(std_dev(gap), 0.5, 0.01) && near(correlation(std::vector<double>(gap.begin(), gap.end() - 1), std::vector<double>(gap.begin() + 1, gap.end())), 0, 0.01));
     checks.report("39% of the gaps are below half of the mean, 5% above three times the mean", near(1 - std::exp(-0.5), 0.39, 5e-3) && near(std::exp(-3.0), 0.05, 5e-4) && near(share_of(gap, [](double g) { return g < 0.25; }), 0.393, 0.005) && near(share_of(gap, [](double g) { return g > 1.5; }), 0.0498, 0.003));
+    Random day(11);
+    const std::vector<double> quiet = gaps_of(arrivals(day, 3, 24 * 10000));  // hours between two errors, 10,000 days
+    const double soon = share_of(quiet, [](double g) { return g < 1 / 60.0; }) * 72, late = share_of(quiet, [](double g) { return g > 1; }) * 72;
+    checks.report("3 errors per hour: 3.5 times a day the next one comes within a minute, 3.6 times there is none for an hour", near(72 * (1 - nothing_comes(3, 1 / 60.0)), 3.5, 0.05) && near(72 * nothing_comes(3, 1), 3.6, 0.05) && near(soon, 3.5, 0.1) && near(late, 3.6, 0.1), f("simulated {:.2f} and {:.2f}", soon, late));
     std::vector<double> place;
     for (int i = 0; i < 200000; ++i)
         if (const auto t = arrivals(rng, 5, 1); t.size() == 5) place.insert(place.end(), t.begin(), t.end());
@@ -213,6 +217,7 @@ void cycles(Checks& checks) {
     const std::vector<double> four = {0.4, 0.3, 0.2, 0.1};
     const auto asked = [](double p) { return 1 - std::exp(-3 * p); };
     checks.report("Che with 4 keys: T = 3 gives 0.70, 0.59, 0.45, 0.26, together 2.0", near(asked(0.4), 0.70, 5e-3) && near(asked(0.3), 0.59, 5e-3) && near(asked(0.2), 0.45, 5e-3) && near(asked(0.1), 0.26, 5e-3) && near(different_keys(four, 3), 2, 0.005) && near(che_time(four, 2), 3, 0.01));
+    checks.report("within exactly 3 requests the first key is asked for with probability 0.78; for small shares the two agree", near(1 - std::pow(0.6, 3), 0.78, 5e-3) && near(1 - std::pow(0.999, 1000), 1 - std::exp(-1.0), 5e-4));
     double exact = 0;  // the cache holds the last two different keys: i was last, and the last other key was j
     for (std::size_t i = 0; i < 4; ++i)
         for (std::size_t j = 0; j < 4; ++j)
@@ -234,7 +239,10 @@ void cycles(Checks& checks) {
     for (int i = 0; i < 200000; ++i) even.push_back(static_cast<int>(rng.below(50)));
     for (int i = 0; i < 4000; ++i) loop.push_back(i % 11);
     checks.report("all keys equally popular: hit ratio K / N", near(lru_cache(even, 20, 1000).hit_ratio(), 0.4, 0.005) && near(che_hit_ratio(std::vector<double>(50, 0.02), 20), 0.4, 1e-9));
+    const std::vector<int> some(even.begin(), even.begin() + 4000);
+    checks.report("but a cache that can see the future does better, even if all keys are equally popular", best_hit_ratio(some, 20, 500) > 0.6, f("{:.2f} instead of 0.40", best_hit_ratio(some, 20, 500)));
     checks.report("a loop over 11 keys with room for 4: at best 3/10, and LRU gets 0", near(best_hit_ratio(loop, 4, 100), 0.3, 0.01) && lru_cache(loop, 4).hits == 0, f("{:.3f}", best_hit_ratio(loop, 4, 100)));
+    checks.report("a cache that keeps 4 of the 11 keys for ever gets 4/11, a little more", near(static_cast<double>(std::count_if(loop.begin(), loop.end(), [](int key) { return key < 4; })) / static_cast<double>(loop.size()), 4 / 11.0, 1e-3) && 4 / 11.0 > 3 / 10.0);
 
     checks.report("one hour of work: 0.37, 2.72 tries, 1.72 + 0.17 = 1.89 hours", near(std::exp(-1.0), 0.37, 5e-3) && near(std::exp(1.0), 2.72, 5e-3) && near(std::exp(1.0) - 1, 1.72, 5e-3) && near(time_with_restarts(1, 1, 0.1), 1.89, 5e-3));
     checks.report("simulated", about(simulated_job(rng, 1, 1, 0.1, 300000), time_with_restarts(1, 1, 0.1), 0.01) && about(simulated_job(rng, 2, 0.7, 0.3, 300000), time_with_restarts(2, 0.7, 0.3), 0.01));
@@ -379,8 +387,8 @@ void markov_chains(Checks& checks) {
 
     checks.report("relaxation time of a queue: 12 at 50%, 380 at 90%, 33 times as long", near(relaxation_time(0.5), 12, 0.5) && near(relaxation_time(0.9), 380, 0.5) && near(relaxation_time(0.9) / relaxation_time(0.5), 33, 0.5));
     checks.report("compared with the eigenvalue of a table with 4,000 rows", about(1 / forgetting_rate(0.5, 4000), relaxation_time(0.5), 1e-3) && about(1 / forgetting_rate(0.9, 4000), relaxation_time(0.9), 1e-3), f("{:.2f} and {:.1f}", 1 / forgetting_rate(0.5, 4000), 1 / forgetting_rate(0.9, 4000)));
-    checks.report("90% of the normal length: after 10 service times at 50% load, after 275 at 90%", near(mean_inside(0.5, 0, {10.4})[0], 0.9 * 1, 0.004) && near(mean_inside(0.9, 0, {275})[0], 0.9 * 9, 0.005));
-    checks.report("simulated: 20,000 servers that start empty", about(simulated_inside(rng, 0.9, 275, 20000), 8.1, 0.03) && about(simulated_inside(rng, 0.5, 10.4, 100000), 0.9, 0.03));
+    checks.report("90% of the normal length: after 10 service times at 50% load, after 275 at 90%", near(mean_inside(0.5, 0, {10.25})[0], 0.9 * 1, 0.002) && near(mean_inside(0.9, 0, {275})[0], 0.9 * 9, 0.005));
+    checks.report("simulated: 20,000 servers that start empty", about(simulated_inside(rng, 0.9, 275, 20000), 8.1, 0.03) && about(simulated_inside(rng, 0.5, 10.25, 100000), 0.9, 0.03));
 
     std::vector<double> path, means;
     bool is_fast = true;
@@ -568,6 +576,18 @@ void feedback(Checks& checks) {
     }
     checks.report("the odds are e^(βt) / (n − 1)", odds);
     checks.report("1,000 members, one call per second: 129 after 5 s, 523 after 7 s, 957 after 10 s", near(logistic(1000, 1, 5), 129, 0.5) && near(logistic(1000, 1, 7), 523, 0.5) && near(logistic(1000, 1, 10), 957, 0.5));
+    Random dice(12);
+    const auto until_half = [&](int start) {  // i members reach somebody new at the rate i (n − i) / n: when do 500 of 1,000 know it?
+        std::vector<double> times;
+        for (int k = 0; k < 4000; ++k) {
+            double t = 0;
+            for (int knows = start; knows < 500; ++knows) t += dice.expovariate(knows * (1000 - knows) / 1000.0);
+            times.push_back(t);
+        }
+        return times;
+    };
+    const std::vector<double> from_one = until_half(1), from_fifty = until_half(50);
+    checks.report("with real dice half of them know it after 7.5 ± 1.3 s instead of 6.9 s; from 50 members on only ± 0.2 s", near(std::log(999), 6.9, 0.01) && near(average(from_one), 7.5, 0.1) && near(std_dev(from_one), 1.3, 0.1) && std_dev(from_fifty) < 0.2 && near(average(from_fifty), std::log(950 / 50.0), 0.05), f("{:.2f} ± {:.2f} and {:.2f} ± {:.2f}", average(from_one), std_dev(from_one), average(from_fifty), std_dev(from_fifty)));
     double rounds = 0;
     for (int k = 0; k < 4000; ++k) rounds += static_cast<double>(rumour(rng, 1000).size() - 1) / 4000;
     checks.report("a rumour among 1,000: 10 + 7 = 17 rounds by the formula, 18.0 simulated", near(std::log2(1000), 10, 0.05) && near(std::log(1000), 7, 0.1) && near(std::log2(1000) + std::log(1000), 17, 0.2) && near(rounds, 18.0, 0.1), f("{:.2f}", rounds));
@@ -577,7 +597,7 @@ void feedback(Checks& checks) {
     for (int k = 0; k < 2000; ++k) ten += static_cast<double>(rumour(rng, 10).size() - 1) / 2000;
     for (int k = 0; k < 80; ++k) many += static_cast<double>(rumour(rng, 100000).size() - 1) / 80;
     checks.report("in the picture: 6 rounds for 10 servers, 29 for 100,000", near(ten, 6, 0.3) && near(many, 29.3, 0.5), f("{:.1f} and {:.1f}", ten, many));
-    checks.report("SWIM: n^(2 − 2λ) = 0.00006 for n = 128 and λ = 2, from the S-curve with β = 2", near(std::pow(128, -2), 0.00006, 5e-6) && about(128 - logistic(128, 2, 2 * std::log(128)), std::pow(128, -2), 0.01));
+    checks.report("SWIM: n^(2 − 2λ) = 0.00006 for n = 128 and λ = 2, from the S-curve with β = 2", near(std::pow(128, -2), 0.00006, 5e-6) && about(128 - logistic(128, 2, 2 * std::log(128)), std::pow(128, -2), 0.01) && about(128 * 128 * std::exp(-2 * 2 * std::log(128)), std::pow(128, -2), 1e-9));
 
     const RetryLoop loop;
     const std::vector<double> at = loop.balances(70);
@@ -603,6 +623,13 @@ void feedback(Checks& checks) {
     Random a(3), b(3), c(3);
     const double high = end(loop.simulate(a, 70, 60, 20, 1)), saved = end(careful.simulate(b, 70, 60, 20, 1)), low = end(loop.simulate(c, 20, 60, 20, 1));
     checks.report("a pause of 1 s: 20 per second recovers, 70 does not, 70 with a budget does", about(high, 280, 0.05) && saved < 80 && low < 25, f("{:.0f}, {:.0f}, {:.0f} calls per second at the end", low, high, saved));
+    int tipped = 0;
+    for (std::uint64_t run = 0; run < 600; ++run) {
+        Random chance(100 + run);
+        const std::vector<double> calls = loop.simulate(chance, 70, 60, 1e9, 0);
+        tipped += average(std::vector<double>(calls.end() - 5, calls.end())) > 100;
+    }
+    checks.report("without any pause, chance alone tips 30% of the servers with 70 calls per second within a minute", near(tipped / 600.0, 0.30, 0.06), f("{:.0%}", tipped / 600.0));
 
     bool fill = true;
     for (const auto& [k, value] : {std::pair{1, 0.5}, {2, 0.586}, {10, 0.670}, {100, 0.691}}) {
@@ -660,7 +687,7 @@ void practice(Checks& checks) {
     checks.report("11: 1,200 against 1,000, with the budget 480", near(3 * 400, 1200) && near(1.2 * 400, 480));
     checks.report("12: one query in 100 takes 60 s, the others 0.6 s: half of the running ones are long", near(60 / (60 + 99 * 0.6), 0.5, 5e-3));
     checks.report("interview 3: a wait of 8 minutes needs an average square of 160, σ = 7.7", near(2 * 10 * 8, 160) && near(std::sqrt(160 - 100), 7.7, 0.05));
-    checks.report("interview 6: 380 service times of 100 ms are 38 s", near(relaxation_time(0.9) * 0.1, 38, 0.1));
+    checks.report("interview 6: 380 service times of 100 ms are 38 s, more than half of a minute", near(relaxation_time(0.9) * 0.1, 38, 0.1) && relaxation_time(0.9) * 0.1 > 30);
     checks.report("interview 9: 13 + 9 rounds for 10,000 nodes, 5.6 more for ten times as many", near(std::log2(1e4), 13, 0.4) && near(std::log(1e4), 9, 0.3) && near(std::log2(10), 3.3, 0.05) && near(std::log(10), 2.3, 0.05) && near(std::log2(10) + std::log(10), 5.6, 0.05));
 }
 

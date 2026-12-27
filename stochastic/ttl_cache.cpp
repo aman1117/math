@@ -73,8 +73,9 @@ int main(int argc, char** argv) {
     }
     Random rng(seed);
     const auto formula = [&](double t) { return sliding ? 1 - nothing_comes(rate / places, t) : ttl_hit_ratio(rate / places, t); };
+    const double longest = 4000000 / rate;  // 4 million requests are enough, and they fit into the memory
     const auto measure = [&](double t) {
-        const std::vector<double> moments = make_traffic(rng, pattern, rate, std::max(400000 / rate, 200 * t));
+        const std::vector<double> moments = make_traffic(rng, pattern, rate, std::min(std::max(400000 / rate, 200 * t), longest));
         Answers all;
         for (const auto& here : deal_out(rng, moments, places)) {
             const Answers a = ttl_cache(here, t, sliding);
@@ -84,7 +85,7 @@ int main(int argc, char** argv) {
     };
 
     print("{:g} request{} per second, TTL {:g} s, {} location{}, traffic: {}{}.\n", rate, rate == 1 ? "" : "s", ttl, places, places == 1 ? "" : "s", pattern, sliding ? ", every hit starts the TTL again" : "");
-    const double second = std::max(ttl / 10, places / rate / 5);
+    const double second = std::min(std::max(ttl / 10, places / rate / 12), longest / 90);
     draw(deal_out(rng, make_traffic(rng, pattern, rate, 90 * second), places)[0], ttl, sliding, second, 80);
 
     const double x = rate / places * ttl, simulated = measure(ttl);
