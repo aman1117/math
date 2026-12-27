@@ -92,8 +92,8 @@ void fig_threshold() {
     b.axvline(limit, color(GREEN), ls("--"), lw(1.6));
     b.plot({limit}, {at(limit).cost(MISS_COSTS, BLOCK_COSTS)}, "o", color(GREEN), ms(9), zorder(3));
     b.plot({0.5}, {at(0.5).cost(MISS_COSTS, BLOCK_COSTS)}, "o", color(RED), ms(9), zorder(3));
-    b.text(limit + 0.02, 38, f("18 / (18 + 75) = {:.2f}:\n{:.0f} dollars, the cheapest", limit, at(limit).cost(MISS_COSTS, BLOCK_COSTS)), color(GREEN), bold(), fontsize(11), va("center"));
-    b.text(0.5, 128, f("0.50: {:.0f} dollars", at(0.5).cost(MISS_COSTS, BLOCK_COSTS)), color(RED), bold(), fontsize(11), ha("center"));
+    b.text(0.22, 36, f("{:g} / ({:g} + {:g}) = {:.2f}:\n{:.0f} dollars, the cheapest", BLOCK_COSTS, BLOCK_COSTS, MISS_COSTS, limit, at(limit).cost(MISS_COSTS, BLOCK_COSTS)), color(GREEN), bold(), fontsize(11), va("center"));
+    b.text(0.5, 110, f("0.50: {:.0f} dollars", at(0.5).cost(MISS_COSTS, BLOCK_COSTS)), color(RED), bold(), fontsize(11), ha("center"));
     b.set_xlim(0, 1);
     b.set_ylim(0, 320);
     b.set_xlabel("threshold: block from this score on");

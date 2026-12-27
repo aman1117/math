@@ -3,6 +3,7 @@
 /// Practice problems for this module. Each function fills in fresh numbers and writes the worked
 /// solution; ./run review/today mixes them with problems from other modules.
 
+#include <algorithm>
 #include <cmath>
 
 #include "metrics/scores.hpp"
@@ -16,7 +17,10 @@ using review::Problem;
 // ---------------------------------------------------------------- precision and recall
 
 inline Problem flags_and_misses(Random& rng) {
-    const int hits = static_cast<int>(rng.randint(12, 90)), wrong = static_cast<int>(rng.randint(3, 60)), missed = static_cast<int>(rng.randint(3, 60));
+    const int hits = static_cast<int>(rng.randint(12, 90));
+    int wrong, missed;
+    do wrong = static_cast<int>(rng.randint(3, 60)), missed = static_cast<int>(rng.randint(3, 60));
+    while (std::abs(wrong - missed) < 8);  // precision and recall must differ
     const std::string thing = rng.choice(std::vector<std::string>{"spam", "scams", "against the rules"});
     if (rng.below(2) == 0)
         return {f("A filter flags {} messages. {} of them are really {}. It misses {} others that are {} as well. What is the precision, in %?", hits + wrong, hits, thing, missed, thing), 100.0 * hits / (hits + wrong), "%",
@@ -25,8 +29,13 @@ inline Problem flags_and_misses(Random& rng) {
             f("Recall looks only at the real cases: {} found and {} missed make {}.\n{} / {} = {:.4g}%\n(The {} false alarms don't matter for it.)", hits, missed, hits + missed, hits, hits + missed, 100.0 * hits / (hits + missed), wrong)};
 }
 
+/// F1 is close to the plain average of precision and recall if the two are close. These problems need a clear difference.
+inline bool far_apart(int flags, int real) { return std::max(flags, real) >= 1.6 * std::min(flags, real); }
+
 inline Problem one_number_for_both(Random& rng) {
-    const int hits = static_cast<int>(rng.randint(5, 40)), wrong = static_cast<int>(rng.randint(2, 60)), missed = static_cast<int>(rng.randint(2, 60));
+    int hits, wrong, missed;
+    do hits = static_cast<int>(rng.randint(5, 40)), wrong = static_cast<int>(rng.randint(2, 60)), missed = static_cast<int>(rng.randint(2, 60));
+    while (!far_apart(hits + wrong, hits + missed));
     const double x = 2.0 * hits / (2 * hits + wrong + missed);
     return {f("An agent should have called {} tools in total. It made {} calls, and {} of them were right. What is F1?", hits + missed, hits + wrong, hits), x, "",
             f("Precision {} / {} = {:.3f}, recall {} / {} = {:.3f}.\nF1 = 2 × right calls / (all calls + needed calls) = {} / ({} + {}) = {:.4g}\n(The same as 2·P·R / (P + R).)", hits, hits + wrong, hits / static_cast<double>(hits + wrong), hits, hits + missed,
@@ -43,7 +52,9 @@ inline Problem alerts_per_month(Random& rng) {
 // ---------------------------------------------------------------- thresholds, ROC and AUC
 
 inline Problem threshold_from_prices(Random& rng) {
-    const int alarm = static_cast<int>(rng.randint(2, 40)), miss = static_cast<int>(rng.randint(10, 200));
+    int alarm, miss;
+    do alarm = static_cast<int>(rng.randint(2, 40)), miss = static_cast<int>(rng.randint(10, 200));
+    while (alarm * 15 < miss);  // otherwise the wrong formula alarm / miss gives nearly the same
     const double x = 100 * break_even(alarm, miss);
     return {f("A blocked good customer costs {} dollars, a missed fraud costs {} dollars. From which probability of fraud on should you block, in %?", alarm, miss), x, "%",
             f("Allow a payment with probability p: you lose p × {} on average. Block it: (1 − p) × {}.\nBlocking is cheaper if p is above {} / ({} + {}) = {:.4g}%", miss, alarm, alarm, alarm, miss, x)};
@@ -70,7 +81,7 @@ inline Problem pairs_in_order(Random& rng) {
 inline Problem what_the_auc_sees(Random& rng) {
     const int choice = static_cast<int>(rng.below(3));
     if (choice == 0)
-        return {"You divide all scores of a fraud model by 10. What happens to the AUC?", 0, "", "AUC depends only on the order of the scores, and the order is the same. But a fixed threshold such as 0.19 no longer means the same.", 0.02,
+        return {"You divide all scores of a fraud model by 10. What happens to the AUC?", 0, "", "AUC depends only on the order of the scores, and the order is the same. But a fixed threshold such as 0.16 no longer means the same.", 0.02,
                 {"It stays the same.", "It becomes ten times smaller.", "It becomes 0.5.", "It rises, because the model is less sure of itself."}};
     if (choice == 1)
         return {"Fraud becomes ten times rarer, but the fraud cases and the good payments look the same as before. The threshold stays. Which number changes?", 0, "",
@@ -82,19 +93,22 @@ inline Problem what_the_auc_sees(Random& rng) {
 // ---------------------------------------------------------------- calibration
 
 inline Problem gaps_of_three_groups(Random& rng) {
-    const std::vector<int> size = {static_cast<int>(rng.randint(1, 5)) * 10, static_cast<int>(rng.randint(1, 5)) * 10, static_cast<int>(rng.randint(1, 5)) * 10};
     const std::vector<int> said = {20, 50, 90};
-    std::vector<int> happened;
-    double sum = 0, n = 0;
+    std::vector<int> size(3), happened(3);
+    double sum, n, plain;
     std::string terms;
-    for (std::size_t i = 0; i < 3; ++i) {
-        int gap = static_cast<int>(rng.randint(1, 3)) * 10;
-        if (said[i] + gap > 100 || rng.below(2) == 0) gap = -gap;
-        if (said[i] + gap < 0) gap = -gap;
-        happened.push_back(said[i] + gap);
-        sum += size[i] * std::abs(gap) / 100.0, n += size[i];
-        terms += (i ? " + " : "") + f("{} × {:.2f}", size[i], std::abs(gap) / 100.0);
-    }
+    do {
+        sum = n = plain = 0, terms.clear();
+        for (std::size_t i = 0; i < 3; ++i) {
+            size[i] = static_cast<int>(rng.randint(1, 5)) * 10;
+            int gap = static_cast<int>(rng.randint(1, 3)) * 10;
+            if (said[i] + gap > 100 || rng.below(2) == 0) gap = -gap;
+            if (said[i] + gap < 0) gap = -gap;
+            happened[i] = said[i] + gap;
+            sum += size[i] * std::abs(gap) / 100.0, n += size[i], plain += std::abs(gap) / 300.0;
+            terms += (i ? " + " : "") + f("{} × {:.2f}", size[i], std::abs(gap) / 100.0);
+        }
+    } while (std::abs(plain - sum / n) < 0.05 * sum / n);  // the sizes of the groups must matter
     const double x = sum / n;
     return {f("A model made {} predictions around 20% ({}% came true), {} around 50% ({}% came true) and {} around 90% ({}% came true). What is its expected calibration error?", size[0], happened[0], size[1], happened[1], size[2], happened[2]), x, "",
             f("Weight the gap of each group by its size:\n({}) / {:g} = {:.4g}", terms, n, x)};
@@ -173,7 +187,7 @@ inline Problem both_lists_or_first(Random& rng) {
 }
 
 inline Problem index_recall(Random& rng) {
-    const int queries = static_cast<int>(rng.randint(2, 40)) * 10, missing = static_cast<int>(rng.randint(5, 95));
+    const int queries = static_cast<int>(rng.randint(2, 40)) * 10, missing = static_cast<int>(rng.randint(queries / 2, 3 * queries));
     const double x = 100.0 - 100.0 * missing / (10.0 * queries);
     return {f("For {} test queries you compare a fast index with an exact search. Each returns 10 neighbours. Together, {} of the true neighbours are missing in the lists of the index. What is recall@10, in %?", queries, missing), x, "%",
             f("There are {} × 10 = {} true neighbours. Found: {} − {} = {}.\n{} / {} = {:.4g}%\n(The precision is the same, because the index returns as many as there are.)", queries, 10 * queries, 10 * queries, missing, 10 * queries - missing, 10 * queries - missing, 10 * queries, x)};
@@ -191,33 +205,35 @@ inline Problem beyond_luck(Random& rng) {
 }
 
 inline Problem shared_words(Random& rng) {
-    const int right = static_cast<int>(rng.randint(3, 12)), shared = static_cast<int>(rng.randint(2, right)), said = shared + static_cast<int>(rng.randint(1, 15));
+    int right, shared, said;
+    do right = static_cast<int>(rng.randint(3, 12)), shared = static_cast<int>(rng.randint(2, right)), said = shared + static_cast<int>(rng.randint(1, 15));
+    while (!far_apart(said, right));
     const double x = 2.0 * shared / (said + right);
     return {f("The right answer has {} words, the model's answer has {} words, and {} words occur in both. What is the word F1?", right, said, shared), x, "",
             f("Precision {} / {}, recall {} / {}.\nF1 = 2 × {} / ({} + {}) = {:.4g}", shared, said, shared, right, shared, said, right, x)};
 }
 
 inline Problem running_in_circles(Random& rng) {
-    const int length = static_cast<int>(rng.randint(30, 200)), pieces = length - 3, distinct = static_cast<int>(rng.randint(5, pieces * 3 / 4));
+    const int length = static_cast<int>(rng.randint(20, 80)), pieces = length - 3, distinct = static_cast<int>(rng.randint(pieces / 4, pieces / 2));
     const double x = 100.0 - 100.0 * distinct / pieces;
     return {f("An answer has {} characters. Its pieces of 4 neighbouring characters contain only {} different ones. What share of the pieces is a repetition, in %?", length, distinct), x, "%",
-            f("A text of {} characters has {} − 3 = {} pieces of 4 characters.\n1 − {} / {} = {:.4g}%", length, length, pieces, distinct, pieces, x)};
+            f("A text of {} characters has {} − 3 = {} pieces of 4 characters.\n1 − {} / {} = {:.4g}%", length, length, pieces, distinct, pieces, x), 0.01};  // dividing by the length is wrong
 }
 
 // ---------------------------------------------------------------- overfitting and honest tests
 
 inline Problem learned_noise(Random& rng) {
-    const int n = static_cast<int>(rng.randint(4, 40)) * 10, d = static_cast<int>(rng.randint(2, n / 2)), sigma = static_cast<int>(rng.randint(2, 6));
+    const int n = static_cast<int>(rng.randint(4, 40)) * 10, d = static_cast<int>(rng.randint(n / 20, n / 2)), sigma = static_cast<int>(rng.randint(2, 6));
     const bool fresh = rng.below(2) == 0;
     const double share = static_cast<double>(d) / n, x = sigma * sigma * (fresh ? 1 + share : 1 - share);
-    return {f("A model with {} free numbers was fitted to {} measurements by least squares. The noise has the standard deviation {}. Which mean squared error do you expect on {}?", d, n, sigma, fresh ? "NEW measurements at the same places" : "the measurements that it was fitted to"), x, "",
+    return {f("A model with {} free numbers can describe the truth. It was fitted to {} measurements by least squares, and their noise has the standard deviation {}. Which mean squared error do you expect on {}?", d, n, sigma, fresh ? "NEW measurements at the same places" : "the measurements that it was fitted to"), x, "",
             f("Variance of the noise: {}² = {}. Each free number changes the error by 1/{} of it.\n{} × (1 {} {}/{}) = {:.4g}", sigma, sigma * sigma, n, sigma * sigma, fresh ? "+" : "−", d, n, x), 0.01};
 }
 
 inline Problem enough_points(Random& rng) {
     const int d = static_cast<int>(rng.randint(2, 60)), percent = rng.choice(std::vector<int>{1, 2, 5, 10, 20});
     const double x = 100.0 * d / percent;
-    return {f("A model has {} free numbers. How many measurements does it need so that its error on new data is only {}% above the unavoidable noise?", d, percent), x, "measurements", f("The error on new data is noise × (1 + d/n), so d/n = {:g}.\nn = {} / {:g} = {:.4g}", percent / 100.0, d, percent / 100.0, x)};
+    return {f("A model has {} free numbers and can describe the truth. How many measurements does it need so that its mean squared error on new data is only {}% above the unavoidable noise?", d, percent), x, "measurements", f("The error on new data is noise × (1 + d/n), so d/n = {:g}.\nn = {} / {:g} = {:.4g}", percent / 100.0, d, percent / 100.0, x)};
 }
 
 inline Problem which_score_to_report(Random& rng) {

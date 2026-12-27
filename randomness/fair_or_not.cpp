@@ -84,14 +84,18 @@ void streams(int items, int seats) {
 
 void remainders(int bits, i64 below) {
     const i64 size = i64{1} << bits, whole = size / below, extra = size % below;
-    print("3. A NUMBER BELOW {} from {} random bits, that is from 0 to {:,}.\n", below, bits, size - 1);
+    int enough = 1;  // the fewest bits that reach every result
+    while ((i64{1} << enough) < below) ++enough;
+    const auto draws = [&](int b) { return static_cast<double>(i64{1} << b) / static_cast<double>(below); };
+    print("3. A NUMBER BELOW {} from {} random bit{}, that is from 0 to {:,}.\n", below, bits, bits > 1 ? "s" : "", size - 1);
     print("  Method 2, x % {}: {:,} = {:,} × {} + {}.", below, size, whole, below, extra);
     if (extra) print("  The results 0 to {} come from {:,} numbers each, the others from {:,}.", extra - 1, whole + 1, whole);
     out("  Method 2");
     if (extra && whole > 1000000) print("  → {}, but the difference is only 1 in {:,}. Nobody can measure that.\n", red("not exactly fair"), whole);
     else verdict(static_cast<double>(extra ? whole + 1 : whole) / static_cast<double>(whole));
     print("  Method 1, draw again if x is {} or more: every result comes from exactly one number.", below);
-    print("  Price: {:,.2f} draws per result on average.", static_cast<double>(size) / static_cast<double>(below));
+    print("  Price: {:,.2f} draws per result on average.", draws(bits));
+    if (bits > enough) print("  (Never draw more bits than you need. With {} it is only {:.2f} draws.)", enough, draws(enough));
     out("  Method 1");
     verdict(1);
 }
@@ -100,17 +104,17 @@ void remainders(int bits, i64 below) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Go through every possible run of a sampler and count the results.");
-    const int items = static_cast<int>(args.integer("--items", 3, "items to shuffle, 2 to 7"));
-    const int stream = static_cast<int>(args.integer("--stream", 5, "items in the stream, up to 9"));
-    const int seats = static_cast<int>(args.integer("--seats", 2, "how many of them are kept"));
-    const int bits = static_cast<int>(args.integer("--bits", 3, "random bits for a number, 1 to 40"));
+    const i64 items = args.integer("--items", 3, "items to shuffle, 2 to 7");
+    const i64 stream = args.integer("--stream", 5, "items in the stream, up to 9");
+    const i64 seats = args.integer("--seats", 2, "how many of them are kept");
+    const i64 bits = args.integer("--bits", 3, "random bits for a number, 1 to 40");
     const i64 below = args.integer("--below", 6, "numbers from 0 to one less than this");
     args.done();
     if (items < 2 || items > 7 || stream > 9 || seats < 1 || seats >= stream || bits < 1 || bits > 40 || below < 1 || below > (i64{1} << bits)) {
         eprint("--items 2 to 7, --stream up to 9 with fewer --seats, --bits 1 to 40, --below at most 2^bits");
         return 2;
     }
-    shuffles(items);
-    streams(stream, seats);
-    remainders(bits, below);
+    shuffles(static_cast<int>(items));
+    streams(static_cast<int>(stream), static_cast<int>(seats));
+    remainders(static_cast<int>(bits), below);
 }

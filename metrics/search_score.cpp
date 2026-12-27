@@ -37,7 +37,7 @@ void score_one_list(const Values& gains, const Values& missing, std::size_t k) {
         return;
     }
     print("\n  {} useful results exist. {} of them did not come back at all.\n", number(all), number(useful_in_top(missing, missing.size())));
-    print("  precision@{} = {}  = {:.2f}   how much rubbish must I read?", k, ljust(f("{} useful / {} shown", number(found), k), 27), found / static_cast<double>(k));
+    print("  precision@{} = {}  = {:.2f}   how much rubbish must I read?", k, ljust(f("{} useful / {} places", number(found), k), 27), found / static_cast<double>(k));
     print("  recall@{}    = {}  = {:.2f}   did we find everything?", k, ljust(f("{} useful / {} that exist", number(found), number(all)), 27), found / all);
     const double rr = reciprocal_rank(gains);
     print("  1 / rank    = {}  = {:.2f}   how high is the first useful one?", ljust(rr > 0 ? f("1 / {:.0f}, the first useful one", 1 / rr) : "no useful result", 27), rr);
@@ -91,8 +91,13 @@ int main(int argc, char** argv) {
     const std::string vector_search = args.str("--vector", "C E B F", "the results of the vector search, best first");
     const double constant = args.real("--constant", 60, "the constant in 1 / (constant + position)");
     args.done();
-    if (gains.empty() || k < 1 || constant < 0) {
-        eprint("Give at least one result, a k of at least 1, and a constant that is not negative.");
+    const auto is_grade = [](double g) { return g >= 0 && g <= 100; };  // false for "not a number", too
+    if (gains.empty() || !std::all_of(gains.begin(), gains.end(), is_grade) || !std::all_of(missing.begin(), missing.end(), is_grade)) {
+        eprint("Give at least one result, and say with a number from 0 to 100 how useful each one is.");
+        return 2;
+    }
+    if (k < 1 || k > 1000 || !(constant >= 0 && constant <= 1e6)) {
+        eprint("--k 1 to 1000, --constant 0 to 1e6");
         return 2;
     }
     score_one_list(gains, missing, static_cast<std::size_t>(k));

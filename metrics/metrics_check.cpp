@@ -67,7 +67,7 @@ void thresholds(Checks& c) {
     c.section("2. Thresholds, ROC and AUC");
     struct Row { double limit; int blocked; double precision, recall; int false_alarms, misses; double cost; };
     bool table = true;
-    for (const Row& r : {Row{0.9, 2, 1, 0.5, 0, 2, 150}, Row{0.7, 4, 0.75, 0.75, 1, 1, 93}, Row{0.5, 5, 0.6, 0.75, 2, 1, 111}, Row{0.2, 8, 0.5, 1, 4, 0, 72}, Row{0.05, 10, 0.4, 1, 6, 0, 108}}) {
+    for (const Row& r : {Row{0.9, 2, 1, 0.5, 0, 2, 126}, Row{0.7, 4, 0.75, 0.75, 1, 1, 75}, Row{0.5, 5, 0.6, 0.75, 2, 1, 87}, Row{0.2, 8, 0.5, 1, 4, 0, 48}, Row{0.05, 10, 0.4, 1, 6, 0, 72}}) {
         const Groups g = at(r.limit);
         table &= near(g.flagged(), r.blocked) && near(g.precision(), r.precision) && near(g.recall(), r.recall) && near(g.fp, r.false_alarms) && near(g.fn, r.misses) && near(g.cost(MISS_COSTS, BLOCK_COSTS), r.cost);
     }
@@ -75,7 +75,7 @@ void thresholds(Checks& c) {
     double cheapest = 1e9;
     for (double t = 0; t <= 1.001; t += 0.001) cheapest = std::min(cheapest, at(t).cost(MISS_COSTS, BLOCK_COSTS));
     const double limit = break_even(BLOCK_COSTS, MISS_COSTS);
-    c.report("18 / 93 = 0.19, and no threshold is cheaper than this one", near(limit, 0.19, 5e-3) && near(at(limit).cost(MISS_COSTS, BLOCK_COSTS), cheapest) && near(cheapest, 72));
+    c.report("12 / 75 = 0.16, and no threshold is cheaper than this one", near(limit, 0.16) && near(at(limit).cost(MISS_COSTS, BLOCK_COSTS), cheapest) && near(cheapest, 48));
     c.report("one miss costs more than four false alarms", MISS_COSTS > 4 * BLOCK_COSTS);
     bool rule = true;
     for (double p = 0; p <= 1; p += 0.0005) rule &= (p * MISS_COSTS > (1 - p) * BLOCK_COSTS) == (p > limit);
@@ -106,7 +106,7 @@ void thresholds(Checks& c) {
     c.report("F1 is 0.67 at the thresholds 0.90, 0.50 and 0.20", near(at(0.9).f1(), 2.0 / 3) && near(at(0.5).f1(), 2.0 / 3) && near(at(0.2).f1(), 2.0 / 3));
     Values tenth = SCORE;
     for (double& x : tenth) x /= 10;
-    c.report("a tenth of every score: AUC 0.79, nobody is blocked, 300 dollars", near(auc(tenth, FRAUD), 19.0 / 24) && groups_at(tenth, FRAUD, limit).flagged() == 0 && near(groups_at(tenth, FRAUD, limit).cost(MISS_COSTS, BLOCK_COSTS), 300));
+    c.report("a tenth of every score: AUC 0.79, nobody is blocked, 252 dollars", near(auc(tenth, FRAUD), 19.0 / 24) && groups_at(tenth, FRAUD, limit).flagged() == 0 && near(groups_at(tenth, FRAUD, limit).cost(MISS_COSTS, BLOCK_COSTS), 252));
     Values many;
     Labels truth;
     for (std::size_t i = 0; i < SCORE.size(); ++i) many.insert(many.end(), FRAUD[i] ? 1 : 200, SCORE[i]), truth.insert(truth.end(), FRAUD[i] ? 1 : 200, FRAUD[i]);
@@ -225,6 +225,7 @@ void ranking(Checks& c) {
     c.report("swapping a wrong pair always adds (b − a)(w − v)", swap_helps && near((1 - 0) * (1 - 0.5), 0.5));
     c.report("2^rel − 1 is the same as rel for the grades 0 and 1", binary);
     c.report("precision@k is at most R/k", bounded && near(1.0 / 5, 0.2));
+    c.report("nothing useful exists: nDCG is 0/0", std::isnan(ndcg({0, 0}, {}, 2)));
 
     const auto merged = fuse({{"A", "B", "C", "D"}, {"C", "E", "B", "F"}});
     std::string names;
@@ -256,6 +257,7 @@ void answers(Checks& c) {
     int both = 0;
     for (int i = 0; i < 400000; ++i) both += (rng.random() < 0.6) == (rng.random() < 0.6);
     c.report("two raters who guess with these habits agree in 52% of the cases", near(both / 400000.0, 0.52, 3e-3), f("{:.3f}", both / 400000.0));
+    c.report("one and the same mark for everything: kappa is 0/0", std::isnan(agreement({{10, 0}, {0, 0}}).kappa()));
     c.report("perfect agreement gives 1 for every mix of labels", near(agreement({{97, 0}, {0, 3}}).kappa(), 1) && near(agreement({{2, 0, 0}, {0, 5, 0}, {0, 0, 1}}).kappa(), 1));
 
     struct Row { std::string right, answer; bool cleaned; double f1; int edits; };
@@ -437,7 +439,7 @@ void practice(Checks& c) {
     const auto precision = [](double rate) { return 95 / (95 + 99900 * rate); };
     c.report("4: precision 49%, and 99% needs about 1 false alarm in 100,000", near(precision(0.001), 0.49, 5e-3) && near(precision(1e-5), 0.99, 5e-4) && near(95.0 / 96, 0.99, 5e-4));
     c.report("6: ECE 0.07, averages 0.69 and 0.66", near(0.5 * 0.1 + 0.2 * 0.1, 0.07) && near(0.5 * 0.9 + 0.3 * 0.6 + 0.2 * 0.3, 0.69) && near((40 + 18 + 8) / 100.0, 0.66));
-    c.report("7: margin 90%, block from 0.42 on", near(break_even(54, 75), 0.42, 5e-3) && near(0.9 * 60, 54) && near(0.3 * 60, 18));
+    c.report("7: margin 90%, block from 0.72 on", near(break_even(54, 21), 0.72) && near(0.9 * 60, 54) && near(0.1 * 60 + 15, 21));
     const double x = std::sqrt(0.9 * 0.1 / 400), y = std::sqrt(0.92 * 0.08 / 400);
     c.report("8: standard errors 1.5, 1.4 and 2.0 points", near(100 * x, 1.5) && near(100 * y, 1.4, 0.05) && near(100 * std::sqrt(x * x + y * y), 2.0, 0.05));
     c.report("9: odds 12 to 1, 92%, 432 points", near(12.0 / 13, 0.92, 5e-3) && near(400 * std::log10(12), 432, 0.5));

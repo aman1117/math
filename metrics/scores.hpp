@@ -28,9 +28,9 @@ using Labels = std::vector<int>;
 /// The ten payments of the first three lessons, from the highest score to the lowest.
 inline const Values PAYMENT_SCORES = {0.95, 0.90, 0.80, 0.70, 0.65, 0.35, 0.30, 0.20, 0.10, 0.05};
 inline const Labels PAYMENT_IS_FRAUD = {1, 1, 0, 1, 0, 0, 0, 1, 0, 0};
-/// What a mistake costs in dollars: a missed fraud (60 plus a fee of 15), and a good sale that is
-/// blocked (30% margin on 60).
-inline constexpr double MISS_COSTS = 75, BLOCK_COSTS = 18;
+/// What a mistake costs in dollars. The shop buys the goods for 48 and sells them for 60. A missed
+/// fraud costs the goods and a fee of 15, a good sale that is blocked costs the profit.
+inline constexpr double MISS_COSTS = 48 + 15, BLOCK_COSTS = 60 - 48;
 
 // ---------------------------------------------------------------- precision and recall
 

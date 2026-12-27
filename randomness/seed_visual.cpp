@@ -15,6 +15,7 @@
 ///     ./run randomness/seed_visual --seed 3         your own seed: everything changes, nothing breaks
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include "common/args.hpp"
 #include "common/random.hpp"
@@ -91,7 +92,8 @@ void real_generator(i64 seed) {
     print("  Ten throws of a die:\n");
     print("  {:<26s} {}", f("Random rng({});", seed), ten_dice(seed));
     print("  {:<26s} {}     {}", f("Random rng({});", seed), ten_dice(seed), green("the same seed, the same throws"));
-    print("  {:<26s} {}", f("Random rng({});", seed + 1), ten_dice(seed + 1));
+    const i64 other = seed == std::numeric_limits<i64>::max() ? 0 : seed + 1;
+    print("  {:<26s} {}", f("Random rng({});", other), ten_dice(other));
     print("\n  Its circle has 2^19937 − 1 steps, a number with 6,002 digits.");
     print("  Everything below uses Random({}). Whoever types this seed sees the same numbers as you.", seed);
 }

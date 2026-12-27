@@ -7,9 +7,9 @@ wait a random time before they try again, and play through thousands of crashes 
 This module shows how that calculation works, how to turn its numbers into any kind of chance you need, how to **prove** that a shuffle or a
 sample is fair, and how to use random numbers to answer questions for which you have no formula.
 
-**After this module** you can say exactly what a seed is, draw weighted choices and waiting times from plain random numbers, shuffle and
-sample without favouring anybody, estimate a probability by trying and say how wrong the estimate is, play a queue event by event, and
-explain top-p, speculative decoding and jitter.
+**After this module** you can say exactly what a seed is, draw weighted choices and waiting times from plain random numbers, and shuffle and
+sample without favouring anybody. You can estimate a probability by trying and say how wrong the estimate is, play a queue event by event,
+and explain top-p, speculative decoding and jitter.
 
 **Before you start:** you need [remainders](../number_theory/README.md#remainders-and-modular-arithmetic), the
 [uniform](../distributions/README.md#uniform) and the [exponential](../distributions/README.md#exponential-waiting-without-memory)
@@ -46,8 +46,8 @@ remainder 6" and $e^{-6.9/10} \approx 0.5$ make sense to you, you are ready.
 
 ## Seeds and pseudo-random numbers
 
-**The question.** The system-design repo lets servers crash, messages get lost and timers run out at random moments. Still, its README
-promises that you will see exactly the numbers on the page. How can something be random and come out the same every time? People answer: "it
+**The question.** The system-design repo lets servers crash, messages get lost and timers run out at random moments. Still, its READMEs
+promise that you will see exactly the numbers on the page. How can something be random and come out the same every time? People answer: "it
 uses a seed". So what *is* a seed?
 
 **Small example.** A program cannot throw a die. It can only calculate. So it takes the last number, applies a fixed rule, and calls the
@@ -102,9 +102,9 @@ rng.randint(1, 6);    // one throw of a die
 | 42 again | 6 1 1 6 3 2 2 2 6 1 |
 | 43 | 1 3 6 2 4 3 6 6 1 4 |
 
-It is called the **Mersenne Twister**. It remembers 624 numbers of 32 bits instead of one, and the seed fills them all with a rule much like
-ours. Its circle has $2^{19937} - 1$ steps, a number with 6,002 digits. Two seeds start so far apart that in practice their paths never
-meet.
+It is called the **Mersenne Twister** (C++ has it as `std::mt19937`). It remembers 624 numbers of 32 bits instead of one, and the seed fills
+them all with a rule much like ours. Its circle has $2^{19937} - 1$ steps, a number with 6,002 digits. Two seeds start so far apart that in
+practice their paths never meet.
 
 **Why it is true** that the same seed always gives the same numbers, on every computer. It is a proof by
 [induction](../logic_proof/README.md#induction), one number after the other:
@@ -132,10 +132,10 @@ servers have *different* seeds. A neural network needs it too: if all weights st
 | identical machines that must not act together | Give every machine its own. |
 | a password, a key, a session token | Use none. Ask the operating system for random bytes. |
 
-The last line matters. Whoever has seen 624 outputs of the Mersenne Twister can calculate all later ones (`randomness_check.cpp` does it).
-And a seed that can be guessed is as bad: in 1999 an online poker program used the milliseconds since midnight as the seed of every shuffle.
-A day has only 86,400,000 of them. A security team [calculated the cards of all players](https://catless.ncl.ac.uk/Risks/20/56) during the
-game.
+The last line matters. Whoever has seen 624 outputs in a row of the Mersenne Twister can calculate all later ones (`randomness_check.cpp`
+does it). And a seed that can be guessed is as bad: in 1999 an online poker program used the milliseconds since midnight as the seed of
+every shuffle. A day has only 86,400,000 of them. A security team
+[calculated the cards of all players](https://catless.ncl.ac.uk/Risks/20/56) during the game.
 
 **One run is one throw of a die.** Repeating an experiment with other seeds is called **replication**. An RNN was trained three times on a
 memory task, each time with another seed. It reached 100%, 24% and 87%, where blind guessing gives 25%. After the first run alone you would
@@ -200,8 +200,9 @@ X = F^{-1}(U) \qquad\qquad \text{for example, a waiting time with the mean } m\t
 ```
 
 "X is the place where the curve F reaches the random height U." This is called **inverse transform sampling**. The formula for the waiting
-time comes from $F(t) = 1 - e^{-t/m}$: write $u$ for the left side and solve for $t$. With $m = 10$ ms the numbers 0.1, 0.5, 0.9 and 0.99
-give 1.05, 6.9, 23 and 46 ms. (Many papers write $-m \ln U$. That is the same thing, because $1 - U$ is as uniform as $U$.)
+time comes from $F(t) = 1 - e^{-t/m}$. Write $u$ for the left side: $e^{-t/m} = 1 - u$. Take the logarithm, $-t/m = \ln(1 - u)$, and
+multiply by $-m$. With $m = 10$ ms the numbers 0.1, 0.5, 0.9 and 0.99 give 1.05, 6.9, 23 and 46 ms. (Many papers write $-m \ln U$. That is
+the same thing, because $1 - U$ is as uniform as $U$.)
 
 ![Five random numbers hit three stacked pieces, and 20 equal steps become unequal steps on a curve](images/ruler.svg)
 
@@ -219,9 +220,9 @@ the curve is steep, many numbers land close together; where it is flat, they are
 | What the code does | What it means |
 |---|---|
 | "yes" if $u < p$ | "Yes" with probability $p$. Used to drop a share of the requests: **thinning**. |
-| take the first running total that is larger than $u$ | Keys with Zipf popularity, test groups, feature flags. (A flag uses a *hash* of the user as $u$, so the same user always gets the same answer.) |
-| refresh a cache entry now if $-\delta\beta \ln u \ge g$ | It is the same as $u \le e^{-g/(\delta\beta)}$. So: refresh with probability $e^{-g/(\delta\beta)}$ when $g$ seconds are left. ($\delta\beta$ is about the time that a refresh takes.) With $\delta\beta = 0.2$ s that is 0.7% one second before the end and 37% at 0.2 s. |
-| put a new search node on layer $\lfloor -\ln(u) / \ln 8 \rfloor$ | The brackets mean: round down. Layer 1 or higher needs $u \le 1/8$, layer 2 or higher $u \le 1/64$. So every layer has an eighth of the nodes below it. |
+| take the first running total that is larger than $u$ | Keys with [Zipf popularity](../distributions/README.md#zipf-pareto-and-the-8020-rule) (key number $r$ has the weight $1/r$), test groups, feature flags. (A flag uses a *hash* of the user as $u$, so the same user always gets the same answer.) |
+| refresh a cache entry now if $-\delta\beta \ln u \ge g$ | Divide by $-\delta\beta$ (that turns the sign around): $\ln u \le -g/(\delta\beta)$, so $u \le e^{-g/(\delta\beta)}$. That means: refresh with probability $e^{-g/(\delta\beta)}$ when $g$ seconds are left. ($\delta\beta$, "delta beta", is about the time that a refresh takes.) With $\delta\beta = 0.2$ s that is 0.7% one second before the end and 37% at 0.2 s. |
+| put a new search node on layer $\lfloor -\ln(u) / \ln 8 \rfloor$ | The brackets mean: round down. Layer 1 or higher needs $u \le 1/8$, layer 2 or higher $u \le 1/64$. So every layer has an eighth of the nodes of the layer below it. |
 
 **When you can't read the curve backwards: throw away.** Make a fair die from random bits. Three bits give a number from 0 to 7, each with
 probability 1/8. Keep 0 to 5. If it is 6 or 7, throw it away and draw again. How likely is a 2 now? Among the kept numbers it is
@@ -233,8 +234,9 @@ $8/6 = 1.33$ draws per result on average ([why](../distributions/README.md#geome
 **What to look at:** the picture on the right is the same idea for any shape. Throw points on the whole rectangle and keep those under the
 curve. Where the curve is high, more points survive.
 
-It also works if you can draw A, B and C with the chances $q$, but want the chances $p$. Draw one, and keep it with probability
-$\frac{p}{M q}$, where $M$ is the largest of the ratios $p/q$ (then no probability is above 1):
+It also works if you can draw A, B and C with the chances $q$, but want the chances $p$. (Every result with $p > 0$ must also have $q > 0$:
+what is never drawn can't be kept.) Draw one, and keep it with probability $\frac{p}{M q}$, where $M$ is the largest of the ratios $p/q$
+(then no probability is above 1):
 
 | | A | B | C | together |
 |---|---|---|---|---|
@@ -254,9 +256,10 @@ and one result costs $M$ draws on average.
 - **Box-Muller.** Take a random point in the plane: any direction, and the distance $R = \sqrt{-2 \ln U}$ from the middle. Its two
   coordinates are two independent bell-curve numbers. Why? Two bell curves together have the density
   $e^{-x^2/2} \cdot e^{-y^2/2} = e^{-r^2/2}$ (times a constant). It depends only on the distance $r$, so all directions are equally likely.
-  A thin ring at distance $r$ has a length that grows with $r$, so it holds the share $r e^{-r^2/2}$ per unit of width. That is exactly the
-  speed at which $e^{-r^2/2}$ falls ([its derivative](../derivatives/README.md#the-chain-rule)). So the share outside $r$ is $e^{-r^2/2}$.
-  Set it equal to $U$ and solve for $r$.
+  A thin ring at distance $r$ is $2 \pi r$ long, so per unit of width it holds the share $r e^{-r^2/2}$ (times a constant). That is exactly
+  the speed at which $e^{-r^2/2}$ falls ([its derivative](../derivatives/README.md#the-chain-rule)). So the share outside $r$ is
+  $e^{-r^2/2}$. There is no constant left, because everything lies outside $r = 0$, and $e^0 = 1$. Set the share equal to $U$ and solve for
+  $r$.
 - **Ziggurat.** Rejection with a cover of 256 flat layers. It is so tight that 99.3% of all points are kept, and 98.5% need only a single
   comparison.
 
@@ -331,9 +334,10 @@ must divide $n^n$. But $n!$ contains the factor $n - 1$, and $n - 1$ has
 [no prime factor in common](../number_theory/README.md#primes-common-factors-and-full-cycles) with $n$. So from three items on it is
 impossible.
 
-**A fair sample of $k$ items** (books say *simple random sample*) is the same shuffle, stopped after $k$ places. Every group of $k$ items is
-equally likely, and every item is in it with probability $k/n$. On average the sample is a small copy of the whole. So 1 trace in 1,000 can
-describe a system, and a scheduler can look at 500 random machines instead of all 10,256. How far off it usually is, the
+**A fair sample of $k$ items** (books say *simple random sample*) is the same shuffle, stopped after $k$ places. All orders are equally
+likely, and every group of $k$ items fills these places in equally many of them. So every group is equally likely, and every item is in it
+with probability $k/n$. On average the sample is a small copy of the whole. So 1 trace in 1,000 can describe a system, and a scheduler can
+look at 500 random machines instead of all 10,256. How far off it usually is, the
 [standard error](../averages_tails/README.md#the-standard-error) tells you. Training uses the full shuffle: mix the data in every epoch, cut
 it into batches, and every batch is a fair sample while every example is used exactly once.
 
@@ -351,12 +355,13 @@ or 2, the request takes that seat and the old owner is out.
 One row by hand: request 4 gets a seat with probability 2/4. Request 1 loses its seat only if exactly this seat is drawn, with probability
 1/4. So it still has one with probability $\frac{2}{3} \cdot \frac{3}{4} = \frac{2}{4}$.
 
-*Why it stays fair* ([induction](../logic_proof/README.md#induction)): suppose that after $i - 1$ requests everybody has a seat with
-probability $\frac{k}{i-1}$. Request $i$ gets one with probability $\frac{k}{i}$. All others keep theirs with probability $\frac{i-1}{i}$,
-and $\frac{k}{i-1} \cdot \frac{i-1}{i} = \frac{k}{i}$. So everybody is equal again. And whole groups? Say that every group of $k$ had the
-same chance $g$ before. A group *without* request $i$ survives if $i$ gets no seat: $g \cdot \frac{i-k}{i}$. A group *with* $i$ comes from
-an old group in which one of the $i - k$ others sat on the seat that $i$ has now drawn: $(i-k) \cdot g \cdot \frac{1}{i}$. That is the same
-number, so all groups are equally likely again.
+*Why it stays fair* ([induction](../logic_proof/README.md#induction)): after the first $k$ requests everybody has a seat, and that is the
+probability $\frac{k}{k} = 1$. Now suppose that after $i - 1$ requests everybody has a seat with probability $\frac{k}{i-1}$. Request $i$
+gets one with probability $\frac{k}{i}$. All others keep theirs with probability $\frac{i-1}{i}$, and
+$\frac{k}{i-1} \cdot \frac{i-1}{i} = \frac{k}{i}$. So everybody is equal again. And whole groups? Say that every group of $k$ had the same
+chance $g$ before. A group *without* request $i$ survives if $i$ gets no seat: $g \cdot \frac{i-k}{i}$. A group *with* $i$ comes from an old
+group in which one of the $i - k$ others sat on the seat that $i$ has now drawn: $(i-k) \cdot g \cdot \frac{1}{i}$. That is the same number,
+so all groups are equally likely again.
 
 ![Eight equal bars, and eight bars that grow at the end](images/reservoir.svg)
 
@@ -377,7 +382,8 @@ $w$ is its weight. **The first to ring wins.** With one random number for each i
 
 B wins this race. *Why A wins 5 races of 10 in the long run:* the clock of an item is an
 [exponential wait](../distributions/README.md#exponential-waiting-without-memory) with the rate $w$. In a tiny moment of length $\Delta$ it
-rings with probability $w \Delta$, however long it has been running. So whenever the first ring comes, it is the clock of A with probability
+rings with probability $w \Delta$, however long it has been running. (That two clocks ring in the same tiny moment is so rare that it
+doesn't count.) So whenever the first ring comes, it is the clock of A with probability
 $\frac{5 \Delta}{5 \Delta + 3 \Delta + 2 \Delta} = \frac{5}{10}$. This is true at every moment, so it is true for the whole race.
 
 ![Ten races of three clocks, and the shares of the winners](images/race.svg)
@@ -393,7 +399,7 @@ $\ln(u)/w$, so the largest one belongs to the clock that rings first.)
 **Careful.** *"`x % n` is a fair number below n, if x is random."* Take three bits, 0 to 7, modulo 6: 0, 1, 2, 3, 4, 5, 0, 1. The results 0
 and 1 come twice as often as the others. This is **modulo bias**. More bits make it smaller. 16 bits and 10,000 groups:
 $65{,}536 = 6 \cdot 10{,}000 + 5{,}536$, so the first 5,536 groups get 7 numbers and the others 6. That is still 17% more. With 64 bits a
-group gets 1,844,674,407,370,956 numbers or one less, and nobody can measure that. Exactly fair is only
+group gets 1,844,674,407,370,956 numbers or one less, and nobody can measure that. If you need it exactly fair, use
 [rejection](#making-any-distribution-from-uniform-numbers).
 
 **Your turn.** A reservoir has 3 seats. (a) With which probability does request 10 get a seat? (b) Request 1 still had a seat after 9
@@ -438,7 +444,7 @@ Carlo method**, after the casino. Now let the computer do more tries:
 | Cars | 100 | 1,000 | 10,000 | 100,000 | 1,000,000 |
 |---|---|---|---|---|---|
 | in a new square | 11% | 9.5% | 10.4% | 9.88% | 9.95% |
-| typical error, in points | 3 | 0.9 | 0.3 | 0.09 | 0.03 |
+| typical error, in percentage points | 3 | 0.9 | 0.3 | 0.09 | 0.03 |
 
 It is about 10%, not 8%.
 
@@ -453,8 +459,8 @@ diagonally moves towards both. Right, 40 experiments: each one jumps up and down
 \hat p = \frac{\text{hits}}{N}, \quad \text{typical error } \sqrt{\frac{\hat p \, (1 - \hat p)}{N}} \qquad\qquad \bar x = \frac{1}{N} \sum_{i=1}^{N} x_i, \quad \text{typical error } \frac{s}{\sqrt{N}}
 ```
 
-"P hat is the number of hits divided by the number of tries." With 1,000 cars: $\hat p = 0.095$, and the typical error is
-$\sqrt{0.095 \cdot 0.905 / 1000} = 0.009$.
+"P hat is the number of hits divided by the number of tries." (The error really depends on the true $p$. You don't know it, so put in your
+estimate $\hat p$.) With 1,000 cars: $\hat p = 0.095$, and the typical error is $\sqrt{0.095 \cdot 0.905 / 1000} = 0.009$.
 
 **Why it is true.**
 
@@ -470,7 +476,9 @@ $N$ stands under a root. So **100 times the work gives one more correct digit**.
 $40 \lvert \cos \theta \rvert$ metres sideways. It crosses a side line if it starts closer to the line than that: probability
 $40 \lvert \cos \theta \rvert / 500$. Over all directions the average of $\lvert \cos \theta \rvert$ is $2/\pi = 0.637$
 ([average of a function](../integrals/README.md#the-average-of-a-function)). That gives 5.1%. The lines at the top and bottom give another
-5.1%. Cars that cross both are counted twice now; that is 0.2%. With the distance $d = 40$ and the side $c = 500$:
+5.1%. Cars that cross both kinds of lines are counted twice now. For one direction that happens with probability
+$\frac{40 \lvert \cos \theta \rvert}{500} \cdot \frac{40 \lvert \sin \theta \rvert}{500}$, and the average of
+$\lvert \cos \theta \cdot \sin \theta \rvert$ is $1/\pi$. That gives 0.2%. With the distance $d = 40$ and the side $c = 500$:
 
 ```math
 p = \frac{4 d}{\pi c} - \frac{d^2}{\pi c^2} = 0.10186 - 0.00204 = 0.09982
@@ -482,7 +490,7 @@ p = \frac{4 d}{\pi c} - \frac{d^2}{\pi c^2} = 0.10186 - 0.00204 = 0.09982
 
 | Situation | Example |
 |---|---|
-| There is no simple formula | The time until all servers have answered. How often two payments that race charge twice: 114 of 150 random orders. |
+| There is no simple formula | The time until all servers have answered. How often a payment that is sent several times at once is charged twice: in 114 of 150 random orders. |
 | You don't trust the formula | Make fake data for which you know the truth, and see whether the error bar is right. In the evals module the simple one was 27% too short. |
 | The inputs are uncertain | Change all weights of a decision at random, 20,000 times. The winner stays the winner in 90% of them. |
 
@@ -499,8 +507,9 @@ error? (b) How many runs do you need for a tenth of this error? (c) After the re
 
 <details><summary>Answer</summary>
 
-(a) 20%, and $\sqrt{0.2 \cdot 0.8 / 2500} = 0.008$: 20% ± 0.8 points. (b) 100 times as many: 250,000. (c) You don't know. A bug that still
-shows up in 3 of 2,500 runs (0.12%) hides this well in 5% of all tests: the [rule of three](../averages_tails/README.md#the-standard-error).
+(a) 20%, and $\sqrt{0.2 \cdot 0.8 / 2500} = 0.008$: 20% ± 0.8 points. (b) 100 times as many: 250,000. (c) You don't know. (The formula says
+± 0, but without a single hit you can't use it.) A bug that still shows up in 3 of 2,500 runs (0.12%) hides this well in 5% of all tests:
+the [rule of three](../averages_tails/README.md#the-standard-error).
 
 </details>
 
@@ -577,8 +586,9 @@ while (!events.empty()) {
 The work depends on the number of events, not on the length of the time. The list is a [heap](../complexity/README.md#sorting-and-merging),
 so even with a million events on it, one step goes through only about 20 levels.
 
-**Does the simulation agree with the formula?** Feed the server with random traffic: 1 ms per request, 80% busy. The formula says that a
-request [waits 4 ms on average](../queueing/README.md#why-waiting-explodes-near-full-load).
+**Does the simulation agree with the formula?** Feed the server with random traffic: a request needs 1 ms on average (sometimes much more),
+and the server is busy 80% of the time. The formula says that a request
+[waits 4 ms on average](../queueing/README.md#why-waiting-explodes-near-full-load).
 
 | Requests | 1,000 | 10,000 | 100,000 | 1,000,000 |
 |---|---|---|---|---|
@@ -600,7 +610,7 @@ server is almost full.
   different results on two computers. Number the events when you add them, and let the smaller number go first.
 
 **Your turn.** Requests arrive at 0, 1 and 4 s and need 3, 2 and 1 s. (a) Write down the clock and what happens. (b) What is the average
-wait? (c) You simulate one hour with 50 requests per second. How many events are that, and how many steps would a loop with 1 ms need?
+wait? (c) You simulate one hour with 50 requests per second. How many events is that, and how many steps would a loop with 1 ms need?
 
 <details><summary>Answer</summary>
 
@@ -612,6 +622,7 @@ loop needs 3,600,000 steps.
 
 **Where it is used.**
 [consensus: a whole cluster on simulated time](https://github.com/aman1117/system-design/blob/main/consensus/README.md#suggested-order) ·
+[replication: a queue of "at time t, do this" (`sim.hpp`)](https://github.com/aman1117/system-design/blob/main/replication/README.md#files) ·
 [reliability: requests, timeouts and retries, event by event](https://github.com/aman1117/system-design/blob/main/reliability/README.md#7-metastable-failures-when-the-overload-outlives-the-trigger) ·
 [estimation: 300,000 customers against the formula](https://github.com/aman1117/system-design/blob/main/estimation/README.md#6-queueing-i-mm1-and-the-hockey-stick)
 
@@ -653,8 +664,8 @@ and stretch the rest.
 p'_i = \frac{p_i}{\sum_{j \in S} p_j} \;\text{ for } i \in S, \qquad\qquad \text{top-p keeps } \min\Big\{ k : \sum_{i \le k} p_{(i)} \ge 0.9 \Big\} \text{ words}
 ```
 
-"Divide by the sum of what is kept. Top-p keeps the smallest number k of words whose probabilities together reach the limit." The index in
-brackets means "sorted": $p_{(1)}$ is the largest probability, $p_{(2)}$ the next one.
+"The new probability, p prime i, is the old one divided by the sum of what is kept. Top-p keeps the smallest number k of words whose
+probabilities together reach the limit." The index in brackets means "sorted": $p_{(1)}$ is the largest probability, $p_{(2)}$ the next one.
 
 **Why it is true** that this is fair to the words that stay. Draw from the full list. If the word is not in $S$, throw it away and draw
 again. That is [rejection](#making-any-distribution-from-uniform-numbers), and it gives a word of $S$ with exactly the probability
@@ -673,8 +684,9 @@ Take minus the logarithm of this time, so that "first" becomes "largest":
 \text{next word} = \arg\max_i \; (z_i + g_i) \qquad\qquad \text{with the noise } g_i = -\ln(-\ln u_i)
 ```
 
-"Add a random number of this special kind to every score and take the best one." The noise is called **Gumbel** noise. Here is the race of
-the third lesson again, with the same $u$. The scores are $\ln 0.5$, $\ln 0.3$ and $\ln 0.2$:
+"Add a random number of this special kind to every score and take the word with the largest sum." (*arg max* means: the $i$ for which the
+value is largest.) The noise is called **Gumbel** noise. Here is the race of the third lesson again, with the same $u$. The scores are
+$\ln 0.5$, $\ln 0.3$ and $\ln 0.2$:
 
 | | A | B | C |
 |---|---|---|---|
@@ -762,7 +774,9 @@ The random part of a waiting time is called **jitter**. Now the 1,000 clients. M
 | half of $D$, plus a random part of the other half (**equal jitter**) | 4,337 | after 8.9 s | after 28.5 s |
 | a random time between 0 and $D$ (**full jitter**) | 4,252 | after 4.9 s | after 29.7 s |
 
-So the answer to the question is 99 seconds, not 10. `./run randomness/retry_crowd` prints this table, also for your own numbers.
+So the answer to the question is 99 seconds, not 10. `./run randomness/retry_crowd` prints this table, also for your own numbers. These are
+the numbers of one seed. Other seeds give almost the same table, except for the last client in the last row: in 40 more runs it was back
+after 21 to 57 s.
 
 ![Red waves every second, a blue crowd that thins out, and five curves of clients that are back](images/jitter.svg)
 
@@ -783,8 +797,9 @@ cap." Here $b = 1$ s and the cap is 60 s. (Many texts count from 0 and write $b 
 
 1. *Without jitter the crowd never splits.* All clients follow the same rule from the same moment, so they always come back together. That
    is the dark side of [the proof about seeds](#seeds-and-pseudo-random-numbers). If the server lets in $c$ clients per wave, the waves have
-   $N$, $N - c$, $N - 2c$, … tries. [Added up](../sequences_sums/README.md#adding-1--2----n) that is $\frac{N^2}{2c} + \frac{N}{2}$. For
-   1,000 clients and $c = 10$: $50{,}000 + 500 = 50{,}500$. Doubling the wait moves the waves apart. It does not make them smaller.
+   $N$, $N - c$, $N - 2c$, … tries. [Added up](../sequences_sums/README.md#adding-1--2----n) that is $\frac{N^2}{2c} + \frac{N}{2}$, if $c$
+   divides $N$. For 1,000 clients and $c = 10$: $50{,}000 + 500 = 50{,}500$. Doubling the wait moves the waves apart. It does not make them
+   smaller.
 2. *With jitter the crowd is spread over a window.* If $N$ clients choose random moments in a window of $D$ seconds, $N/D$ of them come per
    second on average. The server can take 100 per second, so the window must be at least $1000/100 = 10$ s wide.
 3. *Doubling finds this window.* No client knows how large the crowd is. But after every failure its window is twice as wide: 1, 2, 4, 8, 16
@@ -797,8 +812,8 @@ midnight, and for a navigation app that sends every driver to the same detour.
 
 **Careful.** Two wrong ideas:
 
-- *"We have exponential backoff, so we are safe."* See the second row of the table. In June 2025 a part of Google Cloud needed almost three
-  hours to recover in one region: the restarting tasks did not wait for random times and overloaded a database.
+- *"We have exponential backoff, so we are safe."* See the second row of the table. In June 2025 a part of Google Cloud needed 2 hours
+  and 40 minutes to recover in one region: the restarting tasks did not wait for random times and overloaded a database.
 - *"Jitter is there, all clients use it."* If they all start with the same seed, they all draw the same "random" wait, and nothing has
   changed. And ±10% of one second is a window of only 0.2 s. What counts is the width of the window, compared with the size of the crowd
   divided by the capacity.
@@ -995,7 +1010,7 @@ $u \le F(t)$, and a uniform number does that with probability $F(t)$. Use $1 - u
 
 Every order is reached by exactly one run: the last place needs one certain choice of n, the next one of n − 1, and so on. So each order has
 the chance $1/n!$. The other method has $n^n$ equally likely runs. $n!$ contains the factor n − 1, which has no prime factor in common with
-n, so $n^n$ runs can't be shared equally by $n!$ orders.
+n. So from three items on, $n^n$ runs can't be shared equally by $n!$ orders.
 
 </details>
 

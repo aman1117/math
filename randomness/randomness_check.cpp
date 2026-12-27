@@ -374,6 +374,7 @@ void monte_carlo(Checks& checks) {
     }
     checks.report("the average of |cos| is 2/π = 0.637: 5.1% for the sides, 0.2% for both kinds of lines",
                   near(cosine, 2 / PI, 1e-6) && near(cosine, 0.637, 5e-4) && near(sides, 0.051, 5e-4) && near(both, 0.002, 5e-5) && near(2 * sides - both, p, 1e-6));
+    checks.report("the average of |cos · sin| is 1/π", near(both * SQUARE * SQUARE / (DRIVE * DRIVE), 1 / PI, 1e-6));
 
     Random rng(1);
     const std::vector<std::pair<int, double>> said = {{100, 0.11}, {1000, 0.095}, {10000, 0.104}, {100000, 0.0988}, {1000000, 0.0995}};
@@ -593,6 +594,20 @@ void jitter(Checks& checks) {
         seen += f("{:,} ", run.tries);
     }
     checks.report("the table of 1,000 clients and five rules", table, strip(seen));
+    const auto close = [](double a, double b) { return std::abs(a - b) <= 0.06 * b; };
+    bool same_table = true;
+    double soonest = 1e9, latest = 0;
+    for (int seed = 2; seed < 42; ++seed) {
+        for (const Row& row : {Row{Rule::Percent, 5382, 29.7, 67.6}, {Rule::Equal, 4337, 8.9, 28.5}, {Rule::Full, 4252, 4.9, 0}}) {
+            Random r(seed);
+            const CrowdRun run = crowd({}, row.rule, r);
+            same_table &= close(static_cast<double>(run.tries), static_cast<double>(row.tries)) && close(run.when(0.5), row.half);
+            if (row.rule == Rule::Full) soonest = std::min(soonest, run.in_at.back()), latest = std::max(latest, run.in_at.back());
+            else same_table &= close(run.in_at.back(), row.all);
+        }
+    }
+    checks.report("40 other seeds: the same within 6%, but the last client with full jitter is back after 21 to 57 s", same_table && near(soonest, 21, 0.5) && near(latest, 57, 0.5),
+                  f("{:.1f} to {:.1f} s", soonest, latest));
     bool formula = true;
     for (const auto& [n, c] : std::vector<std::pair<int, int>>{{1000, 10}, {600, 20}, {100, 5}, {90, 1}}) {
         Crowd crowd_of;
@@ -610,6 +625,11 @@ void jitter(Checks& checks) {
     double mean_full = 0, mean_equal = 0;
     for (int i = 0; i < 100000; ++i) mean_full += wait_after(4, Rule::Full, {}, rng) / 1e5, mean_equal += wait_after(4, Rule::Equal, {}, rng) / 1e5;
     checks.report("after the fourth failure D is 8 s: full jitter waits 4 s on average, equal jitter 6 s", near(mean_full, 4, 0.03) && near(mean_equal, 6, 0.02));
+    Crowd patient;
+    patient.cap = 1e9;
+    Random p(1);
+    const CrowdRun years = crowd(patient, Rule::Doubling, p);
+    checks.report("without a cap the last wave comes after years, and the simulation doesn't care", years.tries == 50500 && years.in_at.back() > 1e9 && years.per_tick.size() <= 1000);
     checks.report("the wait never exceeds the cap", wait_after(50, Rule::Doubling, {}, rng) == 60 && wait_after(5000, Rule::Doubling, {}, rng) == 60);
     checks.report("your turn: a window of 50 s, wide enough after 7 failures, 32 s on average",
                   250000 / 5000 == 50 && std::pow(2, 5) < 50 && std::pow(2, 6) >= 50 && near(64 / 2.0, 32));

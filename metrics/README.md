@@ -8,7 +8,7 @@ language models is better. And it shows what each number hides.
 the one that fits your decision, and name for each of them a useless system that it praises. Every lesson has a part called *Good number, bad system*.
 
 **Before you start:** you need the chance of one thing given another ([Conditional probability](../probability/README.md#conditional-probability)) and
-the average squared distance ([Variance](../expectation/README.md#variance)). The last lesson also uses
+the average squared distance ([Variance](../expectation/README.md#variance)). The lessons on ranking and on ratings also use
 [logarithms](../exponents_logs/README.md#logarithms). Quick test: 3 of the 5 blocked payments are fraud, and 4 payments are fraud in total. If you can
 say why "3 of 5" and "3 of 4" answer different questions, you are ready.
 
@@ -65,7 +65,7 @@ This table is called a **confusion matrix**. Now ask two different questions:
 
 ![Ten payments with five blocked ones, then only the blocked ones, then only the frauds](images/two_shares.svg)
 
-**What to look at:** the same three red dots appear in both rows below. Precision compares them with everything that was blocked, recall with
+**What to look at:** the same three red dots appear in both boxes below. Precision compares them with everything that was blocked, recall with
 everything that is fraud.
 
 Back to the question. The platform blocks 292,000 payments a day in total, so its precision is $146 / 292 = 50$ percent: for every thief, one honest
@@ -86,8 +86,8 @@ F_1 = \frac{2\,\text{TP}}{2\,\text{TP} + \text{FP} + \text{FN}} = \frac{6}{9} = 
 two: twice the hits, divided by the flags plus the real cases ($5 + 4$). Recall has other names: *sensitivity* and *true positive rate*. If nothing is
 flagged, precision is 0/0. Decide what your program reports then, and write it down.
 
-It also works for lists. A system *found* the set $F$, and the *truth* is the set $T$. Write $F \cap T$ for what they have in common, and
-$\lvert F \rvert$ for the number of things in $F$:
+It also works for lists. A system *found* the set $F$, and the *truth* is the set $T$. Write $F \cap T$ ("F intersect T") for what they have in
+common, and $\lvert F \rvert$ for the number of things in $F$:
 
 $$\text{precision} = \frac{\lvert F \cap T \rvert}{\lvert F \rvert} \qquad\qquad \text{recall} = \frac{\lvert F \cap T \rvert}{\lvert T \rvert}$$
 
@@ -98,16 +98,16 @@ So you can use both for the tools that an agent called, for the sources that an 
 1. *Each one is blind for one kind of mistake.* The formula of precision does not contain the misses (FN). The formula of recall does not contain the
    false alarms (FP). So a system can make a million mistakes of one kind, and one of the two numbers will not notice.
 2. *The number on top is the same.* 60% of the 5 flags and 75% of the 4 frauds are the same 3 payments, so precision · flags = recall · real cases.
-   Divide:
+   Divide (without a single hit both are 0, and there is nothing to divide):
 
    $$\frac{\text{precision}}{\text{recall}} = \frac{\text{number of real cases}}{\text{number of flags}} \qquad\qquad \frac{0.60}{0.75} = \frac{4}{5}$$
 
    If a system flags more than there is, its precision is lower than its recall. If it returns exactly as many as there are, both are equal. That is
    why people quote only the recall of a vector index: it returns 10 neighbours, and there are 10 true ones.
 3. *The joined number is strict.* $F_1$ is the [harmonic mean](../statistics/README.md#averages-that-mislead) of the two: 2 divided by the sum of the
-   reciprocals. The reciprocals are $\frac{\text{TP} + \text{FP}}{\text{TP}}$ and $\frac{\text{TP} + \text{FN}}{\text{TP}}$, which gives the formula
-   above. A harmonic mean is never more than twice the smaller number. A search that returns everything, with 1% useful results, gets $F_1 = 0.02$.
-   The usual average would be 0.505.
+   reciprocals (the reciprocal of $x$ is $1/x$). They are $\frac{\text{TP} + \text{FP}}{\text{TP}}$ and $\frac{\text{TP} + \text{FN}}{\text{TP}}$,
+   which gives the formula above. A harmonic mean is never more than twice the smaller number. A search that returns everything, with 1% useful
+   results, gets $F_1 = 0.02$. The usual average would be 0.505.
 
 **More than two answers.** A router chooses a tool for each request. Write the true tool in the rows and the chosen tool in the columns:
 
@@ -160,9 +160,9 @@ right for 540 of 600: 90%. The accuracies are close, although the second filter 
 
 ## Thresholds, ROC and AUC
 
-**The question.** The filter is a model that gives every payment a score between 0 and 1. *You* decide from which score on a payment is blocked. A
-missed fraud costs 75 dollars (the 60 dollars and a fee of 15). A blocked good customer costs 18 dollars (the lost profit). Is 0.5 the right limit, or
-should it be higher or lower?
+**The question.** The filter is a model that gives every payment a score between 0 and 1. *You* decide from which score on a payment is blocked. The
+shop buys the goods for 48 dollars and sells them for 60. A missed fraud costs it 63 dollars: the goods and a fee of 15. (The 60 dollars go back to
+the owner of the card.) A blocked good customer costs 12 dollars, the lost profit. Is 0.5 the right limit, or should it be higher or lower?
 
 **Small example.** The same ten payments, now with their scores:
 
@@ -174,11 +174,11 @@ Such a limit is called a **threshold**. Move it down and count the mistakes:
 
 | Block from | Blocked | Precision | Recall | False alarms | Misses | Cost in dollars |
 |---|---|---|---|---|---|---|
-| 0.90 | 2 | 100% | 50% | 0 of 6 | 2 | $2 \cdot 75 = 150$ |
-| 0.70 | 4 | 75% | 75% | 1 of 6 | 1 | $75 + 18 = 93$ |
-| 0.50 | 5 | 60% | 75% | 2 of 6 | 1 | $75 + 2 \cdot 18 = 111$ |
-| 0.20 | 8 | 50% | 100% | 4 of 6 | 0 | $4 \cdot 18 = 72$ |
-| 0.05 | 10 | 40% | 100% | 6 of 6 | 0 | $6 \cdot 18 = 108$ |
+| 0.90 | 2 | 100% | 50% | 0 of 6 | 2 | $2 \cdot 63 = 126$ |
+| 0.70 | 4 | 75% | 75% | 1 of 6 | 1 | $63 + 12 = 75$ |
+| 0.50 | 5 | 60% | 75% | 2 of 6 | 1 | $63 + 2 \cdot 12 = 87$ |
+| 0.20 | 8 | 50% | 100% | 4 of 6 | 0 | $4 \cdot 12 = 48$ |
+| 0.05 | 10 | 40% | 100% | 6 of 6 | 0 | $6 \cdot 12 = 72$ |
 
 The low threshold 0.20 is the cheapest, because one miss costs more than four false alarms.
 
@@ -207,7 +207,7 @@ are exactly the cells under the path. On the right, better models bend further i
 The AUC judges the *model*. For the *threshold* you need prices:
 
 ```math
-p^{\ast} = \frac{\text{cost of a false alarm}}{\text{cost of a false alarm} + \text{cost of a miss}} = \frac{18}{18 + 75} = 0.19
+p^{\ast} = \frac{\text{cost of a false alarm}}{\text{cost of a false alarm} + \text{cost of a miss}} = \frac{12}{12 + 63} = 0.16
 ```
 
 "Act if the probability is above $p^{\ast}$: the price of a false alarm, divided by both prices together." ($p^{\ast}$ is read "p star".)
@@ -222,9 +222,11 @@ calculated threshold (green) sits on the lowest step. The "natural" 0.5 does not
 1. *The area counts pairs.* Go down the list from the highest score to the lowest: one step up for a fraud, one step right for a good payment. That is
    up, up, right, up, right, right, right, up, right, right. The path runs through a grid with 4 rows and 6 columns, so there are 24 cells. When you
    step right over a good payment, the cells below you belong to the frauds that you met before. They stood higher in the list, so they have the
-   higher score. So the cells under the path are the pairs in the right order. Column by column: $2 + 3 + 3 + 3 + 4 + 4 = 19$.
-2. *The prices give the threshold.* Take one payment that is fraud with probability $p$. If you allow it, you lose $75 p$ dollars on average. If you
-   block it, you lose $18 (1 - p)$. Blocking is cheaper if $75 p > 18 - 18 p$. Add $18 p$ on both sides: $93 p > 18$, so $p > 18 / 93 = 0.19$. Only
+   higher score. So the cells under the path are the pairs in the right order. Column by column: $2 + 3 + 3 + 3 + 4 + 4 = 19$. (If a fraud and a good
+   payment have the *same* score, no threshold can separate them. Then the path crosses their cell diagonally, and half of the cell lies below it.
+   That is why a tie counts half.)
+2. *The prices give the threshold.* Take one payment that is fraud with probability $p$. If you allow it, you lose $63 p$ dollars on average. If you
+   block it, you lose $12 (1 - p)$. Blocking is cheaper if $63 p > 12 - 12 p$. Add $12 p$ on both sides: $75 p > 12$, so $p > 12 / 75 = 0.16$. Only
    the ratio of the two prices matters. (More decisions of this kind: [Expected loss](../decisions/README.md#expected-loss).) This step trusts the
    score to be a real probability. The next lesson checks that.
 3. *A lower threshold never lowers recall.* It only adds flags. So TP and FP can only grow, while the numbers below them, 4 frauds and 6 good
@@ -243,10 +245,10 @@ calculated threshold (green) sits on the lowest step. The "natural" 0.5 does not
 
 **Good number, bad system.**
 
-- *The same score, three different bills.* At the thresholds 0.90, 0.50 and 0.20, $F_1$ is 0.67 every time. The costs are 150, 111 and 72 dollars. It
+- *The same score, three different bills.* At the thresholds 0.90, 0.50 and 0.20, $F_1$ is 0.67 every time. The costs are 126, 87 and 48 dollars. It
   does not know your prices.
 - *AUC sees only the order.* Another model gives every payment a tenth of the score: 0.095, 0.090 and so on. The order is the same, so the AUC is
-  again 0.79. But the rule "block from 0.19 on" now blocks nobody, and that costs $4 \cdot 75 = 300$ dollars.
+  again 0.79. But the rule "block from 0.16 on" now blocks nobody, and that costs $4 \cdot 63 = 252$ dollars.
 - *AUC and false alarm rate don't notice that fraud is rare.* Write every good payment 200 times, so that 1 in 300 payments is fraud, as in reality.
   Recall, false alarm rate and AUC stay the same, because they only use shares *inside* the group of the frauds and *inside* the group of the good
   payments. But at the threshold 0.5 there are now 3 hits and 400 false alarms: a precision of 0.7%. For rare things, always ask for the precision at
@@ -355,9 +357,9 @@ Whenever a number is lower than the one before it, melt the two into their avera
 | new score | 0 | 0 | 0.25 | 0.25 | 0.25 | 0.25 | 0.5 | 0.5 | 1 | 1 |
 
 After the first 1 comes a 0: both become 1/2. The next 0 is lower again: all three become 1/3. One more: four times 1/4. Now 0.25 means what it says,
-because one of these four payments is a fraud. (Of all staircases that never go down, this one has the smallest Brier score.) But on the data that it
-was made from, it is honest by construction. Fit a repair on one part of the data and test it on another
-([Overfitting and honest tests](#overfitting-and-honest-tests)).
+because one of these four payments is a fraud. (Of all staircases that never go down, this one has the smallest Brier score. That is a theorem, and we
+don't prove it here. The check program only compares it with 60,000 others.) But on the data that it was made from, it is honest by construction. Fit
+a repair on one part of the data and test it on another ([Overfitting and honest tests](#overfitting-and-honest-tests)).
 
 ![Ten groups of predictions before and after a repair, and the staircase for the ten payments](images/calibration.svg)
 
@@ -443,7 +445,8 @@ the number of useful things that exist.
 DCG stands for *discounted cumulative gain*: "add up the gains, with a discount for low positions". The n stands for *normalised*. For many questions,
 take the average of the number. The average of the reciprocal ranks is called **MRR** (*mean reciprocal rank*). If the first useful result stands at
 position 1, at position 4 and nowhere, it is $(1 + \frac{1}{4} + 0) / 3 = 0.42$. The **hit rate@k** is the share of the questions with at least one
-useful result in the top $k$.
+useful result in the top $k$. (If nothing useful exists for a question, recall and nDCG are 0/0. Leave such questions out of the average and count
+them separately: did the system say "not found"?)
 
 **Which number fits?**
 
@@ -455,16 +458,16 @@ useful result in the top $k$.
 | the best things first, with grades | nDCG@k | web search |
 | the same list as the slow, exact method | recall@k against the exact list | an approximate vector index |
 
-**Why it is true** that only the perfect order gets an nDCG of 1. Take two results in the wrong order. The one with the lower grade $a$ stands higher,
-at a position with the weight $w$. The one with the higher grade $b$ stands lower, at the smaller weight $v$. Together they add $a w + b v$ to the
-sum. Swap them, and they add $b w + a v$. The difference is
+**Why it is true** that only the perfect order gets an nDCG of 1. Take two results in the wrong order: the one with the lower grade $a$ stands in the
+top $k$, at a position with the weight $w$. The one with the higher grade $b$ stands somewhere below it, at the smaller weight $v$. (Results below
+position $k$, and those that never came back, have the weight 0.) Together they add $a w + b v$ to the sum. Swap them, and they add $b w + a v$. The
+difference is
 
 $$(b w + a v) - (a w + b v) = (b - a)(w - v) > 0$$
 
-because both brackets are positive. (Results below position $k$, and those that never came back, have the weight 0.) Now start with any list and keep
-swapping wrong pairs. Every swap makes the sum larger, so no order comes back. The number of orders is limited, so at some point no wrong pair is
-left. Then the best results stand at the top, in the right order. So this order has the largest sum. In search B, moving a useful result from position
-3 to position 1 adds $(1 - 0) \cdot (1 - 0.5) = 0.5$.
+because both brackets are positive. Now start with any list and keep swapping such pairs. Every swap makes the sum larger, so no order comes back. The
+number of orders is limited, so at some point no such pair is left. Then the best results stand at the top, in the right order. So this order has the
+largest sum. In search B, moving a useful result from position 3 to position 1 adds $(1 - 0) \cdot (1 - 0.5) = 0.5$.
 
 This argument works for *all* weights that fall. The logarithm is a choice, not a law. It falls slowly: position 3 counts half as much as position 1,
 and position 15 a quarter. The reciprocal rank falls much faster, to 1/3 and 1/15. (Some tools use $2^{rel_i} - 1$ instead of $rel_i$, so that top
@@ -563,7 +566,8 @@ p_e = \sum_c P(\text{first rater says } c) \cdot P(\text{second rater says } c)
 ```
 
 "The agreement beyond luck, as a share of what luck leaves open." $p_o$ is the *observed* agreement (0.80) and $p_e$ the *expected* one (0.52). The
-sum runs over all possible marks $c$. 1 is perfect, 0 is luck, and below 0 is worse than luck.
+sum runs over all possible marks $c$. 1 is perfect, 0 is luck, and below 0 is worse than luck. (If both raters give everything the same single mark,
+$p_e$ is 1 and kappa is 0/0: such a test says nothing.)
 
 **Why it is true.**
 
@@ -696,7 +700,7 @@ Random noise gives numbers around these.)
 1. *The stored number is a little off.* An average of $m$ noisy values has the variance $\sigma^2 / m$
    ([Adding random quantities](../expectation/README.md#adding-random-quantities)).
 2. *New data.* A new measurement has its own noise with the variance $\sigma^2$. The error of the stored number has the variance $\sigma^2 / m$. The
-   two are independent, so the variances add: $\sigma^2 (1 + 1/m)$.
+   two are independent, so the variances add: $\sigma^2 (1 + 1/m)$. (Both are 0 on average, so this variance is the average squared error.)
 3. *Seen data.* The average was made from these very points, so they sit closer to it than to the truth. Their squared distances add up to only
    $(m - 1) \sigma^2$ on average ([N or N minus 1](../expectation/README.md#n-or-n-minus-1)). Per point that is $\sigma^2 (1 - 1/m)$.
 4. $1/m = d/n$. That gives both formulas.
@@ -760,9 +764,9 @@ the time.
 
 **Careful.** *"We never trained on the validation set, so its score is honest."* You used it to choose. Choosing is learning, too.
 
-**Your turn.** A model with 20 free numbers learns from 100 points. The noise has the variance 9. (a) Which errors do you expect on seen and on new
-data? (b) A colleague reports only the first one. By which factor is he too optimistic? (c) How many points do you need so that the error on new data
-is only 1% above the noise?
+**Your turn.** A model with 20 free numbers is able to describe the truth. It learns from 100 points, and the noise has the variance 9. (a) Which
+errors do you expect on seen and on new data? (b) A colleague reports only the first one. By which factor is he too optimistic? (c) How many points do
+you need so that the error on new data is only 1% above the noise?
 
 <details><summary>Answer</summary>
 
@@ -804,8 +808,8 @@ P(A \text{ beats } B) = \frac{s_A}{s_A + s_B} = \frac{1}{1 + e^{-(r_A - r_B)}} =
 $r_A = \ln 6 = 1.79$, $r_B = \ln 2 = 0.69$ and $r_C = \ln 1 = 0$. For A against B: $\sigma(1.79 - 0.69) = \sigma(1.10) = 0.75$. Papers write
 $y_w \succ y_l$ for "answer $y_w$ is preferred to $y_l$", with w for the winner and l for the loser.
 
-**Elo ratings**, known from chess and named after Arpad Elo, are the same model in another unit: 400 points are odds of 10 to 1. After every game both
-ratings move:
+**Elo ratings**, known from chess and named after Arpad Elo, are the same model in another unit: 400 points are odds of 10 to 1, that is 10 wins for
+each loss. After every game both ratings move:
 
 ```math
 P(A \text{ beats } B) = \frac{1}{1 + 10^{-(R_A - R_B)/400}}
@@ -948,12 +952,13 @@ little.
 
 </details>
 
-**7.** A shop sells software and keeps 90% of the price as profit. A blocked good sale of 60 dollars costs it 54 dollars, a missed fraud 75 dollars.
-From which probability of fraud on should it block?
+**7.** A shop sells software for 60 dollars and keeps 90% of the price as profit. So a blocked good sale costs it 54 dollars, and a missed fraud 21
+dollars: the other 6 and the fee of 15. From which probability of fraud on should it block?
 
 <details><summary>Answer</summary>
 
-$54 / (54 + 75) = 0.42$. The shop with a small margin blocks from 0.19 on. A lost sale hurts this one more, so it blocks less.
+$54 / (54 + 21) = 0.72$. The shop with a small margin blocks from 0.16 on. Here a lost sale hurts more, and a stolen copy costs almost nothing. So this
+shop blocks less.
 
 </details>
 
@@ -1025,7 +1030,7 @@ says nothing about the threshold or about the numbers themselves, because only t
 
 <details><summary>4. How do you choose a threshold?</summary>
 
-From the prices. Act if the probability is above the cost of a false alarm divided by the sum of both costs. With 18 and 75 dollars that is 0.19. This
+From the prices. Act if the probability is above the cost of a false alarm divided by the sum of both costs. With 12 and 63 dollars that is 0.16. This
 needs calibrated scores. If I can't name prices, I fix the thing that must not happen, for example "at most 1 in 100 removals is wrong", and take the
 threshold that reaches it on fresh labelled data.
 

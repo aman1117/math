@@ -174,24 +174,32 @@ struct Try {
 };
 struct CrowdRun {
     i64 tries = 0;
-    std::vector<int> per_tick;  ///< tries in each tick
+    std::vector<int> per_tick;  ///< tries in each of the first WATCHED ticks
     std::vector<double> in_at;  ///< when each client got in, in order
     std::vector<Try> log;
     /// The time at which this share of the clients is back.
     double when(double share) const { return in_at[static_cast<std::size_t>(std::ceil(share * static_cast<double>(in_at.size()))) - 1]; }
 };
+inline constexpr double WATCHED = 1000;  ///< long waits make very many ticks, and almost all of them are empty
+
 /// All clients try at time 0. Whoever is refused waits and tries again.
 inline CrowdRun crowd(const Crowd& c, Rule rule, Random& rng, bool keep_log = false) {
     CrowdRun run;
     EventQueue world;
-    std::vector<int> let_in;
+    double tick = 0;  // the tick of the last try, and how many clients got in during it
+    int let_in = 0;
     std::function<void(int, int)> knock = [&](int client, int failures) {
-        const auto tick = static_cast<std::size_t>(world.now / c.tick + 1e-9);  // 0.3 / 0.1 is a little less than 3
-        if (tick >= run.per_tick.size()) run.per_tick.resize(tick + 1), let_in.resize(tick + 1);
-        ++run.tries, ++run.per_tick[tick];
+        const double now = std::floor(world.now / c.tick + 1e-9);  // 0.3 / 0.1 is a little less than 3
+        if (now != tick) tick = now, let_in = 0;
+        ++run.tries;
+        if (tick < WATCHED) {
+            const auto i = static_cast<std::size_t>(tick);
+            if (i >= run.per_tick.size()) run.per_tick.resize(i + 1);
+            ++run.per_tick[i];
+        }
         double wait = 0;
-        if (let_in[tick] < c.per_tick) {
-            ++let_in[tick];
+        if (let_in < c.per_tick) {
+            ++let_in;
             run.in_at.push_back(world.now);
         } else {
             wait = wait_after(failures + 1, rule, c, rng);

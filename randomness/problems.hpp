@@ -22,7 +22,8 @@ inline Problem next_number(Random& rng) {
     return {f("A tiny generator has the rule: times {}, plus {}, divide by {} and keep the remainder. The seed is {}. What is the THIRD number that it gives?", a, c, m, seed),
             static_cast<double>(x3), "",
             f("Each number is made from the one before it:\n{} × {} + {} = {}, remainder {}\n{} × {} + {} = {}, remainder {}\n{} × {} + {} = {}, remainder {}", a, seed, c,
-              a * seed + c, x1, a, x1, c, a * x1 + c, x2, a, x2, c, a * x2 + c, x3)};
+              a * seed + c, x1, a, x1, c, a * x1 + c, x2, a, x2, c, a * x2 + c, x3),
+            0.005};  // 61 is not 60
 }
 
 inline Problem what_a_seed_does(Random& rng) {
@@ -75,7 +76,10 @@ inline Problem which_piece(Random& rng) {
 }
 
 inline Problem waiting_time_from_u(Random& rng) {
-    const int mean = static_cast<int>(rng.randint(2, 60)), u = static_cast<int>(rng.randint(5, 98));
+    const int mean = static_cast<int>(rng.randint(2, 60));
+    int u;
+    do u = static_cast<int>(rng.randint(5, 98));
+    while (std::abs(u - 50) < 3);  // near 0.5 the wrong formula −m · ln(u) gives the same
     const double x = -mean * std::log(1 - u / 100.0);
     return {f("A simulation needs waiting times (exponential) of {} ms on average. The generator gives u = {:.2f}. Which waiting time does −m · ln(1 − u) make of it?", mean,
               u / 100.0),
@@ -181,13 +185,17 @@ inline Problem three_requests(Random& rng) {
 }
 
 inline Problem average_over_time(Random& rng) {
-    const int n1 = static_cast<int>(rng.randint(1, 4)), n2 = n1 + static_cast<int>(rng.randint(2, 9)), t1 = static_cast<int>(rng.randint(5, 30)),
-              t2 = static_cast<int>(rng.randint(1, 6)), t3 = static_cast<int>(rng.randint(2, 12));
-    const double x = static_cast<double>(n1 * t1 + n2 * t2) / (t1 + t2 + t3);
+    int n1, n2, t1, t2, t3;
+    double x, plain;
+    do {
+        n1 = static_cast<int>(rng.randint(1, 4)), n2 = n1 + static_cast<int>(rng.randint(2, 9));
+        t1 = static_cast<int>(rng.randint(5, 30)), t2 = static_cast<int>(rng.randint(1, 6)), t3 = static_cast<int>(rng.randint(2, 12));
+        x = static_cast<double>(n1 * t1 + n2 * t2) / (t1 + t2 + t3), plain = (n1 + n2) / 3.0;
+    } while (std::abs(plain - x) < 0.1 * x);  // the plain average must be clearly wrong
     return {f("In a simulation the number of requests inside is {} for {} s, then {} for {} s, then 0 for {} s. What is its average over time?", n1, t1, n2, t2, t3), x, "",
             f("Weight every state by how long it lasts:\n({} × {} + {} × {} + 0 × {}) / ({} + {} + {}) = {} / {} = {:.4g}\n(The plain average of the three states, {:.3g}, would "
               "be wrong.)",
-              n1, t1, n2, t2, t3, t1, t2, t3, n1 * t1 + n2 * t2, t1 + t2 + t3, x, (n1 + n2) / 3.0)};
+              n1, t1, n2, t2, t3, t1, t2, t3, n1 * t1 + n2 * t2, t1 + t2 + t3, x, plain)};
 }
 
 // ---------------------------------------------------------------- sampling from a model
@@ -232,11 +240,12 @@ inline Problem waves_without_jitter(Random& rng) {
     const int per_wave = static_cast<int>(rng.randint(1, 20)) * 5, waves = static_cast<int>(rng.randint(5, 60)), clients = per_wave * waves;
     const double x = static_cast<double>(clients) * (waves + 1) / 2;
     return {f("{:,} clients lose their connection at the same moment. All use the same waiting times without jitter, so they always come back together, and the server lets in {} "
-              "of them each time. How many tries are that in total?",
+              "of them each time. How many tries is that in total?",
               clients, per_wave),
             x, "tries",
             f("The waves have {:,}, {:,}, ..., {} tries: {} waves.\nThe average wave has ({:,} + {}) / 2 = {:g} tries: {} × {:g} = {:,.0f}", clients, clients - per_wave, per_wave,
-              waves, clients, per_wave, (clients + per_wave) / 2.0, waves, (clients + per_wave) / 2.0, x)};
+              waves, clients, per_wave, (clients + per_wave) / 2.0, waves, (clients + per_wave) / 2.0, x),
+            0.005};  // so that N²/(2c), without the N/2, is wrong
 }
 
 inline Problem wide_enough(Random& rng) {

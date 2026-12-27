@@ -41,8 +41,8 @@
 <text x="229.87" y="197.95" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">false alarm rate</text>
 <text x="229.87" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Every threshold makes other mistakes</text>
 <g clip-path="url(#c1)">
-<path d="M474.41 198.62L493.58 198.62 493.78 213.41 512.76 213.41 512.96 228.2 551.12 228.2 551.32 166.59 589.48 166.59 589.68 181.37 608.47 181.37 608.66 196.16 723.74 196.16 723.93 210.95 742.73 210.95 742.92 149.34 781.28 149.34 781.47 164.12 819.64 164.12 819.83 102.52 838.63 102.52 838.82 40.91 858 40.91" fill="none" stroke="black" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M548.65 24.48L548.65 287.34" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5.92 2.56"/>
+<path d="M474.41 228.2L493.58 228.2 493.78 238.05 512.76 238.05 512.96 247.91 551.12 247.91 551.32 196.16 589.48 196.16 589.68 206.02 608.47 206.02 608.66 215.87 723.74 215.87 723.93 225.73 742.73 225.73 742.92 173.98 781.28 173.98 781.47 183.84 819.64 183.84 819.83 132.09 838.63 132.09 838.82 80.34 858 80.34" fill="none" stroke="black" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M535.78 24.48L535.78 287.34" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5.92 2.56"/>
 </g>
 <path d="M474.41 24.48L474.41 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="M474.41 287.34L858 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
@@ -75,11 +75,11 @@
 <text x="467.91" y="43.61" font-size="10" fill="#1a1a1a" text-anchor="end">300</text>
 <text x="440.95" y="158.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 440.95 155.91)">cost of all mistakes (dollars)</text>
 <g clip-path="url(#c1)">
-<circle cx="548.65" cy="228.2" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
-<circle cx="666.2" cy="196.16" r="4.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="535.78" cy="247.91" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="666.2" cy="215.87" r="4.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
 </g>
-<text x="556.32" y="252.5" font-size="11" fill="#2e7d32" font-weight="bold">18 / (18 + 75) = 0.19:</text>
-<text x="556.32" y="265.7" font-size="11" fill="#2e7d32" font-weight="bold">72 dollars, the cheapest</text>
-<text x="666.2" y="182.2" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">0.50: 111 dollars</text>
+<text x="558.8" y="254.14" font-size="11" fill="#2e7d32" font-weight="bold">12 / (12 + 63) = 0.16:</text>
+<text x="558.8" y="267.34" font-size="11" fill="#2e7d32" font-weight="bold">48 dollars, the cheapest</text>
+<text x="666.2" y="196.98" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">0.50: 87 dollars</text>
 <text x="666.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The middle is not the cheapest</text>
 </svg>

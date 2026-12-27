@@ -43,9 +43,9 @@ void by_heart(Generator& rng, std::size_t n, double noise, int repeats) {
         rows.push_back({f("  {:>5d} | {:>12.2f} {:>14.2f} | {:>10.2f} {:>14.2f} |", d, seen, too_simple + variance * (1 - share), fresh, too_simple + variance * (1 + share)), fresh});
     }
     for (const auto& [text, fresh] : rows) print("{} {}", text, fresh == best ? green("best on new data") : "");
-    print("\n   The column in the middle falls to 0: with d = {} the model repeats every measurement by heart.", n);
-    print("   On new data the same model is the worst of all that know the step. (d = 1 is too simple:");
-    print("   it predicts 15 ms for everything and is wrong by 5 ms, so 25 is added in its formulas.)\n");
+    print("\n   On the data it saw the error falls to 0: with d = {} the model repeats every measurement by heart.", n);
+    print("   On new data the same model is the worst of all that know the step. (d = 1 is too simple: it");
+    print("   predicts about 15 ms for everything and is wrong by 5 ms, so 25 is added in its formulas.)\n");
 }
 
 void lucky_winner(Generator& rng, int models, int questions, double skill, int repeats) {
@@ -75,17 +75,21 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "Learning by heart and lucky winners: why a model is tested on data that it never saw.");
     const i64 points = args.integer("--points", 64, "how many measurements the model learns from (a power of 2)");
     const double noise = args.real("--noise", 2, "typical size of the noise in one measurement (ms)");
-    const int models = static_cast<int>(args.integer("--models", 20, "how many models are tried"));
-    const int questions = static_cast<int>(args.integer("--questions", 100, "size of the validation set"));
+    const i64 models = args.integer("--models", 20, "how many models are tried");
+    const i64 questions = args.integer("--questions", 100, "size of the validation set");
     const double skill = args.real("--skill", 50, "true percentage of right answers of every model") / 100;
     const i64 seed = args.integer("--seed", 0, "another seed gives other noise");
     args.done();
     const auto n = static_cast<std::size_t>(points);
-    if (points < 2 || points > 4096 || (n & (n - 1)) != 0 || noise <= 0 || models < 1 || models > 10000 || questions < 1 || questions > 10000 || skill <= 0 || skill >= 1) {
-        eprint("--points must be a power of 2 (at most 4096), --models and --questions at most 10,000, and --skill between 0 and 100.");
+    if (points < 2 || points > 4096 || (n & (n - 1)) != 0 || !(noise > 0)) {
+        eprint("--points must be a power of 2 from 2 to 4096, and --noise more than 0.");
+        return 2;
+    }
+    if (models < 1 || models > 10000 || questions < 1 || questions > 10000 || models * questions > 10'000'000 || !(skill > 0 && skill < 1)) {
+        eprint("--models and --questions 1 to 10000 (multiplied at most 10 million, or it takes minutes), --skill between 0 and 100.");
         return 2;
     }
     Generator rng(static_cast<u64>(seed));
     by_heart(rng, n, noise, 2000);
-    lucky_winner(rng, models, questions, skill, 400);
+    lucky_winner(rng, static_cast<int>(models), static_cast<int>(questions), skill, 400);
 }

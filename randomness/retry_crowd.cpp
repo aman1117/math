@@ -58,14 +58,20 @@ std::string rhythm(const CrowdRun& run, double tick, int width) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Clients come back after a crash: five waiting rules.");
     Crowd c;
-    c.clients = static_cast<int>(args.integer("--clients", c.clients, "clients that lost their connection"));
-    c.per_tick = static_cast<int>(args.integer("--per-tick", c.per_tick, "clients that the server lets in per 0.1 s"));
+    const i64 clients = args.integer("--clients", c.clients, "clients that lost their connection");
+    const i64 per_tick = args.integer("--per-tick", c.per_tick, "clients that the server lets in per 0.1 s");
     c.base = args.real("--base", c.base, "the first wait in seconds");
     c.cap = args.real("--cap", c.cap, "the longest wait in seconds");
     const i64 seed = args.integer("--seed", 1, "another seed gives other waits");
     args.done();
-    if (c.clients < 1 || c.clients > 20000 || c.per_tick < 1 || c.base < c.tick || c.cap < c.base) {
-        eprint("--clients 1 to 20000, --per-tick at least 1, --base at least 0.1, --cap at least the base");
+    if (clients < 1 || clients > 20000 || per_tick < 1 || per_tick > 1000000 || c.base < c.tick || c.cap < c.base || c.cap > 1e9) {
+        eprint("--clients 1 to 20000, --per-tick 1 to 1000000, --base at least 0.1, --cap from the base to 1e9");
+        return 2;
+    }
+    c.clients = static_cast<int>(clients), c.per_tick = static_cast<int>(per_tick);
+    const i64 waves = (clients + per_tick - 1) / per_tick, lockstep = waves * clients - per_tick * waves * (waves - 1) / 2;  // N + (N - c) + ...
+    if (lockstep > 25'000'000) {
+        eprint("Without jitter that makes {:,} tries and takes minutes. Use fewer --clients or a larger --per-tick.", lockstep);
         return 2;
     }
 
@@ -84,10 +90,8 @@ int main(int argc, char** argv) {
         print("  {} {:>12,} {:>10.1f} {:>12s} {:>12s}   {}", ljust(name, 18), run.tries, static_cast<double>(run.tries) / c.clients, seconds(run.when(0.5)),
               seconds(run.in_at.back()), rhythm(run, c.tick, 40));
     }
-    const double N = c.clients, k = c.per_tick;
-    print("\n   Without jitter the crowd never splits: N, N − {}, N − 2·{}, ... tries, together N²/(2·{}) + N/2 = {:,.0f}.", c.per_tick, c.per_tick, c.per_tick,
-          N * N / (2 * k) + N / 2);
-    print("   (Exact if the server's {} divides N.) With full jitter the crowd fits as soon as the window D is", c.per_tick);
-    print("   {} wide. That takes about {:.0f} doublings, and no client has to know how many others there are.", seconds(ideal),
+    print("\n   Without jitter the crowd never splits: N, N − {}, N − 2·{}, ... tries, together {:,}.", c.per_tick, c.per_tick, lockstep);
+    print("   (If {} divides N, this is N²/(2·{}) + N/2.) With full jitter the crowd fits as soon as the window D", c.per_tick, c.per_tick);
+    print("   is {} wide. That takes about {:.0f} doublings, and no client has to know how many others there are.", seconds(ideal),
           std::max(0.0, std::ceil(std::log2(ideal / c.base))));
 }

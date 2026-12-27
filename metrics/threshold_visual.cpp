@@ -11,7 +11,7 @@
 ///
 ///     ./run metrics/threshold_visual                        (press Enter to go to the next step)
 ///     ./run metrics/threshold_visual --threshold 0.7
-///     ./run metrics/threshold_visual --miss 75 --block 54   a shop with a margin of 90%
+///     ./run metrics/threshold_visual --miss 21 --block 54   a shop with a margin of 90%
 #include "common/args.hpp"
 #include "common/term.hpp"
 #include "common/text.hpp"
@@ -75,13 +75,19 @@ void step_dollars(double miss, double block) {
     for (std::size_t i = 0; i < limits.size(); ++i) {
         const Groups g = groups_at(SCORE, FRAUD, limits[i]);
         const std::string line = bar(cost[i], dearest, 24);
-        print("  {:>10s} {:>8.0f} {:>10s} {:>7s} {:>13s} {:>5.2f} {:>6.0f}  {}", i ? f("{:.2f}", limits[i]) : "never", g.flagged(), percent(g.precision()), percent(g.recall()), f("{:.0f} of 6", g.fp), g.f1(),
+        print("  {:>10s} {:>8.0f} {:>10s} {:>7s} {:>13s} {:>5.2f} {:>6g}  {}", i ? f("{:.2f}", limits[i]) : "never", g.flagged(), percent(g.precision()), percent(g.recall()), f("{:.0f} of 6", g.fp), g.f1(),
               cost[i], cost[i] == cheapest ? green(line + "  cheapest") : line);
     }
     print("\n  From top to bottom, recall and false alarms never fall. Precision goes up and down.");
     print("\n  You can calculate the best limit. Take one payment that is fraud with probability p.");
     print("  Allow it: you lose p × {:g} on average. Block it: you lose (1 − p) × {:g}.", miss, block);
-    print("  Blocking is cheaper from p = {:g} / ({:g} + {:g}) = {} on.", block, block, miss, green(f("{:.2f}", break_even(block, miss))));
+    const double limit = break_even(block, miss), by_rule = groups_at(SCORE, FRAUD, limit).cost(miss, block);
+    print("  Blocking is cheaper from p = {:g} / ({:g} + {:g}) = {} on.", block, block, miss, green(f("{:.2f}", limit)));
+    if (by_rule > cheapest) {
+        print("\n  But in the table this limit costs {:g} dollars, and another one is cheaper. The rule is right for", by_rule);
+        print("  many payments whose scores are real probabilities. Here there are only ten, and step 6 will");
+        print("  show that their high scores promise too much.");
+    }
 }
 
 void step_pairs() {
@@ -115,12 +121,14 @@ void step_same_order(double miss, double block) {
     Values small = SCORE;
     for (double& s : small) s /= 10;
     const double limit = break_even(block, miss);
+    const Groups first = groups_at(SCORE, FRAUD, limit), second = groups_at(small, FRAUD, limit);
     print("STEP 5: another model gives every payment a tenth of the score: 0.095, 0.090, ... 0.005.\n");
     print("  {:<16s} {:>6s} {:>28s} {:>14s}", "", "AUC", f("blocked with the limit {:.2f}", limit), "cost");
-    print("  {:<16s} {:>6.2f} {:>28.0f} {:>14.0f}", "first model", auc(SCORE, FRAUD), groups_at(SCORE, FRAUD, limit).flagged(), groups_at(SCORE, FRAUD, limit).cost(miss, block));
-    print("  {:<16s} {:>6.2f} {:>28.0f} {:>14.0f}", "a tenth of it", auc(small, FRAUD), groups_at(small, FRAUD, limit).flagged(), groups_at(small, FRAUD, limit).cost(miss, block));
-    print("\n  The order is the same, so the AUC is the same. But the rule needs real probabilities,");
-    print("  and the second model stops nothing. A good AUC says nothing about the numbers themselves.");
+    print("  {:<16s} {:>6.2f} {:>28.0f} {:>14g}", "first model", auc(SCORE, FRAUD), first.flagged(), first.cost(miss, block));
+    print("  {:<16s} {:>6.2f} {:>28.0f} {:>14g}", "a tenth of it", auc(small, FRAUD), second.flagged(), second.cost(miss, block));
+    print("\n  The order is the same, so the AUC is the same. But the rule needs real probabilities: the");
+    print("  first model blocks {:.0f} payments, the second one {:.0f}. A good AUC says nothing about the numbers", first.flagged(), second.flagged());
+    print("  themselves.");
 }
 
 void step_calibration() {
