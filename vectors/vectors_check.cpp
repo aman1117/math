@@ -250,9 +250,10 @@ void check_high_dimensions(Checks& checks, Generator& rng) {
         const std::vector<double> c = vectors::random_cosines(1, n, 20000);
         double mean_square = 0;
         for (const double value : c) mean_square += value * value / static_cast<double>(c.size());
+        const bool centred = std::abs(average(c)) < 4 / std::sqrt(static_cast<double>(n) * static_cast<double>(c.size()));  // 4 standard errors
         // Exact: the share outside [from, 180 − from] must be 10% when "from" is rounded to whole degrees.
         const bool exact = exact_share(n, std::cos((from - 0.5) * std::numbers::pi / 180)) < 0.10 && exact_share(n, std::cos((from + 0.5) * std::numbers::pi / 180)) > 0.10;
-        checks.report(f("n = {:,}: 90% of the angles between {}° and {}°, typical cosine 1/√n", n, from, 180 - from), exact && near(90 - vectors::angle_range(c), from, 1.0) && near(std::sqrt(mean_square) * std::sqrt(n), 1, 0.03),
+        checks.report(f("n = {:,}: 90% of the angles between {}° and {}°, average cosine 0, typical size 1/√n", n, from, 180 - from), exact && centred && near(90 - vectors::angle_range(c), from, 1.0) && near(std::sqrt(mean_square) * std::sqrt(n), 1, 0.03),
                       f("simulated: {:.1f}°, {:.4f}", 90 - vectors::angle_range(c), std::sqrt(mean_square)));
     }
     checks.report("1/√1000 = 0.032, about 2° from a right angle, 3% of the length", near(1 / std::sqrt(1000), 0.032, 5e-4) && near(90 - degrees(1 / std::sqrt(1000)), 2, 0.25));
@@ -262,6 +263,13 @@ void check_high_dimensions(Checks& checks, Generator& rng) {
         const auto [lo, hi] = std::minmax_element(d.begin(), d.end());
         checks.report(f("n = {:,}: farthest : nearest = {:g}", n, ratio), near(*hi / *lo, ratio, tolerance), f("{:.2f}", *hi / *lo));
     }
+    int usual = 0;
+    for (u64 seed = 2; seed < 42; ++seed) {
+        const std::vector<double> d = vectors::typical_distances(seed, 2, 1000);
+        const auto [lo, hi] = std::minmax_element(d.begin(), d.end());
+        usual += *hi / *lo > 70 && *hi / *lo < 90;
+    }
+    checks.report("n = 2: other points usually give 70 to 90", usual >= 28, f("{} of 40 sets of points", usual));
     std::vector<double> spread;
     for (const i64 n : {100, 400, 1600}) {
         std::vector<double> d;
@@ -278,6 +286,10 @@ void check_high_dimensions(Checks& checks, Generator& rng) {
     double average_square = 0;
     for (int k = 0; k < 20000; ++k) average_square += std::pow(dot(x, randn(rng, {300})), 2) / 20000;
     checks.report("the average square of a dot product with a random arrow is |x|²", near(average_square / squared(x), 1, 0.05), f("{:.3f}", average_square / squared(x)));
+    const ArrD squares = lab::square(randn(rng, {200000}));  // the squares of dot products with a vector of length 1
+    const ArrD blocks = squares.reshape({4000, 50});
+    checks.report("one square has a spread of √2 times its average, the average of 50 squares √(2/50), the root half of that", near(stddev(squares) / mean(squares), std::sqrt(2), 0.03) && near(stddev(mean(blocks, 1)), std::sqrt(2.0 / 50), 0.01) && near(stddev(sqrt(mean(blocks, 1))), std::sqrt(2.0 / 50) / 2, 0.005),
+                  f("{:.3f}, {:.3f}, {:.3f}", stddev(squares) / mean(squares), stddev(mean(blocks, 1)), stddev(sqrt(mean(blocks, 1)))));
     checks.report("1/√(2k): 7% for k = 100, 2% for k = 1,000, 5% for k = 200", near(1 / std::sqrt(200), 0.07, 1e-3) && near(1 / std::sqrt(2000), 0.02, 3e-3) && near(1 / std::sqrt(400), 0.05));
     for (const i64 n : {1000, 10000}) {
         const ArrD X = randn(rng, {30, n});

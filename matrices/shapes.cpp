@@ -24,7 +24,7 @@ Numbers read_numbers(const std::string& text) {
     Numbers out;
     for (const std::string& part : split(replace_all(text, ",", " "))) {
         const auto sides = split(part, "=");
-        if (sides.size() != 2 || sides[1].empty() || sides[1].find_first_not_of("0123456789") != std::string::npos) throw std::invalid_argument("--sizes needs a list such as \"B=16 T=32\", got: " + part);
+        if (sides.size() != 2 || sides[1].empty() || sides[1].find_first_not_of("0123456789") != std::string::npos || sides[1].size() > 9 || std::stoll(sides[1]) == 0) throw std::invalid_argument("--sizes needs a list of sizes from 1 to 999,999,999 such as \"B=16 T=32\", got: " + part);
         out[sides[0]] = std::stoll(sides[1]);
     }
     return out;
@@ -54,7 +54,9 @@ std::vector<std::string> repairs(const Step& s) {
 /// "(16, 32, 192), that is 98,304 values, computed with 6,291,456 multiplications"
 std::string in_numbers(const Step& s, const Numbers& numbers) {
     Sizes shape;
-    for (const Size& x : s.result.shape) shape.push_back(Size(value(x, numbers)));
+    double work = static_cast<double>(value(s.a.empty() ? Size() : s.a.back(), numbers));
+    for (const Size& x : s.result.shape) shape.push_back(Size(value(x, numbers))), work *= static_cast<double>(shape.back().top);
+    if (work > 9e18) throw std::invalid_argument("these sizes are too large to count the values");
     const Size values = count(shape);
     std::string out = f("{}, that is {:,} values", show(shape), values.top);
     if (s.op == '@') out += f(", computed with {:,} multiplications", values.top * value(s.a.back(), numbers));  // each value adds up one product per inner index

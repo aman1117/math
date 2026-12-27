@@ -15,6 +15,11 @@ using namespace lab;
 using review::Problem;
 using List = std::vector<int>;
 
+/// For answers that are whole numbers: one off, or a forgotten bias, must count as wrong.
+constexpr double EXACT = 0.001;
+/// For answers that can be close to 0: rounded to two decimals they still count as right.
+inline double two_decimals(double x) { return std::max(0.02, 0.0051 / std::abs(x)); }
+
 inline int pick(Random& rng, int lo, int hi) { return static_cast<int>(rng.randint(lo, hi)); }
 /// -3 -> "−3", with a real minus sign.
 inline std::string number(double x) { return (x < 0 ? "−" : "") + f("{:.4g}", std::abs(x)); }
@@ -54,7 +59,7 @@ inline Problem memory_left(Random& rng) {
     return {f("Free space and tasks are written as (CPUs, GiB). A machine has {} free. You place {} web tasks of {} and {} cache tasks of {}. How many GiB are left?", shown(machine), a, shown({web_cpu, web_mem}), b,
               shown({cache_cpu, cache_mem})), static_cast<double>(spare_mem), "GiB",
             f("Every entry is calculated on its own:\n{} − {} · {} − {} · {} = {}\nThe second entry is the memory: {} − {} − {} = {} GiB.", shown(machine), a, shown({web_cpu, web_mem}), b, shown({cache_cpu, cache_mem}), shown({spare_cpu, spare_mem}),
-              machine[1], a * web_mem, b * cache_mem, spare_mem)};
+              machine[1], a * web_mem, b * cache_mem, spare_mem), EXACT};
 }
 
 inline Problem linear_combination(Random& rng) {
@@ -62,14 +67,14 @@ inline Problem linear_combination(Random& rng) {
     const int c = pick(rng, 2, 6), d = pick(rng, 2, 6);
     const int x = c * a[1] - d * b[1];
     return {f("a = {} and b = {}. What is the second entry of {}a − {}b?", shown(a), shown(b), c, d), static_cast<double>(x), "",
-            f("A linear combination is calculated entry by entry, so you only need the second entries:\n{} · {} − {} · {} = {}", c, a[1], d, b[1], number(x))};
+            f("A linear combination is calculated entry by entry, so you only need the second entries:\n{} · {} − {} · {} = {}", c, a[1], d, b[1], number(x)), EXACT};
 }
 
 inline Problem joined_input(Random& rng) {
     const int h = pick(rng, 2, 9) * 8, x = pick(rng, 10, 60);
     return {f("An LSTM gate reads the concatenation [h; x]. The state h has {} entries, the input x has {}. The gate has {} outputs, and every output has one weight per entry of its input (no biases). How many weights does the gate have?", h,
               x, h), static_cast<double>(h) * (h + x), "weights",
-            f("Concatenation writes one vector below the other, so the lengths of the lists add up: {} + {} = {} entries.\nEach of the {} outputs has {} weights: {} · {} = {:,}", h, x, h + x, h, h + x, h, h + x, h * (h + x))};
+            f("Concatenation writes one vector below the other, so the lengths of the lists add up: {} + {} = {} entries.\nEach of the {} outputs has {} weights: {} · {} = {:,}", h, x, h + x, h, h + x, h, h + x, h * (h + x)), EXACT};
 }
 
 inline Problem one_hot(Random& rng) {
@@ -85,7 +90,7 @@ inline Problem arrow_length(Random& rng) {
     for (int& x : v) x *= k;
     const List square = {v[0] * v[0], v[1] * v[1], v[2] * v[2]};
     return {f("How long is the vector {}?", shown(v)), length(v), "",
-            f("Square every entry, add, take the root (Pythagoras):\n√({} + {} + {}) = √{} = {:.4g}", square[0], square[1], square[2], square[0] + square[1] + square[2], length(v))};
+            f("Square every entry, add, take the root (Pythagoras):\n√({} + {} + {}) = √{} = {:.4g}", square[0], square[1], square[2], square[0] + square[1] + square[2], length(v)), EXACT};
 }
 
 inline Problem clip_the_gradient(Random& rng) {
@@ -98,13 +103,14 @@ inline Problem clip_the_gradient(Random& rng) {
 }
 
 inline Problem three_sizes(Random& rng) {
-    const List v = {pick(rng, 1, 9), -pick(rng, 1, 9), pick(rng, 1, 9), -pick(rng, 10, 19)};
-    const int total = v[0] - v[1] + v[2] - v[3];
+    List v = {pick(rng, 1, 9), -pick(rng, 1, 9), pick(rng, 1, 9), -pick(rng, 10, 19)};
+    const int total = v[0] - v[1] + v[2] - v[3], largest = -v[3];
+    rng.shuffle(v);
     if (rng.below(2) == 0)
         return {f("After a training step, four weights have changed by {}. How much did the weights move in total (the L1 norm)?", shown(v)), static_cast<double>(total), "",
-                f("Add the sizes, without the signs:\n{} + {} + {} + {} = {}", v[0], -v[1], v[2], -v[3], total)};
-    return {f("Two programs should give the same four numbers. The differences are {}. What is the maximum norm of this list (the largest difference)?", shown(v)), static_cast<double>(-v[3]), "",
-            f("The maximum norm is the largest entry without its sign: {}.\nIt promises that no single number is off by more than that.", -v[3])};
+                f("Add the sizes, without the signs:\n{} + {} + {} + {} = {}", std::abs(v[0]), std::abs(v[1]), std::abs(v[2]), std::abs(v[3]), total), EXACT};
+    return {f("Two programs should give the same four numbers. The differences are {}. What is the maximum norm of this list (the largest difference)?", shown(v)), static_cast<double>(largest), "",
+            f("The maximum norm is the largest entry without its sign: {}.\nIt promises that no single number is off by more than that.", largest), EXACT};
 }
 
 inline Problem many_small_entries(Random& rng) {
@@ -118,7 +124,7 @@ inline Problem neuron_output(Random& rng) {
     const List w = {pick(rng, 1, 6), -pick(rng, 1, 5), pick(rng, 1, 6)}, x = {pick(rng, 1, 9), pick(rng, 1, 9), pick(rng, 0, 9)};
     const int bias = pick(rng, 1, 12), s = product(w, x);
     return {f("A neuron has the weights {} and the bias {}. Its input is {}. What is the weighted sum plus the bias (before the activation function)?", shown(w), number(-bias), shown(x)), static_cast<double>(s - bias), "",
-            f("Multiply in pairs and add: {} = {}\nAdd the bias: {} − {} = {}", pairs(w, x), number(s), number(s), bias, number(s - bias))};
+            f("Multiply in pairs and add: {} = {}\nAdd the bias: {} − {} = {}", pairs(w, x), number(s), number(s), bias, number(s - bias)), EXACT};
 }
 
 inline Problem best_machine(Random& rng) {
@@ -128,7 +134,7 @@ inline Problem best_machine(Random& rng) {
     const int one = product(task, a), two = product(task, b);
     return {f("A scheduler gives each machine a score: the dot product of what the task needs and what the machine has free. Both are written as (CPU, memory) in tenths of a machine. The task needs {}, machine A has {} free, machine B {}. "
               "What is the highest score?", shown(task), shown(a), shown(b)), static_cast<double>(std::max(one, two)), "",
-            f("A: {} = {}\nB: {} = {}\nMachine {} wins. Both arrows are equally long, so the direction decides: its free space has the shape of the task.", pairs(task, a), one, pairs(task, b), two, one > two ? "A" : "B")};
+            f("A: {} = {}\nB: {} = {}\nMachine {} wins. Both arrows are equally long, so the direction decides: its free space has the shape of the task.", pairs(task, a), one, pairs(task, b), two, one > two ? "A" : "B"), EXACT};
 }
 
 inline Problem distance_of_tips(Random& rng) {
@@ -141,23 +147,24 @@ inline Problem distance_of_tips(Random& rng) {
 inline Problem cosine_of_two(Random& rng) {
     const List a = whole_length(rng);
     List b = whole_length(rng);
+    while (b == a) b = whole_length(rng);
     if (product(a, b) == 0) b[0] = b[0] + (a[0] > 0 ? 1 : -1);  // orthogonal pairs are asked elsewhere
     const double x = product(a, b) / (length(a) * length(b));
     return {f("What is the cosine similarity of {} and {}?", shown(a), shown(b)), x, "",
             f("Dot product: {} = {}\nLengths: √{} = {:.4g} and √{} = {:.4g}\nCosine: {} / ({:.4g} · {:.4g}) = {}", pairs(a, b), number(product(a, b)), product(a, a), length(a), product(b, b), length(b), number(product(a, b)), length(a), length(b),
-              number(x))};
+              number(x)), two_decimals(x)};
 }
 
 inline Problem unit_distance(Random& rng) {
     const int pct = pick(rng, -30, 98);
     const double c = pct / 100.0, x = std::sqrt(2 - 2 * c);
     return {f("Two text vectors are stored with length 1. Their cosine is {}. What is the distance between them?", number(c)), x, "",
-            f("For vectors of length 1: distance² = 1 + 1 − 2 · cosine = 2 − 2 · {} = {:.4g}\nThe root: {:.4g}. A larger cosine always means a smaller distance, so both give the same ranking.", c < 0 ? "(" + number(c) + ")" : number(c), 2 - 2 * c, x)};
+            f("For vectors of length 1: distance² = 1 + 1 − 2 · cosine = 2 − 2 · {} = {:.4g}\nThe root: {:.4g}. A larger cosine always means a smaller distance, so both give the same ranking.", c < 0 ? "(" + number(c) + ")" : number(c), 2 - 2 * c, x), two_decimals(x)};
 }
 
 inline Problem pasted_text(Random& rng) {
     const int times = pick(rng, 2, 50);
-    return {f("A search engine compares word counts. Somebody pastes the text of a page {} times, one copy after the other. What happens to its scores for your query?", times), 0, "",
+    return {f("A search engine compares word counts. Somebody fills a page with {} copies of its old text, one after the other. What happens to its scores for your query?", times), 0, "",
             f("All counts become {} times as large. So the dot product and the length of the page vector both grow {} times.\nThe cosine divides one by the other, and the factor cancels: only the direction counts.", times, times), 0.02,
             {f("The dot product becomes {} times as large, the cosine stays the same.", times), f("Both become {} times as large.", times), "Both stay the same.", f("The dot product stays the same, the cosine becomes {} times as large.", times)}};
 }
@@ -182,22 +189,22 @@ inline Problem distance_from_border(Random& rng) {
     const int score = product(w, x) + bias == 0 ? 1 : product(w, x) + bias, b = score - product(w, x);
     const double d = score / length(w);
     return {f("A neuron has the weights {} and the bias {}. Its border is the line where the score is 0. How far is the point {} from the border? Use a minus sign if it lies on the negative side.", shown(w), number(b), shown(x)), d, "",
-            f("Score: {} {} {} = {}\nOne step along the weights changes the score by their length {:.4g}, so divide: {} / {:.4g} = {}", pairs(w, x), b < 0 ? "−" : "+", std::abs(b), number(score), length(w), number(score), length(w), number(d))};
+            f("Score: {} {} {} = {}\nOne step along the weights changes the score by their length {:.4g}, so divide: {} / {:.4g} = {}", pairs(w, x), b < 0 ? "−" : "+", std::abs(b), number(score), length(w), number(score), length(w), number(d)), two_decimals(d)};
 }
 
 inline Problem unusual_cosine(Random& rng) {
     const int root = 1 << pick(rng, 2, 6), pct = pick(rng, 5, 60), n = root * root;
     const double c = pct / 100.0, x = c * root;
     return {f("Your embeddings have {:,} entries. Two texts have the cosine {:g}. How many times the typical size for random arrows is that?", n, c), x, "times",
-            f("The typical cosine of two random arrows is 1/√n = 1/{} = {:.4g}\n{:g} / {:.4g} = {:.4g}. {}", root, 1.0 / root, c, 1.0 / root, x, x < 2 ? "Random arrows reach that all the time." : x < 4 ? "That is rare for random arrows." : "That is no coincidence.")};
+            f("The typical cosine of two random arrows is 1/√n = 1/{} = {:.4g}\n{:g} / {:.4g} = {:.4g}. {}", root, 1.0 / root, c, 1.0 / root, x, x < 1 ? "Random arrows reach that all the time." : x < 2 ? "Random arrows reach that now and then." : x < 4 ? "That is rare for random arrows." : "That is no coincidence.")};
 }
 
 inline Problem numbers_to_keep(Random& rng) {
     const int pct = pick(rng, 1, 15), n = pick(rng, 2, 50) * 1000;
-    const double e = pct / 100.0, x = 1 / (2 * e * e);
-    return {f("A random projection replaces vectors of {:,} numbers by k numbers. Distances should have a typical error of {}%. How large must k be?", n, pct), x, "",
-            f("The typical error is 1/√(2k), so 2k = 1/{:g}² and k = 1/(2 · {:g}²) = {:.4g}. Keep at least {:,} numbers.\nThe {:,} numbers of the original vectors play no role.", e, e, x, static_cast<i64>(std::ceil(x - 1e-9)), n),
-            0.05};  // so that the next whole number counts as right, too
+    const double e = pct / 100.0, x = 1 / (2 * e * e), k = std::ceil(x - 1e-9);
+    return {f("A random projection replaces vectors of {:,} numbers by k numbers. Distances should have a typical error of at most {}%. How large must k be at least?", n, pct), k, "",
+            f("The typical error is 1/√(2k), so 2k = 1/{:g}² and k = 1/(2 · {:g}²) = {:.4g}. Keep at least {:,} numbers.\nThe {:,} numbers of the original vectors play no role.", e, e, x, static_cast<i64>(k), n),
+            0.05};  // so that the number before rounding up counts as right, too
 }
 
 inline Problem different_bits(Random& rng) {

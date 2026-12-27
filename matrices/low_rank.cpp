@@ -50,8 +50,8 @@ int main(int argc, char** argv) {
     const i64 d = args.integer("--d", 1024, "inputs and outputs of the layer");
     const i64 r = args.integer("--r", 8, "the rank: how many numbers fit through the middle");
     args.done();
-    if (d < 2 || r < 1 || r > d) {
-        eprint("--d must be at least 2, and --r between 1 and d");
+    if (d < 2 || d > 8192 || r < 1 || r > d) {
+        eprint("--d must be between 2 and 8192, and --r between 1 and d");
         return 2;
     }
     Generator rng(0);

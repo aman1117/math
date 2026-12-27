@@ -256,8 +256,8 @@ class Reader {
         const auto more = [&](auto good) { while (at_ < text_.size() && good(static_cast<unsigned char>(text_[at_]))) ++at_; };
         more([](unsigned char c) { return std::isdigit(c) != 0; });
         if (at_ > from) {
-            const i64 n = std::stoll(text_.substr(from, at_ - from));
-            if (n == 0) expected("a size of at least 1");
+            const i64 n = at_ - from > 9 ? 0 : std::stoll(text_.substr(from, at_ - from));
+            if (n == 0) at_ = from, expected("a size between 1 and 999,999,999");
             return Size(n);
         }
         more([](unsigned char c) { return std::isalnum(c) || c == '_'; });

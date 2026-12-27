@@ -52,7 +52,8 @@ inline Problem linear_or_not(Random& rng) {
     const int a = pick(rng, 2, 9);
     if (rng.below(2) == 0)
         return {"Which of these functions respects adding and scaling, so that it can be written as a matrix?", 0, "",
-                "Test it with the input (0, 0) first: a linear function must give 0. Then test whether twice the input gives twice the output, and whether f(1, 0) + f(-1, 0) = f(0, 0).", EXACT,
+                f("f(0, 0) must be (0, 0): x + {} fails.\nTwice the input must give twice the output: {}xy becomes 4 times as large.\nf(1, 0) + f(-1, 0) must be f(0, 0): max(0, x) gives 1 + 0.\n"
+                  "Only (x − {}y, 2x) passes. Its matrix has the rows f(1, 0) = (1, 2) and f(0, 1) = (-{}, 0).", a, a, a, a), EXACT,
                 {f("f(x, y) = (x − {}y, 2x)", a), f("f(x, y) = (x + {}, y)", a), f("f(x, y) = ({}xy, y)", a), f("f(x, y) = (max(0, x), {}y)", a)}};
     return {f("A layer has a bias of {}, and all its weights are different from 0. You double all inputs. What happens to the output?", a), 0, "",
             "x W doubles, b does not. The layer is affine, not linear.", EXACT,
@@ -72,12 +73,12 @@ inline Problem one_cell(Random& rng) {
 }
 
 inline Problem cheap_brackets(Random& rng) {
-    const int r = 1 << pick(rng, 1, 5), d = pick(rng, 2, 40) * 32;
+    const int r = 1 << pick(rng, 1, 5), d = r * pick(rng, 2, 40) * 4;
     const double x = d / (2.0 * r);
     return {f("LoRA computes x A B for a row x with {} numbers. A has the shape ({}, {}) and B has the shape ({}, {}). The product AB is stored too. How many times fewer multiplications does (xA)B need than x(AB)?",
               d, d, r, r, d), x, "times",
             f("(xA)B: {} × {} + {} × {} = {:,}.\nx(AB): {} × {} = {:,}.\nThe ratio is {:,} / {:,} = {:.4g}. The results are the same: brackets change only the work.", d, r, r, d, 2 * d * r, d, d, static_cast<i64>(d) * d,
-              static_cast<i64>(d) * d, 2 * d * r, x)};
+              static_cast<i64>(d) * d, 2 * d * r, x), EXACT};
 }
 
 inline Problem other_order(Random& rng) {
@@ -153,7 +154,7 @@ inline Problem lost_disks(Random& rng) {
 inline Problem determinant(Random& rng) {
     const int p = pick(rng, -4, 9), q = pick(rng, -4, 9), r = pick(rng, 1, 9), t = pick(rng, 1, 9), x = p * t - q * r;
     return {f("A matrix has the rows ({}, {}) and ({}, {}). Compute the determinant, the number that tells whether the matrix has an inverse.", p, q, r, t), static_cast<double>(x), "",
-            f("Main diagonal minus the other one:\n{} × {} − {} × {} = {} − {} = {}\nThis is {}: the matrix has {} inverse.", p, t, factor(q), r, p * t, factor(q * r), x, x == 0 ? "0" : "not 0", x == 0 ? "no" : "an"), EXACT};
+            f("Multiply along the main diagonal, then subtract the product of the other diagonal:\n{} × {} − {} × {} = {} − {} = {}\nThis is {}: the matrix has {} inverse.", p, t, factor(q), r, p * t, factor(q * r), x, x == 0 ? "0" : "not 0", x == 0 ? "no" : "an"), EXACT};
 }
 
 // ---------------------------------------------------------------- independence and rank

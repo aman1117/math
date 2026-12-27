@@ -40,6 +40,7 @@ int main(int argc, char** argv) {
     const std::string query = lower(args.str("--query", "cache miss", "the words you search for"));
     const i64 paste = args.integer("--paste", 10, "text 1 is pasted this many times, one copy after the other");
     args.done();
+    if (paste < 1 || paste > 1000000) return eprint("--paste must be between 1 and 1,000,000"), 2;
 
     std::vector<Text> texts;
     for (const char* t : {"a cache stores the answer of a slow query", "a cache miss goes to the database", "the queue holds jobs until a worker is free", "the database reads a slow query from disk", "how do i disable mfa"}) texts.push_back({t, {}});
@@ -61,7 +62,7 @@ int main(int argc, char** argv) {
     print("  {:44s} {:>5s} {:>7s} {:>7s} {:>6s} {:>9s} {:>16s}", "", "", "", "", "", "", "have length 1");
     for (std::size_t i = 0; i < texts.size(); ++i) {
         Text& t = texts[i];
-        t.counts = count(t.words) * static_cast<double>(i == 0 ? std::max<i64>(paste, 1) : 1);
+        t.counts = count(t.words) * static_cast<double>(i == 0 ? paste : 1);
         t.dot = dot(q, t.counts), t.length = norm(t.counts), t.cosine = t.dot / (t.length * norm(q));
         t.distance = norm(t.counts - q), t.unit_distance = norm(t.counts / t.length - q / norm(q));
         print("  {} {:42s} {:>5g} {:>7.1f} {:>7.2f} {:>5.0f}° {:>9.1f} {:>16.2f}", i + 1, t.words, t.dot, t.length, t.cosine, vectors::degrees(std::clamp(t.cosine, -1.0, 1.0)), t.distance, t.unit_distance);

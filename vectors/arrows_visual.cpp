@@ -10,6 +10,7 @@
 ///
 ///     ./run vectors/arrows_visual                       (press Enter to go to the next step)
 ///     ./run vectors/arrows_visual --web 5 --cache 0     another mix of tasks in step 1
+#include <algorithm>
 #include <cmath>
 #include <numbers>
 
@@ -99,7 +100,8 @@ void next_step() {
 void step_fill(int web_tasks, int cache_tasks) {
     const Vec2 web{2, 2}, cache{1, 8}, machine{10, 24};
     print("STEP 1: a machine has 10 CPUs and 24 GiB free. A web task needs (2 CPUs, 2 GiB), a cache");
-    print("task (1 CPU, 8 GiB). Your mix: {} web tasks and {} cache tasks.\n", web_tasks, cache_tasks);
+    const auto tasks = [](int n, const std::string& kind) { return f("{} {} task{}", n, kind, n == 1 ? "" : "s"); };
+    print("task (1 CPU, 8 GiB). Your mix: {} and {}.\n", tasks(web_tasks, "web"), tasks(cache_tasks, "cache"));
     Picture picture(10, 24, 3, 0.5);
     Vec2 used{0, 0};
     int placed[2] = {0, 0};
@@ -182,7 +184,8 @@ void step_many() {
     Generator rng(1);
     const ArrD a = vectors::random_arrow(rng, 1000), b = vectors::random_arrow(rng, 1000);
     const double c = vectors::cosine(a, b);
-    side_by_side({f("a = ({:.2f}, {:.2f}, {:.2f}, …)", a[0], a[1], a[2]), f("b = ({:.2f}, {:.2f}, {:.2f}, …)", b[0], b[1], b[2]), f("length of a = {:.1f}", norm(a)), f("length of b = {:.1f}", norm(b)), f("a · b = {:.1f}", lab::dot(a, b)), f("cos θ = {:.3f}", c), f("θ = {:.1f}°", vectors::degrees(c))},
+    const auto start = [](const ArrD& v) { return f("({}, {}, {}, …)", two_decimals(v[0]), two_decimals(v[1]), two_decimals(v[2])); };
+    side_by_side({"a = " + start(a), "b = " + start(b), f("length of a = {:.1f}", norm(a)), f("length of b = {:.1f}", norm(b)), f("a · b = {:.1f}", lab::dot(a, b)), f("cos θ = {:.3f}", c), f("θ = {:.1f}°", vectors::degrees(c))},
                  {"", "  nobody can draw this,", "  but every rule above was proved entry by", "  entry, for any number of entries"});
     print("\n  Almost a right angle! Try another pair, and it happens again. Is that luck?");
     print("  Predict first, then run  ./run vectors/high_dimensions");
@@ -192,10 +195,14 @@ void step_many() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "The two views of a vector: a list of numbers and an arrow.");
-    const int web = static_cast<int>(args.integer("--web", 4, "step 1: number of web tasks"));
-    const int cache = static_cast<int>(args.integer("--cache", 2, "step 1: number of cache tasks"));
+    const i64 web = args.integer("--web", 4, "step 1: number of web tasks");
+    const i64 cache = args.integer("--cache", 2, "step 1: number of cache tasks");
     args.done();
-    step_fill(web, cache), next_step();
+    if (std::min(web, cache) < 0 || std::max(web, cache) > 1000) {
+        eprint("--web and --cache must be between 0 and 1,000");
+        return 2;
+    }
+    step_fill(static_cast<int>(web), static_cast<int>(cache)), next_step();
     step_length(), next_step();
     step_dot(), next_step();
     step_turn(), next_step();

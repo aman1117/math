@@ -34,7 +34,7 @@ void next_step() {
 /// "(32, 18, 4)"
 std::string shown(const ArrD& v) {
     std::vector<std::string> parts;
-    for (const double x : v) parts.push_back(f("{:g}", x));
+    for (const double x : v) parts.push_back(f("{:g}", x + 0.0));  // + 0.0 turns "-0" into "0"
     return "(" + join(parts, ", ") + ")";
 }
 std::string verdict(bool ok) { return ok ? green("✔") : red("✘"); }
@@ -101,6 +101,10 @@ int main(int argc, char** argv) {
     const double views = args.real("--views", 10, "page views per second");
     const double orders = args.real("--orders", 2, "orders per second");
     args.done();
+    if (!(std::abs(views) <= 1e6 && std::abs(orders) <= 1e6)) {
+        eprint("--views and --orders must be numbers up to 1,000,000");
+        return 2;
+    }
     const ArrD x = ArrD::of({views, orders});
 
     // The inside of the box. It is ordinary code; nothing in it says "matrix".
@@ -146,6 +150,7 @@ int main(int argc, char** argv) {
     print("\n  The first box can be saved: ask box(0, 0) = {} and subtract it from the other answers.", shown(b));
     print("     x W + b = {}   {}   A table plus a shift is called affine.", shown(repaired), verdict(allclose(repaired, checks(x))));
     print("  The second box has a bend at 15. No table gives the right answer for every input.");
+    if (shop(x)[1] <= 15) print("  (Your input stays below the limit. Try --orders 5.)");
     next_step();
 
     print("STEP 3: read the same table backwards. A cache read costs 1 ms of CPU, a database read 2 ms,");

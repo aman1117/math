@@ -1,11 +1,11 @@
 # Matrices
 
-A matrix looks like a table of numbers. It is better to see it as a **function**: one list of numbers goes in, another list comes out. Every layer of
-a neural network contains such a function. Every erasure code in `system-design` is one, and so is every rotation in LLaMA.
+A matrix looks like a table of numbers. It is better to see it as a **function**: one list of numbers goes in, another list comes out. Almost every
+layer of a neural network contains such a function. Every erasure code in `system-design` is one, and so is every rotation in LLaMA.
 
 These functions have one special property: they respect adding and scaling. Everything in this module follows from that one property: the rule for
-multiplying matrices, why the brackets don't matter but the order does, when a function can be undone, and how LoRA changes 16.8 million numbers while
-it trains only 65,536.
+multiplying matrices, why the brackets don't matter but the order does, when a function can be undone, and how LoRA (a cheap way to fine-tune a big
+model) changes 16.8 million numbers while it trains only 65,536.
 
 **After this module** you can multiply matrices by hand and say why the rule must be as it is, solve a small system of equations, say what "rank 8"
 means, and check any line of `ml` code by its shapes.
@@ -123,7 +123,9 @@ two thick arrows decide everything. The green point was 2 blue arrows and 1 oran
 
 **The bias.** The shop also runs health checks: 5 cache reads per second, even without any traffic. Then the load is $x W + b$ with $b = (5, 0, 0)$. A
 linear function plus a fixed shift is called **affine** (an *affine map*). One more test finds $b$: send nothing at all, the input $(0, 0)$. Then
-subtract $b$ from the other answers to get the rows. That answers the question: 2 inputs need **3 calls**, and $n$ inputs need $n + 1$.
+subtract $b$ from the other answers to get the rows. That answers the question: 2 inputs need **3 calls**, and $n$ inputs need $n + 1$. (Fewer are
+never enough. Each output has its own 2 weights and 1 bias, that is 3 unknown numbers, and one call gives only one equation for them. With 2 equations
+for 3 unknowns there is never exactly one solution, as [Linear equations and inverses](#linear-equations-and-inverses) shows.)
 
 **The same table, read backwards.** A cache read needs 1 ms of CPU time, a database read 2 ms, a message 1 ms. What does *one page view* cost? Go
 along its row: $3 \cdot 1 + 1 \cdot 2 + 0 \cdot 1 = 5$ ms. One order costs $1 \cdot 1 + 4 \cdot 2 + 2 \cdot 1 = 11$ ms. So traffic runs forwards
@@ -285,8 +287,8 @@ The order matters. The second question: $100 \cdot 64 \cdot 10 = 64{,}000$ multi
 
 **The question.** The `transformer` code holds a batch of `B` texts with `T` tokens each and `C` numbers per token. It must cut this table into `nh`
 heads, so that every head gets `hs = C / nh` numbers of *every* token. The code takes two steps: `reshape({B, T, nh, hs})`, and then
-`permute({0, 2, 1, 3})`, which swaps the two axes in the middle. Why not `reshape({B, nh, T, hs})` at once? The shape would be the same. Is the short
-way as good, or is it wrong?
+`permute({0, 2, 1, 3})`, which swaps the two axes in the middle. (An *axis* is one of the directions in which an array counts. Here they are texts,
+tokens, heads and numbers.) Why not `reshape({B, nh, T, hs})` at once? The shape would be the same. Is the short way as good, or is it wrong?
 
 **Small example.** One table with 2 rows and 3 columns, and two ways to get 3 rows and 2 columns:
 
@@ -311,13 +313,13 @@ the right each head has a blue and an orange row. Both results have the same sha
 
 - **Transpose:** cell $(i, j)$ of $A^\top$ is $A_{ji}$. Say "A transposed", or simply "A flipped". Row $i$ becomes column $i$.
 - **Tensor:** an array with any number of axes. The shape `(2, 3, 4)` means 2 tables with 3 rows and 4 columns, so $2 \cdot 3 \cdot 4 = 24$ numbers.
-  The shape `(3,)`, with this odd comma, is a plain list of 3 numbers. Multiply all sizes by the bytes per number, and you know how much memory it
-  needs. The last index moves fastest: entry `[i, j, k]` lies at the position $12 i + 4 j + k$. The numbers 12, 4 and 1 are the **strides**: how far
-  you jump when one index grows by 1. (NumPy and PyTorch can transpose without moving a number: they only swap the strides.)
+  The shape `(3,)`, with this odd comma, is a plain list of 3 numbers. Multiply all sizes with each other and with the bytes per number, and you know
+  how much memory it needs. The last index moves fastest: entry `[i, j, k]` lies at the position $12 i + 4 j + k$. The numbers 12, 4 and 1 are the
+  **strides**: how far you jump when one index grows by 1. (NumPy and PyTorch can transpose without moving a number: they only swap the strides.)
 - **Broadcasting:** $Z_{ij} = (XW)_{ij} + b_j$. The table has many rows, the bias is a single row, and it is used for every row. The rule: write the
-  two shapes under each other, aligned at the right. Two sizes fit if they are equal, or if one of them is 1 or missing. The array with the 1 is then
-  repeated along this axis. The same rule holds for everything that works cell by cell: adding, subtracting, dividing and the element-wise product
-  $\odot$.
+  two shapes under each other, aligned at the right. Two sizes fit if they are equal, or if one of them is 1 or missing. The array with the 1, or
+  without this axis, is then repeated along it. The same rule holds for everything that works cell by cell: adding, subtracting, dividing and the
+  element-wise product $\odot$.
 - **Stack** (or batch): in a product only the last two axes are matrices. The axes before them say how many matrices there are: `(B, T, C) @ (C, m)`
   gives `(B, T, m)`.
 
@@ -361,7 +363,8 @@ ms. So the table "read backwards" from the first lesson is $W^\top$, and this is
 numbers it cannot tell "dog bites man" from "man bites dog".
 
 **Careful.** *"To subtract the mean of each row, subtract an array of N means."* `(N, D) - (N,)` aligns `N` with `D`. If they differ, you get an
-error. If they are equal by chance, you get no error and a wrong result: every mean is subtracted from a *column*. Keep the axis: `(N, 1)`.
+error. If they are equal by chance, you get no error and a wrong result: every mean is subtracted from a *column*. If `D` is 1, you get no error
+either, but a big table of the shape `(N, N)`. Keep the axis: `(N, 1)`.
 
 **Your turn.** (a) An array has the shape `(2, 3, 4)`. At which position in memory is entry `[1, 2, 3]`, counted from 0? (b) Which of these can be
 added to an array of the shape `(8, 32, 64)`: `(64,)`, `(32, 1)`, `(8, 32)`? (c) Translate $h = W_1 x + b$, $y = W_2 h$ into the row style.
@@ -415,10 +418,10 @@ $(xP)(P^\top W) = x (P P^\top) W = x W$. The scrambled photo with the scrambled 
 | **identity** $I$ | 1 on the diagonal, 0 elsewhere | nothing: $x I = x$ | "each token sees itself" |
 | **diagonal** $\mathrm{diag}(d)$ | 0 except on the diagonal | scales each number alone: $x_i d_i$ | the slopes of $\tanh$ in an RNN |
 | **permutation** $P$ | one 1 in every row and column | changes the order | scrambled pixels |
-| **orthogonal** $Q$ | rows of length 1, at right angles to each other | turns or mirrors, keeps all lengths | rotations in RoPE |
-| **triangular** | 0 on one side of the diagonal | row $i$ uses only columns up to $i$ | the causal mask |
+| **orthogonal** $Q$ | square, rows of length 1, at right angles to each other | turns or mirrors, keeps all lengths | the rotations with which LLaMA marks positions (RoPE) |
+| **triangular** | 0 above the diagonal (or 0 below it) | row $i$ uses only columns up to $i$ (or from $i$ on) | the causal mask |
 | **band** | 0 far away from the diagonal | only near neighbours count | a window of the last 8 tokens |
-| **Toeplitz** | the same number along each diagonal | only the distance $i - j$ counts | positions in RoPE, convolution |
+| **Toeplitz** | the same number along each diagonal | only the difference $i - j$ counts | positions in RoPE, convolution |
 | **block-diagonal** | small matrices along the diagonal | groups that never mix | two chats packed into one sequence |
 | **sparse** | almost only 0 | store and use only the rest | about 14 of 2,048 word features |
 
@@ -431,7 +434,8 @@ you read a single number.
 $Q Q^\top$ is row $i$ of $Q$ times column $j$ of $Q^\top$, and that column is row $j$ of $Q$. A row times itself is its squared length, 1. Two
 different rows are at right angles, so their dot product is 0. The result has 1 on the diagonal and 0 elsewhere: $Q Q^\top = I$.
 
-(If $Q$ is square, $Q^\top Q = I$ holds too, because an inverse works from both sides. The [next lesson](#linear-equations-and-inverses) shows why.)
+(If $Q$ is square, $Q^\top Q = I$ holds too: what undoes a square matrix from one side also undoes it from the other side. The
+[next lesson](#linear-equations-and-inverses) shows why.)
 
 Such a matrix keeps every length, because the squared length of $xQ$ is $(xQ)(xQ)^\top = x Q Q^\top x^\top = x x^\top$, the squared length of $x$.
 Permutations are one example. Rotations by an angle $\theta$ ("theta") are another:
@@ -458,11 +462,12 @@ product needs only column $j$ of the right matrix. This is how several GPUs shar
 ![One product split by columns and by rows over two GPUs](images/split.svg)
 
 **What to look at:** split by columns, every GPU finishes some of the outputs. Split by rows, every GPU has a part of *each* output, and the parts
-must be added over the network.
+must be added over the network (an *all-reduce*).
 
 **Scale here, unscale there.** Multiply column 5 of one matrix by 50 and divide row 5 of the next matrix by 50. The product stays the same, because
-$(V D)(D^{-1} W) = V (D D^{-1}) W = V W$. ($D^{-1}$ has $1/50$ where $D$ has 50.) The `serving` module uses this to build a hard case for
-quantisation.
+$(V D)(D^{-1} W) = V (D D^{-1}) W = V W$. ($D^{-1}$ has $1/50$ where $D$ has 50.) The
+[`serving` module](https://github.com/aman1117/ml/blob/main/serving/README.md#6-quantization) uses this to build a hard case for *quantisation*
+(storing the weights with fewer bits).
 
 **Careful.** *"For a diagonal matrix, left or right makes no difference."* It does. On the left it scales the rows, on the right the columns:
 
@@ -494,8 +499,8 @@ elsewhere: 12 ones. A single chat of 6 tokens has $1 + 2 + \dots + 6 = 21$ ones.
 ## Linear equations and inverses
 
 **The question.** Four disks store two numbers $a$ and $b$, with some reserve. Disk 1 holds $a$, disk 2 holds $b$, disk 3 holds $a + b$, and disk 4
-holds $a + 2b$. Two disks die. Does it matter *which* two? (The erasure codes in `blob_storage` work like this, with bytes instead of ordinary
-numbers.)
+holds $a + 2b$. Two disks die. Does it matter *which* two? (An *erasure code* stores a little more than the data, so that some disks may die. Those in
+`blob_storage` work like this, with bytes instead of ordinary numbers.)
 
 **Small example.** The worst case first: disks 1 and 2 are dead, so neither number is stored directly any more. The other two disks say
 
@@ -508,7 +513,8 @@ Now a worse design: disk 4 holds $2a + 2b$. With the same two disks dead we know
 from the second: $0 = 0$. The second equation only repeats the first. $a = 3$ and $b = 7$ fits, but $a = 4$ and $b = 6$ fits too. The data is lost,
 although there are two equations for two unknowns.
 
-**In symbols.** The unknowns usually stand in a column, so this lesson uses columns. Row $i$ of the matrix says how disk $i$ is made:
+**In symbols.** The unknowns usually stand in a column, so this lesson uses columns. Each row of the matrix says how one of the two living disks is
+made:
 
 ```math
 \underbrace{\begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}}_{G} \begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 10 \\ 17 \end{bmatrix}
@@ -544,16 +550,19 @@ the same line, so every point of it fits. On the right the blue shape becomes th
 
    If $pt - qr$ is not 0, divide by it: at most one solution is possible, and putting it into the equations shows that it fits. (These two lines *are*
    the formula for the inverse.) If $pt - qr = 0$, then $a = q$, $b = -p$ makes both left sides 0. You can add it to any solution and get another one.
-   So there is never exactly one. (If $p$ and $q$ are both 0, use $a = t$, $b = -r$ instead. If all four numbers are 0, every $a$ and $b$ will do.)
+   So there is never exactly one solution: there are infinitely many, or none at all (two parallel lines). (If $p$ and $q$ are both 0, use $a = t$,
+   $b = -r$ instead. If all four numbers are 0, every $a$ and $b$ will do.)
 3. *Bigger systems go the same way.* Clear the first column below the first row, then the second column below the second row, and so on. The numbers
-   on the diagonal that you divide by are the **pivots**. If every column has one, you can read off the last unknown, then the one before it, and so
-   on: exactly one solution. A column without a pivot leaves its unknown free. So with fewer equations than unknowns there is never exactly one
-   solution. The determinant of a bigger square matrix is the product of its pivots, with a minus sign for every swap, and 0 if a pivot is missing.
+   on the diagonal that you divide by are the **pivots**. If you find a 0 there, first swap in a lower row without a 0 in this column. If every column
+   has one, you can read off the last unknown, then the one before it, and so on: exactly one solution. A column without a pivot leaves its unknown
+   free. So with fewer equations than unknowns there is never exactly one solution. The determinant of a bigger square matrix is the product of its
+   pivots, with a minus sign for every swap, and 0 if a pivot is missing.
 4. *What the determinant measures.* The rows of a 2 × 2 matrix are the sides of a parallelogram. Adding a multiple of one row to the other slides one
    side along itself. The base and the height stay the same, so the **area** stays the same. In the picture $(3, 1)$ and $(1, 2)$ become $(3, 1)$ and
    $(0, 5/3)$, and then $(3, 0)$ and $(0, 5/3)$: a rectangle with the area $3 \cdot 5/3 = 5$. That is the product of the pivots, and it equals
    $3 \cdot 2 - 1 \cdot 1$. For a 3 × 3 matrix it is a volume. This is also why the order of the elimination steps does not matter: the area belongs
-   to the matrix, not to the steps. Determinant 0 means that the parallelogram is flat.
+   to the matrix, not to the steps. Determinant 0 means that the parallelogram is flat. (A determinant can also be negative. Swap the two rows, and
+   $5$ becomes $-5$. The area is the number without its sign.)
 
 **The inverse by elimination.** Write $G$ and $I$ next to each other and eliminate until the left half is $I$. Then the right half is $G^{-1}$. This
 is **Gauss-Jordan elimination**:
@@ -566,14 +575,18 @@ is **Gauss-Jordan elimination**:
 \left[\begin{array}{rr|rr} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 1 \end{array}\right]
 ```
 
-It works because all steps together are one matrix $E$ that multiplies from the left. It turned $G$ into $I$, so $E G = I$ and $E$ is the inverse. The
-same steps turned $I$ into $E I = E$. (The inverse works from both sides. The reversed steps turn $I$ back into $G$, so the matrix of the reversed
-steps is $G$ itself. It undoes $E$, and that means $G E = I$.)
+It works because all steps together are one matrix $E$ that multiplies from the left: every step makes new rows as mixes of the old rows, and that is
+what a factor on the left does. It turned $G$ into $I$, so $E G = I$ and $E$ is the inverse. The same steps turned $I$ into $E I = E$.
 
-**Any two of four.** An erasure code with $k$ data shards survives a loss if $k$ of the rows that are left have a determinant other than 0.
-Determinants of smaller square pieces of a matrix are called its **minors**. Our four disks have the rows $(1, 0)$, $(0, 1)$, $(1, 1)$ and $(1, 2)$.
-(The `blob_storage` module writes such a table as $[I ; C]$: the rows of $I$ keep the data itself, the rows of $C$ are the reserve.) The six pairs
-have the determinants 1, 1, 2, −1, −1 and 1. None is 0, and that is why it does not matter which two disks die.
+*The inverse works from both sides.* The reversed steps turn $I$ back into $G$, so the matrix of the reversed steps is $G$ itself. It undoes $E$, and
+that means $G E = I$. And there is no second inverse. Suppose some $F$ has $F G = I$ for a square $G$. If $G x = 0$, then $x = F G x = 0$. So no
+unknown is free, and elimination works. Then $F = F (G E) = (F G) E = E$.
+
+**Any two of four.** An erasure code cuts the data into $k$ pieces (*shards*) and stores more than $k$ of them. It survives a loss if $k$ of the rows
+that are left have a determinant other than 0. Determinants of smaller square pieces of a matrix are called its **minors**. Our four disks have the
+rows $(1, 0)$, $(0, 1)$, $(1, 1)$ and $(1, 2)$. (The `blob_storage` module writes such a table as $[I ; C]$: the rows of $I$ keep the data itself, the
+rows of $C$ are the reserve.) The six pairs have the determinants 1, 1, 2, −1, −1 and 1. None is 0, and that is why it does not matter which two disks
+die.
 
 **Careful.** *"To solve equations, compute the inverse and multiply."* For one right side that is more work and more rounding than elimination. The
 inverse pays when the same matrix is used again and again: an erasure decoder inverts one small matrix and then uses it for millions of bytes. Also,
@@ -622,7 +635,8 @@ never comes out.
 
 - A **mix** (the books say *linear combination*) of vectors is $c_1 v_1 + c_2 v_2 + \dots$ with any numbers $c_1, c_2, \dots$ All mixes together are
   what the vectors can **reach** (their *span*).
-- Vectors are **independent** if none of them is a mix of the others.
+- Vectors are **independent** if none of them is a mix of the others. (The vector $(0, \dots, 0)$ never counts as independent: it is a mix with all
+  numbers 0.)
 - The **rank** of a matrix is the largest number of independent columns. For the table above it is 2.
 - A **basis** is a set of independent vectors that reaches everything you want to describe: enough, and none too many.
 
@@ -662,8 +676,8 @@ three mixes can be written with the other two: they are not independent. The sam
 bases of the same space have the same number of vectors. That number is called its **dimension**.)
 
 *Step 2: rows and columns give the same number.* Let $r$ be the largest number of independent columns, and put $r$ such columns side by side into a
-thin table $C$. Every other column is a mix of them, or it would be one more independent column. Write the numbers of these mixes into a table $R$.
-Then $M = CR$:
+thin table $C$. Every other column is a mix of them, or it would be one more independent column. (Could an *old* column be a mix that needs the new
+one? No: solve for the new one, and it would be a mix of the old ones.) Write the numbers of these mixes into a table $R$. Then $M = CR$:
 
 ```math
 \begin{bmatrix} 3 & 2 & 1 \\ 5 & 3 & 2 \\ 8 & 5 & 3 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 3 & 2 \\ 5 & 3 \end{bmatrix} \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix}
@@ -674,8 +688,8 @@ never more independent rows than columns. Flip the table and repeat the argument
 two answers in the example were no chance.
 
 *Step 3: a product is not better than its factors.* Every row of $AB$ is a mix of the rows of $B$, and those are mixes of $\mathrm{rank}(B)$
-independent rows. By step 1, the rank of $AB$ is at most $\mathrm{rank}(B)$. Every column of $AB$ is a mix of the columns of $A$, so it is at most
-$\mathrm{rank}(A)$ too.
+independent rows. By step 1, the rank of $AB$ is at most $\mathrm{rank}(B)$. Every column of $AB$ is a mix of the columns of $A$, so the rank is at
+most $\mathrm{rank}(A)$ too.
 
 This answers the question. The $128 \times 128$ matrix is a product of the shapes $(128, 64)$ and $(64, 128)$. Everything that goes in must pass
 through a list of 64 numbers in the middle, and what does not fit in there is gone. The big table may show 16,384 numbers, but its rank is at most 64.
@@ -734,7 +748,7 @@ LoRA with rank 8 adds up 8 such tables.
 **What to look at:** follow the colours. The two columns stand side by side in $A$, the two rows lie under each other in $B$, and the ordinary product
 $AB$ is the sum of the blue and the orange table.
 
-**In symbols.** A column times a row is called an **outer product**. For two lists $u$ and $v$ it is written $u \otimes v$:
+**In symbols.** A column times a row is called an **outer product**. For two lists $u$ and $v$ it is written $u \otimes v$ (read: u outer v):
 
 ```math
 (u \otimes v)_{ij} = u_i v_j
@@ -803,7 +817,8 @@ almost every line of matrix code in the `ml` repo:
 
 1. **Write the shape under every name.** Use letters, not numbers: `B` texts in a batch, `T` tokens, `C` numbers per token.
 2. **For `X @ Y`, look at the last two axes.** The last size of `X` must equal the second-to-last size of `Y`. Both disappear. The rows of `X` and the
-   columns of `Y` stay.
+   columns of `Y` stay. (A plain list is a row on the left and a column on the right, and its missing axis stays missing: `(N, C) @ (C,)` gives
+   `(N,)`.)
 3. **All axes before them are a stack.** Align them at the right. Each pair must be equal, or one of the two is 1 or missing.
 4. **For `+ - * /`** align *all* axes at the right, with the same rule.
 5. **A reshape** must keep the number of values. A transpose or `permute` keeps the sizes and changes their order.
@@ -815,8 +830,8 @@ numbers per token, for the query, the key and the value.
 
 ![Attention as a chain of shapes](images/shapes.svg)
 
-**What to look at:** the whole attention layer, one operation per arrow. The red text says which sizes disappear. `nh` is the number of heads and `hs`
-the size of a head, so `nh` times `hs` is `C`.
+**What to look at:** the whole attention layer, one operation per arrow. The red text says what happens to the sizes. `nh` is the number of heads and
+`hs` the size of a head, so `nh` times `hs` is `C`.
 
 **A size of 1 saves a copy.** LLaMA lets `g` query heads share one key head. The scores are `(B, kv, g, T, hs) @ (B, kv, 1, hs, T)`. The inner sizes
 `hs` disappear, the 1 is repeated `g` times, and the result is `(B, kv, g, T, T)`. The keys are stored only once.
@@ -1014,7 +1029,7 @@ swap the two axes in the middle.
 <details><summary>6. When do k surviving shards give back the data?</summary>
 
 When their $k$ rows of the generator matrix are independent: rank $k$, or determinant not 0. Then the $k \times k$ matrix has an inverse, and the data
-is the inverse times the surviving shards. A good code (MDS) guarantees this for every choice of $k$ shards.
+is the inverse times the surviving shards. A good code (called MDS) guarantees this for every choice of $k$ shards.
 
 </details>
 

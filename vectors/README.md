@@ -1,8 +1,9 @@
 # Vectors: a list and an arrow
 
 A vector is a list of numbers. It is also an arrow. The code sees the list, and you picture the arrow. The free CPU and memory of a machine,
-the weights of a neuron, the word counts of a text, all gradients of a network, an embedding with 768 numbers: all of them are vectors. This
-module shows both views side by side all the time, because a question that is hard in one view is often easy in the other.
+the weights of a neuron, the word counts of a text, all gradients of a network, the 768 numbers that stand for a text (its *embedding*): all
+of them are vectors. This module shows both views side by side all the time, because a question that is hard in one view is often easy in the
+other.
 
 **After this module** you can measure how long a vector is and how far apart two vectors are, say in plain words what a dot product means,
 prove it, and explain why 1,000 dimensions are so different from the two on your paper.
@@ -97,8 +98,9 @@ servers are merged.
    up with steps up: $x_2 + y_2$. So you arrive exactly at the point that the list $x + y$ names.
 2. Numbers can be added in any order: $x_1 + y_1 = y_1 + x_1$. So if you walk along $y$ first and then along $x$, you arrive at the same
    point.
-3. Take a positive number $c$. The arrow $c\thinspace x$ goes $c$ times as far to the right and $c$ times as far up. The ratio of "up" to
-   "right" is the same as before, so the arrow still points in the same direction. With a negative $c$ it points the opposite way.
+3. Take a positive number $c$. The arrow $c\thinspace x$ goes $c$ times as far to the right and $c$ times as far up. That is the same
+   picture, only $c$ times as large, so the arrow still points in the same direction. With a negative $c$, right becomes left and up becomes
+   down: it points the opposite way. (With $c = 0$ no arrow is left.)
 
 No step needed $n = 2$. With three numbers you also walk forward. With 768 numbers nobody can draw the arrow, but every entry is still added
 on its own. So a rule that we prove from the entries is true in every dimension. The picture in your head is a different matter: the
@@ -125,8 +127,9 @@ similar arrows.
 
 - **Concatenation** writes one vector below the other: $[x; y]$ for $x = (1, 2)$ and $y = (7, 8, 9)$ is $(1, 2, 7, 8, 9)$. Nothing is added.
   The dimensions add up: 2 + 3 = 5.
-- A function works **entry by entry** (or *coordinate-wise*) if every result needs only its own entry. ReLU turns $(3, -1, 2)$ into
-  $(3, 0, 2)$. Then four machines can each take a quarter of the list, and together they get exactly the same result as one machine.
+- A function works **entry by entry** (or *coordinate-wise*) if every result needs only its own entry. ReLU does: it replaces every negative
+  number by 0, so $(3, -1, 2)$ becomes $(3, 0, 2)$. Then four machines can each take a quarter of the list, and together they get exactly the
+  same result as one machine.
 
 **Careful.** *"I can use the number of the word: cat = 1, dog = 2, fish = 3."* Then a dog would be the average of a cat and a fish, because
 $(1 + 3) / 2 = 2$. An id is a name, not an amount. One-hot vectors don't make this claim.
@@ -152,9 +155,10 @@ once more fill it: 6 web tasks and 2 cache tasks.
 
 ## Length and distance
 
-**The question.** In every training step, a network gets one gradient per weight: millions of numbers. Now and then such a step is far too
-large and ruins the model. So the program looks at *one* number, the size of the whole step, and shortens the step if this number is above a
-limit. Take a tiny network with two weights and the gradient $(3, 4)$. How large is this step: 7, 5 or 4?
+**The question.** In every training step, a network gets one number per weight that says how to change it. Together these millions of
+numbers are the *gradient*. Now and then such a step is far too large and ruins the model. So the program looks at *one* number, the size of
+the whole step, and shortens the step if this number is above a limit. Take a tiny network with two weights and the gradient $(3, 4)$. How
+large is this step: 7, 5 or 4?
 
 **Small example.** All three answers are in use, because they answer different questions:
 
@@ -187,15 +191,16 @@ points with a distance of at most $r$ from a query form a circle around it (a ba
 *radius query*. For a table of numbers, the double bars in the two repos mean the same: read the table as one long vector. (Some books mean
 [another size](../eigen_svd/README.md#the-singular-value-decomposition) there.)
 
-A vector of length 1 is a **unit vector**. You get one by **normalising**, that is by dividing by the length:
-$\hat{x} = x / \lVert x \rVert$ (read: x hat). This works because a factor goes straight through. Multiply every entry by $c$, and every
-square is multiplied by $c^2$, so the length is multiplied by $\lvert c \rvert$.
+A vector of length 1 is a **unit vector**. You get one from every vector except $(0, \dots, 0)$ by **normalising**, that is by dividing by
+the length: $\hat{x} = x / \lVert x \rVert$ (read: x hat). This works because a factor goes straight through. Multiply every entry by $c$,
+and every square is multiplied by $c^2$, so the length is multiplied by $\lvert c \rvert$.
 
 **Why it is true** that the root of the squares is the length. First for two numbers, then for as many as you like.
 
 *Two numbers: Pythagoras.* Put four copies of the triangle with the short sides 3 and 4 into the corners of a square with the side 7. The
-hole in the middle is a square, too: at each of its corners the triangles take away two angles that are 90° together, so 90° of the straight
-180° are left. Now count the area of the large square in two ways:
+hole in the middle has four equal sides, the long sides of the triangles. Call their length $c$. The hole is a square, too: at each of its
+corners two triangles take away one small angle each, and the two small angles of a right-angled triangle are 90° together. So 90° of the
+straight 180° are left. Now count the area of the large square in two ways:
 
 ```math
 7^2 = 4 \cdot \frac{3 \cdot 4}{2} + c^2 \quad\Rightarrow\quad 49 = 24 + c^2 \quad\Rightarrow\quad c^2 = 25 = 3^2 + 4^2
@@ -229,8 +234,9 @@ error of a Count sketch only with their length.
 **Careful.** *"Every entry is tiny, so the vector is short."* One million gradients of 0.01 each have the length
 $\sqrt{1{,}000{,}000 \cdot 0.01^2} = \sqrt{100} = 10$. In general, $n$ entries of size $s$ make the length $s \sqrt{n}$. To compare vectors
 of different dimensions, divide the length by $\sqrt{n}$. This gives the root of the average square.
-[RMSNorm](https://github.com/aman1117/ml/blob/main/llama/README.md#2-rmsnorm) brings it to 1, so a token with 64 entries then has the
-length 8. (The [standard deviation](../expectation/README.md#standard-deviation) is the same root, taken of the distances from the mean.)
+[RMSNorm](https://github.com/aman1117/ml/blob/main/llama/README.md#2-rmsnorm) brings it to 1, so a token with 64 entries then has the length
+$\sqrt{64} = 8$. (After that, the layer multiplies every entry by a learned number.) The
+[standard deviation](../expectation/README.md#standard-deviation) is the same root, taken of the distances from the mean.
 
 **Your turn.** The gradient is $(2, -6, 3)$ and the limit for its length is 1. Compute all three sizes and the shortened gradient.
 
@@ -294,7 +300,7 @@ The same sum has many jobs:
 | Job | $a$ | $b$ | The result |
 |---|---|---|---|
 | a bill | prices | amounts | what you pay |
-| a **neuron** | weights $(0.5, 0.5, 0.5)$ | inputs $(1, 2, 3)$ | 3. Add the bias 1, and the neuron gives $w \cdot x + b = 4$ |
+| a **neuron** | weights $(0.5, 0.5, 0.5)$ | inputs $(1, 2, 3)$ | 3. Add the bias 1 (a fixed number), and the neuron gives $w \cdot x + b = 4$ |
 | a filter in a CNN | 9 weights | 9 pixels | how much the picture looks like the filter here |
 | search, attention | a query | a key | how well the two fit |
 
@@ -436,8 +442,9 @@ So a smaller distance always means a larger cosine. "Nearest", "largest dot prod
 
 **Why the cosine never leaves the range from −1 to 1**, even if nobody can draw the angle: a squared length is never negative. So
 $2 - 2 (u \cdot v) \ge 0$, which means $u \cdot v \le 1$. The same with $u + v$ gives $2 + 2 (u \cdot v) \ge 0$, which means
-$u \cdot v \ge -1$. For vectors of any length this reads $\lvert a \cdot b \rvert \le \lVert a \rVert \lVert b \rVert$. It is called the
-**Cauchy-Schwarz inequality**. With it, you can prove that a detour is never shorter than the direct way (the **triangle inequality**):
+$u \cdot v \ge -1$. Multiply by both lengths, and you have it for all vectors:
+$\lvert a \cdot b \rvert \le \lVert a \rVert \lVert b \rVert$. It is called the **Cauchy-Schwarz inequality**. With it, you can prove that a
+detour is never shorter than the direct way (the **triangle inequality**):
 $\lVert a + b \rVert^2 = \lVert a \rVert^2 + \lVert b \rVert^2 + 2 (a \cdot b) \le (\lVert a \rVert + \lVert b \rVert)^2$. And you may know
 such a cosine already: a [correlation](../expectation/README.md#covariance-and-correlation) is the cosine between two lists after the mean
 of each was subtracted.
@@ -453,7 +460,7 @@ of each was subtracted.
 ![An arrow turns away from another one, and its dot product follows a cosine curve](images/turning.svg)
 
 **What to look at:** both arrows have the length 5, and b turns away from a. The dot product falls from 25 to −25, slowly at first and
-fastest around 90°. The dotted line is what you would get if it were proportional to the angle.
+fastest around 90°. The dotted line is what you would get if it fell by the same amount for every degree.
 
 **Your turn.** What is the cosine between $(1, 2, 2)$ and $(2, 1, 2)$? Then scale both to length 1. How far apart are the tips?
 
@@ -521,15 +528,15 @@ $\sqrt{2^2 + 4^2} \approx 4.47$.
 
 **A projection that you know already: the mean.** Project $x = (2, 4, 9)$ onto $a = (1, 1, 1)$. The factor is $(2 + 4 + 9) / 3 = 5$, and
 that is the mean. So $(5, 5, 5)$ is the closest of all vectors with three equal entries, and the rest $(-3, -1, 4)$ are the distances from
-the mean that a [variance](../expectation/README.md#variance) squares. LayerNorm removes exactly this part when it subtracts the mean. In
-its backward pass, two parts of the gradient disappear: the part along $(1, \dots, 1)$ and the part along the token itself, because
-LayerNorm undoes every shift and every change of length.
+the mean that a [variance](../expectation/README.md#variance) squares. LayerNorm subtracts the mean of every token and then divides by its
+spread, so it removes exactly the part $(5, 5, 5)$. In its backward pass, two parts of the gradient disappear: the part along
+$(1, \dots, 1)$ and the part along the token itself, because LayerNorm undoes every shift and every change of length.
 
 **The border of a neuron.** A neuron fires if $w \cdot x + b$ is positive. All points $x$ with the same $w \cdot x$ have the same shadow on
 $w$, so they lie on a straight line at a right angle to $w$. The border $w \cdot x + b = 0$ is one of these lines. It is called the
 **decision boundary**. In three dimensions it is a plane, in more dimensions a **hyperplane**. One step of length 1 in the direction of $w$
-raises the score by $\lVert w \rVert$. So a point with the score $w \cdot x + b$ is $(w \cdot x + b) / \lVert w \rVert$ away from the
-border.
+is $w / \lVert w \rVert$, and it raises the score by $w \cdot w / \lVert w \rVert = \lVert w \rVert$. So a point with the score
+$w \cdot x + b$ is $(w \cdot x + b) / \lVert w \rVert$ away from the border. A minus sign means that it lies on the other side.
 
 ![The straight border of a neuron with the weights (3, 4)](images/border.svg)
 
@@ -561,7 +568,9 @@ length 5. Check the right angle: $4 \cdot 3 - 3 \cdot 4 = 0$.
 
 **The question.** Two arrows point in random directions. In 2 dimensions the angle between them can be anything: every angle from 0° to 180°
 is equally likely. The embedding of a text often has around 1,000 dimensions. What do you expect there? **Predict first.** Copy this table
-and fill in your guesses, or run `./run vectors/high_dimensions`, which asks you for them.
+and fill in your guesses, or run `./run vectors/high_dimensions`, which asks you for them. (A random point: every entry is drawn on its own
+from the same [bell curve](../distributions/README.md#the-normal-distribution). The distances are measured from one more random point, the
+*query*.)
 
 | Dimensions | 90% of all angles lie between | The farthest of 1,000 random points is … times as far away as the nearest |
 |---|---|---|
@@ -588,7 +597,7 @@ $10 / 100 = 0.1$, and that is still an angle of 84°. With 10,000 entries, 5,000
 
 | Dimensions | 90% of all angles lie between | The farthest is … times as far away as the nearest |
 |---|---|---|
-| 2 | 9° and 171° | 75 |
+| 2 | 9° and 171° | about 75 |
 | 10 | 59° and 121° | 4.1 |
 | 100 | 81° and 99° | 1.5 |
 | 1,000 | 87° and 93° | 1.1 |
@@ -597,6 +606,8 @@ $10 / 100 = 0.1$, and that is still an angle of 84°. With 10,000 entries, 5,000
 
 **What to look at:** every blue line is a random arrow, drawn at its true angle to the orange one. In 2 dimensions they go everywhere. In
 1,000 dimensions they all stand at almost 90°. Two random arrows are almost orthogonal, and random points are all almost equally far away.
+(The last column is measured, not proved. In 2 dimensions it depends on the points: others usually give 70 to 90. The other rows hardly
+change.)
 
 </details>
 
@@ -607,7 +618,8 @@ square) is
 \sqrt{\mathbb{E}[\cos^2 \theta]} = \frac{1}{\sqrt{n}}
 ```
 
-For $n = 100$ this is 0.1, and for $n = 1{,}000$ it is 0.032, which is about 2° away from a right angle.
+Read $\mathbb{E}$ as "the average of". For $n = 100$ this is 0.1, and for $n = 1{,}000$ it is 0.032, which is about 2° away from a right
+angle.
 
 **Why it is true:**
 
@@ -617,8 +629,8 @@ For $n = 100$ this is 0.1, and for $n = 1{,}000$ it is 0.032, which is about 2°
 3. The length of $b$ is 1, so $b_1^2 + b_2^2 + \dots + b_n^2 = 1$. The $n$ squares share a fixed total of 1.
 4. In a random direction, no axis is special. So all $n$ squares have the same average, and this average must be $1/n$.
 
-So the average of $\cos^2 \theta$ is $1/n$, and its root is $1/\sqrt{n}$. A random arrow has only its length 1 to give away. In 1,000
-dimensions, your direction has to share it with 999 others.
+So the average of $\cos^2 \theta$ is $1/n$, and its root is $1/\sqrt{n}$. (And $\cos \theta$ itself is 0 on average, because $b$ and $-b$
+are equally likely.) A random arrow has only its length 1 to give away. In 1,000 dimensions, your direction has to share it with 999 others.
 
 **And the distances?** The squared distance between two random points is a sum of $n$ independent terms $(a_i - b_i)^2$. The sum grows like
 $n$, but its spread grows only like $\sqrt{n}$ ([Adding random quantities](../expectation/README.md#adding-random-quantities)). So compared
@@ -637,13 +649,15 @@ query's own group stays much nearer, also for n = 1,000. Real embeddings form gr
   only about 3% of its length in the direction of another one, so the two hardly disturb each other.
 - **Random projection.** Replace a long vector $x$ by $k$ dot products with random arrows, each divided by $\sqrt{k}$. The entries of the
   arrows are independent, with mean 0 and variance 1. Then the square of one dot product is $\lVert x \rVert^2$ on average, because
-  variances add. So the $k$ results together tell you the length of $x$, and in the same way every distance. For bell-curve entries the
-  typical error is $1/\sqrt{2k}$: 7% for $k = 100$ and 2% for $k = 1{,}000$, however many entries $x$ had. (The theorem behind this is the
-  *Johnson-Lindenstrauss lemma*. The book in the [resources](#resources) proves it.)
+  variances add. So the $k$ results together tell you the length of $x$. They tell you every distance, too, because the results for $x - y$
+  are the results for $x$ minus those for $y$. For bell-curve entries the typical error is $1/\sqrt{2k}$: 7% for $k = 100$ and 2% for
+  $k = 1{,}000$, however many entries $x$ had. (One square has a spread of $\sqrt{2}$ times its average, the average of $k$ squares only
+  $\sqrt{2/k}$ times, and taking the root halves a small error. The theorem behind this is the *Johnson-Lindenstrauss lemma*. The book in
+  the [resources](#resources) proves it.)
 - **One bit per random arrow.** Keep only the *sign* of each dot product. Two vectors get different signs if the border of the random arrow
-  (a *random hyperplane* through zero) falls between them. This happens for $\theta$ out of 180°. At 45°, one quarter of the bits differ. So
-  counting different bits measures the angle. This is the idea of SimHash
-  ([Similar sets and vectors](../sketches/README.md#similar-sets-and-vectors-minhash-and-lsh)).
+  (a *random hyperplane* through zero) falls between them. In the flat sheet of the two arrows this border is a line in a random direction,
+  so it falls between them for $\theta$ out of 180°. At 45°, one quarter of the bits differ. So counting different bits measures the angle.
+  This is the idea of SimHash ([Similar sets and vectors](../sketches/README.md#similar-sets-and-vectors-minhash-and-lsh)).
 - **Cut off the end.** To keep the first 1,024 of 3,072 entries is a projection, too. Pythagoras says what you lose: the squared length of
   the part that you cut. If all entries are equally important, that is two thirds. So do it only with
   [models that were trained for it](https://github.com/aman1117/system-design/blob/main/interviews/33-vector-search-rag.md#65-re-embedding-on-a-model-upgrade).
@@ -673,7 +687,7 @@ typical size is $1/\sqrt{4} = 0.5$, and 0.25 is completely ordinary.
 [rag: an index that is fast for grouped vectors and useless for random ones](https://github.com/aman1117/ml/blob/main/rag/README.md#8-vector-indexes-exact-ivf-pq-hnsw) ·
 [search: why trees end up reading everything](https://github.com/aman1117/system-design/blob/main/search_geo/README.md#82-vector-search-why-exact-k-nn-does-not-scale) ·
 [vector search interview: choosing an index](https://github.com/aman1117/system-design/blob/main/interviews/33-vector-search-rag.md#61-the-ann-index-hnsw-vs-ivf-pq-vs-diskann-with-memory-math) ·
-[finetuning: 200 numbers and a random projection move a whole model](https://github.com/aman1117/ml/blob/main/finetuning/README.md#5-lora-the-low-rank-update)
+[finetuning: 200 numbers along random directions move a whole model](https://github.com/aman1117/ml/blob/main/finetuning/README.md#5-lora-the-low-rank-update)
 
 ---
 
@@ -685,7 +699,7 @@ typical size is $1/\sqrt{4} = 0.5$, and 0.25 is completely ordinary.
 | "Tiny entries, short vector." | A million entries of 0.01 have the length 10. | The length grows with the root of the dimension. |
 | "Lengths add up." | $(3, 0) + (0, 4)$ has the length 5, not 7. | The direct way is shorter than the detour. Lengths add up only if both arrows point the same way. |
 | "The largest dot product is the best match." | A long arrow wins against everybody. | Compare directions with the cosine, or give all vectors the length 1. |
-| "A cosine of 0.5 is half the way." | It is 60° of 90°. | The cosine is not proportional to the angle. |
+| "A cosine of 0.5 is half the way." | It is 60° of 90°. | The cosine does not fall evenly: slowly near 0°, fast near 90°. |
 | "The dot product is the length of the shadow." | With $(6, 8)$ you get 30, with $(0.6, 0.8)$ you get 3. | Divide by the length of the direction. |
 | "Two random arrows can have any angle." | True in 2 dimensions. In 1,000 dimensions, 90% of all angles are between 87° and 93°. | The typical cosine is $1/\sqrt{n}$. |
 
@@ -794,9 +808,10 @@ or).
 The scores are −1.5 for $(0, 0)$, −0.5 for $(1, 0)$ and $(0, 1)$, and 0.5 for $(1, 1)$: it is AND
 ([And, or, not, if-then](../logic_proof/README.md#and-or-not-if-then)).
 
-For exclusive or, suppose there were such weights. The point $(0.5, 0.5)$ is the middle between the two yes points, so its score is the
-average of two positive numbers: positive. It is also the middle between the two no points $(0, 0)$ and $(1, 1)$, so its score is the
-average of two numbers that are not positive. Both cannot be true. One straight border is not enough.
+For exclusive or, suppose there were such weights. The score is a weighted sum plus a fixed number, so the score in the middle between two
+points is the average of their scores. The point $(0.5, 0.5)$ is the middle between the two yes points, so its score is the average of two
+positive numbers: positive. It is also the middle between the two no points $(0, 0)$ and $(1, 1)$, so its score is the average of two
+numbers that are not positive. Both cannot be true. One straight border is not enough.
 
 </details>
 

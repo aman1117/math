@@ -373,7 +373,7 @@ void fig_equations() {
     area.set_aspect_equal();
     area.set_xticks({0, 1, 2, 3, 4});
     area.set_yticks({0, 1, 2, 3, 4});
-    area.set_title("Every elimination step keeps the area");
+    area.set_title("Sliding a side keeps the area");
     save(fig, "equations");
 }
 

@@ -138,6 +138,9 @@ int main() {
     checks.report("health checks: (37, 18, 4), and twice the traffic gives (69, 36, 8), not (74, 36, 8)", same(affine(x), ArrD::of({37, 18, 4})) && same(affine(x * 2.0), ArrD::of({69, 36, 8})) && same(affine(x) * 2.0, ArrD::of({74, 36, 8})));
     const ArrD b = affine(ArrD::of({0, 0})), W3 = matrix_of(affine, 2) - b;
     checks.report("three calls give W and b of an affine function", same(b, bias) && same(W3, A));
+    // Another box with the same two answers f(0, 0) and f(1, 0): two calls cannot tell them apart.
+    const auto other = [&](const ArrD& in) { return affine(in) + in[1] * ArrD::of({7, 7, 7}); };
+    checks.report("two calls are not enough: two boxes agree on (0, 0) and (1, 0), but not on (0, 1)", same(affine(ArrD::of({0, 0})), other(ArrD::of({0, 0}))) && same(affine(ArrD::of({1, 0})), other(ArrD::of({1, 0}))) && !same(affine(ArrD::of({0, 1})), other(ArrD::of({0, 1}))));
     const ArrD cost = ArrD::of({1, 2, 1});
     checks.report("costs backwards: 5 ms per page view, 11 ms per order", same(matmul(A, cost), ArrD::of({5, 11})));
     checks.report("a copy forwards is a sum backwards", same(matmul(ArrD::of({7}), ArrD::of({{1, 1}})), ArrD::of({7, 7})) && near(matmul(ArrD::of({{1, 1}}), ArrD::of({3, 4}))[0], 7));
@@ -210,6 +213,7 @@ int main() {
     checks.report("attention without positions gives 'bites' the same output in both sentences", same(sentence({0, 1, 2}), sentence({2, 1, 0})));
     const ArrD square3 = ArrD::of({{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}), means = mean(square3, 1);
     checks.report("the trap: with N = D the means (N) are subtracted from the columns", same(square3 - means, ArrD::of({{-1, -3, -5}, {2, 0, -2}, {5, 3, 1}})) && same(square3 - mean(square3, 1, true), ArrD::of({{-1, 0, 1}, {-1, 0, 1}, {-1, 0, 1}})) && throws([&] { return six - mean(six, 1); }));
+    checks.report("the trap with D = 1: (5, 1) − (5) gives a table of the shape (5, 5)", (ones({5, 1}) - ones({5})).shape() == Shape{5, 5});
     checks.report("your turn: (64) and (32, 1) fit (8, 32, 64), (8, 32) does not", broadcast_shape({8, 32, 64}, {64}) == Shape{8, 32, 64} && broadcast_shape({8, 32, 64}, {32, 1}) == Shape{8, 32, 64} && throws([] { return broadcast_shape({8, 32, 64}, {8, 32}); }));
     const ArrD c1 = randn(rng, {6, 3}), c2 = randn(rng, {2, 6}), cx = randn(rng, {3}), cb = randn(rng, {6});
     checks.report("your turn: h = W₁x + b, y = W₂h in the row style", same(matmul(c2, matmul(c1, cx) + cb), matmul(matmul(cx, c1.t()) + cb, c2.t())));
@@ -286,6 +290,10 @@ int main() {
     const ArrD side1 = ArrD::of({3, 1}), side2 = ArrD::of({1, 2}), slid2 = side2 - side1 / 3.0, slid1 = side1 - 3.0 / 5 * slid2;
     checks.report("area: the sides (3, 1) and (1, 2) slide to (3, 0) and (0, 5/3), a rectangle with the area 5",
                   same(slid2, ArrD::of({0, 5.0 / 3})) && same(slid1, ArrD::of({3, 0})) && near(slid1[0] * slid2[1], 5) && near(det(ArrD::of({{3, 1}, {1, 2}})), 5));
+    checks.report("swapped rows: the determinant 5 becomes −5", near(det(ArrD::of({{1, 2}, {3, 1}})), -5));
+    checks.report("parallel lines: a + b = 10 and 2a + 2b = 30 have determinant 0 and no solution (20 is not 30)", near(det(bad), 0) && matrix_rank(bad) == 1 && matrix_rank(ArrD::of({{1, 1, 10}, {2, 2, 30}})) == 2);
+    const ArrD first_zero = ArrD::of({{0, 1}, {2, 3}});
+    checks.report("a 0 in the place of a pivot: swap first, then it works", same(matmul(gauss_jordan(first_zero, product), first_zero), eye(2)) && near(product, -2) && near(det(first_zero), -2));
     checks.report("your turn: x = 3 and y = 2, determinant −9", same(solve(ArrD::of({{1, 3}, {2, -3}}), ArrD::of({9, 0})), ArrD::of({3, 2})) && near(det(ArrD::of({{1, 3}, {2, -3}})), -9) && near(2 * 3 / 9.0, 2 / 3.0));
 
     checks.section("6. Independence and rank");
@@ -355,6 +363,7 @@ int main() {
     checks.report("LLaMA's shared keys: (B, kv, g, T, hs) @ (B, kv, 1, hs, T) = (B, kv, g, T, T)", gives("(B, kv, g, T, hs) @ (B, kv, 1, hs, T)", "(B, kv, g, T, T)"));
     checks.report("refused: q @ k without a flip, means of the shape (N), a lost factor in a reshape", !Reader::result("(B, nh, T, hs) @ (B, nh, T, hs)") && !Reader::result("(N, D) - (N,)") && !Reader::result("(B, T, C) -> (B, T, nh, C)") && gives("(N, D) - (N, 1)", "(N, D)"));
     checks.report("(B, T, C) → heads → scores → (B, T, C)", gives("(B, T, C) -> (B, T, nh, C/nh)", "(B, T, nh, C/nh)") && gives("(B, T, nh, C/nh).swap(1, 2)", "(B, nh, T, C/nh)") && gives("(B, nh, T, hs) @ (B, nh, T, hs)^T + (T, T)", "(B, nh, T, T)") && gives("((B, nh, T, T) @ (B, nh, T, C/nh)).swap(1, 2) -> (B, T, C)", "(B, T, C)"));
+    checks.report("a plain list is a row on the left and a column on the right: (N, C) @ (C,) = (N,), (C,) @ (C, m) = (m,)", gives("(N, C) @ (C,)", "(N,)") && gives("(C,) @ (C, m)", "(m,)") && gives("(N, 1) - (N,)", "(N, N)"));
     checks.report("text that is no expression is refused", throws([] { Reader::run("(B, T"); }) && throws([] { Reader::run("B, T"); }) && throws([] { Reader::run("(B, T) @"); }) && throws([] { Reader::run("(0, T)"); }) && throws([] { Reader::run("(B, T) (T, C)"); }));
     int products = 0, sums = 0, agree = 0;
     const int trials = 4000;
