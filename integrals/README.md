@@ -1,8 +1,8 @@
 # Integrals
 
-The requests per second of a service go up and down all day. In the evening you want to know how many requests that were. An **integral** answers this
-question: it adds up something that changes all the time. The same tool tells you how long a queue gets, how fresh a copy is on average, how to add a
-billion numbers without adding them, and how many writes you lose when a region dies.
+The requests per second of a service go up and down all day. In the evening you want to know how many requests there were. An **integral** answers
+this question: it adds up something that changes all the time. The same tool tells you how long a queue gets, how fresh a copy is on average, how to
+add a billion numbers without adding them, and how many writes you lose when a region dies.
 
 **After this module** you can turn a changing rate into a total, with a loop or with a single subtraction. You can read the strange sign for it aloud,
 take the average of a curve, replace a long sum by an area, and tell when a tail that never ends has a finite area.
@@ -16,7 +16,7 @@ minute are 12,000 requests" is clear to you, start. If you also know that $x^2$ 
 
 | Lesson | The question it answers |
 |---|---|
-| [Area and accumulation](#area-and-accumulation) | The rate changes all day. How many requests were it in total? |
+| [Area and accumulation](#area-and-accumulation) | The rate changes all day. How many requests were there in total? |
 | [Undoing the derivative](#undoing-the-derivative) | How do I get an exact area without adding up anything? |
 | [The average of a function](#the-average-of-a-function) | What is the average level of something that rises and falls? |
 | [Sums and integrals](#sums-and-integrals) | How do I add a billion terms with ten additions? |
@@ -51,6 +51,8 @@ and here the rate does not stand still. Guess first: 5 million, 25 million or 45
 | 8:00 to 12:00 | climbs from 100 to 500 | ? |
 | 12:00 to 20:00 | 500 | $500 \cdot 8 \cdot 3{,}600 = 14.40$ million |
 | 20:00 to 24:00 | falls in a straight line from 500 to 100, so 300 on average | $300 \cdot 4 \cdot 3{,}600 = 4.32$ million |
+
+(On a straight line the average is the middle: what is above 300 in the first two hours is missing in the last two.)
 
 The climb needs a trick. Read the dashboard once per hour:
 
@@ -94,8 +96,9 @@ for (int i = 0; i < n; ++i) area += r(a + i * dt) * dt;   // height times width
 ```
 
 The integral is the number that this loop settles at when $n$ grows and the strips get thinner. For the climb the curve is $r(t) = 100 + 25 t^2$, with
-$t$ in hours after 8:00. From $t = 0$ to $t = 4$ the loop gives 933.3 for a large $n$. The unit of an area is height times width, here (requests per
-second) times hours. An hour has 3,600 seconds, so that is $933.3 \cdot 3{,}600 = 3.36$ million requests.
+$t$ in hours after 8:00. (Check it: at 10:00 this is $100 + 25 \cdot 2^2 = 200$, as in the table.) From $t = 0$ to $t = 4$ the loop gives 933.3 for a
+large $n$. The unit of an area is height times width, here (requests per second) times hours. An hour has 3,600 seconds, so that is
+$933.3 \cdot 3{,}600 = 3.36$ million requests.
 
 Two rules follow from "height times width, added up". Areas side by side add up: from $a$ to $c$ is the same as from $a$ to $b$ plus from $b$ to $c$.
 And where a curve runs below 0, its height is negative, so its area counts as minus.
@@ -143,7 +146,7 @@ the US, more was written, and the spare capacity shrank. It took longer than the
 |---|---|---|
 | requests inside a system, $n(t)$ | seconds | the time that all requests together spend inside: one side of [Little's law](../queueing/README.md#littles-law) |
 | servers that you have | months | server-months |
-| views per hour of a bad post | hours until a reviewer looks | how many people see it before it is removed |
+| views per hour of a bad post | hours until a reviewer looks | how often it is seen before it is removed |
 | memory of a function in GB | seconds | GB-seconds, the unit on the bill of AWS Lambda |
 | chance per millisecond, a [density](../distributions/README.md#probabilities-densities-and-cumulative-curves) | milliseconds | a probability. For some densities the area has a name of its own: *error function*, *incomplete gamma function* ([last lesson](#infinite-tails-and-numerical-areas)) |
 
@@ -169,7 +172,7 @@ $300 \cdot 200 / 2 = 30{,}000$ jobs.
 **Where it is used.**
 [estimation: Little's law, proved with an area](https://github.com/aman1117/system-design/blob/main/estimation/README.md#5-littles-law-the-one-formula-you-cant-get-wrong) ·
 [principal: 7,794 server-months bought, 6,048 needed](https://github.com/aman1117/system-design/blob/main/principal/README.md#11-capacity-planning-and-forecasting) ·
-[content moderation: how many see a post before the reviewer does](https://github.com/aman1117/system-design/blob/main/interviews/40-content-moderation.md#63-review-queues-virality-aware-priority-slas-and-wellbeing) ·
+[content moderation: how often a post is seen before a reviewer looks](https://github.com/aman1117/system-design/blob/main/interviews/40-content-moderation.md#63-review-queues-virality-aware-priority-slas-and-wellbeing) ·
 [stream processing: a burst fills a queue, spare capacity empties it](https://github.com/aman1117/system-design/blob/main/stream_processing/README.md#14-backpressure)
 
 ---
@@ -178,9 +181,9 @@ $300 \cdot 200 / 2 = 30{,}000$ jobs.
 
 **The question.** A popular value in a cache expires. Until the new one is there, every request asks the database for it. With 500 requests per second
 and 0.2 s for the new value, the database gets the same question about 100 times. So each request may refresh the value a little *before* it expires,
-with a chance that rises towards the end. This method is called **XFetch**. When $u$ seconds are left, the 500 requests per second start refreshes at
-a rate of $500 \cdot e^{-u/0.2}$ per second. Suppose the first refresh starts when 1 second is left. It takes 0.2 s. How many *other* requests start
-the same refresh in the meantime?
+with a chance that rises towards the end. This method is called **XFetch**. When $u$ seconds are left, the chance is $e^{-u/0.2}$. So the 500 requests
+per second start refreshes at a rate of $500 \cdot e^{-u/0.2}$ per second. Suppose the first refresh starts when 1 second is left. It takes 0.2 s. How
+many *other* requests start the same refresh in the meantime, on average?
 
 At $u = 1$ the rate is 3.4 per second, at $u = 0.8$ it is 9.2. So the answer lies between $3.4 \cdot 0.2 = 0.7$ and $9.2 \cdot 0.2 = 1.8$. We want it
 exactly, and without a loop.
@@ -228,10 +231,11 @@ of slopes backwards:
 | a fixed number $c$ | $c x$ | $c$ |
 | $x^n$, but not for $n = -1$ | $\frac{x^{n+1}}{n+1}$ | $\frac{(n+1) x^n}{n+1} = x^n$ |
 | $\frac1x$, for $x > 0$ | $\ln x$ | $\frac1x$ |
-| $e^{kx}$ | $\frac1k e^{kx}$ | $\frac1k \cdot k e^{kx} = e^{kx}$ |
-| $c \cdot f(x) + g(x)$ | $c \cdot F(x) + G(x)$ | sums and factors go straight through |
+| $e^{kx}$, but not for $k = 0$ | $\frac1k e^{kx}$ | $\frac1k \cdot k e^{kx} = e^{kx}$ |
+| $c \cdot f(x) + g(x)$ | $c \cdot F(x) + G(x)$, where $G$ has the slope $g$ | sums and factors go straight through |
 
-You never have to trust an antiderivative. Take its slope and look.
+You never have to trust an antiderivative. Take its slope and look. (The slopes of $\ln x$ and $e^{kx}$ come from the lessons on
+[exp and log](../derivatives/README.md#slopes-of-sigmoid-tanh-exp-and-log) and the [chain rule](../derivatives/README.md#the-chain-rule).)
 
 - *The climb of lesson 1.* $100 + 25 t^2$ has the antiderivative $100 t + \frac{25}{3} t^3$. At $t = 4$ this is $400 + 533.3 = 933.3$, at $t = 0$ it
   is 0. So the area is 933.3. One line instead of 14,400 strips.
@@ -252,7 +256,8 @@ You never have to trust an antiderivative. Take its slope and look.
    $$\text{low} \le \frac{A(x + h) - A(x)}{h} \le \text{high}$$
 
    In the middle stands the difference quotient of $A$. Now let $h$ go to 0. If the curve does not jump at $x$, then *low* and *high* both go to
-   $f(x)$. What stands between them must go there, too. So $A'(x) = f(x)$. For the curve $2t$ and $h = 0.01$ the three numbers are 6, 6.01 and 6.02.
+   $f(x)$. What stands between them must go there, too. (A strip on the left of $x$ works in the same way.) So $A'(x) = f(x)$. For the curve $2t$ at
+   $t = 3$ and $h = 0.01$ the three numbers are 6, 6.01 and 6.02.
 2. *Every function with the slope f does the job.* Let $F$ be one. The difference $D = F - A$ has the slope $f - f = 0$ everywhere, so it never
    changes. It is a fixed number $c$, and $F(x) = A(x) + c$. In $F(b) - F(a)$ the $c$ cancels. What is left is $A(b) - A(a)$, and $A(a) = 0$, because
    there is no strip yet. So it is $A(b)$, the whole area. (If the curve jumps somewhere, cut it there and add the pieces.)
@@ -267,16 +272,18 @@ You know the same fact for lists. If you add up all differences, you get "last m
 ([Differences and running totals](../sequences_sums/README.md#differences-and-running-totals)). Each thin strip is one small difference of $F$.
 
 **Why the cache pays for 2.7 refreshes.** In general $\lambda$ ("lambda") requests come per second, a refresh takes $\delta$ ("delta") seconds, and
-$\beta$ ("beta") is a setting: a larger $\beta$ starts earlier. The rate of starts is $\lambda e^{-u/(\delta\beta)}$. If the first refresh starts when
-$g$ seconds are left, and it is finished before the value expires, the average number of others is
+$\beta$ ("beta") is a setting: a larger $\beta$ starts earlier. (Above they were 500, 0.2 and 1.) The rate of starts is
+$\lambda e^{-u/(\delta\beta)}$. If the first refresh starts when $g$ seconds are left, and it is finished before the value expires, the average number
+of others is
 
 $$\int_{g-\delta}^{g} \lambda \thinspace e^{-u/(\delta\beta)} \thinspace du = \lambda\delta\beta \thinspace e^{-g/(\delta\beta)} \cdot \big( e^{1/\beta} - 1 \big)$$
 
 The step is the same as above: $-\lambda\delta\beta \thinspace e^{-u/(\delta\beta)}$ is an antiderivative, and going back by $\delta$ multiplies
 $e^{-g/(\delta\beta)}$ by $e^{1/\beta}$.
 
-Now look at the part in front of the bracket. It is an area as well: the number of starts that were to be expected *before* the first one came. How
-large is it, on average? The requests come at random moments. If $x$ starts were to be expected so far, the chance that there was none is $e^{-x}$
+Now look at the part in front of the bracket. It is an area as well: the number of starts that were to be expected *before* the first one came. (Take
+the area from $g$ up to a very large $u$, where $e^{-u/(\delta\beta)}$ is practically 0.) How large is it, on average? The requests come at random
+moments. If $x$ starts were to be expected so far, the chance that there was none is $e^{-x}$
 ([Poisson](../distributions/README.md#poisson-counting-rare-events)). This is an
 [exponential wait](../distributions/README.md#exponential-waiting-without-memory) with the mean 1, only measured in expected starts instead of
 seconds. So on average the part in front is 1, and $e^{1/\beta} - 1$ others start. With the first one that makes $e^{1/\beta}$ calls for one refresh:
@@ -305,7 +312,7 @@ $1443 \cdot (8 - 1)$, about 10,100 views. (b) $1443 \cdot (4 - 1)$, about 4,330.
 **Where it is used.**
 [caching: how many requests refresh the same value](https://github.com/aman1117/system-design/blob/main/caching/README.md#9-stampedes-coalescing-leases-xfetch-and-stale-while-revalidate) ·
 [caching interview: derive the number of duplicates](https://github.com/aman1117/system-design/blob/main/caching/README.md#16-interview-check) ·
-[content moderation: views until a reviewer looks](https://github.com/aman1117/system-design/blob/main/interviews/40-content-moderation.md#63-review-queues-virality-aware-priority-slas-and-wellbeing)
+[security: a removed friend who can still read](https://github.com/aman1117/system-design/blob/main/security/README.md#9-the-new-enemy-problem-and-zookies)
 
 ---
 
@@ -347,9 +354,9 @@ get if you make the area flat, like sand. On the right the curve falls quickly a
 time, people say **time average**. The $L$ in [Little's law](../queueing/README.md#littles-law) is one: the area under the number of requests inside,
 divided by the time that you watched.
 
-**Why it is true** that this deserves the name "average". The average of $n$ numbers is their sum divided by $n$. So look at the curve at $n$ moments
-$x_1, \dots, x_n$, all equally far apart. The distance between two of them is $h = (b - a) / n$. That is the same as $\frac1n = \frac{h}{b - a}$. Put
-this in:
+**Why it is true** that this deserves the name "average". The average of $n$ numbers is their sum divided by $n$. So cut the width into $n$ equal
+strips, and look at the curve once in each strip, at the moments $x_1, \dots, x_n$. One strip is $h = (b - a) / n$ wide. That is the same as
+$\frac1n = \frac{h}{b - a}$. Put this in:
 
 $$\frac{f(x_1) + f(x_2) + \dots + f(x_n)}{n} = \frac{1}{b - a} \cdot \big( f(x_1) h + f(x_2) h + \dots + f(x_n) h \big)$$
 
@@ -374,14 +381,14 @@ orders, although nothing has happened. A test with two groups at the same time h
 weekends, 10 days count the weekend too much or too little. This is why experiments run for whole weeks.
 
 **An average over all directions.** A driver moves a short way in a random direction $\theta$ ("theta"). Only the part $\lvert\cos\theta\rvert$ of it
-goes sideways. How much is that on average? You need the area under $\lvert\cos\theta\rvert$ for a full turn. No formula is necessary: there is
-another movement that has exactly this speed.
+goes sideways. (The bars drop a minus sign: left or right does not matter here.) How much is that on average? You need the area under
+$\lvert\cos\theta\rvert$ for a full turn. No formula is necessary: there is another movement that has exactly this speed.
 
 ![A point that runs round a circle, and the size of cos θ over a full turn](images/circle.svg)
 
 **What to look at:** on the left a point runs round a circle with the radius 1 and the speed 1. Its blue arrow is the black radius, turned by a
-quarter. So the arrow goes up as far as the radius goes to the right: $\cos\theta$. On the right are these speeds, up or down, and their areas are the
-ways up and down.
+quarter. So the arrow goes up as far as the radius goes to the right: both orange lines are $\cos\theta$ long. On the right are these speeds, up or
+down, and their areas are the ways up and down.
 
 One round takes the time $2\pi$, because the circle is $2\pi$ long. (This is why a full turn is the angle $2\pi$:
 [radians](../geometry/README.md#angles-circles-sine-and-cosine).) In this time the point goes up by 2 and down by 2, so the area is 4. The average is
@@ -408,7 +415,7 @@ is 1,200, in percent times days. Divided by 30 days: **40%**. The model learns t
 [fraud detection: labels that come too late](https://github.com/aman1117/system-design/blob/main/interviews/38-fraud-detection.md#62-point-in-time-correct-training-data-and-the-bias-of-late-labels) ·
 [observability: experiments run for whole weeks](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change) ·
 [search_geo: how often a driver leaves a map cell](https://github.com/aman1117/system-design/blob/main/search_geo/README.md#15-moving-objects-indexing-drivers) ·
-[security: a removed friend who can still read](https://github.com/aman1117/system-design/blob/main/security/README.md#9-the-new-enemy-problem-and-zookies)
+[stream processing: half an interval to repeat after a crash](https://github.com/aman1117/system-design/blob/main/stream_processing/README.md#12-fault-tolerance-checkpoints-and-exactly-once)
 
 ---
 
@@ -482,28 +489,34 @@ slowly as a logarithm ([Harmonic sums](../sequences_sums/README.md#harmonic-sums
 
 | Sum | Area under | About | Where you meet it |
 |---|---|---|---|
-| $1 + 2 + \dots + n$ | $x$ | $\frac{n^2}{2}$ | two nested loops |
-| $1^2 + 2^2 + \dots + n^2$ | $x^2$ | $\frac{n^3}{3}$ | three nested loops |
+| $1 + 2 + \dots + n$ | $x$ | $\frac{n^2}{2}$ | two nested loops, `j` runs up to `i` |
+| $1^2 + 2^2 + \dots + n^2$ | $x^2$ | $\frac{n^3}{3}$ | three nested loops, `j` and `k` run up to `i` |
 | $1 + \frac12 + \dots + \frac1n$ | $\frac1x$ | $\ln n + 0.577$ | popular keys |
 | $\ln 1 + \ln 2 + \dots + \ln n$ | $\ln x$ | $n \ln n - n$ | how many comparisons a sort needs (*Your turn*) |
 
+(The 0.577 is what all red corners of the left picture add up to, if you begin with the bar for 1. The lesson on
+[harmonic sums](../sequences_sums/README.md#harmonic-sums) shows why they never add up to more than 1.)
+
 **The other direction.** Sometimes a crowd of things is easier as an area. The leaf pages of a B-tree are between half full and full. After many
-random inserts, pages with the fill $x$ turn up with the density $\frac{1}{x^2}$: there are always more young, half-empty pages than old, full ones.
-(The area under $\frac{1}{x^2}$ from $\frac12$ to 1 is $-1 - (-2) = 1$, as it must be for a density.) The average fill is the area under
-$x \cdot \frac{1}{x^2} = \frac1x$ from $\frac12$ to 1. That is $\ln 1 - \ln \frac12 = \ln 2 = 0.69$, and not 0.75.
+random inserts, pages with the fill $x$ turn up with the density $\frac{1}{x^2}$. So full pages are 4 times as rare as half-full ones, for two reasons
+with a factor of 2 each. A split turns one full page into two half-full ones, so in the same time twice as many pages start half full as become full.
+And a full page gets twice as many of the new keys as a half-full one, so it stays at its level for half the time. (In between, both reasons give a
+factor $\frac1x$. We leave out the proof.) The area under $\frac{1}{x^2}$ from $\frac12$ to 1 is $-1 - (-2) = 1$, as it must be for a density. The
+average fill is the area under $x \cdot \frac{1}{x^2} = \frac1x$ from $\frac12$ to 1. That is $\ln 1 - \ln \frac12 = \ln 2 = 0.69$, and not 0.75.
 
 **Careful.** *"An area can replace every sum."* Only where the curve changes little within one step. The first term of Zipf's law is 1, but its area,
 from 0.5 to 1.5, is 1.0986. That is 10% too much. So add the first terms one by one.
 
 **Your turn.** A sort of $n$ different numbers must be able to tell all $n!$ orders apart, so in the worst case it needs at least $\log_2(n!)$
-comparisons ([Sorting and merging](../complexity/README.md#sorting-and-merging)). How many are that for a million numbers? You need: $x \ln x - x$ has
+comparisons ([Sorting and merging](../complexity/README.md#sorting-and-merging)). How many is that for a million numbers? You need: $x \ln x - x$ has
 the slope $\ln x$, $\ln 1{,}000{,}000 = 13.816$, and $\log_2 y = 1.443 \cdot \ln y$.
 
 <details><summary>Answer</summary>
 
 Check the antiderivative first, with the product rule: $1 \cdot \ln x + x \cdot \frac1x - 1 = \ln x$. A logarithm turns the product $n!$ into the sum
-$\ln 1 + \ln 2 + \dots + \ln n$. This is about the area under $\ln x$: $n \ln n - n = 1{,}000{,}000 \cdot (13.816 - 1) = 12.8$ million. Times 1.443:
-**18.5 million** comparisons. (The rough formula $n \log_2 n$ says 19.9 million.)
+$\ln 1 + \ln 2 + \dots + \ln n$. This is about the area under $\ln x$ from 1 to $n$. End minus start: $n \ln n - n - (0 - 1)$. The last 1 is nothing
+next to a million, so take $n \ln n - n = 1{,}000{,}000 \cdot (13.816 - 1) = 12.8$ million. Times 1.443: **18.5 million** comparisons. (The rough
+formula $n \log_2 n$ says 19.9 million.)
 
 </details>
 
@@ -537,7 +550,7 @@ writes. You need the average delay and nothing else.
 ![Four delays as bars, and two kinds of delays with the same average](images/tail_mean.svg)
 
 **What to look at:** on the left each delay is a bar, a quarter high. Count the area by rows, and you get the average. Count it by columns, and you
-get the table. On the right two very different kinds of delays have the same area, so they lose the same number of writes.
+get the table. On the right two very different kinds of delays have the same area, so on average they lose the same number of writes.
 
 **In symbols.** For a quantity $X$ that is never negative, and for a count $N$:
 
@@ -546,9 +559,10 @@ get the table. On the right two very different kinds of delays have the same are
 ```
 
 "The average of X is the area under its tail." $P(X > s)$ is the probability that $X$ is larger than $s$. The sign ∞ means: take the area up to $b$,
-then let $b$ grow without end ([Limits](../derivatives/README.md#limits)). The second formula is the same for whole numbers. A client tries at most 3
-times, and each try fails with probability $p = 0.5$. Try number $j$ happens only if the $j - 1$ tries before it have failed, so with probability
-$p^{j-1}$. That makes $1 + 0.5 + 0.25 = 1.75$ tries on average.
+then let $b$ grow without end ([Limits](../derivatives/README.md#limits)). The second formula is the same for whole numbers: between $j - 1$ and $j$
+the tail is flat, so each strip is 1 wide and $P(N \ge j)$ high. A client tries at most 3 times, and each try fails with probability $p = 0.5$,
+whatever happened before. Try number $j$ happens only if the $j - 1$ tries before it have failed, so with probability $p^{j-1}$. That makes
+$1 + 0.5 + 0.25 = 1.75$ tries on average.
 
 **Why it is true.** Walk along the axis in thin steps $ds$, and count a step if the delay is longer than $s$. For one write, the counted steps
 together are exactly as long as its delay. Now take the average over all writes. The step at $s$ is counted for the share $P(X > s)$ of the writes,
@@ -569,9 +583,9 @@ area before. That is a [geometric sum](../sequences_sums/README.md#geometric-sum
 
 > **From $x = 1$ on, the tail $x^{-\alpha}$ has a finite area if $\alpha > 1$, and an infinite one if $\alpha \le 1$.**
 
-An exponential tail is always finite: $-\tau e^{-t/\tau}$ is an antiderivative of $e^{-t/\tau}$, so the area from 0 to ∞ is $0 - (-\tau) = \tau$. But
-suppose that every session lasts at least 1 minute, and the share $\frac1t$ of them lasts longer than $t$ minutes. Then the average session is
-*infinitely* long, and your measured average keeps growing, the longer you measure
+The area of an exponential tail $e^{-t/\tau}$ (read $\tau$ as "tau") is always finite: $-\tau e^{-t/\tau}$ is an antiderivative, so the area from 0 to
+∞ is $0 - (-\tau) = \tau$. But suppose that every session lasts at least 1 minute, and the share $\frac1t$ of them lasts longer than $t$ minutes. Then
+the average session is *infinitely* long, and your measured average keeps growing, the longer you measure
 ([Zipf, Pareto](../distributions/README.md#zipf-pareto-and-the-8020-rule)).
 
 ![The curves 1/x and 1/x² look alike, but only one area stays finite](images/endless.svg)
@@ -579,10 +593,10 @@ suppose that every session lasts at least 1 minute, and the share $\frac1t$ of t
 **What to look at:** on the left both curves go to 0, and the picture does not tell you which area is finite. On the right you walk farther and
 farther: the red line climbs for ever, by 4.6 for each factor of 100.
 
-**No formula? Take strips, but with better tops.** Which share of a bell curve lies between 0 and 1 standard deviation above the mean? That is the
-area under $\varphi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ ("phi of z"). It has no antiderivative that you could write with powers, roots, $e$, $\ln$
-and sine. (Liouville proved in 1835 that there are such curves. That the bell is one of them follows from his theorem. We do not prove it here.) So
-let the computer add up strips. The top of a strip can be better than flat at the left edge:
+**No formula? Take strips, but with better tops.** Which share of a [bell curve](../distributions/README.md#the-normal-distribution) lies between 0
+and 1 standard deviation above the mean? That is the area under $\varphi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ ("phi of z"). It has no antiderivative
+that you could write with powers, roots, $e$, $\ln$ and sine. (Liouville proved in the 1830s that there are such curves. That the bell is one of them
+follows from his theorem. We do not prove it here.) So let the computer add up strips. The top of a strip can be better than flat at the left edge:
 
 | Top of the strip from $x$ to $x + h$ | Its area | The bell from 0 to 1 with 2 strips | Twice the strips: the error is about |
 |---|---|---|---|
@@ -592,12 +606,15 @@ let the computer add up strips. The top of a strip can be better than flat at th
 | two parts midpoint, one part trapezoid (**Simpson's rule**) | $\frac{h}{6} \big( f(x) + 4 f(x + \frac{h}{2}) + f(x + h) \big)$ | 0.34136 | 16 times smaller |
 | the true area | | 0.34134 | |
 
+(The last column needs a smooth curve and narrow strips. A jump or a corner spoils it: try `./run integrals/strips --curve jump`.)
+
 With Simpson's rule even *one* strip is good, and you can do it by hand. The bell is 0.3989 high at 0, 0.3521 at 0.5 and 0.2420 at 1:
-$\frac16 (0.3989 + 4 \cdot 0.3521 + 0.2420) = 0.3415$. Both sides of the mean together: 68.3%, the famous number.
+$\frac16 (0.3989 + 4 \cdot 0.3521 + 0.2420) = 0.34155$. Both sides of the mean together: 68.3%, the famous number.
 
 All these rules multiply heights by weights and add up: $\int f \approx \sum_i w_i f(x_i)$. Many books call the distance between two neighbouring
 points $h$, and that is only half a strip. Then Simpson's rule reads $\frac{h}{3} (f_0 + 4 f_1 + 2 f_2 + 4 f_3 + \dots + 4 f_{n-1} + f_n)$, with an
-even $n$. The replication module of system-design checks its formula for late heartbeats in this way.
+even $n$. The replication module of system-design checks its formula for late heartbeats in this way. (A heartbeat is a short message, "I am alive",
+that a server sends every second or so.)
 
 **Where does this mix come from?** Look at a curve that bends. The straight line across is wrong in one direction, the flat top in the other
 direction, and the first error is twice as large as the second one. So two parts of the flat top and one part of the straight line cancel both errors.
@@ -628,13 +645,14 @@ there already the slope makes an error, $\frac12 f' h^2$ in each strip.)
 </details>
 
 **The far tail.** The
-[phi detector](https://github.com/aman1117/system-design/blob/main/replication/README.md#phi-accrual-an-adaptive-timeout-with-a-meaning) asks how
-likely a healthy node is to be silent for even longer. That is the area to the right of $z$, without end. (Its alarm level counts the zeros: level 8
-means a chance of $10^{-8}$.) Where can a program stop? Let $z$ be a positive number, and look at the part to the right of it. There every $x$ is at
-least $z$, so $\varphi(x)$ is at most $\frac{x}{z} \varphi(x)$. And $x \thinspace \varphi(x)$ has the antiderivative $-\varphi(x)$. So the whole tail
-is smaller than $\frac{\varphi(z)}{z}$. At $z = 5.61$ this says $1.04 \cdot 10^{-8}$, and the truth is $1.01 \cdot 10^{-8}$. So an alarm of level 8
-comes at 5.61 standard deviations, and it is wrong once in 100 million times, if the bell curve is right. At $z = 15$ less than $10^{-50}$ is left, so
-stop there.
+[phi detector](https://github.com/aman1117/system-design/blob/main/replication/README.md#phi-accrual-an-adaptive-timeout-with-a-meaning) measures the
+silence since the last heartbeat. How likely is a healthy server to be silent for even longer? If the silence is $z$ standard deviations above the
+mean, that is the area to the right of $z$, without end. (The detector is named after its alarm level, another phi. It counts the zeros: level 8 means
+a chance of $10^{-8}$.) Where can a program stop adding strips? Let $z$ be a positive number, and look at the part to the right of it. There every $x$
+is at least $z$, so $\varphi(x)$ is at most $\frac{x}{z} \varphi(x)$. And $x \thinspace \varphi(x)$ has the antiderivative $-\varphi(x)$. So the
+whole tail is smaller than $\frac{\varphi(z)}{z}$. At $z = 5.61$ this says $1.04 \cdot 10^{-8}$, and the truth is $1.01 \cdot 10^{-8}$. So an alarm
+of level 8 comes at 5.61 standard deviations. A healthy server sets it off only once in 100 million heartbeats, if the bell curve is right. At
+$z = 15$ less than $10^{-50}$ is left, so stop there.
 
 In C++ the library does the work:
 
@@ -670,7 +688,7 @@ this has no limit: the average is infinite. A timeout turns an infinite average 
 [architecture: writes lost when a region dies](https://github.com/aman1117/system-design/blob/main/architecture/README.md#11-multi-region-active-passive-active-active-and-data-residency) ·
 [reliability: how many tries a call needs on average](https://github.com/aman1117/system-design/blob/main/reliability/README.md#3-retries-backoff-jitter-budgets-and-amplification) ·
 [replication: a chance of 1 in 100 million, checked with strips](https://github.com/aman1117/system-design/blob/main/replication/README.md#phi-accrual-an-adaptive-timeout-with-a-meaning) ·
-[observability: p-values without a statistics library](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change)
+[observability: a p-value of 4.9e-10 stops an experiment](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change)
 
 ---
 
@@ -685,7 +703,7 @@ this has no limit: the average is infinite. A timeout turns an infinite average 
 | "The average lies in the middle between start and end." | The copy is fresh for 63% of the time, not 68%. | Area divided by width. |
 | "Ten days are more data than seven, so they are better." | 114 or 128 orders, although nothing changes. | Whole periods. |
 | "The curve goes to 0, so the area is finite." | Under 1/x each factor of 10 adds 2.3, for ever. | It must fall fast enough. For a power of x: faster than 1/x. |
-| "There is no formula, so I can't know the area." | 16 strips give 8 digits of the bell curve. | Middles for a quick estimate, Simpson's rule for many digits. |
+| "There is no formula, so I can't know the area." | With Simpson's rule, 16 strips give 8 digits of the bell curve. | Middles for a quick estimate, Simpson's rule for many digits. |
 
 ## Mixed practice
 
@@ -722,8 +740,8 @@ In your head: take the middle, after 30 s. $e^{-0.1}$ is about $1 - 0.1 + 0.005 
 </details>
 
 **4.** At noon 200 jobs per second more arrive than the workers can finish. One hour before and one hour after noon it is exactly as many as they can
-finish. In between and later the excess is $200 (1 - x^2)$ per second, $x$ hours after noon. When is the queue longest, how long is it then, and when
-is it empty again?
+finish. At 11:00 the queue is empty. From then on the excess is $200 (1 - x^2)$ per second, $x$ hours after noon. When is the queue longest, how long
+is it then, and when is it empty again?
 
 <details><summary>Answer</summary>
 
@@ -828,8 +846,8 @@ the start from its value at the end.
 
 The starts come at a rate that grows exponentially towards the end. The first one comes when about one start was to be expected, so with more traffic
 it simply comes earlier. While it runs for $\delta$ seconds, the rate grows by the factor $e^{1/\beta}$, and the area in this time is
-$e^{1/\beta} - 1$. Together with the first one that is $e = 2.72$ for $\beta = 1$. A larger $\beta$ gives fewer calls, but refreshes earlier. With
-very little traffic the value expires before anybody comes.
+$e^{1/\beta} - 1$ on average. Together with the first one that is $e = 2.72$ for $\beta = 1$. A larger $\beta$ gives fewer calls, but refreshes
+earlier. With very little traffic the value expires before anybody comes.
 
 </details>
 

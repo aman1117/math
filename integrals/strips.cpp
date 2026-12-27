@@ -43,7 +43,7 @@ int main(int argc, char** argv) {
     const i64 most = args.integer("--strips", 256, "largest number of strips in the first table");
     args.done();
     const double truth = c.area_so_far(b) - c.area_so_far(a);
-    if (!(a < b) || !std::isfinite(truth) || !(limit > 0) || most < 1 || most > (i64{1} << 22)) {
+    if (!(a < b) || !std::isfinite(b - a) || !std::isfinite(truth) || !(limit > 0) || most < 1 || most > (i64{1} << 22)) {
         eprint("--from must be smaller than --to, the curve must exist between them, --error must be positive and --strips at most 4,194,304");
         return 2;
     }
@@ -58,9 +58,9 @@ int main(int argc, char** argv) {
     for (i64 n = 1; n <= most; n *= 2) {
         std::string row = f("  {:>7d}", n);
         for (std::size_t r = 0; r < RULES.size(); ++r) {
-            const double error = RULES[r].area(c.height, a, b, n) - truth;
+            const double area = RULES[r].area(c.height, a, b, n), error = area - truth;
             // Below 14 digits the error is only the rounding of the computer, so a factor means nothing.
-            const bool rounding = std::abs(error) < 1e-14 * std::max(1.0, std::abs(truth));
+            const bool rounding = std::abs(error) <= 1e-14 * std::max(std::abs(area), std::abs(truth));
             const std::string factor = n > 1 && !rounding && before[r] != 0 ? f("÷ {:<5.3g}", std::abs(before[r] / error)) : "";
             row += rounding ? f(" {:>11s} {:7s}", "0", "") : f(" {:>+11.1e} {:7s}", error, factor);
             before[r] = rounding ? 0 : error;
@@ -74,4 +74,6 @@ int main(int argc, char** argv) {
         print("  {:<10s} {:>12s}", r.name, n == 0 ? "over 4 million" : f("{:,}", n));
     }
     print("\nFor a smooth curve and narrow strips the factors are 2, 4, 4 and 16. A corner, a jump or an infinite slope spoils them.");
+    if (std::abs(c.height(a) - c.height(b)) <= 1e-9 * std::abs(c.height(a)))
+        print("Here the curve is equally high at both ends. Then the left edges add up to the same area as the trapezoids, so they get 4, too.");
 }

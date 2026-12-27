@@ -59,9 +59,9 @@ double fresh_share(double interval, int visits, Random& rng) {
     return fresh / (visits * interval);
 }
 
-/// Average fill of the leaf pages of a B-tree after many inserts with random keys. A full page is split
-/// into two halves.
-double btree_fill(int inserts, std::size_t room, Random& rng) {
+/// The leaf pages of a B-tree after many inserts with random keys: their average fill, and the share of them
+/// that are less than 3/4 full. A full page is split into two halves.
+std::pair<double, double> btree_fill(int inserts, std::size_t room, Random& rng) {
     std::map<double, std::vector<double>> pages;  // smallest possible key of a page -> its keys, sorted
     pages[0] = {};
     for (int i = 0; i < inserts; ++i) {
@@ -74,7 +74,9 @@ double btree_fill(int inserts, std::size_t room, Random& rng) {
         page.erase(middle, page.end());
         pages[right.front()] = std::move(right);
     }
-    return static_cast<double>(inserts) / static_cast<double>(pages.size() * room);
+    double below = 0;
+    for (const auto& [from, page] : pages) below += 4 * page.size() < 3 * room;
+    return {static_cast<double>(inserts) / static_cast<double>(pages.size() * room), below / static_cast<double>(pages.size())};
 }
 
 /// Writes that are still on their way when the region dies: 1,000 per second, each with a random delay.
@@ -157,6 +159,7 @@ int main() {
     checks.report("the area under 2t up to t is t²: 0, 1, 4, 9, 16", triangle);
     checks.report("one strip more at t = 3: 7, 0.61, 0.0601, per second 7, 6.1, 6.01", all_near({square(4) - 9, square(3.1) - 9, square(3.01) - 9}, {7, 0.61, 0.0601}, 1e-9) &&
                                                                                           near((square(3.1) - 9) / 0.1, 6.1, 1e-9) && near((square(3.01) - 9) / 0.01, 6.01, 1e-9) && near(line(3.01), 6.02));
+    checks.report("a strip on the left of 3 also lies between low and high: 5.98, 5.99, 6", near(line(2.99), 5.98) && near((9 - square(2.99)) / 0.01, 5.99, 1e-9));
     checks.report("the area from 1 to 3 is 8", near(area(line, 1, 3), 8) && square(3) - square(1) == 8);
     bool slopes = true, areas = true;
     std::vector<std::pair<Fn, Fn>> table = {{[](double) { return 7.0; }, [](double x) { return 7 * x; }}, {[](double x) { return 1 / x; }, [](double x) { return std::log(x); }}};
@@ -307,17 +310,22 @@ int main() {
     for (int n = 1; n <= 100000; ++n) running += 1.0 / n, between &= std::log(n + 1.0) <= running && running <= 1 + std::log(n) + 1e-12;
     checks.report("1 + 1/2 + ... + 1/n lies between ln(n + 1) and 1 + ln n, up to 100,000", between);
     const Fn one_over = [](double x) { return 1 / x; };
+    double corners = 0;  // each bar begins at its number and sticks out above the curve
+    for (int r = 1; r <= 100000; ++r) corners += 1.0 / r - power_area(1, r, r + 1);
+    checks.report("the red corners of all bars from 1 on add up to 0.577", near(corners, 0.577, 5e-4), f("{:.5f}", corners));
     checks.report("under 1/x each doubling has the area 0.693", near(area(one_over, 1, 2), 0.693, 5e-4) && near(area(one_over, 2, 4), area(one_over, 1, 2), 1e-9) && near(area(one_over, 4, 8), area(one_over, 1, 2), 1e-9));
     double s1 = 0, s2 = 0, logs = 0;
     const double big = 100000;
     for (int i = 1; i <= 100000; ++i) s1 += i, s2 += static_cast<double>(i) * i, logs += std::log(i);
     checks.report("n²/2, n³/3, n·ln n − n are close to the sums for n = 100,000", about(big * big / 2, s1, 1e-4) && about(big * big * big / 3, s2, 1e-4) && about(big * std::log(big) - big, logs, 1e-4) && near(harmonic(big), std::log(big) + 0.577, 5e-4));
-    const double fill = btree_fill(300000, 16, rng);
-    checks.report("the average fill is the area under 1/x from 1/2 to 1: ln 2 = 0.69; a real B-tree agrees", near(area(one_over, 0.5, 1), 0.69, 5e-3) && near(area([](double x) { return 1 / (x * x); }, 0.5, 1), 1, 1e-9) && near(fill, std::log(2), 0.02), f("{:.3f}", fill));
+    const auto [fill, not_so_full] = btree_fill(300000, 64, rng);
+    const Fn weight = [](double x) { return 1 / (x * x); };
+    checks.report("the average fill is the area under 1/x from 1/2 to 1: ln 2 = 0.69; a real B-tree agrees", near(area(one_over, 0.5, 1), 0.69, 5e-3) && near(area(weight, 0.5, 1), 1, 1e-9) && near(fill, std::log(2), 0.02), f("{:.3f}", fill));
+    checks.report("its pages have the density 1/x²: two thirds are less than 3/4 full; full ones are 4 times as rare as half-full ones", near(area(weight, 0.5, 0.75), 2 / 3.0, 1e-9) && near(not_so_full, 2 / 3.0, 0.03) && weight(0.5) == 4 * weight(1), f("{:.3f}", not_so_full));
     checks.report("the first term against its area: 1.0986, 10% too much", near(power_area(1, 0.5, 1.5), 1.0986, 5e-5));
     const double n = 1e6, comparisons = std::lgamma(n + 1) / std::log(2);
     checks.report("your turn: 12.8 million, × 1.443 = 18.5 million comparisons, n·log2 n = 19.9 million",
-                  near(n * (13.816 - 1), 12.8e6, 0.05e6) && near(std::log(n), 13.816, 5e-4) && near(1 / std::log(2), 1.443, 5e-4) && near(n * 12.816 * 1.443, 18.5e6, 0.05e6) && near(comparisons, 18.5e6, 0.05e6) && near(n * std::log2(n), 19.9e6, 0.05e6) &&
+                  near(area([](double x) { return std::log(x); }, 1, 100), 100 * std::log(100) - 100 + 1, 1e-6) && near(n * (13.816 - 1), 12.8e6, 0.05e6) && near(std::log(n), 13.816, 5e-4) && near(1 / std::log(2), 1.443, 5e-4) && near(n * 12.816 * 1.443, 18.5e6, 0.05e6) && near(comparisons, 18.5e6, 0.05e6) && near(n * std::log2(n), 19.9e6, 0.05e6) &&
                       about(slope([](double x) { return x * std::log(x) - x; }, 7), std::log(7), 1e-6),
                   f("exactly {:,.0f}", comparisons));
 
@@ -367,8 +375,8 @@ int main() {
     const auto shrinks = [&](double (*rule)(const Fn&, double, double, i64)) { return (rule(bell, 0, 1, 16) - truth) / (rule(bell, 0, 1, 32) - truth); };
     checks.report("twice the strips: errors 2, 4, 4 and 16 times smaller", near(shrinks(left_edge), 2, 0.05) && near(shrinks(trapezoid), 4, 0.02) && near(shrinks(midpoint), 4, 0.02) && near(shrinks(simpson), 16, 0.1),
                   f("{:.2f}, {:.2f}, {:.2f}, {:.2f}", shrinks(left_edge), shrinks(trapezoid), shrinks(midpoint), shrinks(simpson)));
-    checks.report("by hand: (0.3989 + 4 · 0.3521 + 0.2420) / 6 = 0.3415, both sides 68.3%", all_near({bell(0), bell(0.5), bell(1)}, {0.3989, 0.3521, 0.2420}, 5e-5) && near(simpson(bell, 0, 1, 1), 0.3415, 5e-5) &&
-                                                                                                 near((0.3989 + 4 * 0.3521 + 0.2420) / 6, 0.3415, 1e-4) && near(2 * simpson(bell, 0, 1, 1), 0.683, 5e-4));
+    checks.report("by hand: (0.3989 + 4 · 0.3521 + 0.2420) / 6 = 0.34155, both sides 68.3%", all_near({bell(0), bell(0.5), bell(1)}, {0.3989, 0.3521, 0.2420}, 5e-5) && near((0.3989 + 4 * 0.3521 + 0.2420) / 6, 0.34155, 1e-9) &&
+                                                                                                  near(simpson(bell, 0, 1, 1), 0.34155, 5e-5) && near(2 * 0.34155, 0.683, 5e-4) && near(2 * truth, 0.683, 5e-4));
     double weighted = 0;
     const int points = 20;  // 10 strips with their middles
     for (int i = 0; i <= points; ++i) weighted += bell(i / 20.0) * (i == 0 || i == points ? 1 : i % 2 ? 4 : 2) / 20 / 3;
@@ -395,6 +403,8 @@ int main() {
     bool library = true;
     for (const double z : {0.0, 1.0, 2.5, 5.61, 9.0}) library &= about(area(bell, z, z + 12, 4000), bell_tail(z), 1e-9);
     const Fn narrow = [](double t) { return 2 / std::sqrt(PI) * std::exp(-t * t); };
+    const Curve& far = curve("bell");
+    checks.report("the areas of strips.cpp keep their digits far out, from 30 to 40", about(far.area_so_far(40) - far.area_so_far(30), area(bell, 30, 40, 200000), 1e-9), f("{:.2e}", far.area_so_far(40) - far.area_so_far(30)));
     checks.report("std::erfc is this area by strips, for z up to 9", library && about(area(narrow, 1.3, 14, 4000), std::erfc(1.3), 1e-9) && near(area(narrow, -9, 9, 4000), 2, 1e-9));
     volatile double nine = 9;  // volatile: the program computes it, not the compiler
     const double below = 0.5 * std::erfc(-nine / std::sqrt(2.0));

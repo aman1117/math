@@ -158,7 +158,7 @@ inline const std::vector<Curve>& curves() {
         {"decay", "e^(−t)", "chance that a copy is still fresh after t days", [](double t) { return std::exp(-t); }, [](double t) { return -std::exp(-t); }, 0, 1},
         {"refresh", "500·e^(−5u)", "refreshes started per second when u seconds are left", [](double u) { return 500 * std::exp(-5 * u); }, [](double u) { return -100 * std::exp(-5 * u); }, 0.8, 1},
         {"hyperbola", "1/x", "popularity of the key with the rank x", [](double x) { return 1 / x; }, [](double x) { return std::log(x); }, 1, 10},
-        {"bell", "e^(−z²/2) / √(2π)", "the normal distribution", bell, [](double z) { return 1 - bell_tail(z); }, 0, 1},
+        {"bell", "e^(−z²/2) / √(2π)", "the normal distribution", bell, [](double z) { return -bell_tail(z); }, 0, 1},  // not 1 - tail: far out that would lose all digits
         {"root", "√x", "infinitely steep at 0", [](double x) { return std::sqrt(x); }, [](double x) { return 2 * x * std::sqrt(x) / 3; }, 0, 1},
         {"jump", "0 below 0.3, then 1", "a curve with a step", [](double x) { return x < 0.3 ? 0.0 : 1.0; }, [](double x) { return std::max(0.0, x - 0.3); }, 0, 1}};
     return all;

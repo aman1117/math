@@ -40,8 +40,9 @@ int main(int argc, char** argv) {
     const i64 refreshes = args.integer("--refreshes", 20000, "simulated refreshes");
     const i64 seed = args.integer("--seed", 1, "another seed gives other requests");
     args.done();
-    if (!(x.rate > 0 && x.recompute > 0 && x.beta > 0) || !std::isfinite(x.rate) || !std::isfinite(x.fade()) || refreshes < 1) {
-        eprint("all numbers must be positive, and not infinite");
+    const auto sensible = [](double v) { return v >= 1e-6 && v <= 1e9; };
+    if (!sensible(x.rate) || !sensible(x.recompute) || !sensible(x.beta) || refreshes < 1) {
+        eprint("--rate, --recompute and --beta go from 0.000001 to 1,000,000,000, and --refreshes must be at least 1");
         return 2;
     }
     if (static_cast<double>(refreshes) * std::max(1.0, std::min(std::exp(1 / std::min(x.beta, 0.5)), x.rate * x.recompute)) > 5e7) {  // the smallest β of this run brings the most
@@ -59,7 +60,9 @@ int main(int argc, char** argv) {
         print("  {:>14.3f} {:>16.2f} {:>26.3f}   {}", u, x.starts_per_second(u), area, blue(bar(std::min(area, 40.0), 40, 40)));
     }
     print("\n  The last column is an area: all the time up to now, under the curve of the column before it.");
-    print("  The first refresh starts when about one start was to be expected.\n");
+    const double in_total = x.starts_between(HUGE_VAL, 0);
+    if (in_total > 1) print("  The first refresh starts when about one start was to be expected.\n");
+    else print("  It never gets to 1: until the value expires, only {:.2g} starts are to be expected. Often nobody starts in time.\n", in_total);
 
     const Result r = simulate(x, runs, seed);
     print("  {:<48s} {:>10s} {:>10s}", f("{:,} simulated refreshes", runs), "simulated", "formula");

@@ -142,28 +142,16 @@
 <text x="796.17" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">z: standard deviations above the mean</text>
 <path d="M662.34 294.54L658.84 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="655.84" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−10</tspan></text>
-<path d="M662.34 271.01L658.84 271.01" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="273.71" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−9</tspan></text>
 <path d="M662.34 247.48L658.84 247.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="655.84" y="250.18" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−8</tspan></text>
-<path d="M662.34 223.95L658.84 223.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="226.65" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−7</tspan></text>
 <path d="M662.34 200.42L658.84 200.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="655.84" y="203.12" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−6</tspan></text>
-<path d="M662.34 176.89L658.84 176.89" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="179.59" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−5</tspan></text>
 <path d="M662.34 153.36L658.84 153.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="655.84" y="156.06" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−4</tspan></text>
-<path d="M662.34 129.83L658.84 129.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="132.53" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−3</tspan></text>
 <path d="M662.34 106.3L658.84 106.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="655.84" y="109" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−2</tspan></text>
-<path d="M662.34 82.77L658.84 82.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="85.47" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−1</tspan></text>
 <path d="M662.34 59.24L658.84 59.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="61.94" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">0</tspan></text>
-<path d="M662.34 35.71L658.84 35.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
-<text x="655.84" y="38.41" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">1</tspan></text>
+<text x="655.84" y="61.94" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
 <text x="622.11" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 622.11 159.51)">chance to be that late or later</text>
 <g clip-path="url(#c2)">
 <circle cx="701.66" cy="82.77" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>

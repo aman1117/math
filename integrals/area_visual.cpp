@@ -34,7 +34,7 @@ void think() {
 }
 
 void a_day_of_requests() {
-    print("STEP 1: requests per second over one day. How many requests are that together?\n");
+    print("STEP 1: requests per second over one day. How many requests are there in total?\n");
     print("  Each line is one hour. The bar is the rate in the middle of the hour, and 1 hour = 3,600 s.\n");
     print("  {:>6s} {:>11s}   {:<26s} {:>14s} {:>14s}", "from", "requests/s", "", "in this hour", "so far");
     double sum = 0;
@@ -115,14 +115,14 @@ void who_else_refreshes(int runs, i64 seed) {
     const EarlyRefresh x;
     print("STEP 5: 500 requests per second read one cached value. When u seconds are left before it expires, they");
     print("  start a refresh at the rate 500 · e^(−5u) per second. The first refresh starts at u = 1 and takes");
-    print("  0.2 s. How many others start one in the meantime?\n");
+    print("  0.2 s. How many others start one in the meantime, on average?\n");
     print("  At u = 1 the rate is {:.1f} per second, at u = 0.8 it is {:.1f}. So it must be between {:.1f} and {:.1f}.", x.starts_per_second(1), x.starts_per_second(0.8), 0.2 * x.starts_per_second(1), 0.2 * x.starts_per_second(0.8));
     think();
     const Fn rate = [&](double u) { return x.starts_per_second(u); };
-    print("  {:<50s} {:.4f}", "1 strip, as high as the curve in the middle", midpoint(rate, 0.8, 1, 1));
-    print("  {:<50s} {:.4f}", "4 strips", midpoint(rate, 0.8, 1, 4));
-    print("  {:<50s} {:.4f}", "16 strips", midpoint(rate, 0.8, 1, 16));
-    print("  {:<50s} {}\n", "no strips, one subtraction: 100·e^(−4) − 100·e^(−5)", green(f("{:.4f}", x.starts_between(1, 0.8))));
+    print("  {:<52s} {:.4f}", "1 strip, as high as the curve in the middle", midpoint(rate, 0.8, 1, 1));
+    print("  {:<52s} {:.4f}", "4 strips", midpoint(rate, 0.8, 1, 4));
+    print("  {:<52s} {:.4f}", "16 strips", midpoint(rate, 0.8, 1, 16));
+    print("  {:<52s} {}\n", "no strips, one subtraction: 100·e^(−4) − 100·e^(−5)", green(f("{:.4f}", x.starts_between(1, 0.8))));
     Random rng(seed);
     double others = 0, left = 0;
     for (int i = 0; i < runs; ++i) {

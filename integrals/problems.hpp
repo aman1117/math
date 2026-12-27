@@ -20,7 +20,7 @@ inline int pick(Random& rng, int lo, int hi) { return static_cast<int>(rng.randi
 inline Problem server_hours(Random& rng) {
     const int from = pick(rng, 5, 9), until = pick(rng, 16, 21), night = pick(rng, 2, 15), day = pick(rng, 20, 90), evening = pick(rng, 8, 30);
     const int x = night * from + day * (until - from) + evening * (24 - until);
-    return {f("An autoscaler runs {} servers from 0:00 to {}:00, {} servers from {}:00 to {}:00 and {} servers until 24:00. How many server-hours are that?", night, from, day, from, until, evening), static_cast<double>(x), "server-hours",
+    return {f("An autoscaler runs {} servers from 0:00 to {}:00, {} servers from {}:00 to {}:00 and {} servers until 24:00. How many server-hours is that?", night, from, day, from, until, evening), static_cast<double>(x), "server-hours",
             f("Three rectangles, servers × hours:\n{} · {} + {} · {} + {} · {} = {:,} server-hours. (A fixed fleet of {} would need {:,}.)", night, from, day, until - from, evening, 24 - until, x, day, 24 * day), 0.005};
 }
 
@@ -28,31 +28,32 @@ inline Problem rate_ramp(Random& rng) {
     const int low = pick(rng, 1, 20) * 10, high = low + pick(rng, 5, 60) * 10, minutes = pick(rng, 2, 45);
     const double x = (low + high) / 2.0 * 60 * minutes;
     return {f("The number of requests per second climbs in a straight line from {} to {} within {} minutes. How many requests arrive in this time?", low, high, minutes), x, "requests",
-            f("The area is as much above the middle height as below it, so take the middle: ({} + {}) / 2 = {:g} per second.\nTimes {} · 60 = {:,} s: {:,.0f} requests.", low, high, (low + high) / 2.0, minutes, 60 * minutes, x)};
+            f("On a straight line the second half is as much above the middle as the first half is below it.\nSo take the middle, ({} + {}) / 2 = {:g} per second, times {} · 60 = {:,} s: {:,.0f} requests.", low, high, (low + high) / 2.0, minutes, 60 * minutes, x)};
 }
 
 inline Problem queue_after_ramp(Random& rng) {
-    const int capacity = pick(rng, 5, 30) * 100, below = pick(rng, 1, 4) * 100, above = pick(rng, 1, 4) * 100, minutes = pick(rng, 4, 40);
-    const double busy = 60.0 * minutes * above / (below + above), x = busy * above / 2;
+    const int capacity = pick(rng, 5, 30) * 100, below = pick(rng, 1, 4) * 100, above = pick(rng, 1, 4) * 100;
+    const int minutes = (below + above) / 100 * pick(rng, 2, 6), busy = 60 * minutes * above / (below + above);  // whole minutes above the capacity
+    const double x = busy * above / 2.0;
     return {f("A queue is empty. Within {} minutes the arrivals climb in a straight line from {:,} to {:,} jobs per second. The workers finish {:,} per second. How many jobs wait at the end?", minutes, capacity - below, capacity + above, capacity), x, "jobs",
-            f("While fewer than {:,} arrive, the queue stays empty: nobody can work ahead.\nThe line passes {:,} after the share {}/{} of the time, so {:g} s are left.\nThe area above the capacity is a triangle: {:g} · {} / 2 = {:,.0f}.", capacity, capacity, below, below + above, busy, busy, above, x)};
+            f("While fewer than {:,} arrive, the queue stays empty: nobody can work ahead.\nThe line climbs by {} in all and passes {:,} after the first {}. So {}/{} of the time are left, {:,} s.\nThe area above the capacity is a triangle: {:,} · {} / 2 = {:,.0f}.", capacity, below + above, capacity, below, above, below + above, busy, busy, above, x)};
 }
 
 inline Problem sum_of_points(Random& rng) {
     const int step = std::vector<int>{5, 10, 15, 30, 60}[static_cast<std::size_t>(pick(rng, 0, 4))], sum = pick(rng, 20, 900) * 100;
     const double x = static_cast<double>(sum) * step;
-    return {f("A chart shows requests per second, one point for every {} seconds. A colleague adds up all points and says: \"{:,} requests.\" How many were it really?", step, sum), x, "requests",
+    return {f("A chart shows requests per second, one point for every {} seconds. A colleague adds up all points and says: \"{:,} requests.\" How many were there really?", step, sum), x, "requests",
             f("Adding heights gives a height, still in requests per second. Each point stands for a strip of {} s:\n{:,} · {} = {:,.0f} requests.", step, sum, step, x), 0.005};
 }
 
 // ---------------------------------------------------------------- undoing the derivative
 
 inline Problem growing_rate(Random& rng) {
-    const int n = pick(rng, 1, 3), c = pick(rng, 1, 9), a = pick(rng, 0, 4), b = a + pick(rng, 1, 6);
-    const double x = c * (std::pow(b, n + 1) - std::pow(a, n + 1)) / (n + 1);
+    const int n = pick(rng, 1, 3), k = pick(rng, 1, 5), c = k * (n + 1), a = pick(rng, 0, 4), b = a + pick(rng, 2, 6);  // nobody counts half an error
+    const double until_b = k * std::pow(b, n + 1), until_a = k * std::pow(a, n + 1), x = until_b - until_a;
     const std::vector<std::string> power = {"", "t", "t²", "t³", "t⁴"};
     return {f("After a bad deployment errors arrive faster and faster: {}·{} per second, t seconds after the start. How many errors arrive between t = {} and t = {}?", c, power[static_cast<std::size_t>(n)], a, b), x, "errors",
-            f("Find a function with this slope: {}·{} / {}.\nIts value at {} minus its value at {}: {:.5g} − {:.5g} = {:.5g}.", c, power[static_cast<std::size_t>(n) + 1], n + 1, b, a, c * std::pow(b, n + 1) / (n + 1), c * std::pow(a, n + 1) / (n + 1), x)};
+            f("Find a function with this slope: {}·{} / {}, that is {}{}.\nIts value at {} minus its value at {}: {:,.0f} − {:,.0f} = {:,.0f}.", c, power[static_cast<std::size_t>(n) + 1], n + 1, k == 1 ? "" : f("{}·", k), power[static_cast<std::size_t>(n) + 1], b, a, until_b, until_a, x)};
 }
 
 inline Problem fading_burst(Random& rng) {
@@ -75,8 +76,8 @@ inline Problem others_refresh(Random& rng) {
 inline Problem viral_post(Random& rng) {
     const int views = pick(rng, 1, 40) * 50, hours = pick(rng, 2, 8);
     const double x = views * (std::pow(2, hours) - 1) / std::log(2);
-    return {f("A post gets {:,} views per hour, and this rate doubles every hour. A reviewer looks at it after {} hours. How many views does it have by then?", views, hours), x, "views",
-            f("The rate is {:,} · 2^t = {:,} · e^(0.693·t). A function with this slope: {:,} · 2^t / 0.693.\nEnd minus start: {:,} · ({:g} − 1) / 0.693 = {:,.0f}.", views, views, views, views, std::pow(2, hours), x)};
+    return {f("A post gets {:,} views per hour, and this rate doubles every hour: after t hours it is {:,} · 2^t. A reviewer looks at the post after {} hours. How many views does it have by then?", views, views, hours), x, "views",
+            f("2^t is e^(ln(2)·t), and ln(2) = 0.693. So a function with this slope is {:,} · 2^t / ln(2).\nEnd minus start: {:,} · ({:g} − 1) / ln(2) = {:,.0f}.", views, views, std::pow(2, hours), x)};
 }
 
 inline Problem slope_and_area(Random& rng) {
@@ -124,11 +125,12 @@ inline Problem labels_so_far(Random& rng) {
 }
 
 inline Problem ten_day_window(Random& rng) {
-    const int week = pick(rng, 5, 60) * 10, end = pick(rng, 5, 60) * 10 + 5, monday = pick(rng, 0, 1);
+    const int week = pick(rng, 5, 60) * 10, monday = pick(rng, 0, 1);
+    const int end = week / 10 * std::vector<int>{3, 5, 15, 17, 20, 25}[static_cast<std::size_t>(pick(rng, 0, 5))];  // far from `week`, or the window would not matter
     const int extra = monday ? 2 : 4;
     const double x = ((10 - extra) * week + extra * end) / 10.0, truth = (5 * week + 2 * end) / 7.0;
-    return {f("A shop has {} orders on each weekday and {} on Saturday and on Sunday, week after week. You measure 10 days and start on a {}. Which average do you get?", week, end, monday ? "Monday" : "Friday"), x, "orders",
-            f("These 10 days contain {} days of a weekend: ({} · {} + {} · {}) / 10 = {:g}.\nWhole weeks would give (5 · {} + 2 · {}) / 7 = {:.4g}, whatever day you start on.", extra, 10 - extra, week, extra, end, x, week, end, truth)};
+    return {f("A shop has {} orders on each weekday and {:,} on Saturday and on Sunday, week after week. You measure 10 days and start on a {}. Which average per day do you get?", week, end, monday ? "Monday" : "Friday"), x, "orders",
+            f("These 10 days contain {} days of a weekend: ({} · {} + {} · {:,}) / 10 = {:g}.\nWhole weeks would give (5 · {} + 2 · {:,}) / 7 = {:.4g}, whatever day you start on.", extra, 10 - extra, week, extra, end, x, week, end, truth), 0.005};
 }
 
 // ---------------------------------------------------------------- sums and integrals
@@ -157,7 +159,7 @@ inline Problem flat_popularity(Random& rng) {
     }
     const double x = 100 * cached / total;
     return {f("The popularity of the key with the rank r falls like 1/√r. A cache holds the best {:,} of {:,} keys. How many percent of the reads does it answer? (2·√x has the slope 1/√x.)", top, all), x, "%",
-            f("Both sums are almost areas under 1/√x, and the area from 0 to n is 2·√n.\nThe share is about √({:,} / {:,}) = {:.3g}%. (Added one by one: {:.3g}%.)", top, all, 100 / std::sqrt(times), x), 0.03};
+            f("Both sums are almost areas under 1/√x. From 1 to n that is 2·√n − 2, and for large n the 2 hardly matters.\nThe share is about √({:,} / {:,}) = {:.3g}%. (Added one by one: {:.3g}%.)", top, all, 100 / std::sqrt(times), x), 0.03};
 }
 
 // ---------------------------------------------------------------- tails and strips
