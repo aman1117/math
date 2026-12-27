@@ -93,6 +93,11 @@ void multiply_and_add(Checks& checks, Random& rng) {
     };
     checks.report("one GraphQL request: 100 + 100² + 2 · 100³ = 2,010,100 objects", objects(100) == 2010100 && objects(7) == 7 + 49 + 2 * 343);
     checks.report("three factors: 1.44 · 1.37 · 1.02 = 2.01", near(1.44 * 1.37 * 1.02, 2.01, 5e-3));
+    i64 compared = 0, touched = 0;
+    for (int left = 0; left < 2000; ++left) for (int right = 0; right < 500; ++right) ++compared;
+    for (int left = 0; left < 2000; ++left) ++touched;
+    for (int right = 0; right < 500; ++right) ++touched;
+    checks.report("a join of 2,000 and 500 rows: every pair 1,000,000, every row once 2,500", compared == 1000000 && touched == 2500);
 }
 
 // ---------------------------------------------------------------- 2. orders
@@ -376,7 +381,7 @@ void overlaps(Checks& checks, Generator& rng) {
     double exact = 0;
     for (int j = 1; j <= 3; ++j) exact += (j % 2 ? 1 : -1) * choose(333, j) * choose(1000 - 3 * j, 10 - 3 * j) / choose(1000, 10);
     checks.report("the chance to lose one of 333 groups: the plain sum 333p is close and not too small", 333 * one >= exact && 333 * one - exact < 1e-4 * exact && near(exact, 0.00024, 5e-6), f("{:.3e} and {:.3e}", 333 * one, exact));
-    checks.report("two sets of 1,000,000 with 5,000 in both: 1% errors are at least 10,000", 0.01 * 1000000 == 10000 && 0.01 * (2000000 - 5000) > 10000);
+    checks.report("two sets of 1,000,000 with 5,000 in both: 1% errors are 10,000 and about 20,000", 0.01 * 1000000 == 10000 && near(0.01 * (2000000 - 5000), 20000, 100));
     checks.report("requests: 300 + 500 − 120 = 680 with a problem, 9,320 fine", 300 + 500 - 120 == 680 && 10000 - 680 == 9320);
 }
 
@@ -396,6 +401,8 @@ void fenceposts(Checks& checks, Generator& rng) {
                 windows &= places == (n - k) / s + 1;
             }
     checks.report("places of a window: ⌊(n − k)/s⌋ + 1, for all n ≤ 40 and s ≤ 6 (10, 4, 2: 4 places)", windows && (10 - 4) / 2 + 1 == 4);
+    const int too_long = 5, row = 3;
+    checks.report("a window that does not fit: C++ says (3 - 5) / 4 + 1 = 1, but there is no place", (row - too_long) / 4 + 1 == 1);
     for (int m = 1; m <= 12; ++m) {
         int found = 0;
         for (int n = 1; n <= 60; ++n) found += n % m == 0, multiples &= found == n / m;

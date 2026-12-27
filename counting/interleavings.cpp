@@ -33,14 +33,15 @@ std::string in_words(const Way& order, const std::vector<std::vector<std::string
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Every order in which the steps of a few processes can mix.");
-    const int requests = static_cast<int>(args.integer("--requests", 2, "how many requests add 1 to the counter (1 to 5)"));
+    const i64 wanted = args.integer("--requests", 2, "how many requests add 1 to the counter (1 to 5)");
     args.done();
-    if (requests < 1 || requests > 5) {
+    if (wanted < 1 || wanted > 5) {
         eprint("--requests must be between 1 and 5: 6 requests already have {:,} orders", factorial(12) / 64);
         return 2;
     }
+    const int requests = static_cast<int>(wanted);
 
-    print("1. {} request{} each add 1 to a counter: first READ the number, then WRITE it back plus 1.\n", requests, requests == 1 ? "" : "s");
+    print("1. {} 1 to a counter: first READ the number, then WRITE it back plus 1.\n", requests == 1 ? std::string("One request adds") : f("{} requests each add", requests));
     std::vector<std::vector<std::string>> names;
     for (int r = 0; r < requests; ++r) names.push_back({f("read {}", static_cast<char>('A' + r)), f("write {}", static_cast<char>('A' + r))});
     const std::vector<Way> orders = mixed_orders(std::vector<int>(static_cast<std::size_t>(requests), 2));
@@ -59,7 +60,7 @@ int main(int argc, char** argv) {
         for (const Way& order : mixed_orders(std::vector<int>(static_cast<std::size_t>(n), 2))) ++possible, right += counter_after(order) == n;
         print("   {:>8d} {:>14,} {:>17,} {:>14,} {:>10.2%}", n, factorial(2 * n), possible, right, static_cast<double>(right) / static_cast<double>(possible));
     }
-    print("\n   Right are only the orders in which the requests run one after the other: n! of them.");
+    print("\n   Only the orders in which the requests run one after the other are right: n! of them.");
     print("   This does not mean that most real runs fail. The orders are not equally likely: two requests");
     print("   rarely overlap. So a test almost never shows the bug, and heavy traffic does.");
 

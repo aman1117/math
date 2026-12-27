@@ -145,9 +145,9 @@ int main() {
     checks.report("only the list: sigmoid slopes are at most 0.25; buckets 2% apart give an error of 1%", near(steepest, 0.25, 1e-7) && near(gamma, 1.02, 3e-4) && near((gamma - 1) / (gamma + 1), 0.01, 1e-12));
     checks.report("levels: 31 next to 32, and 90% in the last level at a factor of 10", 1 + 2 + 4 + 8 + 16 == 31 && near(1 / endless_sum(1, 0.1), 0.9) && near(1000 / 1111.0, 0.9, 1e-3));
     bool average = true;
-    double m = 0;  // a moving average of a signal that is always 1, started at 0
+    double m = 0;  // an exponential average of a signal that is always 1, started at 0
     for (int n = 1; n <= 60; ++n) m = 0.9 * m + 0.1, average &= near(m, 1 - std::pow(0.9, n)) && near(0.1 * geometric_sum(1, 0.9, n), m);
-    checks.report("weights of a moving average: 1 - 0.9^n after n steps, 1 in the end", average && near(0.1 * endless_sum(1, 0.9), 1));
+    checks.report("weights of an exponential average: 1 - 0.9^n after n steps, 1 in the end", average && near(0.1 * endless_sum(1, 0.9), 1));
     bool staircase = true;
     for (const double r : {0.1, 0.5, 0.8, 0.95}) {
         double s = 0;
@@ -179,7 +179,7 @@ int main() {
     checks.report("ratio 2: the formula says -1", near(1 / (1 - 2.0), -1) && std::isinf(endless_sum(1, 2)));
     double above = 0;
     for (double level = 10000000; level > 1;) level = std::ceil(level / 500), above += level;
-    checks.report("your turn: 1.75 calls; 20,000 + 40 + 1 pages, formula 20,040, 0.2% of the leaves", near(geometric_sum(1, 0.5, 3), 1.75) && above == 20041 && near(endless_sum(20000, 1 / 500.0), 20040, 0.1) && near(above / 1e7, 0.002, 1e-5));
+    checks.report("your turn: 1.75 calls; 20,000 + 40 + 1 pages, formula 20,040, 0.2% of the leaves, about 320 MB", near(geometric_sum(1, 0.5, 3), 1.75) && above == 20041 && near(endless_sum(20000, 1 / 500.0), 20040, 0.1) && near(above / 1e7, 0.002, 1e-5) && near(above * 16 / 1000, 320, 1));
 
     checks.section("3. Harmonic sums");
     checks.report("four products: 25/12, shares 48% and 72%", near(harmonic(4), 25 / 12.0) && near(1 / harmonic(4), 0.48) && near(harmonic(2) / harmonic(4), 0.72));
@@ -193,7 +193,7 @@ int main() {
         const double block = harmonic(2 * n) - harmonic(n);
         blocks &= block >= 0.5 - 1e-12 && block < 1 && (n < 16 || near(block, 0.69, 0.02));
     }
-    checks.report("every doubling adds between 1/2 and 1, in the end about 0.69", blocks);
+    checks.report("every doubling adds between 1/2 and 1: 0.50, 0.58, 0.63, later about ln 2 = 0.69", blocks && near(harmonic(2) - 1, 0.50, 1e-9) && near(harmonic(4) - harmonic(2), 0.58, 0.005) && near(harmonic(8) - harmonic(4), 0.63, 0.005) && near(std::log(2), 0.69, 0.005));
     double corners = 0;
     bool fit = true;
     for (int k = 1; k <= 2000000; ++k) {
@@ -251,6 +251,7 @@ int main() {
     }
     checks.report("x_t - x* = a^t (x_0 - x*) for 300 random rules, and the unrolled x_3", law && unrolled);
     const List side = iterate(1, 60, [](double x) { return -0.8 * x + 0.2; }), away = iterate(1, 20, [](double x) { return 1.1 * x + 0.2; }), line = iterate(1, 20, [](double x) { return x + 0.2; });
+    checks.report("a loop that starts at the fixed point stays there, also with the factor 1.5", iterate(-0.5, 20, [](double x) { return 1.5 * x + 0.25; }).back() == -0.5 && iterate(8, 3, [](double) { return 0.2; })[1] == 0.2);
     checks.report("the four cases: jump around and settle, grow by b, run away", near(side.back(), 0.2 / 1.8, 1e-5) && (side[1] - 0.2 / 1.8) * (side[2] - 0.2 / 1.8) < 0 && near(line.back(), 5) && away.back() > 18);
     checks.report("retries as a recurrence settle at 1250", near(iterate(0, 60, [](double x) { return 1000 + 0.2 * x; }).back(), 1250));
     const List events = {100, -80, 50};
@@ -279,6 +280,7 @@ int main() {
     checks.section("5. Differences and running totals");
     const List counter = {100, 130, 170, 20, 50};
     checks.report("the counter with a restart: +30 +40 -150 +30, so 120 requests, not -50", same(differences(counter), {30, 40, -150, 30}) && increase(counter) == 120 && counter.back() - counter.front() == -50);
+    checks.report("a restart nobody saw: 100, restart, 170 new requests look like +70; with a reading at 40 they are 170", increase({100, 170}) == 70 && increase({100, 40, 170}) == 170);
     double truth = 0, value = 0, crashes = 0;
     List samples = {0};
     for (int second = 1; second <= 7200; ++second) {  // two hours at 100 requests per second, three restarts
@@ -376,9 +378,9 @@ int main() {
         }
         freeze &= before == 2 * unit - 1;
     }
-    for (int n = 0; n <= 40; ++n) {  // three frozen digits: closer than 0.001 to the limit
+    for (int n = 0; n <= 40; ++n) {  // three frozen digits: at most 0.001 away from the limit
         const double term = 2 - std::pow(0.5, n);
-        if (std::floor(term * 1000) == 1999) freeze &= 2 - term < 0.001;
+        if (std::floor(term * 1000) == 1999) freeze &= 2 - term <= 0.001;
     }
     checks.report("the digits of 1, 1.5, 1.75, ... freeze one after the other at 1.999999", freeze);
     const List late = {10, 14, 12, 19, 16, 23};

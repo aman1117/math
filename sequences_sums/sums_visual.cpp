@@ -28,8 +28,8 @@ void next_step() {
     print("\n{}\n", repeat("=", 78));
 }
 
-/// 1000, 1.6, 0.32: no zeros at the end.
-std::string number(double x) { return f("{:g}", round_to(x, 4)); }
+/// 1000, 1.6, 0.32: no zeros at the end. A tiny number is shown as 1e-06, not as 0.
+std::string number(double x) { return f("{:g}", x); }
 
 /// A mark at the place of x on a line from lo to hi.
 std::string on_a_line(double x, double lo, double hi, const std::string& mark) {
@@ -51,7 +51,7 @@ void staircases() {
 }
 
 void retries(double fail, int tries) {
-    print("STEP 2: 1000 users click. {:g}% of all calls fail, and every client may try {} times.", fail * 100, tries);
+    print("STEP 2: 1000 users click. {:g}% of all calls fail, and every client may try {} time{}.", fail * 100, tries, tries == 1 ? "" : "s");
     print("  Guess first: how much load do the retries add?\n");
     double calls = 1000, sum = 0;
     for (int k = 1; k <= tries; ++k) {
@@ -172,12 +172,13 @@ void newest_wins() {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Sums and sequences, step by step.");
     const double fail = args.real("--fail", 0.2, "share of the calls that fail (0 to 1), for steps 2 to 4");
-    const int tries = static_cast<int>(args.integer("--tries", 4, "how often a client tries (1 to 7)"));
+    const i64 most = args.integer("--tries", 4, "how often a client tries (1 to 7)");
     args.done();
-    if (fail < 0 || fail > 1 || tries < 1 || tries > 7) {
+    if (!(fail >= 0 && fail <= 1) || most < 1 || most > 7) {  // written so that "nan" fails too
         print("--fail must be between 0 and 1, and --tries between 1 and 7");
         return 2;
     }
+    const int tries = static_cast<int>(most);
 
     staircases();
     next_step();

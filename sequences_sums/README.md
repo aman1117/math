@@ -103,7 +103,8 @@ conversation with every call, a language model without a cache that reads its wh
 same: remember the place where you were. (The number $n(n-1)/2$ also counts pairs:
 [Counting links and pairs](../counting/README.md#counting-links-and-pairs).)
 
-**The average of a ramp.** Divide the sum by $n$. The average of 1, 2, ..., $n$ is $(n + 1)/2$, the middle between the first and the last.
+**The average of a ramp** (a list that rises evenly). Divide the sum by $n$. The average of 1, 2, ..., $n$ is $(n + 1)/2$, the middle between
+the first and the last.
 
 - A consumer saves its position after every 10 records and crashes at a random moment. Then it repeats 1, 2, ... or 10 records, all equally
   likely: 5.5 on average.
@@ -124,8 +125,8 @@ everybody is in?
 <details><summary>Answer</summary>
 
 The rounds have 100, 95, 90, ..., 5 calls. These are $100 / 5 = 20$ numbers. The average of the first and the last is $(100 + 5)/2 = 52.5$.
-So the server gets $20 \cdot 52.5 = 1050$ calls, more than ten per client. With [random delays](../randomness/README.md#jitter) the herd
-falls apart, and the simulation in the reliability module counts only about 400.
+So the server gets $20 \cdot 52.5 = 1050$ calls, more than ten per client. A crowd that always comes back together is called a *herd*. With
+[random delays](../randomness/README.md#jitter) it breaks up, and the simulation behind the third link below counts only about 400 calls.
 
 </details>
 
@@ -187,7 +188,8 @@ $(1 - 0.0016) / 0.8 = 1.248$ calls per user, so 1248 calls for 1000 users.
 
 The list has $n$ numbers, but the last exponent is $n - 1$. That is easy to get wrong. This form needs no counting:
 
-> **Sum = (first term − first missing term) / (1 − ratio).** If the list never ends, the missing term is 0.
+> **Sum = (first term − first missing term) / (1 − ratio).** If the list never ends and the ratio lies between −1 and 1, take 0 for the
+> missing term.
 
 For a ratio above 1, turn both differences around. The waits of a webhook sender double: 1, 2, 4, ..., 256 minutes. The first missing wait
 is 512. So all waits together take $(512 - 1) / (2 - 1) = 511$ minutes, about 8.5 hours.
@@ -204,10 +206,11 @@ is $n$.)
 For the list without an end we need one more fact: if $r$ lies between −1 and 1, the missing term $r^n$ comes as close to 0 as you like.
 Take $r = 0.2$. Then $1/r = 5 = 1 + 4$. [Bernoulli's inequality](../exponents_logs/README.md#exponential-growth) says $5^n \ge 1 + 4n$, and
 that grows above every number. So $0.2^n = 1/5^n \le 1/(1 + 4n)$ falls below every positive number. Every other $r$ between 0 and 1 works in
-the same way, because $1/r$ is $1 + h$ with some $h > 0$. A negative $r$ only changes the sign, not the size.
+the same way, because $1/r$ is $1 + h$ with some $h > 0$. A negative $r$ only changes the sign, not the size. And for $r = 0$ the missing
+term is 0 at once.
 
 So with more and more terms the sum comes as close to $1/(1 - r)$ as you like. This number is what we *mean* by the sum of a list without an
-end. Such a list with plus signs is called an **infinite series**, and the number is its [limit](#monotone-sequences-and-limits).
+end. Such a list with plus signs is called an **infinite series**. Its sum is the [limit](#monotone-sequences-and-limits) of the sums so far.
 
 ![Pieces that fill half of the gap each time, and sums for four ratios](images/geometric_sum.svg)
 
@@ -225,7 +228,7 @@ still missing is exactly $r^n$. For $r = 0.9$ that is 35% after 10 terms and 1% 
 | **Backoff.** Every wait is twice as long as the last one. A new TCP connection also doubles its data in every round trip. | 2 | $2^n - 1$: one less than the next term |
 | **Levels.** Every level of a storage engine holds 10 times as much as the level above it. | 1/10, counted from the largest level | 1 + 0.1 + 0.01 + ... = 1.11: all upper levels together add 11% |
 | **Guesses.** A small model guesses 4 tokens, and a large model checks them all in one pass. Each guess is right with probability 0.8. | 0.8 | $1 + 0.8 + \dots + 0.8^4 = 3.36$ tokens per pass |
-| **Memory.** Momentum or a moving average keeps 90% of its old value in every step. | 0.9 | the weights 1 + 0.9 + 0.81 + ... add up to 10 |
+| **Memory.** Momentum or an exponential average keeps 90% of its old value in every step. | 0.9 | the weights 1 + 0.9 + 0.81 + ... add up to 10 |
 
 *Why do retries and guesses give the same sum?* Round 3 only happens if rounds 1 and 2 went on: the call failed, or the guess was right. The
 probability of that is $r^2$. The average number of rounds is the sum of all these probabilities
@@ -239,7 +242,8 @@ probability, whatever happened before. In a real outage a retry fails more often
 **What to look at:** when the levels double, all earlier ones together are one less than the last one: 31 and 32. With a factor of 10 they
 are hardly visible, and the last level has 90% of everything.
 
-*What are the weights of a moving average?* The value from $k$ steps ago counts with $0.1 \cdot 0.9^k$. All weights together are
+*What are the weights of an [exponential average](../statistics/README.md#moving-and-exponential-averages)?* In every step it keeps 90% of its
+old value and adds 10% of the new one. So the value from $k$ steps ago counts with $0.1 \cdot 0.9^k$. All weights together are
 $0.1 \cdot 10 = 1$, as it must be for an average. After only $n$ steps they add up to $1 - 0.9^n$, which is less than 1. The optimizer Adam
 divides by exactly this number ([Momentum and Adam](../optimization/README.md#momentum-and-adam)).
 
@@ -250,15 +254,18 @@ about 1% at 10 ms and also at 10 s. Such lists grow or fade like the curves in
 
 **Three relatives** that you may meet:
 
-- $r + 2r^2 + 3r^3 + \dots = \frac{r}{(1 - r)^2}$ is the key to the average length of a queue. To prove it, write $2r^2$ as $r^2 + r^2$,
-  $3r^3$ as $r^3 + r^3 + r^3$ and so on, and add in rows. Row 1 is $r + r^2 + r^3 + \dots = \frac{r}{1 - r}$. Row 2 starts at $r^2$, so it
-  is $r$ times row 1. Row 3 is $r$ times row 2. The rows are a geometric list again, and their sum is
-  $\frac{r}{1 - r} \cdot \frac{1}{1 - r}$.
+- $r + 2r^2 + 3r^3 + \dots = \frac{r}{(1 - r)^2}$, for $0 < r < 1$, is one way to the
+  [average length of a queue](../queueing/README.md#why-waiting-explodes-near-full-load). To prove it, write $2r^2$ as $r^2 + r^2$, $3r^3$
+  as $r^3 + r^3 + r^3$ and so on, and add in rows. (That is allowed also without an end, because no number is negative.) Row 1 is
+  $r + r^2 + r^3 + \dots = \frac{r}{1 - r}$. Row 2 starts at $r^2$, so it is $r$ times row 1. Row 3 is $r$ times row 2. The rows are a
+  geometric list again, and their sum is $\frac{r}{1 - r} \cdot \frac{1}{1 - r}$.
 - $p_0 + p_1 z + p_2 z^2 + \dots$ is called a **generating function**. It is the average of $z^K$ when $K$ is random and $p_k$ is the
-  probability of $K = k$. If $K$ counts how many of $g$ people are online, each with probability $p$, it is $(1 - p + pz)^g$. With
-  $z = 1 - 1/S$ this is the probability that one of $S$ servers hosts nobody who is online, so it needs no copy of a message.
-- $x + x^2 + 2x^4 + 4x^8 + \dots$ appears inside HyperLogLog. It is not geometric, and there is no short formula. A program adds terms until
-  nothing changes, about six of them for $x = 0.5$.
+  probability of $K = k$. Say that $K$ counts how many of $g$ people are online, each with probability $p$, independently. Then $z^K$ is a
+  product with one factor per person: $z$ if online, 1 if not, on average $1 - p + pz$. The averages of independent factors may be
+  multiplied, so the average of $z^K$ is $(1 - p + pz)^g$. Put these people on $S$ random servers. A given server hosts none of $K$ people
+  with probability $(1 - 1/S)^K$. So with $z = 1 - 1/S$ the formula is the probability that this server needs no copy of a message.
+- $x + x^2 + 2x^4 + 4x^8 + \dots$ appears inside [HyperLogLog](../sketches/README.md#counting-distinct-things-hyperloglog). It is not geometric,
+  and no short formula is known. A program adds terms until nothing changes: six of them for $x = 0.5$.
 
 **Careful.** Two wrong ideas:
 
@@ -276,8 +283,8 @@ together?
 (a) $1 + 0.5 + 0.25 = 1.75$. With the formula: the first missing term is 0.125, so $(1 - 0.125) / 0.5 = 1.75$.
 
 (b) The next level has $10{,}000{,}000 / 500 = 20{,}000$ pages, the one above it 40, and then one page is enough. As a sum without an end:
-the first term is 20,000 and the ratio is 1/500, so $20{,}000 / (1 - 1/500) \approx 20{,}040$ pages. That is 0.2% of the lowest level. All
-of them fit into memory, and a lookup needs only one read from the disk.
+the first term is 20,000 and the ratio is 1/500, so $20{,}000 / (1 - 1/500) \approx 20{,}040$ pages. That is 0.2% of the lowest level. With
+16 KB per page it is about 320 MB. This fits into memory, so a lookup needs only one read from the disk.
 
 </details>
 
@@ -328,8 +335,8 @@ $2.3 / 12.09$, that is 19 percentage points.
 
 ![Bars above the curve 1/x with their corners moved to the left, and the share of views for five cache sizes](images/harmonic.svg)
 
-**What to look at:** on the left, bar $k$ is 1 wide and $1/k$ high, and the orange corners are what the bars have more than the curve. On
-the right, the horizontal axis goes up in factors of 10, and the line is almost straight.
+**What to look at:** on the left, bar $k$ is 1 wide and $1/k$ high, and the orange corners are the parts of the bars above the curve. On the
+right, the horizontal axis goes up in factors of 10, and the line is almost straight.
 
 **Why it is true.** *First: the sum has no limit, but it is slow.* Leave the 1 alone. Cut the rest into blocks, each one twice as long as
 the block before it:
@@ -338,25 +345,25 @@ $$1 \qquad \frac{1}{2} \qquad \frac{1}{3} + \frac{1}{4} \qquad \frac{1}{5} + \fr
 
 Look at the block from 1/5 to 1/8. Each of its four terms is at least 1/8, so the block is at least $4 \cdot \frac{1}{8} = \frac{1}{2}$.
 Each term is less than 1/4, so the block is less than $4 \cdot \frac{1}{4} = 1$. This works for every block, because twice as many terms are
-half as large. So each doubling of $n$ adds between 1/2 and 1. (In fact it is about 0.69.) You can double as often as you like, so the sum
-passes every number. But it only counts doublings, and a number that counts doublings is a logarithm. Nicole Oresme found this proof around
-1350.
+half as large. So each doubling of $n$ adds between 1/2 and 1. (The first blocks are 0.50, 0.58 and 0.63, later ones about $\ln 2 = 0.69$.)
+You can double as often as you like, so the sum passes every number. But it only counts doublings, and a number that counts doublings is a
+logarithm. Nicole Oresme found this proof around 1350.
 
 *Second: where the 0.577 comes from.* Look at the left picture. All bars together have the area $H_n$. The area below the curve $1/x$, from
 1 to the end of the last bar at $n + 1$, is $\ln(n + 1)$. (This fact is proved in
 [Sums and integrals](../integrals/README.md#sums-and-integrals).) So $H_n$ is $\ln(n + 1)$ plus the orange corners. Move all corners to the
 left, into the first square. They do not overlap, because corner $k$ takes exactly the heights from $1/(k+1)$ to $1/k$. So together they are
 smaller than the square, which has the area 1. Every new bar adds a small corner. A number that only goes up and never passes 1 must settle
-somewhere ([last lesson](#monotone-sequences-and-limits)). A computer finds where: at 0.5772. And for a large $n$ there is no visible
-difference between $\ln(n + 1)$ and $\ln n$.
+somewhere ([Monotone sequences and limits](#monotone-sequences-and-limits)). A computer finds where: at 0.5772. And for a large $n$ there is
+no visible difference between $\ln(n + 1)$ and $\ln n$: it is $\ln(1 + 1/n)$, and that goes to $\ln 1 = 0$.
 
 **Where 1/k comes from.** Popularity is only one source:
 
 | What happens | Why 1/k | The sum |
 |---|---|---|
-| A cluster grows from 1 to $n$ buckets, one at a time. | With jump hashing a key moves into bucket number $k$ with probability $1/k$. | $H_n$ rounds of the loop: 7.5 for 1,000 buckets |
-| Three disks fail at random, after 50 years on average. Nobody repairs them. | With three disks the first failure comes after 50/3 years on average. With two left, the next one takes 50/2 more, and the last one 50. | $50 \cdot H_3 = 91.7$ years until all are dead ([order statistics](../distributions/README.md#the-fastest-the-slowest-the-k-th)) |
-| $N$ servers sit at random places on a hash ring. | Random arcs behave like these lifetimes. | The longest arc is $H_N$ times the average arc: 2.93 times for 10 servers |
+| A cluster grows from 1 to $n$ buckets, one at a time. | With jump hashing a key moves into bucket number $k$ with probability $1/k$. | $H_n$ rounds of the loop on average: 7.5 for 1,000 buckets |
+| Three disks fail at random moments, after 50 years on average. An old disk is as good as a new one ([no memory](../distributions/README.md#exponential-waiting-without-memory)), and nobody repairs them. | With three disks the first failure comes after 50/3 years on average. With two left, the next one takes 50/2 more, and the last one 50. | $50 \cdot H_3 = 91.7$ years on average until all are dead ([order statistics](../distributions/README.md#the-fastest-the-slowest-the-k-th)) |
+| $N$ servers sit at random places on a hash ring. | Random arcs behave like these lifetimes. (We checked this by simulation and don't prove it here.) | On average the longest arc is $H_N$ times the mean arc: 2.93 times for 10 servers |
 | A model gives the same weight to every character that it can see. | In row $k$ the previous character gets $1/k$. | $(H_{10} - 1)/9 = 0.21$ on average over the rows 2 to 10 |
 
 **Steeper or flatter.** Often popularity falls like $1/k^\alpha$ with another exponent $\alpha$ ("alpha"). The sum is then called a
@@ -370,7 +377,8 @@ and each one is about $2^\alpha$ times smaller. So each block is about $2^{1 - \
 | 1 | 1 | no limit; grows like $\ln n$ | loses slowly: 62%, then 35% |
 | 1.2 | 0.87 | never passes 5.6 | hardly loses: at least 77%, however large the shop is |
 
-In general, for $\alpha < 1$ the sum grows like $n^{1 - \alpha} / (1 - \alpha)$.
+In general, for $0 < \alpha < 1$ the sum grows like $n^{1 - \alpha} / (1 - \alpha)$. That is the area under the curve $1/x^\alpha$ from 0 to $n$
+([Sums and integrals](../integrals/README.md#sums-and-integrals)).
 
 **Careful.** *"The terms go to 0, so the sum settles."* Here the terms go to 0, and still the sum passes every number: it passes 10 after
 12,367 terms and 20 after 272 million. It is not enough that the terms shrink. They must shrink fast enough, for example by a fixed factor
@@ -436,11 +444,13 @@ So one step multiplies the distance by $a$, and $t$ steps multiply it by $a^t$. 
 
 | $a$ | The distance to the fixed point | The values |
 |---|---|---|
-| between 0 and 1 | shrinks | settle at $x^\ast$ |
+| from 0 up to, but without, 1 | shrinks (for 0 it is gone after one step) | settle at $x^\ast$ |
 | between −1 and 0 | shrinks, and changes its side in every step | jump around $x^\ast$ and settle there |
 | exactly 1 | there is no fixed point (if $b$ is not 0) | grow by $b$ per step: an [arithmetic sequence](#adding-1--2----n) |
 | exactly −1 | stays the same, and changes its side in every step | jump between two values for ever |
 | above 1 or below −1 | grows | run away |
+
+One start is special: a loop that starts exactly *at* the fixed point stays there, whatever $a$ is. Its distance is 0, and 0 times $a$ is 0.
 
 ![Three starts that end at 2, and three factors with the same start](images/fixed_point.svg)
 
@@ -451,9 +461,10 @@ There is a second proof, called **unrolling**: put the rule into itself.
 
 $$x_3 = a x_2 + b = a (a x_1 + b) + b = a \big( a (a x_0 + b) + b \big) + b = a^3 x_0 + b \cdot (1 + a + a^2)$$
 
-The start fades like $a^t$, and what remains is a [geometric sum](#geometric-sums): $b$ times $\frac{1}{1 - a}$. You also see what the cell
-remembers: an input from $k$ steps ago still counts with the weight $a^k$. All these weights together are $\frac{1}{1 - a} = 10$, as if the
-last 10 inputs counted fully and the older ones not at all. So people say that the cell remembers about 10 steps.
+If $a$ lies between −1 and 1, the start fades like $a^t$, and what remains is a [geometric sum](#geometric-sums): $b$ times
+$\frac{1}{1 - a}$. You also see what the cell remembers: an input from $k$ steps ago still counts with the weight $a^k$. All these weights
+together are $\frac{1}{1 - a} = 10$, as if the last 10 inputs counted fully and the older ones not at all. So people say that the cell
+remembers about 10 steps.
 
 *Retries are a recurrence, too.* The calls of this second are 1000 new ones plus 20% of the calls of the last second. So $x = 1000 + 0.2x$,
 and the load settles at 1250. Watch it with `./run sequences_sums/retry_load --tries 0`.
@@ -468,20 +479,21 @@ read +100, −80, +50. The balance is 100, then 20, then 70. Programmers call th
 its own result again and again.
 
 This has a strong consequence: **the list of events is enough.** Everybody who replays the same list from the same start with the same $f$
-gets the same state, as long as $f$ reads no clock and no random numbers. So a database can rebuild a table from its log, a stock exchange
-its order book, and copies of a server stay equal. To save time, keep the state after event 4,990 (a *snapshot*) and replay only the last
-ten events. In general the order of the events matters. When it does not matter is the question of
+gets the same state. But $f$ must use nothing else: no clock and no random numbers. So a database can rebuild a table from its log, a stock
+exchange its order book, and copies of a server stay equal. To save time with 5,000 events, keep the state after event 4,990 (a *snapshot*)
+and replay only the last ten. In general the order of the events matters. When it does not matter is the question of
 [Commutative, associative, idempotent](../sets_orders/README.md#commutative-associative-idempotent).
 
 **A list that reads itself.** A language model reads all tokens so far, writes one more, and appends it to its own input. The word for this
-is **autoregressive**. The second token cannot be calculated before the first one is known. That is why a server needs one run of the model
-for every new token. A *definition* can use itself, too: in a tokenizer, a token is either one byte or two older tokens glued together. This
-is called a **recursive definition**. It works because every step goes back to something smaller, and single bytes are the end.
+is **autoregressive**. The second token cannot be calculated before the first one is known. That is why a server normally needs one run of
+the model for every new token. (The guesses of a small model in [Geometric sums](#geometric-sums) are a way around this.) A *definition* can
+use itself, too: in a tokenizer, a token is either one byte or two older tokens glued together. This is called a **recursive definition**.
+It works because every step goes back to something smaller, and single bytes are the end.
 
-**No formula?** Most recurrences have no short formula for step $t$. Then just run the loop. The probability that all $k$ operators of a
-call centre are busy is calculated by adding one operator at a time: $B_k = \frac{w B_{k-1}}{k + w B_{k-1}}$, starting with $B_0 = 1$. Here
-$w$ is the work that arrives: calls per minute times minutes per call
-([Many servers and pooling](../queueing/README.md#many-servers-and-pooling)).
+**No formula?** Most recurrences have no short formula for step $t$. Then just run the loop. An example is a call centre with $k$ operators.
+Calls come at random, and a caller who finds all operators busy hangs up. The probability of that is calculated by adding one operator at a
+time: $B_k = \frac{w B_{k-1}}{k + w B_{k-1}}$, starting with $B_0 = 1$. Here $w$ is the work that arrives: calls per minute times minutes
+per call. (The lesson [Many servers and pooling](../queueing/README.md#many-servers-and-pooling) explains it and writes $a$ for $w$.)
 
 **Careful.** *"There is a fixed point, so the loop ends there."* A retry budget lets each service in a chain send at most $1.1 c + 10$ calls
 when it gets $c$ calls. The fixed point is −100. But 1000 calls become 1110, 1231, 1364, 1511 and 1672 after five services. The factor 1.1
@@ -504,7 +516,7 @@ Check with the distance: it starts at −2500, and after three hours it is $-250
 
 **Where it is used.**
 [lstm: keep a part of the memory and add something](https://github.com/aman1117/ml/blob/main/lstm/README.md#2-the-core-idea-a-separate-memory-with-an-additive-update) ·
-[rnn: the memory after every word](https://github.com/aman1117/ml/blob/main/rnn/README.md#2-the-equations) ·
+[rnn: the memory after every character](https://github.com/aman1117/ml/blob/main/rnn/README.md#2-the-equations) ·
 [reliability: a retry budget through five services](https://github.com/aman1117/system-design/blob/main/reliability/README.md#3-retries-backoff-jitter-budgets-and-amplification) ·
 [architecture: the balance is a fold over all events](https://github.com/aman1117/system-design/blob/main/architecture/README.md#5-event-sourcing-and-cqrs-from-scratch) ·
 [estimation: Erlang's formula, one server at a time](https://github.com/aman1117/system-design/blob/main/estimation/README.md#7-queueing-ii-mmc-erlang-c-and-why-pooling-wins)
@@ -525,11 +537,13 @@ counted 20 requests. Replace −150 by +20 and add: $30 + 40 + 20 + 30 = 120$ re
 
 ![A counter with a restart, and the added differences](images/counter.svg)
 
-**What to look at:** the blue counter falls at the restart. The green line is built from the differences, and it does not notice. The real
-dashboard had three restarts in two hours. Differences give 718,395, almost the truth. Only the requests between the last reading and each
-crash are lost.
+**What to look at:** the blue counter falls at the restart. The green line is built from the differences, and it does not notice. The
+dashboard of the question had three restarts in two hours. Differences give 718,395, almost the truth. Only the requests between the last
+reading and each crash are lost, so 120 is "at least 120". Read often: if the new counter has already passed the old value at the next
+reading, you see no fall and miss the restart.
 
-**In symbols.** There are two opposite operations on a list $x_1, x_2, x_3, \dots$:
+**In symbols.** Take a list $x_1, x_2, x_3, \dots$ (A counter also has a reading before the first step. Call it $x_0$, here 100.) There are
+two opposite operations:
 
 - The **difference** $d_i = x_i - x_{i-1}$ says how much was added in step $i$.
 - The **running total** $P_j = x_1 + x_2 + \dots + x_j$ says how much has come in up to step $j$, with $P_0 = 0$. Other names are
@@ -599,7 +613,8 @@ minus everything that went out.
   characters before it, and it moves to 115.
 - *A page* that is read with `OFFSET` is shifted by the rows inserted before it, minus the rows deleted before it. Above 0 you see rows
   twice, below 0 you miss some.
-- *A file* is cut into blocks of a fixed size. One byte inserted at the start moves every later byte by one place, so every block changes.
+- *A file* is cut into blocks of a fixed size. One byte inserted at the start moves every later byte by one place, so in general every block
+  changes.
 
 **Careful.** *"I add the counters of all servers, and then I look for restarts."* Server A shows 100, 130, 20, so it restarted once. Server
 B shows 500, 560, 640. A got 50 requests and B got 140, together 190. But the added counters are 600, 690, 660. The fall by 30 looks as if
@@ -639,7 +654,8 @@ and it does not want to store old messages. What is the least it has to remember
 
 Shuffle the messages as you like. At the end the number is always 4, and version 4 was taken.
 
-**In symbols.** A sequence is **monotone** (or *monotonic*) if it never turns around:
+**In symbols.** A sequence is **monotone** (or *monotonic*) if it never turns around. (It may also only go down. Here we need the ones that go
+up.)
 
 - *Never down:* $x_{t+1} \ge x_t$, for example 1, 3, 3, 4, 4.
 - *Always up:* $x_{t+1} > x_t$, for example 1, 2, 3, 4. This is called **strictly increasing**. Version numbers are made like this: plus 1
@@ -649,7 +665,7 @@ The second row of the table is a **running maximum**: $M_t = \max(M_{t-1}, x_t)$
 
 **Why it is true** that one number is enough:
 
-1. $M$ never goes down, because the larger one of $M$ and something else is at least $M$.
+1. $M$ never goes down, because the larger one of $M$ and something else is at least $M$. (It starts at 0, below every version.)
 2. So "too old" is final. If $v \le M$ today, then $v \le M$ for ever. The cache never regrets a decision.
 3. The newest version is larger than all the others. So when it arrives for the first time, it is larger than $M$, and it is taken. After
    that nothing is larger than $M$.
@@ -714,11 +730,12 @@ gives it the weight 0. [Limits](../derivatives/README.md#limits) has more.
 
 > **A sequence that never goes down and never passes some ceiling has a limit.**
 
-Proof with the list 1, 1.5, 1.75, 1.875, ..., which never reaches 2. Write the numbers as decimals and look at the digit before the point.
-It can never go down, and it cannot pass 2. So it changes only a few times, and then it is fixed for ever. From that moment on, look at the
+Proof with the list 1, 1.5, 1.75, 1.875, ..., which never reaches 2. (If a list has negative numbers, first add one large number to all of
+them. That moves the limit, and nothing else.) Write the numbers as decimals and look at the whole number before the point. It can never go
+down, and it cannot pass 2. So it changes only a few times, and then it is fixed for ever. From that moment on, look at the
 first digit after the point. It cannot go down any more either, because everything before it is fixed. It cannot pass 9. So at some moment
 it is fixed, too. Then comes the second digit, and so on. One digit after the other freezes, from left to right. The frozen digits spell the
-limit: when three digits after the point are frozen, all later numbers are closer than 0.001 to it, and so on. (Here the digits are
+limit: when three digits after the point are frozen, all later numbers are at most 0.001 away from it, and so on. (Here the digits are
 1.999..., which is another way to write 2.)
 
 This fact gave us the area 0.577 in [Harmonic sums](#harmonic-sums), and it gives the number
@@ -791,13 +808,13 @@ $(500 + 10{,}000) / 2 = 5250$ tokens on average, so $20 \cdot 5250 = 105{,}000$ 
 
 </details>
 
-**3.** At the full minutes a counter shows 900, 960, 40, 100, 30, 90. How many requests came in at least, and how often did the server
-restart?
+**3.** At the full minutes a counter shows 900, 960, 40, 100, 30, 90. How many requests came in, at least? And how often did the server
+restart, at least?
 
 <details><summary>Answer</summary>
 
-The differences are +60, then a fall (count 40), +60, another fall (count 30), +60. Together $60 + 40 + 60 + 30 + 60 = 250$ requests and two
-restarts. "Last minus first" would say −810.
+The differences are +60, then a fall (count 40), +60, another fall (count 30), +60. Together at least $60 + 40 + 60 + 30 + 60 = 250$ requests
+and at least two restarts. "Last minus first" would say −810.
 
 </details>
 
@@ -822,8 +839,8 @@ Without the limit: 1, 2, 4, 8, 16, 32, 64, ... The first six stay below 60 and a
 
 </details>
 
-**6.** In a storage tree every level is 4 times as large as the level above it. How much larger is the whole tree than its last level? Which
-share of the data is in the last level?
+**6.** A storage tree has many levels, and every level is 4 times as large as the level above it. How many times as large as its last level is
+the whole tree? Which share of the data is in the last level?
 
 <details><summary>Answer</summary>
 
@@ -832,8 +849,8 @@ holds $3/4$, that is 75%.
 
 </details>
 
-**7.** *(You need [Logarithms](../exponents_logs/README.md#logarithms).)* A moving average keeps 90% of its old value in every step. After
-how many steps has it forgotten 99% of the value it started with?
+**7.** *(You need [Logarithms](../exponents_logs/README.md#logarithms).)* An exponential average keeps 90% of its old value in every step.
+After how many steps has it forgotten 99% of the value it started with?
 
 <details><summary>Answer</summary>
 
@@ -842,7 +859,8 @@ After $n$ steps $0.9^n$ of the start is left. Solve $0.9^n = 0.01$: $n = \ln 0.0
 </details>
 
 **8.** *(You need [Units and conversions](../units/README.md#units-and-conversions).)* A new TCP connection sends 14,600 bytes in its first
-round trip and twice as much in each later one. A round trip takes 50 ms. How long does a file of 1 MB take?
+round trip and twice as much in each later one. A round trip takes 50 ms. How long does a file of 1 MB take? (Don't count the time to open
+the connection.)
 
 <details><summary>Answer</summary>
 
@@ -900,8 +918,8 @@ Remember the last key instead of the position, and every page costs the same.
 <details><summary>2. Derive 1 + r + ... + r^(n−1). When may you use 1/(1 − r)?</summary>
 
 Multiply the sum $S$ by $r$: every term becomes the next one. Subtract: everything in the middle cancels, and $S - rS = 1 - r^n$. So
-$S = (1 - r^n)/(1 - r)$. If $r$ lies between −1 and 1, $r^n$ goes to 0, and the endless sum is $1/(1 - r)$. For $r = 1$ the sum is $n$, and
-for larger ratios it grows without limit.
+$S = (1 - r^n)/(1 - r)$. If $r$ lies between −1 and 1, $r^n$ goes to 0, and the endless sum is $1/(1 - r)$. For $r = 1$ the sum is $n$. For
+$r \ge 1$ the sums grow without limit, and for $r \le -1$ they jump up and down and never settle.
 
 </details>
 
@@ -931,8 +949,8 @@ like a logarithm. So the hit ratio falls slowly, although nobody changed the cod
 <details><summary>6. What is a fixed point, and when does a system really end there?</summary>
 
 A value that the update rule does not change: $x = f(x)$. For $x \to ax + b$ it is $b/(1 - a)$, the point where the loss equals the gain.
-Every step multiplies the distance to it by $a$. So the system goes there if $a$ lies between −1 and 1. For $a > 1$ it runs away, although
-the fixed point exists.
+Every step multiplies the distance to it by $a$. So the system goes there if $a$ lies between −1 and 1. For $a > 1$ or $a < -1$ it runs away,
+although the fixed point exists.
 
 </details>
 

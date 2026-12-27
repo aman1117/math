@@ -82,11 +82,11 @@ void shards(int workers, int size) {
     print("  customer. Here every row is ONE group, written in all its orders:\n");
     const std::vector<Way> all = picks(workers, size, false, false);
     for (Way group : all) {
-        std::string line = "    " + green(letters(group)) + dim("  =");
+        std::string line = "    " + green(letters(group)) + (size > 1 ? dim("  =") : "");
         while (std::next_permutation(group.begin(), group.end())) line += dim(" " + letters(group));
         print("{}", line);
     }
-    print("\n  Each group was written {}! = {} times. So there are {:,} / {} = {} groups.", size, same, ordered, same, green(f("{:,}", all.size())));
+    print("\n  Each group was written {}! = {} time{}. So there {} {:,} / {} = {} group{}.", size, same, same == 1 ? "" : "s", all.size() == 1 ? "is" : "are", ordered, same, green(f("{:,}", all.size())), all.size() == 1 ? "" : "s");
     print("  This is \"{} choose {}\". Dividing by what makes no difference is the whole idea.", workers, size);
     guess("and 5 of 100 workers? A thousand groups? A million?");
     print("  100·99·98·97·96 / (5·4·3·2·1) = {} groups.", green(f("{:,}", binomial(100, 5))));
@@ -124,7 +124,7 @@ void majorities(int servers) {
     guess(f("how many servers are left for the {} blue tickets of the second group?", majority));
     print("    server        {}", head);
     print("    first group   {}", row(0, majority, red("■")));
-    print("    second group  {}  {} blue ticket{} find a server without a red one", row(majority, servers, blue("■")), left, left == 1 ? "" : "s");
+    print("    second group  {}  {} blue ticket{} a server without a red one", row(majority, servers, blue("■")), left, left == 1 ? " finds" : "s find");
     const int forced = majority - left;
     print("    ... and       {}  the other {} must go to a server that has a red one", row(0, forced, blue("■")), forced);
     print("\n  {} + {} = {} tickets for {} servers: at least {} server{} get{} two. {}", majority, majority, 2 * majority, servers, forced, forced == 1 ? "" : "s", forced == 1 ? "s" : "", green("Two majorities always meet."));
@@ -170,9 +170,9 @@ void windows() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Seven small lists, and the formulas that count them.");
-    const int workers = static_cast<int>(args.integer("--workers", 4, "step 3: how many workers there are (2 to 6)"));
-    const int shard = static_cast<int>(args.integer("--shard", 2, "step 3: how many workers each customer gets (1 to 3)"));
-    const int servers = static_cast<int>(args.integer("--servers", 5, "step 5: how many servers vote (3 to 15)"));
+    const i64 workers = args.integer("--workers", 4, "step 3: how many workers there are (2 to 6)");
+    const i64 shard = args.integer("--shard", 2, "step 3: how many workers each customer gets (1 to 3)");
+    const i64 servers = args.integer("--servers", 5, "step 5: how many servers vote (3 to 15)");
     args.done();
     if (workers < 2 || workers > 6 || shard < 1 || shard > 3 || shard > workers || servers < 3 || servers > 15) {
         eprint("need 2 to 6 workers, a shard of 1 to 3 of them, and 3 to 15 servers");
@@ -182,11 +182,11 @@ int main(int argc, char** argv) {
     next_step();
     orders();
     next_step();
-    shards(workers, shard);
+    shards(static_cast<int>(workers), static_cast<int>(shard));
     next_step();
     links();
     next_step();
-    majorities(servers);
+    majorities(static_cast<int>(servers));
     next_step();
     overlaps();
     next_step();

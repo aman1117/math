@@ -52,25 +52,27 @@ bool survives(int nodes, int f, bool may_lie) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Look for a write group and a read group that miss each other.");
-    const int nodes = static_cast<int>(args.integer("--nodes", 5, "how many nodes hold a copy (1 to 10)"));
-    const int w = static_cast<int>(args.integer("--write", 3, "how many nodes must store a write"));
-    const int r = static_cast<int>(args.integer("--read", 3, "how many nodes a read asks"));
+    const i64 n_copies = args.integer("--nodes", 5, "how many nodes hold a copy (1 to 10)");
+    const i64 majority = std::clamp<i64>(n_copies, 1, 10) / 2 + 1;
+    const i64 n_write = args.integer("--write", majority, "how many nodes must store a write; without it, a majority");
+    const i64 n_read = args.integer("--read", majority, "how many nodes a read asks; without it, a majority");
     args.done();
-    if (nodes < 1 || nodes > 10 || w < 1 || w > nodes || r < 1 || r > nodes) {
+    if (n_copies < 1 || n_copies > 10 || n_write < 1 || n_write > n_copies || n_read < 1 || n_read > n_copies) {
         eprint("need 1 to 10 nodes, and --write and --read between 1 and the number of nodes");
         return 2;
     }
+    const int nodes = static_cast<int>(n_copies), w = static_cast<int>(n_write), r = static_cast<int>(n_read);
 
     const Pair worst = worst_pair(nodes, w, r);
-    print("1. {} nodes. A write is stored on W = {} of them, a read asks R = {}.\n", nodes, w, r);
-    print("   {:,} write groups × {:,} read groups = {:,} pairs. The pair with the smallest overlap:\n", binomial(nodes, w), binomial(nodes, r), binomial(nodes, w) * binomial(nodes, r));
+    print("1. {} node{}. A write is stored on W = {}, a read asks R = {}.\n", nodes, nodes == 1 ? "" : "s", w, r);
+    print("   Write groups × read groups = {:,} × {:,} = {:,} pairs. The pair with the smallest overlap:\n", binomial(nodes, w), binomial(nodes, r), binomial(nodes, w) * binomial(nodes, r));
     std::string head;
     for (int i = 1; i <= nodes; ++i) head += f("{} ", i % 10);
     print("      node    {}", head);
     print("      write   {}", row(worst.write, nodes, cyan("W")));
     print("      read    {}", row(worst.read, nodes, yellow("R")));
     print("      both    {}", row(worst.write & worst.read, nodes, green("●")));
-    print("\n   Tickets: {} + {} = {} on {} nodes.", w, r, w + r, nodes);
+    print("\n   Tickets: {} + {} = {} on {} node{}.", w, r, w + r, nodes, nodes == 1 ? "" : "s");
     if (w + r > nodes) print("   {} At least {} - {} = {} node{} must hold two tickets.", green("Every read meets every write."), w + r, nodes, w + r - nodes, w + r - nodes == 1 ? "" : "s");
     else print("   {} There is room for all tickets on different nodes.", red("This read sees only old data."));
 

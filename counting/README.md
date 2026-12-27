@@ -99,6 +99,10 @@ plus and every "and" a product:
 
 $$(256 \cdot 128 + 128) + (128 \cdot 6 + 6) = 32{,}896 + 774 = 33{,}670$$
 
+**Factors multiply, too.** The pages of a file are not full, so it needs 1.44 times the space. Every record has unused room: 1.37 times. Some pages hold
+no records: 1.02 times. Each factor works on the result of the one before, so the file is $1.44 \cdot 1.37 \cdot 1.02 = 2.01$ times as large as its
+data ([storage engines](https://github.com/aman1117/system-design/blob/main/storage_engines/README.md#10-write-read-and-space-amplification-the-rum-conjecture-measured)).
+
 **Careful.** *"A signature has 64 characters with 16 options each, so a thief has to try all combinations."* Only if all characters must be right at
 once. Some programs compare two signatures from left to right and stop at the first difference. Then a guess with a right first character takes a tiny
 bit longer. So the thief can find the first character alone in 16 tries, then the second one in 16 tries, and so on. The choices have become separate
@@ -119,7 +123,7 @@ one author for each comment. Together $100 + 10{,}000 + 1{,}000{,}000 + 1{,}000{
 [cnn: parameters of dense and convolution layers](https://github.com/aman1117/ml/blob/main/cnn/README.md#11-parameter-count-and-flops) ·
 [api design: 64 · 16 guesses instead of 16 to the power of 64](https://github.com/aman1117/system-design/blob/main/api_design/README.md#7-webhooks-done-right) ·
 [tokenizer: how many characters fit into the free bits of UTF-8](https://github.com/aman1117/ml/blob/main/tokenizer/README.md#2-unicode-and-utf-8-text-is-bytes) ·
-[storage engines: three separate factors make a file 2.01 times as large as its data](https://github.com/aman1117/system-design/blob/main/storage_engines/README.md#10-write-read-and-space-amplification-the-rum-conjecture-measured)
+[databases: a join of 2,000 and 500 rows, with 2,000 · 500 or with 2,000 + 500 steps](https://github.com/aman1117/system-design/blob/main/databases/README.md#3-query-execution-plans-statistics-and-joins)
 
 ---
 
@@ -207,7 +211,7 @@ It is the same number for a cache reader with 3 steps and a writer with 2 steps.
 
 **The question.** A service has 100 workers. Each customer is served by only 5 of them, chosen at random (**shuffle sharding**). One day a customer
 sends a request that crashes every worker it reaches, so all 5 workers of this customer go down. How likely is it that another customer has exactly
-the same 5? Guess: 1 in 20, 1 in a thousand, or 1 in a million?
+the same 5? Guess: 1 in 20, 1 in a thousand, or even less than 1 in a million?
 
 **Small example.** 4 workers, A to D, and 2 of them for each customer. Pick one after the other: $4 \cdot 3 = 12$ ways.
 
@@ -335,8 +339,9 @@ results must be equal, and that alone can prove surprising things:
 - **Followers.** Every "follow" has two ends: somebody who follows and somebody who is followed. So all "I follow" numbers together equal all "follows
   me" numbers together. If people follow 200 accounts on average, they also have 200 followers on average, even if one account has 100 million. (For
   links in general this is the **handshake lemma**, see [Nodes, edges and degrees](../graphs/README.md#nodes-edges-and-degrees).)
-- **Frequent items.** An algorithm reads $N$ items with only a few counters. When the counters are full, it cancels $k$ items at once. How often can
-  that happen? Per step it cancels $k$ items, and in total not more than $N$. So there are at most $N / k$ such steps.
+- **Frequent items.** An algorithm reads $N$ items with only $k - 1$ counters, one per kind of item. When a new kind comes and all counters are in
+  use, it drops the new item and takes 1 away from every counter. That cancels $k$ items at once. How often can this happen? In total it cannot cancel
+  more than the $N$ items that it has read. So there are at most $N / k$ such steps.
 - **Waiting.** Add up how long each customer stays in a shop, or add up how many are inside in each minute. The next picture shows that both totals
   are the same.
 
@@ -418,8 +423,9 @@ argument with "more" instead of "fewer".
 Take one ticket away from each of these $x$ nodes. Now no node has more than one, so at most $N$ tickets are left: $R + W - x \le N$. This means
 $x \ge R + W - N$.
 
-And the condition is exact. If $R + W \le N$, then the write left at least $R$ nodes without the new value, and a reader who asks exactly those sees
-only old data. `./run counting/quorums` tries all pairs of groups for up to 10 nodes and finds the same numbers without any formula.
+And the condition is exact. A write that is stored on exactly $W$ nodes leaves $N - W$ nodes with the old value. If $R + W \le N$, these are at least
+$R$ nodes, and a reader who asks only those sees only old data. `./run counting/quorums` tries all pairs of groups for up to 10 nodes and finds the
+same numbers without any formula.
 
 **How many nodes for $f$ failures?** The same argument answers a famous question. Up to $f$ of the $N$ nodes may fail, and you want two things:
 
@@ -438,8 +444,8 @@ only old data. `./run counting/quorums` tries all pairs of groups for up to 10 n
 decide differently. With 4 nodes the groups share two nodes, and at most one of them is a liar.
 
 With $2f + 1$ nodes, a group of $N - f = f + 1$ nodes is exactly a majority. Failures in which a node may say anything are called **Byzantine**. We
-have proved that groups of $N - f$ nodes are safe with $3f + 1$ nodes, and not with fewer, because then two groups can share $f$ nodes or fewer, and
-all of them can be liars. That *no other method* can work with fewer nodes, if messages may be late, is a harder theorem. We don't prove it here;
+have proved that groups of $N - f$ nodes are safe with $3f + 1$ nodes. With fewer nodes they are not: two groups can then share $f$ nodes or fewer, and
+all of these can be liars. That *no other method* can work with fewer nodes, if messages may be late, is a harder theorem. We don't prove it here;
 [Castro and Liskov](https://www.usenix.org/legacy/events/osdi99/full_papers/castro/castro_html/node3.html) give the idea in one paragraph.
 
 **The same principle in other places.** Find the things and the boxes, and the rest is easy:
@@ -449,12 +455,12 @@ all of them can be liars. That *no other method* can work with fewer nodes, if m
 | 14 pieces of a file | 3 zones | Some zone has at least $\lceil 14/3 \rceil = 5$ pieces. A code that survives the loss of 4 can't survive the loss of this zone. ([blob storage](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means)) |
 | 3 changed bits | 4 blocks of a fingerprint | At least one block has no changed bit, so near-copies of a page can be found with an exact search for one block. ([probabilistic](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#137-googles-crawler-simhash-at-billions-of-pages)) |
 | 3 long connections | 10 servers | At most 3 servers have work, so at least 7 are idle. ([networking](https://github.com/aman1117/system-design/blob/main/networking/README.md#6-proxies-and-load-balancers-l4-vs-l7)) |
-| 24 partitions | 5 consumers | Somebody has at least 5, somebody has at most 4. If the fifth consumer is new, at least 4 partitions must move to it. ([messaging](https://github.com/aman1117/system-design/blob/main/messaging/README.md#6-consumer-groups-and-rebalancing)) |
+| 24 partitions | 5 consumers | Somebody has at least 5, somebody has at most 4. If the work is shared evenly, everybody has 4 or 5. So at least 4 partitions must move to a fifth consumer who is new. ([messaging](https://github.com/aman1117/system-design/blob/main/messaging/README.md#6-consumer-groups-and-rebalancing)) |
 | 60,000 login attempts | 20,000 addresses | Some address makes at least 3. But nobody needs more than 3, so a limit of 10 per hour stops nobody. ([security](https://github.com/aman1117/system-design/blob/main/security/README.md#14-abuse-at-the-edge-ddos-bots-and-credential-stuffing)) |
 | 100,000 events | 100 counters | The smallest counter is at most 1,000. ([probabilistic](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#7-heavy-hitters-misra-gries-space-saving-and-cms--heap)) |
 | 4,097 ids in one millisecond | 4,096 free numbers | One number would be used twice, so the generator must wait. ([partitioning](https://github.com/aman1117/system-design/blob/main/partitioning/README.md#12-unique-ids-without-a-central-counter)) |
 | $C + 1$ keys, used in a loop | $C$ places in a cache | One key is always missing. If the cache removes the key that was not used for the longest time, that is always the next key in the loop: 0% hits. ([caching](https://github.com/aman1117/system-design/blob/main/caching/README.md#16-interview-check)) |
-| 5 votes | "yes" and "no" | One answer has at least 3 votes. An odd number of votes always gives a majority. |
+| 5 votes | "yes" and "no" | One answer has at least 3 votes. With two answers, an odd number of votes always gives a majority. |
 | $W - 1$ lost disks | $W$ copies | One copy is left. All 3 copies survive 2 losses; 2 copies (a majority of 3) survive only 1. ([messaging](https://github.com/aman1117/system-design/blob/main/messaging/README.md#9-replication-isr-acks-mininsyncreplicas-high-watermark-leader-epochs)) |
 | all texts of 1,234 digits | the $2^{4096}$ states of 128 numbers with 32 bits | Two different texts end in the same state, so a memory of fixed size must forget. A trained network forgets much earlier: the one in this experiment fails at 15 digits. ([attention](https://github.com/aman1117/ml/blob/main/attention/README.md#2-the-bottleneck-problem)) |
 
@@ -515,7 +521,7 @@ least one of the two. The set $A \cap B$ ("A and B", the *intersection*) has eve
 
 - *Two sets.* A thing that is only in $A$ is counted once, in $\lvert A \rvert$. A thing in both sets is counted $1 + 1 - 1 = 1$ time.
 - *Three sets.* In exactly one set: 1. In exactly two sets: $2 - 1 = 1$. In all three: $3 - 3 + 1 = 1$.
-- *Any number of sets.* Add the single sets, subtract all pairs, add all triples, and so on. A thing that is in $m$ of the sets is counted
+- *Any number of sets.* Add the single sets, subtract all pairs, add all triples, and so on. A thing that is in $m$ of the sets, $m \ge 1$, is counted
   $\binom{m}{1} - \binom{m}{2} + \binom{m}{3} - \dots$ times. This is always 1, and here is the reason. Take all groups that can be made from these
   $m$ sets, the empty group too. Every group has a partner: put the first set in if it is not there, or take it out if it is. For $m = 2$ the partners
   are { } and {1}, and also {2} and {1, 2}. One of two partners has an even size, the other an odd size. So there are as many odd groups as even
@@ -542,7 +548,7 @@ least one of them is at most $333p$ (see [Not, or, and](../probability/README.md
 - *"I know how many posts contain 'cat' and how many contain 'dog', so I know how many contain both."* No. With 300 and 200 posts the overlap can be
   anything from 0 to 200. You need one more number.
 - *"Then I estimate all three numbers and subtract."* Only if the overlap is large. Say two sets have 1,000,000 members each, their true overlap is
-  5,000, and every estimate is wrong by up to 1%, that is 10,000 or more. Then the error is larger than the answer.
+  5,000, and every estimate is wrong by up to 1%. That is 10,000 for each set and 20,000 for the union. Then the error can be larger than the answer.
 
 **Your turn.** Of 10,000 requests, 300 failed and 500 were slow. 120 requests failed *and* were slow. How many requests were fine?
 
@@ -590,7 +596,8 @@ The red one runs over the end.
 | multiples of $m$ from 1 to $n$ | $\left\lfloor \frac{n}{m} \right\rfloor$ | multiples of 5 up to 23: 4 |
 | runs of neighbours in a sorted list with $j$ jumps | $j + 1$ | 4 5 6, 9 10, 14: 2 jumps, 3 runs |
 
-Read the window formula as "n minus k, divided by s, rounded down, plus one".
+Read the window formula as "n minus k, divided by s, rounded down, plus one". It needs a window that fits: $k \le n$. Otherwise there are 0 places. Test
+this first in C++, because there `(3 - 5) / 4 + 1` is 1.
 
 **Why it is true.**
 
@@ -671,8 +678,8 @@ about your example.
 
 ![A tree of questions that leads to the counting tools](images/decision_path.svg)
 
-**What to look at:** start at the top. Yellow boxes are questions, green boxes are formulas. The two orange boxes on the right are for questions that
-don't ask for a number of ways.
+**What to look at:** start at the top. Yellow boxes are questions, green boxes are formulas, and blue boxes say how to put several cases together. The
+two orange boxes on the right are for special questions.
 
 1. **Do cases overlap?** Is there an "or" in the question? If no thing can belong to two cases, count each case and add. If one thing can belong to
    two cases, use [inclusion and exclusion](#inclusion-and-exclusion).
@@ -711,7 +718,7 @@ $16 / 3$ rounded down is 5 steps. 5 steps connect 6 places: 0, 3, 6, 9, 12 and 1
 - a) How many passwords with 8 lower-case letters are there?
 - b) 12 servers are running, and you take 3 of them out for a test. How many choices do you have?
 - c) In how many orders can 6 database migrations run?
-- d) 400 machines need a new kernel, 250 need new disk firmware. How many need a restart?
+- d) 400 machines need a new kernel, 250 need new disk firmware. Both need a restart. How many machines must restart?
 - e) 1,000 users each pick one of 900 time slots. Can everybody have a slot alone?
 - f) A job runs every 5 minutes. How often does it run from 10:00 to 11:00, both included?
 
@@ -883,7 +890,7 @@ people who visited both, or a sketch that can be merged and gives the union dire
 
 A race needs a special order of the steps. Two processes with 10 steps each can mix in $\binom{20}{10} = 184{,}756$ orders, and a test usually sees
 only the easy ones, in which one request finishes before the other starts. For small cases a program can list all orders. Then "no bad order found" is
-a proof.
+a proof for this small case.
 
 </details>
 

@@ -41,7 +41,7 @@ inline Problem nested_request(Random& rng) {
     const double x = users + users * posts + static_cast<double>(users) * posts * comments;
     return {f("One API request asks for {} users, for each user {} posts, and for each post {} comments. How many objects does it ask for in total?", users, posts, comments), x, "objects",
             f("An object is a user OR a post OR a comment, never two of them: count each case and add.\nusers {}, posts {} × {} = {:,}, comments {} × {} × {} = {:,}\ntogether {:,.0f}", users, users, posts,
-              users * posts, users, posts, comments, users * posts * comments, x)};
+              users * posts, users, posts, comments, users * posts * comments, x), 0.001};  // notices forgotten users
 }
 
 // ---------------------------------------------------------------- orders
@@ -162,7 +162,7 @@ inline Problem counted_twice(Random& rng) {
 // ---------------------------------------------------------------- fenceposts and windows
 
 inline Problem numbers_from_to(Random& rng) {
-    const int from = pick_from(rng, 100, 60000), count = pick_from(rng, 20, 9000), to = from + count - 1;
+    const int from = pick_from(rng, 1024, 56000), count = pick_from(rng, 20, 9000), to = from + count - 1;
     return {f("A program may use the port numbers from {} to {}, both included. How many ports are that?", from, to), static_cast<double>(count), "ports",
             f("The difference counts the gaps, not the numbers. One more:\n{} − {} + 1 = {}", to, from, count), EXACT};
 }

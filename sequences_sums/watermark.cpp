@@ -29,14 +29,15 @@ double in_time(const std::vector<Event>& clicks, double wait) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Late clicks and a number that only goes up.");
-    const double wait = args.real("--wait", 2, "how many seconds the watermark stays behind the newest click");
-    const int n = static_cast<int>(args.integer("--clicks", 5000, "how many clicks"));
+    const double wait = args.real("--wait", 2, "how many seconds the watermark stays behind the newest click (0 to 1000)");
+    const i64 many = args.integer("--clicks", 5000, "how many clicks (20 to 1,000,000)");
     const i64 seed = args.integer("--seed", 1, "another seed, other delays");
     args.done();
-    if (wait < 0 || n < 20) {
-        print("--wait must not be negative, and --clicks must be at least 20");
+    if (!(wait >= 0 && wait <= 1000) || many < 20 || many > 1000000) {
+        print("--wait must be between 0 and 1000, and --clicks between 20 and 1,000,000");
         return 2;
     }
+    const int n = static_cast<int>(many);
     Random rng(seed);
     const std::vector<Event> clicks = phone_clicks(n, rng);
     List times;

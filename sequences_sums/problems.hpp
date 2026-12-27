@@ -12,6 +12,9 @@ namespace sequences_sums {
 
 using review::Problem;
 
+/// Small whole numbers must be exact: here an error of 1 is the typical mistake.
+constexpr double EXACT = 1e-4;
+
 /// "7, 12, 9": a list inside a sentence.
 inline std::string listed(const List& v) {
     std::string s;
@@ -41,37 +44,37 @@ inline Problem herd_of_clients(Random& rng) {
 }
 
 inline Problem records_repeated(Random& rng) {
-    const int k = static_cast<int>(rng.randint(4, 300));
+    const int k = static_cast<int>(rng.randint(4, 60));
     return {f("A consumer saves its position after every {} records. It crashes when 1, 2, ... or {} records are not saved yet, each with the same probability. How many records does it process twice, on average?", k, k),
-            (k + 1) / 2.0, "records", f("The average of 1, 2, ..., {} is the middle between the first and the last:\n(1 + {}) / 2 = {:g}", k, k, (k + 1) / 2.0)};
+            (k + 1) / 2.0, "records", f("The average of 1, 2, ..., {} is the middle between the first and the last:\n(1 + {}) / 2 = {:g}", k, k, (k + 1) / 2.0), 0.005};
 }
 
 // ---------------------------------------------------------------- geometric sums
 
 inline Problem calls_with_retries(Random& rng) {
-    const int pct = static_cast<int>(rng.randint(1, 14)) * 5, tries = static_cast<int>(rng.randint(2, 5));
+    const int pct = static_cast<int>(rng.randint(4, 14)) * 5, tries = static_cast<int>(rng.randint(2, 5));
     const double p = pct / 100.0, x = geometric_sum(1000, p, tries), missing = 1000 * std::pow(p, tries);
-    return {f("{}% of all calls to a service fail. Every client tries at most {} times. How many calls arrive for 1000 requests?", pct, tries), x, "calls",
-            f("The first try sends 1000 calls, and every further try sends {:g} times as many as the one before it.\n(first − first missing) / (1 − ratio) = (1000 − {:.4g}) / (1 − {:g}) = {:.5g}", p, missing, p, x)};
+    return {f("{}% of all calls to a service fail. Every client tries at most {} times. How many calls arrive for 1000 requests, on average?", pct, tries), x, "calls",
+            f("The first try sends 1000 calls, and every further try sends {:g} times as many as the one before it.\n(first − first missing) / (1 − ratio) = (1000 − {:.6g}) / (1 − {:g}) = {:.5g}", p, missing, p, x), 0.001};
 }
 
 inline Problem waits_that_double(Random& rng) {
-    const int first = static_cast<int>(rng.choice(std::vector<int>{1, 2, 5, 10, 20, 50, 100})), waits = static_cast<int>(rng.randint(4, 12));
+    const int first = static_cast<int>(rng.choice(std::vector<int>{1, 2, 5, 10, 20, 50, 100})), waits = static_cast<int>(rng.randint(4, 8));
     const double x = geometric_sum(first, 2, waits), missing = first * std::pow(2, waits);
     return {f("A client waits {} ms before its first retry and doubles the wait every time. How long do {} waits take together?", first, waits), x, "ms",
             f("The list is {}, {}, {}, ... with {} numbers. The first one that is missing is {} × 2^{} = {:,.0f}.\n(first missing − first) / (ratio − 1) = ({:,.0f} − {}) / 1 = {:,.0f} ms", first, 2 * first, 4 * first, waits, first,
-              waits, missing, missing, first, x)};
+              waits, missing, missing, first, x), 0.002};  // tight enough to notice a forgotten "minus the first"
 }
 
 inline Problem loop_of_queries(Random& rng) {
     const int g100 = static_cast<int>(rng.randint(2, 48)) * 2;
     const double g = g100 / 100.0, x = endless_sum(1, g);
-    return {f("A program repairs its cache with a query, and each query causes {:g} new queries on average. How many queries come from one query in the end, the first one included?", g), x, "queries",
+    return {f("A program repairs its cache with a query, and each query causes {:g} new queries on average. How many queries come from one query in the end, on average, the first one included?", g), x, "queries",
             f("1 + {:g} + {:g}² + ... is a geometric sum without an end. The ratio is below 1, so it has a limit:\n1 / (1 − {:g}) = {:.4g}", g, g, g, x)};
 }
 
 inline Problem last_level(Random& rng) {
-    const int factor = static_cast<int>(rng.randint(3, 40));
+    const int factor = static_cast<int>(rng.randint(2, 24));
     const double x = 100 * (1 - 1.0 / factor);
     return {f("A storage engine has many levels. Every level is {} times as large as the level above it. Which share of all data is in the last level?", factor), x, "%",
             f("Seen from the last level, the sizes are 1, 1/{}, 1/{}², ... Together 1 / (1 − 1/{}) = {:.4g}.\nThe last level is 1 of that: 1 / {:.4g} = {:.4g}%", factor, factor, factor, endless_sum(1, 1.0 / factor),
@@ -79,11 +82,11 @@ inline Problem last_level(Random& rng) {
 }
 
 inline Problem tokens_per_pass(Random& rng) {
-    const int pct = static_cast<int>(rng.randint(8, 19)) * 5, guesses = static_cast<int>(rng.randint(2, 8));
+    const int pct = static_cast<int>(rng.randint(12, 19)) * 5, guesses = static_cast<int>(rng.randint(2, 8));
     const double a = pct / 100.0, x = geometric_sum(1, a, guesses + 1);
     return {f("A small model guesses {} tokens, and a large model checks them in one pass. Each guess is right with probability {}%. The pass gives all tokens up to the first wrong guess, plus one of its own. "
               "How many tokens is that on average?", guesses, pct), x, "tokens",
-            f("Token 1 always comes. Token 2 needs one right guess ({:g}), token 3 two of them ({:g}²), and so on up to {:g}^{}.\n(1 − {:g}^{}) / (1 − {:g}) = {:.4g}", a, a, a, guesses, a, guesses + 1, a, x)};
+            f("Token 1 always comes. Token 2 needs one right guess ({:g}), token 3 two of them ({:g}²), and so on up to {:g}^{}.\n(1 − {:g}^{}) / (1 − {:g}) = {:.4g}", a, a, a, guesses, a, guesses + 1, a, x), 0.003};
 }
 
 // ---------------------------------------------------------------- harmonic sums
@@ -105,7 +108,7 @@ inline Problem moves_of_a_key(Random& rng) {
 // ---------------------------------------------------------------- recurrences
 
 inline Problem long_run(Random& rng) {
-    const int pct = static_cast<int>(rng.randint(1, 16)) * 5, fresh = static_cast<int>(rng.randint(2, 40)) * 50;
+    const int pct = static_cast<int>(rng.choice(std::vector<int>{5, 10, 20, 25, 40, 50})), fresh = static_cast<int>(rng.randint(2, 40)) * 50;
     const double x = fresh / (pct / 100.0);
     return {f("Every hour {}% of the entries of a table expire, and {:,} new ones are added. How many entries does the table have in the long run?", pct, fresh), x, "entries",
             f("In the steady state nothing changes: x = {:g}x + {:,}.\nSo {:g}x = {:,}, and x = {:,.0f}. There the table loses exactly as many entries as it gets.", 1 - pct / 100.0, fresh, pct / 100.0, fresh, x)};
@@ -120,12 +123,14 @@ inline Problem three_steps(Random& rng) {
 }
 
 inline Problem which_rule_settles(Random& rng) {
-    const double small = static_cast<double>(rng.randint(3, 9)) / 10, large = 1 + static_cast<double>(rng.randint(1, 5)) / 10;
+    const double small = static_cast<double>(rng.randint(3, 9)) / 10 * (rng.below(2) ? 1 : -1), large = 1 + static_cast<double>(rng.randint(1, 5)) / 10;
     const int add = static_cast<int>(rng.randint(2, 30));
+    const std::string size = f("{:g}", std::abs(small)), factor = (small < 0 ? "−" : "") + size, below = (small < 0 ? "1 + " : "1 − ") + size;
+    const std::string way = small < 0 ? ", jumping from side to side" : "";
     return {f("Four loops start at 100 and repeat one rule for ever. Which one settles at a fixed value?"), 0, "",
-            f("Every step multiplies the distance to the fixed point by the factor in front of x. It shrinks only if the factor lies between −1 and 1.\n{:g} does: the loop settles at {} / (1 − {:g}) = {:.4g}. "
-              "A factor of 1 adds {} for ever, and the other two factors make the distance larger.", small, add, small, add / (1 - small), add), 0.02,
-            {f("x = {:g}x + {}", small, add), f("x = {:g}x + {}", large, add), f("x = x + {}", add), f("x = −{:g}x + {}", large, add)}};
+            f("Every step multiplies the distance to the fixed point by the factor in front of x. It shrinks only if the factor lies between −1 and 1.\n{} does: the loop settles at {} / ({}) = {:.4g}{}. "
+              "A factor of 1 adds {} for ever, and the other two factors make the distance larger.", factor, add, below, add / (1 - small), way, add), 0.02,
+            {f("x = {}x + {}", factor, add), f("x = {:g}x + {}", large, add), f("x = x + {}", add), f("x = −{:g}x + {}", large, add)}};
 }
 
 // ---------------------------------------------------------------- differences and running totals
@@ -138,7 +143,7 @@ inline Problem window_from_totals(Random& rng) {
     const List shown(p.begin() + 1, p.end());
     const double y = p[to] - p[from - 1];
     return {f("The running total of the orders after hour 1, 2, ..., 7 is {}. How many orders came in the hours {} to {}, both included?", listed(shown), from, to), y, "orders",
-            f("Take the total after hour {} and subtract everything before hour {}, that is the total after hour {}:\n{:g} − {:g} = {:g}", to, from, from - 1, p[to], p[from - 1], y)};
+            f("Take the total after hour {} and subtract everything before hour {}, that is the total after hour {}:\n{:g} − {:g} = {:g}", to, from, from - 1, p[to], p[from - 1], y), EXACT};
 }
 
 inline Problem counter_after_restart(Random& rng) {
@@ -150,15 +155,15 @@ inline Problem counter_after_restart(Random& rng) {
     for (std::size_t i = 1; i < c.size(); ++i) steps += (i > 1 ? " + " : "") + f("{:g}", c[i] >= c[i - 1] ? c[i] - c[i - 1] : c[i]);
     return {f("A counter of requests only goes up, but it starts again at 0 when the process restarts. Five readings: {}. How many requests came in between the first and the last reading, at least?", listed(c)), x, "requests",
             f("Add the differences of neighbours. At the fall from {:g} to {:g} the process restarted, so count {:g}:\n{} = {:g}", c[static_cast<std::size_t>(restart) - 1], c[static_cast<std::size_t>(restart)],
-              c[static_cast<std::size_t>(restart)], steps, x)};
+              c[static_cast<std::size_t>(restart)], steps, x), EXACT};
 }
 
 inline Problem second_difference(Random& rng) {
     const int step = static_cast<int>(rng.randint(5, 60)), late = static_cast<int>(rng.randint(1, 4)) * (rng.below(2) ? 1 : -1);
     const double start = static_cast<double>(rng.randint(100, 999));
     const List t = {start, start + step, start + 2 * step, start + 3 * step + late}, d = differences(t), dd = differences(d);
-    return {f("A database stores times as differences of differences. The times are {}. What does it store for the last one?", listed(t)), dd.back(), "",
-            f("Differences: {}. Their differences: {}.\nA regular clock gives zeros; this one came {} {}.", listed(d), listed(dd), std::abs(late), late > 0 ? "late" : "early")};
+    return {f("A database stores times as differences of differences. The times (in seconds) are {}. What does it store for the last one?", listed(t)), dd.back(), "s",
+            f("Differences: {}. Their differences: {}.\nA regular clock gives zeros. The last time came {} s {}.", listed(d), listed(dd), std::abs(late), late > 0 ? "late" : "early")};
 }
 
 // ---------------------------------------------------------------- monotone sequences and limits
@@ -170,7 +175,7 @@ inline Problem watermark_now(Random& rng) {
     for (int i = 0; i < 6; ++i) t.push_back(now + static_cast<double>(rng.randint(-9, 9))), now += static_cast<double>(rng.randint(1, 6));
     const double newest = largest_so_far(t).back();
     return {f("Events arrive with these times (in seconds): {}. A job waits {} seconds for late events. What is its watermark after the last one?", listed(t), wait), newest - wait, "s",
-            f("The watermark is the newest time so far minus the waiting time. The order of arrival does not matter:\n{:g} − {} = {:g}", newest, wait, newest - wait)};
+            f("The watermark is the newest time so far minus the waiting time. An older event that arrives later does not change it:\n{:g} − {} = {:g}", newest, wait, newest - wait), EXACT};
 }
 
 inline Problem changes_taken(Random& rng) {
@@ -195,7 +200,7 @@ inline Problem highest_speed(Random& rng) {
     const double s = pct / 100.0, now = n / (1 + s * (n - 1)), x = 1 / s;
     return {f("{}% of the work can only be done by one server at a time. Then n servers are n / (1 + {:g}(n − 1)) times as fast as one. With {} servers that is {:.3g} times. How many times as fast can it become with more and more "
               "servers?", pct, s, n, now),
-            x, "times", f("Divide the top and the bottom by n: 1 / (1/n + {:g}(1 − 1/n)).\nFor a huge n the two terms 1/n disappear, and 1 / {:g} = {:.4g} is left.", s, s, x)};
+            x, "times", f("Divide the top and the bottom by n: 1 / (1/n + {:g}(1 − 1/n)).\nFor a huge n the two terms 1/n disappear, and 1 / {:g} = {:.4g} is left.", s, s, x), 0.005};
 }
 
 inline std::vector<review::Kind> problems() {
