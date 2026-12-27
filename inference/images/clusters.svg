@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 268.4" width="1155.27" height="357.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="496.78" height="207.26"/></clipPath>
+<clipPath id="c1"><rect x="515.78" y="23.48" width="343.22" height="207.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="268.4" fill="#ffffff"/>
+<rect x="61.12" y="40.12" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="88.01" y="40.12" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="61.12" y="88.99" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="88.01" y="88.99" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="61.12" y="137.86" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="88.01" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="114.9" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="141.79" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="168.68" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="195.57" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="222.46" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="249.35" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="276.24" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="303.13" y="137.86" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="61.12" y="186.73" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="88.01" y="186.73" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="114.9" y="186.73" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="141.79" y="186.73" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="168.68" y="186.73" width="23.13" height="34.21" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<rect x="195.57" y="186.73" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="222.46" y="186.73" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="249.35" y="186.73" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="276.24" y="186.73" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="303.13" y="186.73" width="23.13" height="34.21" fill="#e4e4e4" stroke="#bbbbbb" stroke-width="1"/>
+<text x="54.4" y="60.68" font-size="11" fill="#1a1a1a" text-anchor="end">user 1</text>
+<text x="342.12" y="60.68" font-size="11" fill="#c62828">0 − 25% of 2 = −0.5</text>
+<text x="54.4" y="109.55" font-size="11" fill="#1a1a1a" text-anchor="end">user 2</text>
+<text x="342.12" y="109.55" font-size="11" fill="#c62828">0 − 25% of 2 = −0.5</text>
+<text x="54.4" y="158.43" font-size="11" fill="#1a1a1a" text-anchor="end">user 3</text>
+<text x="342.12" y="158.43" font-size="11" fill="#c62828">1 − 25% of 10 = −1.5</text>
+<text x="54.4" y="207.3" font-size="11" fill="#1a1a1a" text-anchor="end">user 4</text>
+<text x="342.12" y="207.3" font-size="11" fill="#2e7d32">5 − 25% of 10 = +2.5</text>
+<text x="253.39" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">24 page views (green = click), but only 4 users</text>
+<g clip-path="url(#c1)">
+<path d="M598.68 92.9L776.09 92.9" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M561.94 190.64L812.84 190.64" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<path d="M516.78 24.48L516.78 229.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M516.78 229.74L858 229.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M536.85 229.74L536.85 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="536.85" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10%</text>
+<path d="M587.03 229.74L587.03 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="587.03" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">15%</text>
+<path d="M637.21 229.74L637.21 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="637.21" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">20%</text>
+<path d="M687.39 229.74L687.39 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="687.39" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">25%</text>
+<path d="M737.57 229.74L737.57 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="737.57" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">30%</text>
+<path d="M787.75 229.74L787.75 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="787.75" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">35%</text>
+<path d="M837.93 229.74L837.93 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="837.93" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">40%</text>
+<text x="687.39" y="258.09" font-size="11" fill="#1a1a1a" text-anchor="middle">click rate, ± one standard error</text>
+<g clip-path="url(#c1)">
+<circle cx="687.39" cy="92.9" r="5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+</g>
+<text x="687.39" y="72.12" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">as 24 independent views: ± 8.8 points</text>
+<g clip-path="url(#c1)">
+<circle cx="687.39" cy="190.64" r="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="687.39" y="169.87" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">as 4 independent users: ± 12.5 points</text>
+<text x="687.39" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The honest error bar is longer</text>
+</svg>

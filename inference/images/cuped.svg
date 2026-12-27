@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 868.78 326" width="1158.37" height="434.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23.48" width="393.38" height="264.86"/></clipPath>
+<clipPath id="c1"><rect x="465.62" y="23.48" width="393.38" height="264.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="868.78" height="326" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M33.62 147.15L425 147.15" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+<path d="M43.4 267.01L415.22 27.28" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M33.62 24.48L33.62 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 287.34L425 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 287.34L33.62 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="33.62" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M82.54 287.34L82.54 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="82.54" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M131.47 287.34L131.47 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="131.47" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M180.39 287.34L180.39 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="180.39" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M229.31 287.34L229.31 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="229.31" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M278.23 287.34L278.23 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="278.23" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M327.15 287.34L327.15 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="327.15" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M376.08 287.34L376.08 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="376.08" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M425 287.34L425 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="425" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="229.31" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">orders last month (X)</text>
+<path d="M33.62 269.82L30.12 269.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="272.52" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 234.77L30.12 234.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="237.47" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 199.72L30.12 199.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="202.42" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 164.67L30.12 164.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="167.37" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M33.62 129.62L30.12 129.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="132.32" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M33.62 94.58L30.12 94.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="97.28" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M33.62 59.53L30.12 59.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="62.23" font-size="10" fill="#1a1a1a" text-anchor="end">7</text>
+<path d="M33.62 24.48L30.12 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<text x="11.28" y="158.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 155.91)">orders this month (Y)</text>
+<g clip-path="url(#c0)">
+<path d="M82.54 241.78L82.54 234.77" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+<path d="M180.39 178.69L180.39 199.72" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+<path d="M278.23 115.6L278.23 94.58" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+<path d="M376.08 52.52L376.08 59.53" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<text x="40.96" y="142.94" font-size="10" fill="#777777">average 4.5</text>
+<g clip-path="url(#c0)">
+<circle cx="82.54" cy="234.77" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="180.39" cy="199.72" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="278.23" cy="94.58" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="376.08" cy="59.53" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="236.65" y="188.32" font-size="10.5" fill="#d9730d" font-weight="bold">what last month</text>
+<text x="236.65" y="200.92" font-size="10.5" fill="#d9730d" font-weight="bold">predicts: slope 0.9</text>
+<path d="M214.12 83.56L279.75 106.35" fill="none" stroke="#2e7d32" stroke-width="1.1"/>
+<path d="M273.54 107.16L279.75 106.35 275.38 101.87" fill="none" stroke="#2e7d32" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="185.28" y="70.08" font-size="10.5" fill="#2e7d32" text-anchor="middle">what is left</text>
+<text x="185.28" y="82.68" font-size="10.5" fill="#2e7d32" text-anchor="middle">(green)</text>
+<text x="229.31" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Most of the spread was known before</text>
+<g clip-path="url(#c1)">
+<path d="M475.51 19.2L479.25 29.45 482.99 39.49 486.72 49.32 490.46 58.94 494.19 68.36 497.93 77.57 501.67 86.58 505.4 95.38 509.14 103.97 512.87 112.35 516.61 120.53 520.35 128.5 524.08 136.26 527.82 143.81 531.55 151.16 535.29 158.3 539.03 165.24 542.76 171.97 546.5 178.49 550.23 184.8 553.97 190.91 557.7 196.81 561.44 202.5 565.18 207.99 568.91 213.26 572.65 218.34 576.38 223.2 580.12 227.86 583.86 232.31 587.59 236.55 591.33 240.59 595.06 244.42 598.8 248.04 602.54 251.46 606.27 254.66 610.01 257.67 613.74 260.46 617.48 263.05 621.22 265.43 624.95 267.6 628.69 269.57 632.42 271.33 636.16 272.88 639.89 274.23 643.63 275.36 647.37 276.3 651.1 277.02 654.84 277.54 658.57 277.85 662.31 277.95 666.05 277.85 669.78 277.54 673.52 277.02 677.25 276.3 680.99 275.36 684.73 274.23 688.46 272.88 692.2 271.33 695.93 269.57 699.67 267.6 703.4 265.43 707.14 263.05 710.88 260.46 714.61 257.67 718.35 254.66 722.08 251.46 725.82 248.04 729.56 244.42 733.29 240.59 737.03 236.55 740.76 232.31 744.5 227.86 748.24 223.2 751.97 218.34 755.71 213.26 759.44 207.99 763.18 202.5 766.92 196.81 770.65 190.91 774.39 184.8 778.12 178.49 781.86 171.97 785.59 165.24 789.33 158.3 793.07 151.16 796.8 143.81 800.54 136.26 804.27 128.5 808.01 120.53 811.75 112.35 815.48 103.97 819.22 95.38 822.95 86.58 826.69 77.57 830.43 68.36 834.16 58.94 837.9 49.32 841.63 39.49 845.37 29.45 849.11 19.2" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M466.62 24.48L466.62 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M466.62 287.34L858 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M502.2 287.34L502.2 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="502.2" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M591.15 287.34L591.15 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="591.15" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M662.31 287.34L662.31 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="662.31" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.9</text>
+<path d="M769.05 287.34L769.05 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="769.05" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1.5</text>
+<path d="M858 287.34L858 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="662.31" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">θ: how much of X is subtracted</text>
+<path d="M466.62 287.34L463.12 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="290.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M466.62 240.4L463.12 240.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="243.1" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M466.62 193.46L463.12 193.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="196.16" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M466.62 146.52L463.12 146.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="149.22" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M466.62 99.58L463.12 99.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="102.28" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M466.62 52.64L463.12 52.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.12" y="55.34" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<text x="444.28" y="158.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 444.28 155.91)">variance that is left</text>
+<g clip-path="url(#c1)">
+<circle cx="502.2" cy="87.85" r="5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="680.1" cy="275.61" r="5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="662.31" cy="277.95" r="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="519.99" y="88.34" font-size="10.5" fill="#c62828" font-weight="bold">subtract nothing: 4.25</text>
+<text x="719.24" y="278.44" font-size="10.5" fill="#d9730d" font-weight="bold">subtract X: 0.25</text>
+<text x="626.73" y="280.79" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">subtract 0.9 X: 0.20</text>
+<text x="662.31" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The best θ is the bottom of a parabola</text>
+</svg>
