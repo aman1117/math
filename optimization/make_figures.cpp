@@ -224,7 +224,7 @@ void fig_small_batches() {
             double g = 0;
             for (i64 b = 0; b < sizes[s]; ++b) g += single[rng.integers(Regression::EXAMPLES)] / static_cast<double>(sizes[s]);
             x.push_back(static_cast<double>(s) + rng.uniform(-0.28, 0.28)), y.push_back(g);
-            farthest = std::max(farthest, std::abs(g - exact));
+            farthest = worse(farthest, std::abs(g - exact));
         }
         a.plot(x, y, "o", color(BLUE), ms(2.6), alpha(0.65), zorder(2));
     }

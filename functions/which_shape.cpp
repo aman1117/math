@@ -17,6 +17,7 @@
 #include "common/random.hpp"
 #include "common/stats.hpp"
 #include "common/term.hpp"
+#include "common/worse.hpp"
 #include "functions/shapes.hpp"
 
 using namespace lab;
@@ -94,7 +95,7 @@ std::vector<Candidate> candidates(const Values& x, const Values& y) {
     double top = 0;
     for (const double v : y) top = std::max(top, std::abs(v));
     for (Candidate& c : all)
-        for (std::size_t i = 0; i < x.size(); ++i) c.error = std::max(c.error, std::abs(c.fn(x[i]) - y[i]) / (y[i] != 0 ? std::abs(y[i]) : top));
+        for (std::size_t i = 0; i < x.size(); ++i) c.error = worse(c.error, std::abs(c.fn(x[i]) - y[i]) / (y[i] != 0 ? std::abs(y[i]) : top));
     std::stable_sort(all.begin(), all.end(), [](const Candidate& a, const Candidate& b) { return a.error < b.error; });
     return all;
 }

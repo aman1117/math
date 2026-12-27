@@ -174,7 +174,7 @@ void less_noise(Checks& checks, Generator& rng) {
                   f("{:.3f}, {:.0%}", average(better), variance(better) / variance(plain)));
 
     double moved = 0;
-    for (std::size_t i = 0; i < plain.size(); ++i) moved = std::max(moved, std::abs(alone[i] - plain[i]));
+    for (std::size_t i = 0; i < plain.size(); ++i) moved = worse(moved, std::abs(alone[i] - plain[i]));
     checks.report("with the average of each group alone nothing changes, but the error bar is √0.51 times as long: 16% false alarms", moved < 1e-12 && near(two_sided(1.96 * std::sqrt(0.51)), 0.16, 5e-3), f("{:.1%}", two_sided(1.96 * std::sqrt(0.51))));
 
     Values two;
@@ -243,7 +243,7 @@ void chi_squares(Checks& checks, Generator& rng) {
         Values p = rng.random(120);
         std::sort(p.begin(), p.end());
         double distance = 0;
-        for (std::size_t i = 0; i < 120; ++i) distance = std::max({distance, static_cast<double>(i + 1) / 120 - p[i], p[i] - static_cast<double>(i) / 120});
+        for (std::size_t i = 0; i < 120; ++i) distance = worse(distance, static_cast<double>(i + 1) / 120 - p[i], p[i] - static_cast<double>(i) / 120);
         far += distance > 0.149;
     }
     checks.report("Kolmogorov–Smirnov, 120 values: the limit 0.149 is passed in 1%", near(1.63 / std::sqrt(120), 0.149, 5e-4) && near(static_cast<double>(far) / lists, 0.01, 0.003), f("{:.2%}", static_cast<double>(far) / lists));

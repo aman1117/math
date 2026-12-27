@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "common/random.hpp"
+#include "common/worse.hpp"
 
 namespace numerics {
 
@@ -97,7 +98,7 @@ class TinyRnn {
     /// The largest difference between two weights at the same place.
     static double distance(const TinyRnn& a, const TinyRnn& b) {
         double d = 0;
-        for (std::size_t i = 0; i < a.w.size(); ++i) d = std::max(d, std::abs(a.w[i] - b.w[i]));
+        for (std::size_t i = 0; i < a.w.size(); ++i) d = worse(d, std::abs(a.w[i] - b.w[i]));
         return d;
     }
 

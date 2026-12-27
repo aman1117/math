@@ -280,7 +280,7 @@ void growing_errors(Checks& checks) {
     TinyRnn small_a(NIGHT_SHIFT, 8, 0), small_b(NIGHT_SHIFT, 8, 0);
     small_b.w[static_cast<std::size_t>(8 * small_a.V)] += std::ldexp(1.0, -52);
     double farthest = 0;
-    for (int s = 0; s < steps; ++s) small_a.step(), small_b.step(), farthest = std::max(farthest, TinyRnn::distance(small_a, small_b));
+    for (int s = 0; s < steps; ++s) small_a.step(), small_b.step(), farthest = worse(farthest, TinyRnn::distance(small_a, small_b));
     checks.report("with 8 memory cells the two runs stay together (closer than 1e-11 on our machine)", farthest < 1e-8, f("{:.0e}", farthest));
     checks.report("a million roundings explain about 1e-10", near(1e6 * std::ldexp(1.0, -53), 1e-10, 2e-11));
     LineFit p(0), q(0);

@@ -316,14 +316,14 @@ int main() {
                   near(low, 0) && near(high, 40) && 105 + 210 == 315 && 95 + 190 == 285);
     double two = 0, one = 0;
     for (double x = 1; x < 10; x += 0.0001)
-        two = std::max(two, std::abs(significant(x, 2) - x) / x),
-        one = std::max(one, std::abs(significant(x, 1) - x) / x);
+        two = worse(two, std::abs(significant(x, 2) - x) / x),
+        one = worse(one, std::abs(significant(x, 1) - x) / x);
     checks.report("two significant digits: at most 5% wrong; one digit: at most 33%",
                   two < 0.05 && one < 1 / 3.0 + 1e-4, f("{:.1%} and {:.1%}", two, one));
     checks.report("115,741 with two significant digits is 1.2 · 10^5", near(significant(115741, 2), 120000));
     double apart = 0, tick = 0;
     for (int run = 0; run < 100000; ++run) {
-        apart = std::max(apart, std::abs(rng.uniform(-4, 4) - rng.uniform(-4, 4)));
+        apart = worse(apart, std::abs(rng.uniform(-4, 4) - rng.uniform(-4, 4)));
         const double t = rng.uniform(0, 1000);
         tick = std::max(tick, t - std::floor(t / 10) * 10);
     }

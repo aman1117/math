@@ -254,7 +254,7 @@ void momentum_and_adam(Checks& checks) {
             b[i] *= 1 - 0.01 * 0.1;
             M[i] = 0.9 * M[i] + 0.1 * g[i], V[i] = 0.999 * V[i] + 0.001 * g[i] * g[i];
             b[i] -= 0.01 / c1 * M[i] / (std::sqrt(V[i]) / std::sqrt(c2) + 1e-8);
-            farthest = std::max(farthest, std::abs(a[i] - b[i]));
+            farthest = worse(farthest, std::abs(a[i] - b[i]));
         }
         history.push_back(g[0]);
     }

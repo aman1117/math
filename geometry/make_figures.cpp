@@ -17,7 +17,7 @@ using namespace geometry;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", DARK = "#333333", PURPLE = "#7b3fa0";
-const std::string PALE_BLUE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#dcefdc", PALE_RED = "#f9dcdc", PALE_GREY = "#f0f0f0", LINE = "#cccccc";
+const std::string PALE_BLUE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#dcefdc", PALE_RED = "#f9dcdc", LINE = "#cccccc";
 
 void save(Figure& fig, const std::string& name) { fig.save("geometry/images/" + name + ".svg"); }
 

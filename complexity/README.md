@@ -862,7 +862,7 @@ $0.3 + 0.35 = 0.65$ of the old time and is 1.54 times as fast. Even if the call 
 $1 / 0.3 \approx 3.3$ times as fast. So measure first, and then work on the largest part.
 
 **How well are the workers used?** Divide the speed-up by the number of workers. This is the **efficiency**. In one test 8 processes trained a
-model 4.6 times as fast as one process: $4.6 / 8 = 0.575$, less than 60%. It also works in the other direction: 10 seconds of work on 4 threads
+model 4.7 times as fast as one process: $4.7 / 8 = 0.59$, less than 60%. It also works in the other direction: 10 seconds of work on 4 threads
 with an efficiency of 70% take $10 / (4 \cdot 0.7) \approx 3.6$ seconds.
 
 **More workers can make it slower.** Often the workers must also talk to each other. Suppose each worker needs 0.1 minutes to talk to each other

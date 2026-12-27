@@ -571,7 +571,7 @@ void fig_pieces() {
             return s;
         };
         double worst = 0;
-        for (double v = 0; v <= 1; v += 1e-4) worst = std::max(worst, std::abs(network(v) - wave(v)));
+        for (double v = 0; v <= 1; v += 1e-4) worst = worse(worst, std::abs(network(v) - wave(v)));
         Axes& a = *ax[panel++];
         const auto [u, v] = curve(0, 1, network);
         a.plot(x, y, color(ORANGE), lw(5), alpha(0.45));

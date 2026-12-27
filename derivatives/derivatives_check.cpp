@@ -127,7 +127,7 @@ void the_derivative(Checks& c) {
     const auto off_the_line = [](const Fn& fn, double x, double width) {  // largest gap to the tangent, compared with the width of the picture
         const double s = slope(fn, x + (x == 0 ? 1e-3 : 0));
         double worst = 0;
-        for (double t = -1; t <= 1; t += 0.01) worst = std::max(worst, std::abs(fn(x + t * width) - fn(x) - s * t * width));
+        for (double t = -1; t <= 1; t += 0.01) worst = worse(worst, std::abs(fn(x + t * width) - fn(x) - s * t * width));
         return worst / width;
     };
     c.report("ten times closer, a smooth curve is ten times straighter; ReLU is not", off_the_line(smooth, 0.6, 0.03) < 0.12 * off_the_line(smooth, 0.6, 0.3) && near(off_the_line(relu, 0, 0.03), off_the_line(relu, 0, 0.3), 1e-6));

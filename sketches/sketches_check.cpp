@@ -452,7 +452,7 @@ void quantiles(Checks& checks, Generator& rng) {
     }
     std::sort(values.begin(), values.end());
     double worst = 0;
-    for (i64 rank = 1; rank <= 50000; rank += 7) worst = std::max(worst, std::abs(fine.at_rank(rank) / values[static_cast<std::size_t>(rank - 1)] - 1));
+    for (i64 rank = 1; rank <= 50000; rank += 7) worst = worse(worst, std::abs(fine.at_rank(rank) / values[static_cast<std::size_t>(rank - 1)] - 1));
     checks.report("with α = 1% no percentile of 50,000 values is more than 1% off", worst <= 0.01 + 1e-12, f("worst {:.3%}, {} buckets used", worst, fine.count.size()));
     part1.merge(part2);
     checks.report("adding the counters of two servers gives exactly the counters of all requests", part1.count == fine.count);

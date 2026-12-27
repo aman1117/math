@@ -165,7 +165,7 @@ void check_powers(Checks& checks) {
             y = pagerank_step(web, y, 0.85);
             const double next = sum(abs(y - end));
             shrinks &= next <= 0.85 * error + 1e-15 && sum(abs(pagerank_step(web, y, 0.85) - y)) <= 0.85 * sum(abs(y - old)) + 1e-15;
-            if (error > 1e-12) worst = std::max(worst, next / error);
+            if (error > 1e-12) worst = worse(worst, next / error);
             error = next;
         }
     }

@@ -890,7 +890,7 @@ int main() {
     }
     checks.report("the speed-up is less than 1/s and comes as close to it as you like", amdahl && near(speed_up(10, 0.05), 6.9, 0.01));
     checks.report("70% twice as fast: 0.65 of the time, 1.54 times as fast; for free: 3.3", near(0.3 + 0.7 / 2, 0.65) && near(1 / 0.65, 1.54, 0.005) && near(1 / 0.3, 3.3, 0.04));
-    checks.report("efficiency: 4.6 / 8 = 0.575; 10 seconds on 4 threads with 70%: 3.6 s", near(4.6 / 8, 0.575) && near(10 / (4 * 0.7), 3.6, 0.03));
+    checks.report("efficiency: 4.7 / 8 = 0.59; 10 seconds on 4 threads with 70%: 3.6 s", near(4.7 / 8, 0.59, 5e-3) && near(10 / (4 * 0.7), 3.6, 0.03));
     bool talking = true;
     for (int n = 1; n <= 300; ++n) talking &= near(100 / (5 + 95.0 / n + 0.1 * (n - 1)), speed_up_with_talk(n, 0.05, 0.001), 1e-9);
     checks.report("the minutes with talking and the universal scalability law are the same formula", talking);

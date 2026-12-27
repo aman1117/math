@@ -259,7 +259,7 @@ int main() {
     for (int h = 1; h <= 48; ++h) {
         const Group coded = {14, 4, 0.02 / HOURS_PER_YEAR, 1.0 / h};
         const double solved = by_elimination(coded);
-        worst = std::max(worst, std::abs(solved / mean_time_to_loss(coded) - 1)), negative |= solved < 0;
+        worst = worse(worst, std::abs(solved / mean_time_to_loss(coded) - 1)), negative |= solved < 0;
         product &= close(1 / loss_rate(coded), mean_time_to_loss(coded), 5e-3);
     }
     checks.report("any 10 of 14: elimination fails in double precision, the ladder agrees with the product", worst > 0.5 && product, f("worst relative error of 48 repair times: {:.0f}{}", worst, negative ? ", some results are negative" : ""));

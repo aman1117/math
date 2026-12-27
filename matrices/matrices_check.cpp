@@ -225,7 +225,7 @@ int main() {
     const ArrD Shuffle = one_hot(ArrI::from(places), 12), photos = randn(rng, {40, 12}), target = randn(rng, {40, 2}), start1 = randn(rng, {12, 6}) * 0.3, start2 = randn(rng, {6, 2}) * 0.3;
     const auto plain = train(photos, target, start1, start2), scrambled = train(matmul(photos, Shuffle), target, matmul(Shuffle.t(), start1), start2);
     double gap = 0;
-    for (std::size_t k = 0; k < plain.size(); ++k) gap = std::max(gap, std::abs(plain[k] - scrambled[k]));
+    for (std::size_t k = 0; k < plain.size(); ++k) gap = worse(gap, std::abs(plain[k] - scrambled[k]));
     checks.report("a network learns scrambled photos exactly as well, step by step", gap < 1e-12 && plain.back() < plain.front(), f("loss {:.3f} → {:.3f}, largest difference {:.0e}", plain.front(), plain.back(), gap));
     const ArrD Q = qr(randn(rng, {6, 6})).Q, long_x = randn(rng, {6});
     checks.report("orthogonal: QQᵀ = I = QᵀQ, and every length stays the same", same(matmul(Q, Q.t()), eye(6)) && same(matmul(Q.t(), Q), eye(6)) && near(norm(matmul(long_x, Q)), norm(long_x)));
@@ -245,7 +245,7 @@ int main() {
     double spread = 0;
     const ArrD q2 = randn(rng, {2}), k2 = randn(rng, {2});
     const auto score = [&](double m, double n) { return dot(matmul(q2, rotation(0.3 * m)), matmul(k2, rotation(0.3 * n))); };
-    for (int m = 0; m < 9; ++m) for (int n = 0; n < 9; ++n) spread = std::max(spread, std::abs(score(m, n) - score(m + 5, n + 5)));
+    for (int m = 0; m < 9; ++m) for (int n = 0; n < 9; ++n) spread = worse(spread, std::abs(score(m, n) - score(m + 5, n + 5)));
     checks.report("RoPE scores form a Toeplitz table: only the distance counts", spread < 1e-12);
     ArrD bag({1, 2048});
     for (i64 k = 0; k < 14; ++k) bag(0, 140 * k + 3) = 1;
@@ -282,7 +282,7 @@ int main() {
     bool both_sides = true;
     for (int run = 0; run < 100; ++run) {
         const ArrD R = randn(rng, {4, 4}), E = gauss_jordan(R, product);
-        worst = std::max(worst, std::abs(product - det_by_permutations(R)));
+        worst = worse(worst, std::abs(product - det_by_permutations(R)));
         both_sides &= same(matmul(E, R), eye(4), 1e-6) && same(matmul(R, E), eye(4), 1e-6);
     }
     checks.report("the determinant is the product of the pivots (4 × 4, compared with the sum over permutations)", worst < 1e-9, f("largest difference {:.0e}", worst));

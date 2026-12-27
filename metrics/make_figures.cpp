@@ -13,7 +13,7 @@ using namespace metrics;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1", LIGHT = "#e3e3e3";
+const std::string PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1", LIGHT = "#e3e3e3";
 
 const Values& SCORE = PAYMENT_SCORES;
 const Labels& FRAUD = PAYMENT_IS_FRAUD;

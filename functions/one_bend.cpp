@@ -16,6 +16,7 @@
 #include "common/random.hpp"
 #include "common/term.hpp"
 #include "common/text.hpp"
+#include "common/worse.hpp"
 #include "functions/shapes.hpp"
 
 using namespace lab;
@@ -122,7 +123,7 @@ void copy_a_wave(int most) {
             const double x = k / 4000.0;
             double y = 0;
             for (int i = 0; i < n; ++i) y += weight[static_cast<std::size_t>(i)] * relu(x - static_cast<double>(i) / n);
-            worst = std::max(worst, std::abs(y - wave(x)));
+            worst = worse(worst, std::abs(y - wave(x)));
         }
         print("   {:>8d} {:>16.6f} {:>10s}", n, worst, before > 0 ? f("{:.2f}", worst / before) : "");
         before = worst;

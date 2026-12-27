@@ -150,7 +150,7 @@ int main() {
             }
         checks.report("the table for 10, 100, 1,000 writes and the limit", ok);
         double worst = 0;
-        for (int k = 0; k < 60; ++k) worst = std::max(worst, std::abs(binomial(1e7, k, 20 / 1e7) - poisson(k, 20)));
+        for (int k = 0; k < 60; ++k) worst = worse(worst, std::abs(binomial(1e7, k, 20 / 1e7) - poisson(k, 20)));
         checks.report("ten million tries: the binomial is the Poisson distribution", worst < 1e-7);
         bool step = true, moments = true;
         for (const double a : {0.5, 3.0, 50.0}) {
@@ -242,7 +242,7 @@ int main() {
         checks.report("55 of 100 heads: 0.0483 from the bell, 0.0485 exactly", near(heads(50) * std::exp(-0.5), 0.0483, 5e-5));
         double worst = 0;
         const Stats many = binomial_stats(1e6, 0.5);
-        for (int d = -1500; d <= 1500; d += 100) worst = std::max(worst, std::abs(binomial(1e6, 5e5 + d, 0.5) * many.sd - bell(d / many.sd)));
+        for (int d = -1500; d <= 1500; d += 100) worst = worse(worst, std::abs(binomial(1e6, 5e5 + d, 0.5) * many.sd - bell(d / many.sd)));
         checks.report("a million coins lie on the curve", worst < 1e-6, f("largest distance {:.1e}", worst));
         checks.report("area 1, variance 1; the slope of −zφ is z²φ − φ", near(area(bell, -12, 12), 1, 1e-9) && near(area([](double z) { return z * z * bell(z); }, -12, 12), 1, 1e-9) && near((-1.301 * bell(1.301) + 1.299 * bell(1.299)) / 0.002, (1.3 * 1.3 - 1) * bell(1.3), 1e-6));
         std::vector<double> z, half;

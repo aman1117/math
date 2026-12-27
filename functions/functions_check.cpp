@@ -105,7 +105,7 @@ double worst_copy(int n) {
     for (double x = 0; x <= 1; x += 1e-4) {
         double y = 0;
         for (int i = 0; i < n; ++i) y += weight[i] * relu(x - static_cast<double>(i) / n);
-        worst = std::max(worst, std::abs(y - wave(x)));
+        worst = worse(worst, std::abs(y - wave(x)));
     }
     return worst;
 }
@@ -365,7 +365,7 @@ int main() {
     for (double x = -5; x <= 5; x += 0.5) {
         double y = x;
         for (const auto& [a, b] : layers) y = a * y + b;
-        worst = std::max(worst, std::abs(y - (slope * x + start)));
+        worst = worse(worst, std::abs(y - (slope * x + start)));
     }
     checks.report("100 random straight layers are one straight layer", worst < 1e-12);
     int best = 0;
@@ -401,7 +401,7 @@ int main() {
     double low_gelu = 0, low_silu = 0, imitation = 0;
     for (double x = -8; x <= 8; x += 1e-3) {
         low_gelu = std::min(low_gelu, gelu(x)), low_silu = std::min(low_silu, silu(x));
-        imitation = std::max(imitation, std::abs(gelu(x) - 0.5 * x * (1 + std::tanh(std::sqrt(2 / std::numbers::pi) * (x + 0.044715 * x * x * x)))));
+        imitation = worse(imitation, std::abs(gelu(x) - 0.5 * x * (1 + std::tanh(std::sqrt(2 / std::numbers::pi) * (x + 0.044715 * x * x * x)))));
     }
     checks.report("GELU and SiLU dip to −0.17 and −0.28; the tanh formula imitates GELU", near(low_gelu, -0.17, 5e-3) && near(low_silu, -0.28, 5e-3) && imitation < 1e-3,
                   f("at most {:.4f} away", imitation));

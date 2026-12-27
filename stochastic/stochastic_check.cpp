@@ -233,7 +233,7 @@ void cycles(Checks& checks) {
     std::iota(names.begin(), names.end(), 0);
     const std::vector<int> stream = rng.choices(names, zipf, 200000);
     double worst = 0;
-    for (const std::size_t room : {10u, 100u, 400u}) worst = std::max(worst, std::abs(lru_cache(stream, room, 20000).hit_ratio() - che_hit_ratio(zipf, static_cast<double>(room))));
+    for (const std::size_t room : {10u, 100u, 400u}) worst = worse(worst, std::abs(lru_cache(stream, room, 20000).hit_ratio() - che_hit_ratio(zipf, static_cast<double>(room))));
     checks.report("1,000 keys: Che is within half a percentage point of LRU", worst < 0.005, f("{:.4f}", worst));
     std::vector<int> even, loop;
     for (int i = 0; i < 200000; ++i) even.push_back(static_cast<int>(rng.below(50)));

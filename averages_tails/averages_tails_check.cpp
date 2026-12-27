@@ -250,7 +250,7 @@ void the_central_limit_theorem(Checks& checks, Generator& rng) {
         double sum = 0, worst = 0;
         for (std::size_t x = 0; x < total.size(); ++x)
             sum += total[x],
-                worst = std::max(worst, std::abs(sum - normal_cdf((static_cast<double>(x) + 0.5 - m.mean) / m.sd)));
+                worst = worse(worst, std::abs(sum - normal_cdf((static_cast<double>(x) + 0.5 - m.mean) / m.sd)));
         return worst;
     };
     checks.report("ten dice fit the bell curve within half a point", gap(die(), 10) < 0.005,

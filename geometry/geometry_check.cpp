@@ -184,10 +184,10 @@ void distances(Checks& checks) {
     for (const Row& r : rows) {
         const double d = great_circle_km(city(r.from), city(r.to));
         table &= near(flat_km(city(r.from), city(r.to)), r.flat, 0.5) && near(d, r.round, 0.5);
-        worst = std::max(worst, std::abs(d / r.published - 1));
+        worst = worse(worst, std::abs(d / r.published - 1));
     }
     for (const auto& [a, b, km] : std::vector<std::tuple<std::string, std::string, double>>{{"London", "New York", 5586}, {"Paris", "Tokyo", 9736}, {"Singapore", "Sydney", 6293}, {"Singapore", "New York", 15349}, {"Paris", "Nairobi", 6469}, {"London", "Reykjavik", 1894}, {"San Francisco", "Los Angeles", 559}, {"Paris", "Mumbai", 7023}})
-        worst = std::max(worst, std::abs(great_circle_km(city(a), city(b)) / km - 1));
+        worst = worse(worst, std::abs(great_circle_km(city(a), city(b)) / km - 1));
     checks.report("the table of five city pairs", table);
     checks.report("13 published distances: the haversine formula is at most 0.3% away", worst < 0.003, f("largest difference {:.2%}", worst));
 
@@ -244,7 +244,7 @@ void distances(Checks& checks) {
             const City here{"here", lat, 0}, there{"there", degrees(to), degrees(east)};
             exact_way &= near(great_circle_km(here, there), 300, 1e-6);
             double& worst = lat > 80 ? pole : low;
-            worst = std::max(worst, std::abs(flat_km(here, there) / 300 - 1));
+            worst = worse(worst, std::abs(flat_km(here, there) / 300 - 1));
         }
     checks.report("300 km with the flat formula: at most 0.1% off up to 70° north, useless at 88°", exact_way && low < 0.001 && pole > 0.5, f("{:.2f}% and {:.0f}%", 100 * low, 100 * pole));
     checks.report("the largest 32-bit number below 1 is 0.99999994, and as a cosine it means 2.2 km", near(below, 0.99999994, 5e-9) && near(6371 * std::acos(static_cast<double>(below)), 2.2, 0.01));
