@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938 405.2" width="1250.67" height="540.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="926" height="393.2"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938" height="405.2" fill="#ffffff"/>
+<rect x="37.98" y="160.35" width="163.48" height="61.17" fill="#fff3d6" rx="9.95" ry="9.95" stroke="#c79a2b" stroke-width="1.6"/>
+<rect x="293.86" y="32.32" width="163.48" height="61.17" fill="#dbe8fb" rx="9.95" ry="9.95" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="293.86" y="160.35" width="163.48" height="61.17" fill="#cfe8cf" rx="9.95" ry="9.95" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="293.86" y="316.83" width="163.48" height="61.17" fill="#dbe8fb" rx="9.95" ry="9.95" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="549.74" y="32.32" width="163.48" height="61.17" fill="#dbe8fb" rx="9.95" ry="9.95" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="549.74" y="160.35" width="163.48" height="61.17" fill="#cfe8cf" rx="9.95" ry="9.95" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="549.74" y="316.83" width="163.48" height="61.17" fill="#fde5cc" rx="9.95" ry="9.95" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="755.86" y="160.35" width="163.48" height="61.17" fill="#cfe8cf" rx="9.95" ry="9.95" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="755.86" y="316.83" width="163.48" height="61.17" fill="#fde5cc" rx="9.95" ry="9.95" stroke="#d9730d" stroke-width="1.6"/>
+<path d="M201.46 169.59L290.24 80.75" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M293.86 77.13L291.6 83.92 287.07 79.39Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M201.46 190.93L288.74 190.93" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M293.86 190.93L287.46 194.13 287.46 187.73Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M201.46 212.27L290.75 329.12" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M293.86 333.19L287.43 330.04 292.52 326.16Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M457.34 62.9L544.62 62.9" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M549.74 62.9L543.34 66.1 543.34 59.7Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M457.34 190.93L544.62 190.93" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M549.74 190.93L543.34 194.13 543.34 187.73Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M631.48 93.49L631.48 155.23" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M631.48 160.35L628.28 153.95 634.68 153.95Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M418.25 93.49L571.68 312.63" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M574.62 316.83L568.32 313.42 573.57 309.75Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M713.22 190.93L750.74 190.93" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M755.86 190.93L749.46 194.13 749.46 187.73Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M713.22 347.41L750.74 347.41" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M755.86 347.41L749.46 350.61 749.46 344.21Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="119.72" y="182.08" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Bernoulli</text>
+<text x="119.72" y="207.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">one yes/no try</text>
+<text x="375.6" y="54.05" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Binomial</text>
+<text x="375.6" y="78.98" font-size="9.5" fill="#1a1a1a" text-anchor="middle">successes in n tries</text>
+<text x="375.6" y="182.08" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Geometric</text>
+<text x="375.6" y="207.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">tries until a success</text>
+<text x="375.6" y="338.56" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Hypergeometric</text>
+<text x="375.6" y="363.49" font-size="9.5" fill="#1a1a1a" text-anchor="middle">draw, don't put back</text>
+<text x="631.48" y="54.05" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Poisson</text>
+<text x="631.48" y="78.98" font-size="9.5" fill="#1a1a1a" text-anchor="middle">rare events in a window</text>
+<text x="631.48" y="182.08" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Exponential</text>
+<text x="631.48" y="207.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">time until an event</text>
+<text x="631.48" y="338.56" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Normal</text>
+<text x="631.48" y="363.49" font-size="9.5" fill="#1a1a1a" text-anchor="middle">sum of many small parts</text>
+<text x="837.6" y="182.08" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Slowest, fastest</text>
+<text x="837.6" y="207.01" font-size="9.5" fill="#1a1a1a" text-anchor="middle">of n waits</text>
+<text x="837.6" y="338.56" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Lognormal</text>
+<text x="837.6" y="363.49" font-size="9.5" fill="#1a1a1a" text-anchor="middle">product of many factors</text>
+<text x="194.35" y="98.97" font-size="10" fill="#444444" text-anchor="middle">count the</text>
+<text x="194.35" y="110.47" font-size="10" fill="#444444" text-anchor="middle">successes</text>
+<text x="247.66" y="162.28" font-size="10" fill="#444444" text-anchor="middle">wait for</text>
+<text x="247.66" y="173.78" font-size="10" fill="#444444" text-anchor="middle">the first</text>
+<text x="183.69" y="287.46" font-size="10" fill="#444444" text-anchor="middle">a fixed group,</text>
+<text x="183.69" y="298.96" font-size="10" fill="#444444" text-anchor="middle">nobody twice</text>
+<text x="503.54" y="32.82" font-size="10" fill="#444444" text-anchor="middle">many tries,</text>
+<text x="503.54" y="44.32" font-size="10" fill="#444444" text-anchor="middle">each rare</text>
+<text x="503.54" y="160.85" font-size="10" fill="#444444" text-anchor="middle">tiny steps</text>
+<text x="503.54" y="172.35" font-size="10" fill="#444444" text-anchor="middle">of time</text>
+<text x="620.82" y="123.87" font-size="10" fill="#444444" text-anchor="end">time between</text>
+<text x="620.82" y="135.37" font-size="10" fill="#444444" text-anchor="end">the events</text>
+<text x="478.66" y="248.34" font-size="10" fill="#444444" text-anchor="end">many tries:</text>
+<text x="478.66" y="259.84" font-size="10" fill="#444444" text-anchor="end">a bell</text>
+<text x="734.54" y="133.82" font-size="10" fill="#444444" text-anchor="middle">n of them</text>
+<text x="734.54" y="145.32" font-size="10" fill="#444444" text-anchor="middle">at once</text>
+<text x="734.54" y="290.3" font-size="10" fill="#444444" text-anchor="middle">multiply,</text>
+<text x="734.54" y="301.8" font-size="10" fill="#444444" text-anchor="middle">not add</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902 318.8" width="1202.67" height="425.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="22.52" width="288.67" height="289.28"/></clipPath>
+<clipPath id="c1"><rect x="305.67" y="22.52" width="288.67" height="289.28"/></clipPath>
+<clipPath id="c2"><rect x="606.33" y="22.52" width="288.67" height="289.28"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902" height="318.8" fill="#ffffff"/>
+<rect x="13.17" y="64.93" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M92.98 80.64L200.64 100.08" fill="none" stroke="#1f5fbf" stroke-width="1.7"/>
+<path d="M205.68 100.99L198.82 103 199.95 96.7Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="13.17" y="110.22" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M92.98 125.54L200.68 102.45" fill="none" stroke="#1f5fbf" stroke-width="1.7"/>
+<path d="M205.69 101.37L200.1 105.84 198.76 99.59Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="13.17" y="155.51" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M92.98 171.24L200.67 193.12" fill="none" stroke="#1f5fbf" stroke-width="1.7"/>
+<path d="M205.69 194.14L198.78 196 200.05 189.73Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="13.17" y="200.81" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M92.98 216.15L200.66 195.49" fill="none" stroke="#1f5fbf" stroke-width="1.7"/>
+<path d="M205.68 194.52L200 198.87 198.8 192.59Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="208.1" y="85.63" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="208.1" y="178.81" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<text x="51.87" y="83.43" font-size="11" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="51.87" y="128.72" font-size="11" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="51.87" y="174.01" font-size="11" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="51.87" y="219.3" font-size="11" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="246.8" y="104.13" font-size="11" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="246.8" y="197.31" font-size="11" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="51.87" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">user</text>
+<text x="246.8" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">partition</text>
+<text x="149.33" y="284.04" font-size="10.5" fill="#c62828" text-anchor="middle">can't be undone:</text>
+<text x="149.33" y="296.64" font-size="10.5" fill="#c62828" text-anchor="middle">partition 1 has two users</text>
+<text x="149.33" y="15" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Many-to-one: k mod 6</text>
+<rect x="313.83" y="77.87" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="508.77" y="137.4" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M393.55 93.86L506.45 152.46" fill="none" stroke="#2e7d32" stroke-width="1.7"/>
+<path d="M499.29 152.36L506.45 152.46 502.24 146.68" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M400.71 93.97L393.55 93.86 397.76 99.65" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="313.83" y="137.4" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="508.77" y="77.87" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M393.55 152.46L506.45 93.86" fill="none" stroke="#2e7d32" stroke-width="1.7"/>
+<path d="M502.24 99.65L506.45 93.86 499.29 93.97" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M397.76 146.68L393.55 152.46 400.71 152.36" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="313.83" y="196.92" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="508.77" y="196.92" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M393.67 212.45L506.33 212.45" fill="none" stroke="#2e7d32" stroke-width="1.7"/>
+<path d="M499.93 215.65L506.33 212.45 499.93 209.25" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M400.07 209.25L393.67 212.45 400.07 215.65" fill="none" stroke="#2e7d32" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="352.53" y="96.37" font-size="11" fill="#1a1a1a" text-anchor="middle">the</text>
+<text x="547.47" y="155.9" font-size="11" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="352.53" y="155.9" font-size="11" fill="#1a1a1a" text-anchor="middle">cat</text>
+<text x="547.47" y="96.37" font-size="11" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="352.53" y="215.42" font-size="11" fill="#1a1a1a" text-anchor="middle">sat</text>
+<text x="547.47" y="215.42" font-size="11" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="352.53" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">token</text>
+<text x="547.47" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">id</text>
+<text x="450" y="284.04" font-size="10.5" fill="#2e7d32" text-anchor="middle">can be undone: every arrow</text>
+<text x="450" y="296.64" font-size="10.5" fill="#2e7d32" text-anchor="middle">also works backwards</text>
+<text x="450" y="15" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One-to-one and onto: a bijection</text>
+<rect x="614.5" y="137.4" width="77.4" height="31.06" fill="#dbe8fb" rx="5.16" ry="5.16" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="809.43" y="90.81" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="809.43" y="183.98" width="77.4" height="31.06" fill="#fde5cc" rx="5.16" ry="5.16" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M694.26 152.55L802.33 108.64" fill="none" stroke="#c62828" stroke-width="1.7"/>
+<path d="M807.07 106.72L802.35 112.09 799.94 106.16Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M694.26 153.3L802.33 197.21" fill="none" stroke="#c62828" stroke-width="1.7"/>
+<path d="M807.07 199.13L799.94 199.69 802.35 193.76Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="653.2" y="155.9" font-size="11" fill="#1a1a1a" text-anchor="middle">now()</text>
+<text x="848.13" y="109.31" font-size="11" fill="#1a1a1a" text-anchor="middle">09:00</text>
+<text x="848.13" y="202.48" font-size="11" fill="#1a1a1a" text-anchor="middle">09:01</text>
+<text x="653.2" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">call</text>
+<text x="848.13" y="46.81" font-size="10.5" fill="#777777" text-anchor="middle">result</text>
+<text x="750.67" y="284.04" font-size="10.5" fill="#c62828" text-anchor="middle">the same call, two results:</text>
+<text x="750.67" y="296.64" font-size="10.5" fill="#c62828" text-anchor="middle">the clock is a hidden input</text>
+<text x="750.67" y="15" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Not a function of its input</text>
+</svg>

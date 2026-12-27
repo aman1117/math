@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 722.45 347.6" width="963.27" height="463.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="80.98" y="23.48" width="634.02" height="286.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="722.45" height="347.6" fill="#ffffff"/>
+<path d="M81.98 49.17L714 49.17" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 73.85L714 73.85" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 98.54L714 98.54" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 147.91L714 147.91" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 197.29L714 197.29" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 246.66L714 246.66" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M81.98 296.03L714 296.03" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<g clip-path="url(#c0)">
+<path d="M109.46 49.17L201.06 98.54 292.65 147.91 384.25 197.29 475.85 246.66 567.44 296.03" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="109.46" cy="49.17" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="201.06" cy="98.54" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="292.65" cy="147.91" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="384.25" cy="197.29" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="475.85" cy="246.66" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="567.44" cy="296.03" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M109.46 49.17L201.06 91.21 292.65 98.44 384.25 98.54 475.85 98.54 567.44 98.54" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="109.46" cy="49.17" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="201.06" cy="91.21" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="292.65" cy="98.44" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="384.25" cy="98.54" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="475.85" cy="98.54" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="567.44" cy="98.54" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<path d="M109.46 49.17L201.06 73.02 292.65 73.85 384.25 73.85 475.85 73.85 567.44 73.85" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="109.46" cy="49.17" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="201.06" cy="73.02" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="292.65" cy="73.85" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="384.25" cy="73.85" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="475.85" cy="73.85" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="567.44" cy="73.85" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+</g>
+<path d="M81.98 24.48L81.98 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M81.98 308.94L714 308.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M109.46 308.94L109.46 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.46" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M201.06 308.94L201.06 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="201.06" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M292.65 308.94L292.65 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="292.65" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M384.25 308.94L384.25 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="384.25" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M475.85 308.94L475.85 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M567.44 308.94L567.44 312.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="567.44" y="322.94" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="397.99" y="337.29" font-size="11" fill="#1a1a1a" text-anchor="middle">number of copies (each one is down 1% of the time)</text>
+<path d="M81.98 49.17L78.48 49.17" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="51.87" font-size="10" fill="#1a1a1a" text-anchor="end">88 hours</text>
+<path d="M81.98 73.85L78.48 73.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="76.55" font-size="10" fill="#1a1a1a" text-anchor="end">8.8 hours</text>
+<path d="M81.98 98.54L78.48 98.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="101.24" font-size="10" fill="#1a1a1a" text-anchor="end">53 minutes</text>
+<path d="M81.98 147.91L78.48 147.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="150.61" font-size="10" fill="#1a1a1a" text-anchor="end">32 seconds</text>
+<path d="M81.98 197.29L78.48 197.29" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="199.99" font-size="10" fill="#1a1a1a" text-anchor="end">0.3 seconds</text>
+<path d="M81.98 246.66L78.48 246.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="249.36" font-size="10" fill="#1a1a1a" text-anchor="end">3 ms</text>
+<path d="M81.98 296.03L78.48 296.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.48" y="298.73" font-size="10" fill="#1a1a1a" text-anchor="end">0.03 ms</text>
+<text x="11.28" y="169.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 166.71)">time per year with all copies down</text>
+<text x="581.18" y="70.39" font-size="10.5" fill="#c62828" font-weight="bold">common cause</text>
+<text x="581.18" y="82.99" font-size="10.5" fill="#c62828" font-weight="bold">0.1% of the time</text>
+<text x="581.18" y="106.41" font-size="10.5" fill="#d9730d" font-weight="bold">common cause</text>
+<text x="581.18" y="119.01" font-size="10.5" fill="#d9730d" font-weight="bold">0.01% of the time</text>
+<text x="452.95" y="247.1" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold">independent: each new</text>
+<text x="452.95" y="259.7" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold">copy makes it 100</text>
+<text x="452.95" y="272.3" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold">times rarer</text>
+<text x="397.99" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A small common cause sets a limit that no further copy can pass</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 864.9 765.2" width="1153.2" height="1020.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c1"><rect x="295.67" y="23" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c2"><rect x="584.33" y="23" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c3"><rect x="7" y="282.27" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c4"><rect x="295.67" y="282.27" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c5"><rect x="584.33" y="282.27" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c6"><rect x="7" y="541.53" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c7"><rect x="295.67" y="541.53" width="274.67" height="200.59"/></clipPath>
+<clipPath id="c8"><rect x="584.33" y="541.53" width="274.67" height="200.59"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="864.9" height="765.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M8 182.87L280.67 43.86" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M8 24L8 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8 222.59L280.67 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="144.33" y="236.46" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“a fixed start, then the</text>
+<text x="144.33" y="249.06" font-size="10.5" fill="#1a1a1a" text-anchor="middle">same for each one”</text>
+<text x="16.18" y="125.95" font-size="10" fill="#d9730d">starts at</text>
+<text x="16.18" y="137.95" font-size="10" fill="#d9730d">a fixed cost</text>
+<text x="122.52" y="44.53" font-size="10" fill="#2e7d32">never stops, always</text>
+<text x="122.52" y="56.53" font-size="10" fill="#2e7d32">at the same pace</text>
+<text x="144.33" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">straight line: a + bx</text>
+<g clip-path="url(#c1)">
+<path d="M307.57 -25.65L308.45 -7.2 310.2 22.53 312.83 55.04 314.58 71.42 316.33 84.88 318.08 96.14 320.71 109.96 323.33 121.05 325.96 130.16 329.46 140.03 332.96 147.99 336.46 154.56 340.84 161.3 346.09 167.81 351.35 173.07 357.47 178.06 363.6 182.14 370.61 185.97 378.48 189.5 387.24 192.69 396.87 195.57 407.37 198.13 418.76 200.41 431.89 202.56 445.89 204.44 461.65 206.18 479.16 207.75 498.42 209.17 519.43 210.43 569.33 212.66" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M296.67 24L296.67 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M296.67 222.59L569.33 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="433" y="236.46" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“a fixed amount of work</text>
+<text x="433" y="249.06" font-size="10.5" fill="#1a1a1a" text-anchor="middle">is shared”</text>
+<text x="343.02" y="46.56" font-size="10" fill="#d9730d">explodes</text>
+<text x="438.45" y="159.71" font-size="10" fill="#2e7d32">gets close to 0,</text>
+<text x="438.45" y="171.71" font-size="10" fill="#2e7d32">never reaches it</text>
+<text x="433" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">inverse proportion: k / x</text>
+<g clip-path="url(#c2)">
+<path d="M585.33 222.59L593.54 222.41 602.66 221.78 610.87 220.85 619.07 219.55 627.28 217.89 636.4 215.62 644.61 213.2 653.73 210.09 661.94 206.91 671.05 202.96 679.26 199.02 688.38 194.22 696.59 189.52 704.8 184.47 713 179.05 722.12 172.61 730.33 166.43 739.45 159.14 747.66 152.21 755.86 144.91 764.07 137.25 773.19 128.32 781.4 119.91 789.61 111.13 797.81 101.99 806.93 91.42 823.35 71.27 831.55 60.65 840.67 48.44 858 24" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M585.33 24L585.33 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M585.33 222.59L858 222.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="721.67" y="236.46" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“everybody with</text>
+<text x="721.67" y="249.06" font-size="10.5" fill="#1a1a1a" text-anchor="middle">everybody”</text>
+<text x="593.51" y="185.57" font-size="10" fill="#d9730d">almost nothing</text>
+<text x="667.13" y="50.53" font-size="10" fill="#2e7d32">faster and faster</text>
+<text x="721.67" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">power: x²</text>
+<g clip-path="url(#c3)">
+<path d="M8 449.82L62.53 449.82 62.53 417.79 117.07 417.79 117.07 385.76 171.6 385.76 171.6 353.73 226.13 353.73 226.13 321.7 280.67 321.7 280.67 321.7" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M8 283.27L8 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8 481.85L280.67 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="144.33" y="495.73" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“only whole ones”</text>
+<text x="16.18" y="395.15" font-size="10" fill="#d9730d">1, even for a</text>
+<text x="16.18" y="407.15" font-size="10" fill="#d9730d">tiny piece</text>
+<text x="84.35" y="305.83" font-size="10" fill="#2e7d32">climbs in jumps</text>
+<text x="144.33" y="274.64" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">staircase: ⌈x⌉</text>
+<g clip-path="url(#c4)">
+<path d="M296.67 481.85L414.31 353.34 415.22 352.77 569.33 352.77" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M296.67 283.27L296.67 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M296.67 481.85L569.33 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="433" y="495.73" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“the slowest part</text>
+<text x="433" y="508.33" font-size="10.5" fill="#1a1a1a" text-anchor="middle">decides”</text>
+<text x="310.3" y="401.15" font-size="10" fill="#d9730d">a line</text>
+<text x="419.37" y="313.73" font-size="10" fill="#2e7d32">flat: another part</text>
+<text x="419.37" y="325.73" font-size="10" fill="#2e7d32">is the limit now</text>
+<text x="433" y="274.64" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">minimum: min(bx, c)</text>
+<g clip-path="url(#c5)">
+<path d="M585.33 322.98L858 322.98" fill="none" stroke="#c62828" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M585.33 481.85L588.07 469.59 590.8 459.09 593.54 449.99 596.28 442.04 599.01 435.02 602.66 426.85 606.31 419.8 609.96 413.64 613.6 408.21 618.16 402.29 622.72 397.13 628.19 391.76 633.67 387.12 640.05 382.44 646.43 378.39 652.82 374.86 660.11 371.34 667.41 368.27 675.61 365.25 684.73 362.33 694.76 359.55 704.8 357.14 715.74 354.85 727.59 352.69 740.36 350.67 754.04 348.79 784.13 345.44 818.79 342.51 858 340.01" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M585.33 283.27L585.33 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M585.33 481.85L858 481.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="721.67" y="495.73" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“the tenth one</text>
+<text x="721.67" y="508.33" font-size="10.5" fill="#1a1a1a" text-anchor="middle">hardly helps”</text>
+<text x="639.87" y="424.98" font-size="10" fill="#d9730d">almost a line</text>
+<text x="754.39" y="305.83" font-size="10" fill="#2e7d32">a ceiling</text>
+<text x="721.67" y="274.64" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">saturation: x / (x + k)</text>
+<g clip-path="url(#c6)">
+<path d="M272.72 542.53L272.72 741.12" fill="none" stroke="#c62828" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M8 726.94L48.35 724.38 66.46 722.91 82.93 721.34 97.75 719.66 111.75 717.79 124.92 715.71 136.45 713.57 147.15 711.22 157.03 708.66 166.09 705.91 175.15 702.64 182.56 699.47 189.97 695.74 196.56 691.82 202.32 687.78 208.08 683.03 213.85 677.34 218.79 671.5 222.91 665.75 227.02 658.96 230.32 652.58 233.61 645.12 236.9 636.29 239.37 628.53 241.84 619.52 244.31 608.95 246.78 596.37 249.25 581.13 250.9 569.06 252.55 555.02 254.19 538.48" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M8 542.53L8 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8 741.12L280.67 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="144.33" y="755" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“almost full”</text>
+<text x="21.63" y="690.16" font-size="10" fill="#d9730d">almost nothing</text>
+<text x="21.63" y="702.16" font-size="10" fill="#d9730d">happens</text>
+<text x="144.33" y="588.88" font-size="10" fill="#2e7d32">explodes at</text>
+<text x="144.33" y="600.88" font-size="10" fill="#2e7d32">a wall</text>
+<text x="144.33" y="533.91" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">blow-up: 1 / (1 − x)</text>
+<g clip-path="url(#c7)">
+<path d="M296.67 708.02L569.33 708.02" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4.07 1.76"/>
+<path d="M296.67 575.63L569.33 575.63" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4.07 1.76"/>
+<path d="M296.67 707.69L313.99 707.32 327.67 706.75 339.53 705.89 349.56 704.74 358.68 703.18 366.89 701.18 374.18 698.77 380.56 696.04 387.86 692.05 394.24 687.67 400.63 682.35 407.01 676.03 413.39 668.74 419.78 660.56 426.16 651.71 443.49 626.82 448.96 619.49 453.52 613.82 459.9 606.66 465.37 601.3 470.85 596.68 477.23 592.17 484.52 588.06 488.17 586.36 492.73 584.54 500.94 581.97 510.97 579.78 521.91 578.22 534.68 577.12 550.18 576.39 569.33 575.96" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M296.67 542.53L296.67 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M296.67 741.12L569.33 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="433" y="755" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“a soft yes or no”</text>
+<text x="310.3" y="684.24" font-size="10" fill="#d9730d">flat: no</text>
+<text x="492.99" y="559.13" font-size="10" fill="#2e7d32">flat: yes</text>
+<text x="433" y="533.91" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">S-curve: sigmoid, tanh</text>
+<g clip-path="url(#c8)">
+<path d="M595.43 701.4L847.9 582.25" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M585.33 542.53L585.33 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M585.33 741.12L858 741.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="721.67" y="755" font-size="10.5" fill="#1a1a1a" text-anchor="middle">“a mix of two”</text>
+<g clip-path="url(#c8)">
+<circle cx="595.43" cy="701.4" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="847.9" cy="582.25" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="598.97" y="672.33" font-size="10" fill="#d9730d">all a</text>
+<text x="803.47" y="561.12" font-size="10" fill="#2e7d32">all b</text>
+<text x="721.67" y="533.91" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">weighted average: a + t(b − a)</text>
+</svg>

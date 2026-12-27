@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 868.05 333.2" width="1157.4" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="385.87" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="473.13" y="23.48" width="385.87" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="868.05" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M44.74 278.65L428.61 40.37" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M108.72 238.94L236.68 238.94 236.68 159.51" fill="none" stroke="#d9730d" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M44.74 95.97L339.04 95.97" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M339.04 294.54L339.04 95.97" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+</g>
+<path d="M44.74 24.48L44.74 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 294.54L428.61 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 294.54L44.74 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="44.74" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M108.72 294.54L108.72 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="108.72" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M172.7 294.54L172.7 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="172.7" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<path d="M236.68 294.54L236.68 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="236.68" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<path d="M300.65 294.54L300.65 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="300.65" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">40</text>
+<path d="M364.63 294.54L364.63 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="364.63" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<path d="M428.61 294.54L428.61 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="428.61" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">60</text>
+<text x="236.68" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">round-trip time x (ms)</text>
+<path d="M44.74 294.54L41.24 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 254.83L41.24 254.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="257.53" font-size="10" fill="#1a1a1a" text-anchor="end">50</text>
+<path d="M44.74 215.11L41.24 215.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="217.81" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M44.74 175.4L41.24 175.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="178.1" font-size="10" fill="#1a1a1a" text-anchor="end">150</text>
+<path d="M44.74 135.68L41.24 135.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="138.38" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M44.74 95.97L41.24 95.97" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="98.67" font-size="10" fill="#1a1a1a" text-anchor="end">250</text>
+<path d="M44.74 56.25L41.24 56.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="58.95" font-size="10" fill="#1a1a1a" text-anchor="end">300</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">time until the page is ready y (ms)</text>
+<text x="172.7" y="253.17" font-size="10.5" fill="#d9730d" text-anchor="middle">+20 ms</text>
+<text x="243.07" y="195.76" font-size="10.5" fill="#d9730d" font-weight="bold">+100 ms</text>
+<text x="243.07" y="208.36" font-size="10.5" fill="#d9730d" font-weight="bold">slope 100 / 20 = 5</text>
+<circle cx="44.74" cy="278.65" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<text x="63.93" y="286.25" font-size="10.5" fill="#2e7d32" font-weight="bold">intercept 20 ms</text>
+<g clip-path="url(#c0)">
+<circle cx="339.04" cy="95.97" r="4" fill="#777777" stroke="#777777" stroke-width="1"/>
+</g>
+<text x="51.14" y="91.2" font-size="10" fill="#777777">limit: 250 ms</text>
+<text x="344.16" y="287.71" font-size="10" fill="#777777">46 ms</text>
+<text x="236.68" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">y = 20 + 5x</text>
+<g clip-path="url(#c1)">
+<path d="M474.13 291.45L851.71 59.97" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M474.13 293L851.71 61.52" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M474.13 291.45L851.71 106.27" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M474.13 24.48L474.13 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M474.13 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M474.13 294.54L474.13 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="474.13" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M537.06 294.54L537.06 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="537.06" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<path d="M599.99 294.54L599.99 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="599.99" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M662.92 294.54L662.92 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="662.92" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">150</text>
+<path d="M725.85 294.54L725.85 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="725.85" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M788.78 294.54L788.78 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="788.78" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">250</text>
+<path d="M851.71 294.54L851.71 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="851.71" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<text x="666.07" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">round-trip time x (ms)</text>
+<path d="M474.13 294.54L470.63 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M474.13 263.68L470.63 263.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="266.38" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M474.13 232.81L470.63 232.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="235.51" font-size="10" fill="#1a1a1a" text-anchor="end">400</text>
+<path d="M474.13 201.95L470.63 201.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="204.65" font-size="10" fill="#1a1a1a" text-anchor="end">600</text>
+<path d="M474.13 171.08L470.63 171.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="173.78" font-size="10" fill="#1a1a1a" text-anchor="end">800</text>
+<path d="M474.13 140.22L470.63 140.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="142.92" font-size="10" fill="#1a1a1a" text-anchor="end">1,000</text>
+<path d="M474.13 109.36L470.63 109.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="112.06" font-size="10" fill="#1a1a1a" text-anchor="end">1,200</text>
+<path d="M474.13 78.49L470.63 78.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="81.19" font-size="10" fill="#1a1a1a" text-anchor="end">1,400</text>
+<path d="M474.13 47.63L470.63 47.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.63" y="50.33" font-size="10" fill="#1a1a1a" text-anchor="end">1,600</text>
+<text x="835.35" y="51.6" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold">before: 1,520 ms</text>
+<path d="M740.87 90.15L802.38 90.82" fill="none" stroke="#d9730d" stroke-width="1.1"/>
+<path d="M796.75 93.56L802.38 90.82 796.81 87.96" fill="none" stroke="#d9730d" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="662.92" y="92.13" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">server twice as fast: 1,510 ms</text>
+<text x="851.71" y="174.33" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">one round trip less:</text>
+<text x="851.71" y="186.93" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">1,220 ms</text>
+<text x="666.07" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Far away, only the slope matters</text>
+</svg>

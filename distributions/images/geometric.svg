@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 304.4" width="1155.27" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="61.53" y="23.48" width="376.14" height="243.26"/></clipPath>
+<clipPath id="c1"><rect x="482.86" y="23.48" width="376.14" height="243.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="304.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="62.53" y="39.96" width="317.07" height="32.77" fill="#1f5fbf"/>
+<rect x="62.53" y="85.48" width="63.41" height="32.77" fill="#d9730d"/>
+<rect x="62.53" y="131" width="12.68" height="32.77" fill="#d9730d"/>
+<rect x="62.53" y="176.52" width="2.54" height="32.77" fill="#d9730d"/>
+<rect x="62.53" y="222.04" width="0.51" height="32.77" fill="#d9730d"/>
+</g>
+<path d="M62.53 24.48L62.53 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M62.53 265.74L436.68 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M62.53 265.74L62.53 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="62.53" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M125.94 265.74L125.94 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="125.94" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M189.36 265.74L189.36 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="189.36" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">400</text>
+<path d="M252.77 265.74L252.77 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="252.77" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">600</text>
+<path d="M316.19 265.74L316.19 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="316.19" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">800</text>
+<path d="M379.6 265.74L379.6 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="379.6" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1000</text>
+<text x="249.6" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">customers</text>
+<path d="M62.53 56.34L59.03 56.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.03" y="59.04" font-size="10" fill="#1a1a1a" text-anchor="end">1st charge</text>
+<path d="M62.53 101.87L59.03 101.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.03" y="104.57" font-size="10" fill="#1a1a1a" text-anchor="end">2nd charge</text>
+<path d="M62.53 147.39L59.03 147.39" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.03" y="150.09" font-size="10" fill="#1a1a1a" text-anchor="end">3rd charge</text>
+<path d="M62.53 192.91L59.03 192.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.03" y="195.61" font-size="10" fill="#1a1a1a" text-anchor="end">4th charge</text>
+<path d="M62.53 238.43L59.03 238.43" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.03" y="241.13" font-size="10" fill="#1a1a1a" text-anchor="end">5th charge</text>
+<text x="385.31" y="59.31" font-size="11" fill="#1a1a1a">1,000</text>
+<text x="131.65" y="104.84" font-size="11" fill="#1a1a1a">200</text>
+<text x="80.92" y="150.36" font-size="11" fill="#1a1a1a">40</text>
+<text x="70.77" y="195.88" font-size="11" fill="#1a1a1a">8</text>
+<text x="68.74" y="241.4" font-size="11" fill="#1a1a1a">1.6</text>
+<text x="259.11" y="165.81" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">together 1,250 charges</text>
+<text x="259.11" y="180.21" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">for 1,000 customers:</text>
+<text x="259.11" y="194.61" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">1.25 on average</text>
+<text x="249.6" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">After every charge, 20% have to try again</text>
+<g clip-path="url(#c1)">
+<path d="M687.93 265.74L858 265.74 858 264.82 825.36 264.25 796.16 263.46 772.11 262.49 749.78 261.23 732.6 259.93 717.14 258.45 701.68 256.59 687.93 254.54Z" fill="#f7c1c1"/>
+<path d="M483.86 40.68L489.11 57.38 495.1 74.94 501.09 91.03 507.08 105.76 513.07 119.24 519.81 133.06 526.55 145.58 534.04 158.1 540.78 168.26 548.26 178.42 555.75 187.52 563.99 196.44 572.23 204.35 581.21 211.94 590.2 218.6 599.93 224.89 609.67 230.33 619.4 235.06 629.89 239.44 641.12 243.44 653.1 247.04 665.08 250.06 677.81 252.74 692.04 255.19 707.02 257.28 722.74 259.02 739.97 260.53 758.69 261.78 778.91 262.8 802.12 263.65 857.53 264.81" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M551.88 24.48L551.88 265.74" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+</g>
+<path d="M483.86 24.48L483.86 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M483.86 265.74L858 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M483.86 265.74L483.86 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="483.86" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M551.88 265.74L551.88 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="551.88" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M619.91 265.74L619.91 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="619.91" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">16</text>
+<path d="M687.93 265.74L687.93 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="687.93" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">24</text>
+<path d="M755.96 265.74L755.96 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="755.96" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">32</text>
+<path d="M823.99 265.74L823.99 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="823.99" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">40</text>
+<text x="670.93" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">length of the chunk (KiB)</text>
+<path d="M483.86 265.74L480.36 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M483.86 229.73L480.36 229.73" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="232.43" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M483.86 193.72L480.36 193.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="196.42" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M483.86 157.71L480.36 157.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="160.41" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M483.86 121.7L480.36 121.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="124.4" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M483.86 85.7L480.36 85.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="88.4" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M483.86 49.69L480.36 49.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.36" y="52.39" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<text x="455.96" y="148.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 455.96 145.11)">% of the chunks per KiB</text>
+<text x="557.83" y="92.9" font-size="11" fill="#2e7d32" font-weight="bold">mean: 8 KiB</text>
+<path d="M726.11 216.33L713.85 259.8" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M712.68 253.65L713.85 259.8 718.07 255.17" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="730.45" y="197.46" font-size="10.5" fill="#c62828" text-anchor="middle">5% of the chunks are longer</text>
+<text x="730.45" y="210.06" font-size="10.5" fill="#c62828" text-anchor="middle">than 3 times the mean</text>
+<text x="670.93" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A cut after each byte with chance 1/8192</text>
+</svg>

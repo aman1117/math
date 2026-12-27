@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 12.64 866 248.33" width="1154.67" height="331.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="36.16" width="421" height="218.81"/></clipPath>
+<clipPath id="c1"><rect x="438" y="36.16" width="421" height="218.81"/></clipPath>
+</defs>
+<rect x="-1" y="12.64" width="866" height="248.33" fill="#ffffff"/>
+<ellipse cx="171.65" cy="139.47" rx="85.26" ry="46.28" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6" opacity="0.55"/>
+<ellipse cx="259.35" cy="139.47" rx="85.26" ry="46.28" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6" opacity="0.55"/>
+<text x="137.55" y="79.1" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">group 1, 2 decides “yes”</text>
+<text x="298.33" y="79.1" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">group 2, 3 decides “no”</text>
+<text x="215.5" y="208.21" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">The only common node is the liar.</text>
+<text x="215.5" y="232.57" font-size="11" fill="#c62828" text-anchor="middle">It says “yes” to 1 and “no” to 3.</text>
+<circle cx="127.8" cy="139.47" r="17.54" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="215.5" cy="139.47" r="17.54" fill="#f7d4d4" stroke="#c62828" stroke-width="2.4"/>
+<circle cx="303.2" cy="139.47" r="17.54" fill="white" stroke="black" stroke-width="1.6"/>
+<text x="127.8" y="142.98" font-size="13" fill="black" text-anchor="middle" font-weight="bold">1</text>
+<text x="215.5" y="142.98" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">2</text>
+<text x="303.2" y="142.98" font-size="13" fill="black" text-anchor="middle" font-weight="bold">3</text>
+<text x="215.5" y="28.64" font-size="12" fill="#1a1a1a" text-anchor="middle">3 nodes, groups of 2: a liar can split them</text>
+<ellipse cx="604.65" cy="139.47" rx="129.11" ry="51.16" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6" opacity="0.55"/>
+<ellipse cx="692.35" cy="139.47" rx="129.11" ry="51.16" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6" opacity="0.55"/>
+<text x="560.8" y="74.23" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">group 1, 2, 3</text>
+<text x="741.07" y="74.23" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">group 2, 3, 4</text>
+<text x="648.5" y="213.09" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">Two common nodes, at most one liar:</text>
+<text x="648.5" y="237.45" font-size="11" fill="#2e7d32" text-anchor="middle">the honest one gives both groups the same answer.</text>
+<circle cx="516.95" cy="139.47" r="17.54" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="604.65" cy="139.47" r="17.54" fill="#f7d4d4" stroke="#c62828" stroke-width="2.4"/>
+<circle cx="692.35" cy="139.47" r="17.54" fill="white" stroke="black" stroke-width="1.6"/>
+<circle cx="780.05" cy="139.47" r="17.54" fill="white" stroke="black" stroke-width="1.6"/>
+<text x="516.95" y="142.98" font-size="13" fill="black" text-anchor="middle" font-weight="bold">1</text>
+<text x="604.65" y="142.98" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">2</text>
+<text x="692.35" y="142.98" font-size="13" fill="black" text-anchor="middle" font-weight="bold">3</text>
+<text x="780.05" y="142.98" font-size="13" fill="black" text-anchor="middle" font-weight="bold">4</text>
+<text x="648.5" y="28.64" font-size="12" fill="#1a1a1a" text-anchor="middle">4 nodes, groups of 3: an honest node is in both</text>
+</svg>

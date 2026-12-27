@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 333.2" width="1155.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="52.08" y="23.48" width="378.09" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="480.91" y="23.48" width="378.09" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="53.08" y="92" width="55.31" height="202.55" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6" opacity="0.55"/>
+<rect x="53.08" y="193.27" width="110.61" height="101.27" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6" opacity="0.55"/>
+<rect x="53.08" y="254.03" width="276.54" height="40.51" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6" opacity="0.55"/>
+<path d="M94.56 24.48L97.92 44.7 101.28 62.1 104.63 77.24 107.99 90.53 111.35 102.28 115.82 116 120.3 127.89 124.78 138.29 130.37 149.61 135.97 159.39 141.56 167.94 148.28 176.87 154.99 184.62 162.83 192.47 170.66 199.27 178.49 205.22 187.45 211.17 196.4 216.38 206.47 221.51 217.66 226.47 229.97 231.21 242.28 235.33 255.71 239.26 270.26 242.96 285.93 246.43 301.59 249.46 319.5 252.49 338.52 255.29 358.67 257.88 381.05 260.38 404.55 262.67 429.17 264.75" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M53.08 24.48L53.08 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M53.08 294.54L429.17 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M53.08 294.54L53.08 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="53.08" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M108.39 294.54L108.39 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="108.39" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M163.69 294.54L163.69 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="163.69" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M219 294.54L219 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="219" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<path d="M274.31 294.54L274.31 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="274.31" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">400</text>
+<path d="M329.62 294.54L329.62 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="329.62" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">500</text>
+<path d="M384.92 294.54L384.92 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="384.92" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">600</text>
+<text x="241.12" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">connections per server (thousands)</text>
+<path d="M53.08 294.54L49.58 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M53.08 260.78L49.58 260.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="263.48" font-size="10" fill="#1a1a1a" text-anchor="end">250</text>
+<path d="M53.08 227.03L49.58 227.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="229.73" font-size="10" fill="#1a1a1a" text-anchor="end">500</text>
+<path d="M53.08 193.27L49.58 193.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="195.97" font-size="10" fill="#1a1a1a" text-anchor="end">750</text>
+<path d="M53.08 159.51L49.58 159.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="162.21" font-size="10" fill="#1a1a1a" text-anchor="end">1,000</text>
+<path d="M53.08 125.75L49.58 125.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="128.45" font-size="10" fill="#1a1a1a" text-anchor="end">1,250</text>
+<path d="M53.08 92L49.58 92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="94.7" font-size="10" fill="#1a1a1a" text-anchor="end">1,500</text>
+<path d="M53.08 58.24L49.58 58.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="60.94" font-size="10" fill="#1a1a1a" text-anchor="end">1,750</text>
+<path d="M53.08 24.48L49.58 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="46.58" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">2,000</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">servers</text>
+<g clip-path="url(#c0)">
+<circle cx="108.39" cy="92" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="113.92" y="87.94" font-size="10.5" fill="#1f5fbf" font-weight="bold">100,000 × 1,500</text>
+<g clip-path="url(#c0)">
+<circle cx="163.69" cy="193.27" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="169.23" y="189.22" font-size="10.5" fill="#d9730d" font-weight="bold">200,000 × 750</text>
+<g clip-path="url(#c0)">
+<circle cx="329.62" cy="254.03" r="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="335.15" y="249.98" font-size="10.5" fill="#2e7d32" font-weight="bold">500,000 × 300</text>
+<text x="241.12" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Every rectangle has the area 150 million</text>
+<g clip-path="url(#c1)">
+<rect x="499.01" y="53.42" width="50.92" height="241.12" fill="#d9730d"/>
+<rect x="571.75" y="214.17" width="50.92" height="80.38" fill="#d9730d"/>
+<rect x="644.49" y="254.35" width="50.92" height="40.19" fill="#d9730d"/>
+<rect x="717.24" y="270.43" width="50.92" height="24.11" fill="#d9730d"/>
+<rect x="789.98" y="278.47" width="50.92" height="16.07" fill="#d9730d"/>
+</g>
+<path d="M481.91 24.48L481.91 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M481.91 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M524.47 294.54L524.47 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="524.47" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">100→200</text>
+<path d="M597.21 294.54L597.21 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="597.21" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">200→300</text>
+<path d="M669.96 294.54L669.96 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="669.96" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">300→400</text>
+<path d="M742.7 294.54L742.7 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="742.7" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">400→500</text>
+<path d="M815.44 294.54L815.44 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="815.44" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">500→600</text>
+<text x="669.96" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">each step: 100,000 more connections per server</text>
+<path d="M481.91 294.54L478.41 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M481.91 262.39L478.41 262.39" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="265.09" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M481.91 230.24L478.41 230.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="232.94" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M481.91 198.09L478.41 198.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="200.79" font-size="10" fill="#1a1a1a" text-anchor="end">300</text>
+<path d="M481.91 165.94L478.41 165.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="168.64" font-size="10" fill="#1a1a1a" text-anchor="end">400</text>
+<path d="M481.91 133.79L478.41 133.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="136.49" font-size="10" fill="#1a1a1a" text-anchor="end">500</text>
+<path d="M481.91 101.64L478.41 101.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="104.34" font-size="10" fill="#1a1a1a" text-anchor="end">600</text>
+<path d="M481.91 69.49L478.41 69.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="72.19" font-size="10" fill="#1a1a1a" text-anchor="end">700</text>
+<path d="M481.91 37.34L478.41 37.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.41" y="40.04" font-size="10" fill="#1a1a1a" text-anchor="end">800</text>
+<text x="448.45" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 448.45 159.51)">servers saved by this step</text>
+<text x="524.47" y="48.91" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">750</text>
+<text x="597.21" y="209.66" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">250</text>
+<text x="669.96" y="249.85" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">125</text>
+<text x="742.7" y="265.93" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">75</text>
+<text x="815.44" y="273.96" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">50</text>
+<text x="669.96" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The same step saves less and less</text>
+</svg>

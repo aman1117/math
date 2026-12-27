@@ -47,7 +47,7 @@ Honest limits, because a page like this can easily claim too much:
 - Most of these studies tested students in schools and universities. You are an adult who learns alone and programs. The findings probably carry over, but nobody has
   proved it for exactly your situation.
 
-One finding deserves its own line. With **Bayes' rule**, counts ("9 of 108 alerts") are much easier than percentages, and this has been shown in 35 papers. [11] So
+One finding deserves its own line. With **Bayes' rule**, counts ("90 of 1,089 alerts are real") are much easier than percentages, and this has been shown in 35 papers. [11] So
 the lesson on [Bayes' rule](probability/README.md#bayes-rule-with-counts) starts with counts.
 
 ## How to use a lesson

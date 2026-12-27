@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 835.12 333.2" width="1113.49" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="816" height="120.02"/></clipPath>
+<clipPath id="c1"><rect x="7" y="190.08" width="816" height="120.02"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="835.12" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M18.05 132.16L18.05 108.04" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<path d="M18.05 132.16L18.05 108.04" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<path d="M18.8 132.16L18.8 108.04" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M68.3 132.16L68.3 108.04" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M771.75 132.16L771.75 108.04" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M18.55 43.43L18.55 90.86" fill="none" stroke="#c62828" stroke-width="1.6"/>
+<path d="M18.55 95.98L15.35 89.58 21.75 89.58Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M8 142.5L822 142.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M18.05 142.5L18.05 146" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="18.05" y="156.5" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M269.28 142.5L269.28 146" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="269.28" y="156.5" font-size="10" fill="#1a1a1a" text-anchor="middle">50 ms</text>
+<path d="M520.52 142.5L520.52 146" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="520.52" y="156.5" font-size="10" fill="#1a1a1a" text-anchor="middle">100 ms</text>
+<path d="M771.75 142.5L771.75 146" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="771.75" y="156.5" font-size="10" fill="#1a1a1a" text-anchor="middle">150 ms</text>
+<g clip-path="url(#c0)">
+<circle cx="18.05" cy="108.04" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="18.05" cy="108.04" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="18.8" cy="108.04" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="68.3" cy="108.04" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="68.3" y="80.8" font-size="10.5" fill="#1a1a1a" text-anchor="middle">disk seek</text>
+<text x="68.3" y="93.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">10 ms</text>
+<g clip-path="url(#c0)">
+<circle cx="771.75" cy="108.04" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="771.75" y="80.8" font-size="10.5" fill="#1a1a1a" text-anchor="middle">to Europe and</text>
+<text x="771.75" y="93.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">back, 150 ms</text>
+<text x="10.01" y="39.99" font-size="10.5" fill="#c62828">the other three sit here, on top of each other</text>
+<text x="415" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Ordinary axis: equal distances are equal differences</text>
+<g clip-path="url(#c1)">
+<path d="M64.9 298.76L64.9 274.64" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<path d="M252.2 298.76L252.2 274.64" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<path d="M510.73 298.76L510.73 274.64" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M659.2 298.76L659.2 274.64" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M754.93 298.76L754.93 274.64" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M8 309.1L822 309.1" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M89.4 309.1L89.4 312.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="89.4" y="323.1" font-size="10" fill="#1a1a1a" text-anchor="middle">1 ns</text>
+<path d="M333.6 309.1L333.6 312.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="333.6" y="323.1" font-size="10" fill="#1a1a1a" text-anchor="middle">1 µs</text>
+<path d="M577.8 309.1L577.8 312.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.8" y="323.1" font-size="10" fill="#1a1a1a" text-anchor="middle">1 ms</text>
+<path d="M822 309.1L822 312.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="822" y="323.1" font-size="10" fill="#1a1a1a" text-anchor="middle">1 s</text>
+<g clip-path="url(#c1)">
+<circle cx="64.9" cy="274.64" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="64.9" y="247.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">L1 cache</text>
+<text x="64.9" y="260" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5 ns</text>
+<g clip-path="url(#c1)">
+<circle cx="252.2" cy="274.64" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="252.2" y="247.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">main memory</text>
+<text x="252.2" y="260" font-size="10.5" fill="#1a1a1a" text-anchor="middle">100 ns</text>
+<g clip-path="url(#c1)">
+<circle cx="510.73" cy="274.64" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="510.73" y="247.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">SSD read</text>
+<text x="510.73" y="260" font-size="10.5" fill="#1a1a1a" text-anchor="middle">150 µs</text>
+<g clip-path="url(#c1)">
+<circle cx="659.2" cy="274.64" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="659.2" y="247.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">disk seek</text>
+<text x="659.2" y="260" font-size="10.5" fill="#1a1a1a" text-anchor="middle">10 ms</text>
+<g clip-path="url(#c1)">
+<circle cx="754.93" cy="274.64" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="754.93" y="247.4" font-size="10.5" fill="#1a1a1a" text-anchor="middle">to Europe and</text>
+<text x="754.93" y="260" font-size="10.5" fill="#1a1a1a" text-anchor="middle">back, 150 ms</text>
+<text x="415" y="182.35" font-size="13" fill="#1a1a1a" text-anchor="middle">Log axis: equal distances are equal factors (here each label is 1,000 times the one before)</text>
+</svg>

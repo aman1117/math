@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 340.4" width="1251.27" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="53.74" y="23.48" width="264.15" height="279.26"/></clipPath>
+<clipPath id="c1"><rect x="357.51" y="23.48" width="264.15" height="279.26"/></clipPath>
+<clipPath id="c2"><rect x="666.85" y="23.48" width="264.15" height="279.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="340.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M54.74 102.68L242.95 301.74" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+<path d="M121.96 24.48L316.89 230.65" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+<path d="M182.46 301.74L182.46 24.48" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+</g>
+<path d="M54.74 24.48L54.74 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M54.74 301.74L316.89 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M115.24 301.74L115.24 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="115.24" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0: no</text>
+<path d="M249.67 301.74L249.67 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="249.67" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1: yes</text>
+<text x="185.82" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">vote of replica 1</text>
+<path d="M54.74 237.76L51.24 237.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.24" y="240.46" font-size="10" fill="#1a1a1a" text-anchor="end">0: no</text>
+<path d="M54.74 95.57L51.24 95.57" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.24" y="98.27" font-size="10" fill="#1a1a1a" text-anchor="end">1: yes</text>
+<text x="11.28" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 163.11)">vote of replica 2</text>
+<g clip-path="url(#c0)">
+<circle cx="115.24" cy="237.76" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="108.74" y="89.07" width="13" height="13" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<rect x="243.17" y="231.26" width="13" height="13" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="249.67" cy="95.57" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="115.24" y="219.27" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">quiet</text>
+<text x="115.24" y="77.09" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">alarm</text>
+<text x="249.67" y="219.27" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">alarm</text>
+<text x="249.67" y="77.09" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">quiet</text>
+<text x="185.82" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Straight layers: one straight cut</text>
+<g clip-path="url(#c1)">
+<path d="M367.88 163.11L601.94 163.11" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+<path d="M367.88 285.43L484.91 81.56 601.94 285.43" fill="none" stroke="#2e7d32" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+<path d="M358.51 24.48L358.51 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M358.51 301.74L620.67 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M391.28 301.74L391.28 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="391.28" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M484.91 301.74L484.91 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="484.91" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M578.53 301.74L578.53 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="578.53" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="489.59" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">yes-votes together: s = x₁ + x₂</text>
+<path d="M358.51 244.66L355.01 244.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.01" y="247.36" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M358.51 81.56L355.01 81.56" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.01" y="84.26" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<text x="336.17" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 336.17 163.11)">alarm</text>
+<text x="484.91" y="180.77" font-size="10.5" fill="#777777" text-anchor="middle">best straight line:</text>
+<text x="484.91" y="193.37" font-size="10.5" fill="#777777" text-anchor="middle">always 0.5</text>
+<text x="617.86" y="45.48" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">one bend:</text>
+<text x="617.86" y="58.08" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">y = s − 2·max(0, s − 1)</text>
+<g clip-path="url(#c1)">
+<rect x="478.41" y="75.06" width="13" height="13" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="391.28" cy="244.66" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="578.53" cy="244.66" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="489.59" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Up and down again needs a bend</text>
+<g clip-path="url(#c2)">
+<path d="M667.85 102.68L667.85 24.48 728.34 24.48 930 237.76 930 301.74 856.06 301.74Z" fill="#fde5cc"/>
+<path d="M667.85 102.68L856.06 301.74" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M728.34 24.48L930 237.76" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M667.85 24.48L667.85 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M667.85 301.74L930 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M728.34 301.74L728.34 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="728.34" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0: no</text>
+<path d="M862.78 301.74L862.78 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="862.78" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1: yes</text>
+<text x="798.92" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">vote of replica 1</text>
+<path d="M667.85 237.76L664.35 237.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="661.35" y="240.46" font-size="10" fill="#1a1a1a" text-anchor="end">0: no</text>
+<path d="M667.85 95.57L664.35 95.57" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="661.35" y="98.27" font-size="10" fill="#1a1a1a" text-anchor="end">1: yes</text>
+<g clip-path="url(#c2)">
+<circle cx="728.34" cy="237.76" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<rect x="721.84" y="89.07" width="13" height="13" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<rect x="856.28" y="231.26" width="13" height="13" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="862.78" cy="95.57" r="6.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="728.34" y="219.27" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">quiet</text>
+<text x="728.34" y="77.09" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">alarm</text>
+<text x="862.78" y="219.27" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">alarm</text>
+<text x="862.78" y="77.09" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">quiet</text>
+<text x="798.92" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">With the bend: a strip between two cuts</text>
+</svg>

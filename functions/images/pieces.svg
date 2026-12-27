@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 290" width="1251.27" height="386.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="23.06" y="23.48" width="282.61" height="228.86"/></clipPath>
+<clipPath id="c1"><rect x="335.73" y="23.48" width="282.61" height="228.86"/></clipPath>
+<clipPath id="c2"><rect x="648.39" y="23.48" width="282.61" height="228.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="290" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M29.46 137.91L42.09 110.5 51.11 92.23 59.24 77.49 63.75 70.2 67.36 64.9 71.87 59.01 75.48 54.91 79.09 51.41 82.7 48.52 86.31 46.25 89.92 44.64 93.53 43.68 97.14 43.39 100.74 43.76 104.35 44.8 107.96 46.5 112.48 49.53 116.09 52.65 120.6 57.41 124.21 61.85 128.72 68.15 132.33 73.76 136.84 81.39 141.35 89.65 145.86 98.44 154.89 117.22 178.35 168.16 185.57 182.71 192.79 196.01 197.3 203.51 200.91 208.99 204.52 213.97 208.13 218.41 211.74 222.29 215.35 225.57 218.96 228.23 222.57 230.25 227.08 231.86 229.79 232.33 231.59 232.43 235.2 232.14 239.71 230.84 243.32 229.06 247.83 225.94 252.35 221.84 256.86 216.81 261.37 210.92 265.88 204.22 270.39 196.79 274.91 188.71 279.42 180.07 284.83 169.1 299.27 137.91" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round" stroke-opacity="0.45"/>
+<path d="M29.46 137.91L96.23 44.33 97.14 43.7 231.59 232.12 232.49 231.49 299.27 137.91" fill="none" stroke="#1f5fbf" stroke-width="1.9" stroke-linejoin="round"/>
+</g>
+<path d="M24.06 24.48L24.06 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M24.06 251.34L304.67 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M29.46 251.34L29.46 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="29.46" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M164.36 251.34L164.36 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="164.36" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M299.27 251.34L299.27 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="299.27" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="164.36" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M24.06 232.44L20.56 232.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="17.56" y="235.13" font-size="10" fill="#1a1a1a" text-anchor="end">−1</text>
+<path d="M24.06 137.91L20.56 137.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="17.56" y="140.61" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M24.06 43.38L20.56 43.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="17.56" y="46.08" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<g clip-path="url(#c0)">
+<circle cx="29.46" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="96.91" cy="43.38" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="164.36" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="231.82" cy="232.44" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="299.27" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="180.55" y="63.55" font-size="10.5" fill="#d9730d" font-weight="bold">the curve</text>
+<text x="180.55" y="76.15" font-size="10.5" fill="#d9730d" font-weight="bold">to copy</text>
+<text x="164.36" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">4 ReLUs: at most 0.21 away</text>
+<g clip-path="url(#c1)">
+<path d="M342.12 137.91L354.76 110.5 363.78 92.23 371.9 77.49 376.41 70.2 380.02 64.9 384.54 59.01 388.14 54.91 391.75 51.41 395.36 48.52 398.97 46.25 402.58 44.64 406.19 43.68 409.8 43.39 413.41 43.76 417.02 44.8 420.63 46.5 425.14 49.53 428.75 52.65 433.26 57.41 436.87 61.85 441.39 68.15 445 73.76 449.51 81.39 454.02 89.65 458.53 98.44 467.55 117.22 491.02 168.16 498.24 182.71 505.46 196.01 509.97 203.51 513.58 208.99 517.19 213.97 520.8 218.41 524.41 222.29 528.01 225.57 531.62 228.23 535.23 230.25 539.75 231.86 542.45 232.33 544.26 232.43 547.87 232.14 552.38 230.84 555.99 229.06 560.5 225.94 565.01 221.84 569.52 216.81 574.04 210.92 578.55 204.22 583.06 196.79 587.57 188.71 592.08 180.07 597.5 169.1 611.94 137.91" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round" stroke-opacity="0.45"/>
+<path d="M342.12 137.91L375.51 71.74 376.41 70.61 408.9 43.94 409.8 43.57 443.19 70.98 510.87 204.84 544.26 232.25 545.16 231.88 577.65 205.21 578.55 204.08 611.94 137.91" fill="none" stroke="#1f5fbf" stroke-width="1.9" stroke-linejoin="round"/>
+</g>
+<path d="M336.73 24.48L336.73 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M336.73 251.34L617.33 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M342.12 251.34L342.12 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="342.12" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M477.03 251.34L477.03 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.03" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M611.94 251.34L611.94 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="611.94" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="477.03" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M336.73 232.44L333.23 232.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="330.23" y="235.13" font-size="10" fill="#1a1a1a" text-anchor="end">−1</text>
+<path d="M336.73 137.91L333.23 137.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="330.23" y="140.61" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M336.73 43.38L333.23 43.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="330.23" y="46.08" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<g clip-path="url(#c1)">
+<circle cx="342.12" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="375.85" cy="71.07" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="409.58" cy="43.38" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="443.3" cy="71.07" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="477.03" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="510.76" cy="204.75" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="544.48" cy="232.44" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="578.21" cy="204.75" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="611.94" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="477.03" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">8 ReLUs: at most 0.070 away</text>
+<g clip-path="url(#c2)">
+<path d="M654.79 137.91L667.42 110.5 676.45 92.23 684.57 77.49 689.08 70.2 692.69 64.9 697.2 59.01 700.81 54.91 704.42 51.41 708.03 48.52 711.64 46.25 715.25 44.64 718.86 43.68 722.47 43.39 726.08 43.76 729.69 44.8 733.3 46.5 737.81 49.53 741.42 52.65 745.93 57.41 749.54 61.85 754.05 68.15 757.66 73.76 762.17 81.39 766.69 89.65 771.2 98.44 780.22 117.22 803.68 168.16 810.9 182.71 818.12 196.01 822.63 203.51 826.24 208.99 829.85 213.97 833.46 218.41 837.07 222.29 840.68 225.57 844.29 228.23 847.9 230.25 852.41 231.86 855.12 232.33 856.92 232.43 860.53 232.14 865.05 230.84 868.66 229.06 873.17 225.94 877.68 221.84 882.19 216.81 886.7 210.92 891.22 204.22 895.73 196.79 900.24 188.71 904.75 180.07 910.17 169.1 924.6 137.91" fill="none" stroke="#d9730d" stroke-width="5" stroke-linejoin="round" stroke-opacity="0.45"/>
+<path d="M654.79 137.91L671.93 101.22 688.18 71.69 689.08 70.39 705.32 50.65 721.57 43.67 722.47 43.48 738.71 50.41 739.61 51.2 755.86 70.93 773 102.1 807.29 175.42 823.54 204.89 839.78 224.62 840.68 225.41 856.92 232.34 857.83 232.15 874.07 225.17 890.31 205.43 891.22 204.13 907.46 174.6 924.6 137.91" fill="none" stroke="#1f5fbf" stroke-width="1.9" stroke-linejoin="round"/>
+</g>
+<path d="M649.39 24.48L649.39 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M649.39 251.34L930 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M654.79 251.34L654.79 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="654.79" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M789.7 251.34L789.7 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="789.7" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M924.6 251.34L924.6 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="924.6" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="789.7" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M649.39 232.44L645.89 232.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="642.89" y="235.13" font-size="10" fill="#1a1a1a" text-anchor="end">−1</text>
+<path d="M649.39 137.91L645.89 137.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="642.89" y="140.61" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M649.39 43.38L645.89 43.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="642.89" y="46.08" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<g clip-path="url(#c2)">
+<circle cx="654.79" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="671.65" cy="101.74" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="688.52" cy="71.07" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="705.38" cy="50.58" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="722.24" cy="43.38" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="739.11" cy="50.58" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="755.97" cy="71.07" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="772.83" cy="101.74" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="789.7" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="806.56" cy="174.08" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="823.42" cy="204.75" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="840.29" cy="225.24" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="857.15" cy="232.44" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="874.01" cy="225.24" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="890.88" cy="204.75" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="907.74" cy="174.08" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="924.6" cy="137.91" r="2.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="789.7" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">16 ReLUs: at most 0.019 away</text>
+</svg>

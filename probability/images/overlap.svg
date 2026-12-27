@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 830 333.2" width="1106.67" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="818" height="302.72"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="830" height="333.2" fill="#ffffff"/>
+<rect x="113.25" y="28.99" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="54.05" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="79.11" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="206.5" y="28.99" width="23.31" height="18.04" fill="#d9730d"/>
+<rect x="369.7" y="54.05" width="37.3" height="18.04" fill="#1f5fbf"/>
+<rect x="206.5" y="79.11" width="23.31" height="18.04" fill="#c62828"/>
+<rect x="369.7" y="79.11" width="37.3" height="18.04" fill="#c62828"/>
+<rect x="113.25" y="126.72" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="151.78" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="176.84" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="206.5" y="126.72" width="23.31" height="18.04" fill="#d9730d"/>
+<rect x="220.49" y="151.78" width="37.3" height="18.04" fill="#1f5fbf"/>
+<rect x="206.5" y="176.84" width="51.29" height="18.04" fill="#c62828"/>
+<rect x="113.25" y="224.46" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="249.52" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="113.25" y="274.58" width="466.29" height="18.04" fill="#eeeeee"/>
+<rect x="206.5" y="224.46" width="23.31" height="18.04" fill="#d9730d"/>
+<rect x="197.18" y="249.52" width="37.3" height="18.04" fill="#1f5fbf"/>
+<rect x="197.18" y="274.58" width="37.3" height="18.04" fill="#c62828"/>
+<text x="106.25" y="40.85" font-size="10.5" fill="#1a1a1a" text-anchor="end">payment</text>
+<text x="106.25" y="65.91" font-size="10.5" fill="#1a1a1a" text-anchor="end">stock</text>
+<text x="106.25" y="90.97" font-size="10.5" fill="#1a1a1a" text-anchor="end">checkout</text>
+<text x="593.52" y="40.85" font-size="10.5" fill="#777777">nothing in common</text>
+<text x="593.52" y="91.24" font-size="11.5" fill="#c62828" font-weight="bold">5 + 8 = 13 hours broken</text>
+<text x="106.25" y="138.58" font-size="10.5" fill="#1a1a1a" text-anchor="end">payment</text>
+<text x="106.25" y="163.64" font-size="10.5" fill="#1a1a1a" text-anchor="end">stock</text>
+<text x="106.25" y="188.7" font-size="10.5" fill="#1a1a1a" text-anchor="end">checkout</text>
+<text x="593.52" y="138.58" font-size="10.5" fill="#777777">2 hours in common</text>
+<text x="593.52" y="188.97" font-size="11.5" fill="#c62828" font-weight="bold">5 + 8 − 2 = 11 hours broken</text>
+<text x="106.25" y="236.32" font-size="10.5" fill="#1a1a1a" text-anchor="end">payment</text>
+<text x="106.25" y="261.38" font-size="10.5" fill="#1a1a1a" text-anchor="end">stock</text>
+<text x="106.25" y="286.44" font-size="10.5" fill="#1a1a1a" text-anchor="end">checkout</text>
+<text x="593.52" y="230.02" font-size="10.5" fill="#777777">payment fails only</text>
+<text x="593.52" y="242.62" font-size="10.5" fill="#777777">while stock is down</text>
+<text x="593.52" y="286.71" font-size="11.5" fill="#c62828" font-weight="bold">5 + 8 − 5 = 8 hours broken</text>
+<text x="113.25" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">0</text>
+<text x="206.5" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">20</text>
+<text x="299.76" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">40</text>
+<text x="393.02" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">60</text>
+<text x="486.27" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">80</text>
+<text x="579.53" y="307.26" font-size="9.5" fill="#777777" text-anchor="middle">100</text>
+<text x="346.39" y="321.8" font-size="10.5" fill="#777777" text-anchor="middle">hour</text>
+<text x="414" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Payment is down for 5 hours, stock for 8. How long is the checkout broken?</text>
+</svg>

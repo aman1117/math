@@ -1,5 +1,7 @@
 /// Checks for the practice program: every kind of problem makes sense for hundreds of random
 /// numbers, its lesson exists, answers are read correctly, and the schedule does what it says.
+#include <regex>
+
 #include "common/check.hpp"
 #include "review/all.hpp"
 #include "review/schedule.hpp"
@@ -67,7 +69,8 @@ int main() {
                 const Problem x = k.make(rng);
                 versions.insert(x.question);
                 if (x.question.empty() || x.solution.empty()) say("empty text");
-                if (contains(x.question + x.solution, "{") || contains(x.question + x.solution, "nan") || contains(x.question + x.solution, "inf ")) say("broken text: " + x.question);
+                static const std::regex unfinished(R"(\{|\b(nan|inf)\b)");  // a placeholder that was not filled in, or a number that went wrong
+                if (std::regex_search(x.question + x.solution, unfinished)) say("broken text: " + x.question);
                 if (!x.choices.empty()) {
                     if (std::set<std::string>(x.choices.begin(), x.choices.end()).size() != x.choices.size() || x.choices.size() < 2) say("bad choices");
                 } else if (!std::isfinite(x.answer)) {

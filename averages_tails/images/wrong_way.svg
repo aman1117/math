@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 924.91 362" width="1233.22" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="47.07" y="23.48" width="399.41" height="300.86"/></clipPath>
+<clipPath id="c1"><rect x="502.78" y="23.48" width="399.41" height="300.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="924.91" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M48.07 322.41L60.4 321.16 69.99 319.35 78.21 316.9 82.32 315.26 86.43 313.29 93.28 309.15 97.39 306.08 100.13 303.77 104.24 299.87 106.98 296.96 111.09 292.13 113.83 288.58 119.31 280.69 124.79 271.72 130.27 261.7 137.12 247.83 142.6 235.8 148.08 223.11 167.26 176.48 175.48 157.15 183.7 139.24 187.81 130.99 191.92 123.28 197.4 113.9 201.51 107.57 205.62 101.83 209.72 96.7 213.83 92.15 217.94 88.15 222.05 84.67 227.53 80.77 231.64 78.35 237.12 75.72 241.23 74.12 246.71 72.43 252.19 71.15 259.04 70 265.89 69.22 272.74 68.71 286.44 68.19 306.99 67.95 445.36 67.9" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M48.07 323.34L156.3 323.26 174.11 323 187.81 322.38 194.66 321.79 201.51 320.9 206.99 319.9 212.46 318.55 217.94 316.77 222.05 315.11 226.16 313.11 230.27 310.73 235.75 306.89 239.86 303.46 243.97 299.52 248.08 295.02 253.56 288.12 257.67 282.25 261.78 275.77 265.89 268.7 270 261.04 274.11 252.85 282.33 235.02 290.55 215.75 311.1 165.87 317.95 150.23 323.43 138.53 330.28 125.15 337.13 113.35 343.98 103.21 346.72 99.62 350.83 94.73 354.94 90.41 359.05 86.64 363.16 83.36 367.27 80.56 371.38 78.17 375.49 76.16 379.6 74.49 385.08 72.71 389.19 71.66 394.67 70.58 400.15 69.77 407 69.07 422.07 68.28 445.36 67.96" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M48.07 322.5L60.4 321.38 69.99 319.75 78.21 317.54 82.32 316.07 86.43 314.29 93.28 310.57 100.13 305.73 104.24 302.22 106.98 299.6 113.83 292.06 119.31 284.95 124.79 276.88 130.27 267.87 137.12 255.38 142.6 244.55 148.08 233.13 167.26 191.14 175.48 173.73 183.7 157.58 191.92 143.16 196.03 136.7 200.14 130.76 204.25 125.35 209.72 118.96 213.83 114.75 217.94 111.01 222.05 107.71 227.53 103.93 233.01 100.76 239.86 97.51 248.08 94.37 256.3 91.79 270 88.1 309.73 78.06 323.43 74.98 335.76 72.67 345.35 71.25 354.94 70.16 364.53 69.35 375.49 68.73 401.52 68.07 445.36 67.91" fill="none" stroke="black" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M48.07 93.45L445.48 93.45" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="1.4 2.31"/>
+</g>
+<path d="M48.07 24.48L48.07 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M48.07 323.34L445.48 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M63.51 323.34L63.51 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="63.51" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M139.51 323.34L139.51 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="139.51" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<path d="M222.8 323.34L222.8 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="222.8" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M298.8 323.34L298.8 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="298.8" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<path d="M382.1 323.34L382.1 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="382.1" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<text x="246.78" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">response time (ms, log scale)</text>
+<path d="M48.07 323.34L44.57 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M48.07 259.48L44.57 259.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="262.18" font-size="10" fill="#1a1a1a" text-anchor="end">25%</text>
+<path d="M48.07 195.62L44.57 195.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="198.32" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<path d="M48.07 131.76L44.57 131.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="134.46" font-size="10" fill="#1a1a1a" text-anchor="end">75%</text>
+<path d="M48.07 93.45L44.57 93.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="96.15" font-size="10" fill="#1a1a1a" text-anchor="end">90%</text>
+<text x="11.28" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.91)">share of the requests that are this fast</text>
+<path d="M312.71 57.83L312.71 91.95" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M309.91 86.35L312.71 91.95 315.51 86.35" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="312.71" y="38.9" font-size="10.5" fill="#c62828" text-anchor="middle">average of the two p90s:</text>
+<text x="312.71" y="51.5" font-size="10.5" fill="#c62828" text-anchor="middle">367 ms, wrong</text>
+<path d="M263.2 145.63L251.21 94.91" fill="none" stroke="#444444" stroke-width="1.1"/>
+<path d="M255.23 99.71L251.21 94.91 249.78 101" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="265.36" y="157.59" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">true p90: 150 ms</text>
+<text x="121.13" y="212.59" font-size="10.5" fill="#1f5fbf" text-anchor="end">90% of the</text>
+<text x="121.13" y="225.19" font-size="10.5" fill="#1f5fbf" text-anchor="end">traffic</text>
+<text x="336.86" y="227.92" font-size="10.5" fill="#d9730d">10% of the</text>
+<text x="336.86" y="240.52" font-size="10.5" fill="#d9730d">traffic</text>
+<text x="194.06" y="212.59" font-size="10.5" fill="#1a1a1a" font-weight="bold">all</text>
+<text x="194.06" y="225.19" font-size="10.5" fill="#1a1a1a" font-weight="bold">requests</text>
+<g clip-path="url(#c0)">
+<circle cx="212.61" cy="93.45" r="4" fill="#777777" stroke="#777777" stroke-width="1"/>
+<circle cx="352" cy="93.45" r="4" fill="#777777" stroke="#777777" stroke-width="1"/>
+<path d="M307.21 87.95L318.21 98.95" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M307.21 98.95L318.21 87.95" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="250.87" cy="93.45" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="246.78" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Average the shares (up and down), not the times</text>
+<g clip-path="url(#c1)">
+<path d="M503.78 280.54L512.72 280.41 521.66 280.26 530.6 280.08 539.54 279.88 548.47 279.63 557.41 279.35 566.35 279.01 575.29 278.61 584.22 278.13 593.16 277.56 602.1 276.86 611.04 276.01 619.97 274.96 628.91 273.65 637.85 271.97 646.79 269.82 655.72 267.01 664.66 263.36 673.6 258.68 682.54 252.97 691.47 246.44 700.41 239.37 709.35 232.01 718.29 224.52 727.22 216.96 736.16 209.35 745.1 201.7 754.04 194.02 762.97 186.28 771.91 178.5 780.85 170.65 789.79 162.72 798.72 154.73 807.66 146.65 816.6 138.48 825.54 130.22 834.48 121.86 843.41 113.4 852.35 104.83 861.29 96.16 870.23 87.37 879.16 78.47 888.1 69.45 897.04 60.31" fill="none" stroke="black" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M503.78 254.08L512.72 254.08 521.66 254.08 530.6 254.08 539.54 254.08 548.47 254.08 557.41 254.08 566.35 254.08 575.29 254.08 584.22 254.08 593.16 254.08 602.1 254.08 611.04 254.08 619.97 254.08 628.91 254.08 637.85 254.08 646.79 254.08 655.72 254.08 664.66 254.08 673.6 254.08 682.54 254.08 691.47 254.08 700.41 254.08 709.35 254.08 718.29 254.08 727.22 254.08 736.16 254.08 745.1 254.08 754.04 254.08 762.97 254.08 771.91 254.08 780.85 254.08 789.79 254.08 798.72 254.08 807.66 254.08 816.6 254.08 825.54 254.08 834.48 254.08 843.41 254.08 852.35 254.08 861.29 254.08 870.23 254.08 879.16 254.08 888.1 254.08 897.04 254.08" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8.88 3.84"/>
+</g>
+<path d="M503.78 24.48L503.78 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M503.78 323.34L901.2 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M503.78 323.34L503.78 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="503.78" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.1%</text>
+<path d="M574.04 323.34L574.04 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="574.04" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0.3%</text>
+<path d="M651.03 323.34L651.03 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="651.03" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1%</text>
+<path d="M721.29 323.34L721.29 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="721.29" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3%</text>
+<path d="M798.28 323.34L798.28 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="798.28" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">10%</text>
+<path d="M868.53 323.34L868.53 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="868.53" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">30%</text>
+<text x="702.49" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">share of the traffic that the slow server gets (log scale)</text>
+<path d="M503.78 323.34L500.28 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M503.78 271.36L500.28 271.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="274.06" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M503.78 219.39L500.28 219.39" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="222.09" font-size="10" fill="#1a1a1a" text-anchor="end">400</text>
+<path d="M503.78 167.41L500.28 167.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="170.11" font-size="10" fill="#1a1a1a" text-anchor="end">600</text>
+<path d="M503.78 115.44L500.28 115.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="118.14" font-size="10" fill="#1a1a1a" text-anchor="end">800</text>
+<path d="M503.78 63.46L500.28 63.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="497.28" y="66.16" font-size="10" fill="#1a1a1a" text-anchor="end">1000</text>
+<text x="464.76" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 464.76 173.91)">p99 (ms)</text>
+<path d="M732.97 129.94L796.88 154.59" fill="none" stroke="#444444" stroke-width="1.1"/>
+<path d="M790.65 155.19L796.88 154.59 792.66 149.96" fill="none" stroke="#444444" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="695.36" y="111.97" font-size="10.5" fill="#1a1a1a" text-anchor="middle">all ten servers get</text>
+<text x="695.36" y="124.57" font-size="10.5" fill="#1a1a1a" text-anchor="middle">the same traffic</text>
+<text x="512.72" y="233.16" font-size="10.5" fill="#c62828" font-weight="bold">average of the ten</text>
+<text x="512.72" y="245.76" font-size="10.5" fill="#c62828" font-weight="bold">p99s: always 267 ms</text>
+<text x="845.72" y="153.55" font-size="10.5" fill="#1a1a1a" font-weight="bold">the true p99</text>
+<text x="845.72" y="166.15" font-size="10.5" fill="#1a1a1a" font-weight="bold">of all requests</text>
+<g clip-path="url(#c1)">
+<circle cx="798.28" cy="155.13" r="4" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="702.49" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Nine fast servers and a slow one: too high, then too low</text>
+</svg>

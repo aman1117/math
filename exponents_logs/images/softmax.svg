@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.83 14.84 852.98 267.46" width="1137.31" height="356.61" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="16.28" y="39.32" width="209.36" height="220.88"/></clipPath>
+<clipPath id="c1"><rect x="331.64" y="39.32" width="209.36" height="220.88"/></clipPath>
+<clipPath id="c2"><rect x="647" y="39.32" width="209.36" height="220.88"/></clipPath>
+</defs>
+<rect x="9.83" y="14.84" width="852.98" height="267.46" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="26.71" y="73.71" width="44.61" height="185.49" fill="#1f5fbf"/>
+<rect x="98.66" y="166.45" width="44.61" height="92.75" fill="#d9730d"/>
+<rect x="170.61" y="259.2" width="44.61" height="0" fill="#2e7d32"/>
+</g>
+<path d="M17.28 259.2L224.64 259.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M49.01 259.2L49.01 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="49.01" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class A</text>
+<path d="M120.96 259.2L120.96 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="120.96" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class B</text>
+<path d="M192.91 259.2L192.91 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="192.91" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class C</text>
+<text x="49.01" y="68.14" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="120.96" y="160.89" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="192.91" y="253.64" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="120.96" y="31.59" font-size="13" fill="#1a1a1a" text-anchor="middle">1. any scores</text>
+<g clip-path="url(#c1)">
+<rect x="342.07" y="73.71" width="44.61" height="185.49" fill="#1f5fbf"/>
+<rect x="414.02" y="190.96" width="44.61" height="68.24" fill="#d9730d"/>
+<rect x="485.97" y="234.1" width="44.61" height="25.1" fill="#2e7d32"/>
+</g>
+<path d="M332.64 259.2L540 259.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M364.37 259.2L364.37 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="364.37" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class A</text>
+<path d="M436.32 259.2L436.32 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="436.32" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class B</text>
+<path d="M508.27 259.2L508.27 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="508.27" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class C</text>
+<text x="364.37" y="68.14" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7.39</text>
+<text x="436.32" y="185.4" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2.72</text>
+<text x="508.27" y="228.53" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1.00</text>
+<text x="436.32" y="31.59" font-size="13" fill="#1a1a1a" text-anchor="middle">2. e to the score: all positive</text>
+<g clip-path="url(#c2)">
+<rect x="657.43" y="73.71" width="44.61" height="185.49" fill="#1f5fbf"/>
+<rect x="729.38" y="190.96" width="44.61" height="68.24" fill="#d9730d"/>
+<rect x="801.33" y="234.1" width="44.61" height="25.1" fill="#2e7d32"/>
+</g>
+<path d="M648 259.2L855.36 259.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M679.73 259.2L679.73 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="679.73" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class A</text>
+<path d="M751.68 259.2L751.68 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="751.68" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class B</text>
+<path d="M823.63 259.2L823.63 262.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="823.63" y="273.2" font-size="10" fill="#1a1a1a" text-anchor="middle">class C</text>
+<text x="679.73" y="68.14" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">66.5%</text>
+<text x="751.68" y="185.4" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">24.5%</text>
+<text x="823.63" y="228.53" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">9.0%</text>
+<text x="751.68" y="31.59" font-size="13" fill="#1a1a1a" text-anchor="middle">3. shares of the sum</text>
+<text x="278.21" y="127.17" font-size="11" fill="#777777" text-anchor="middle">e to the</text>
+<text x="278.21" y="140.37" font-size="11" fill="#777777" text-anchor="middle">power</text>
+<text x="278.21" y="153.57" font-size="11" fill="#777777" text-anchor="middle">of each</text>
+<text x="278.21" y="166.77" font-size="11" fill="#777777" text-anchor="middle">→</text>
+<text x="594.43" y="127.17" font-size="11" fill="#777777" text-anchor="middle">divide by</text>
+<text x="594.43" y="140.37" font-size="11" fill="#777777" text-anchor="middle">the sum</text>
+<text x="594.43" y="153.57" font-size="11" fill="#777777" text-anchor="middle">11.11</text>
+<text x="594.43" y="166.77" font-size="11" fill="#777777" text-anchor="middle">→</text>
+</svg>

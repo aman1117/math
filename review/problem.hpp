@@ -125,7 +125,9 @@ inline bool is_right(const Problem& p, double x) { return std::abs(x - p.answer)
 /// The answer as text, with enough digits to compare.
 inline std::string shown_answer(const Problem& p) {
     if (!p.choices.empty()) return p.choices[0];
-    return f("{:.4g}{}{}", p.answer, p.unit.empty() || p.unit == "%" ? "" : " ", p.unit);
+    const double x = p.answer, size = std::abs(x);
+    const std::string number = size < 1000 || size >= 1e15 ? f("{:.4g}", x) : size >= 1e5 || x == std::round(x) ? f("{:,.0f}", x) : f("{:,.1f}", x);
+    return number + (p.unit.empty() || p.unit == "%" ? "" : " ") + p.unit;
 }
 
 }  // namespace review

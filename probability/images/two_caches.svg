@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 830 347.6" width="1106.67" height="463.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="403" height="317.12"/></clipPath>
+<clipPath id="c1"><rect x="420" y="23.48" width="403" height="317.12"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="830" height="347.6" fill="#ffffff"/>
+<rect x="22.94" y="39.49" width="282.39" height="225.09" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="22.94" y="264.57" width="282.39" height="25.01" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<text x="164.14" y="148.07" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">shared cache</text>
+<text x="164.14" y="162.47" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">900 reads</text>
+<text x="164.14" y="279.91" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">database: 100 reads</text>
+<text x="313.81" y="148.4" font-size="11" fill="#1f5fbf">90% of</text>
+<text x="313.81" y="161.6" font-size="11" fill="#1f5fbf">all reads</text>
+<text x="313.81" y="280.05" font-size="11" fill="#d9730d">10%</text>
+<text x="206.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Before: 1,000 reads</text>
+<rect x="437.94" y="39.49" width="141.2" height="250.1" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="579.14" y="39.49" width="141.2" height="200.08" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="579.14" y="239.56" width="141.2" height="50.02" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<text x="508.54" y="160.57" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">small cache</text>
+<text x="508.54" y="174.97" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">500 reads</text>
+<text x="649.74" y="135.56" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">shared cache</text>
+<text x="649.74" y="149.96" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">400 reads</text>
+<text x="649.74" y="261.11" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">database</text>
+<text x="649.74" y="273.71" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">100 reads</text>
+<text x="728.81" y="135.89" font-size="11" fill="#1f5fbf">80% of</text>
+<text x="728.81" y="149.09" font-size="11" fill="#1f5fbf">this column</text>
+<text x="728.81" y="260.94" font-size="11" fill="#d9730d">20% of</text>
+<text x="728.81" y="274.14" font-size="11" fill="#d9730d">this column</text>
+<text x="649.74" y="312.46" font-size="10.5" fill="#777777" text-anchor="middle">reads that missed</text>
+<text x="649.74" y="325.06" font-size="10.5" fill="#777777" text-anchor="middle">the small cache</text>
+<text x="621.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">After: a small cache takes half of the reads</text>
+</svg>

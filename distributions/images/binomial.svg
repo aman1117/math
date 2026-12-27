@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 304.4" width="1155.27" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="47.07" y="23.48" width="386.71" height="243.26"/></clipPath>
+<clipPath id="c1"><rect x="472.29" y="23.48" width="386.71" height="243.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="304.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="65.56" y="52.83" width="25.91" height="212.91" fill="#1f5fbf"/>
+<rect x="97.94" y="136.7" width="25.91" height="129.04" fill="#1f5fbf"/>
+<rect x="130.32" y="227.29" width="25.91" height="38.45" fill="#1f5fbf"/>
+<rect x="162.71" y="258.23" width="25.91" height="7.51" fill="#c62828"/>
+<rect x="195.09" y="264.66" width="25.91" height="1.08" fill="#c62828"/>
+<rect x="227.47" y="265.62" width="25.91" height="0.12" fill="#c62828"/>
+<rect x="259.85" y="265.73" width="25.91" height="0.01" fill="#c62828"/>
+<rect x="292.24" y="265.74" width="25.91" height="0" fill="#c62828"/>
+<rect x="324.62" y="265.74" width="25.91" height="0" fill="#c62828"/>
+<rect x="357" y="265.74" width="25.91" height="0" fill="#c62828"/>
+<rect x="389.39" y="265.74" width="25.91" height="0" fill="#c62828"/>
+<path d="M159.47 24.48L159.47 265.74" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M48.07 24.48L48.07 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M48.07 265.74L432.78 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M78.51 265.74L78.51 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="78.51" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M110.89 265.74L110.89 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="110.89" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M143.28 265.74L143.28 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="143.28" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M175.66 265.74L175.66 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="175.66" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M208.04 265.74L208.04 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="208.04" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M240.43 265.74L240.43 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="240.43" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M272.81 265.74L272.81 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="272.81" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M305.19 265.74L305.19 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="305.19" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M337.57 265.74L337.57 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="337.57" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M369.96 265.74L369.96 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="369.96" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">9</text>
+<path d="M402.34 265.74L402.34 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="402.34" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="240.43" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">servers down at the same time</text>
+<path d="M48.07 265.74L44.57 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M48.07 226.83L44.57 226.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="229.53" font-size="10" fill="#1a1a1a" text-anchor="end">10%</text>
+<path d="M48.07 187.91L44.57 187.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="190.61" font-size="10" fill="#1a1a1a" text-anchor="end">20%</text>
+<path d="M48.07 149L44.57 149" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="151.7" font-size="10" fill="#1a1a1a" text-anchor="end">30%</text>
+<path d="M48.07 110.09L44.57 110.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="112.79" font-size="10" fill="#1a1a1a" text-anchor="end">40%</text>
+<path d="M48.07 71.18L44.57 71.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="73.88" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<path d="M48.07 32.26L44.57 32.26" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="34.96" font-size="10" fill="#1a1a1a" text-anchor="end">60%</text>
+<text x="11.28" y="148.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 145.11)">share of the time</text>
+<text x="165.94" y="44.36" font-size="10.5" fill="#c62828">two spares are</text>
+<text x="165.94" y="56.96" font-size="10.5" fill="#c62828">not enough</text>
+<text x="285.76" y="121.53" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">more than 2 down:</text>
+<text x="285.76" y="136.53" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">2.2% of the time</text>
+<text x="285.76" y="171.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle">on average 0.6 down, ± 0.8</text>
+<text x="240.43" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">60 servers, each down 1% of the time</text>
+<g clip-path="url(#c1)">
+<rect x="490.78" y="246.66" width="25.91" height="19.08" fill="#1f5fbf"/>
+<rect x="523.16" y="207.91" width="25.91" height="57.83" fill="#1f5fbf"/>
+<rect x="555.54" y="178.41" width="25.91" height="87.33" fill="#1f5fbf"/>
+<rect x="587.93" y="178.12" width="25.91" height="87.62" fill="#c62828"/>
+<rect x="620.31" y="200.02" width="25.91" height="65.72" fill="#c62828"/>
+<rect x="652.69" y="226.44" width="25.91" height="39.3" fill="#c62828"/>
+<rect x="685.07" y="246.22" width="25.91" height="19.52" fill="#c62828"/>
+<rect x="717.46" y="257.46" width="25.91" height="8.28" fill="#c62828"/>
+<rect x="749.84" y="262.68" width="25.91" height="3.06" fill="#c62828"/>
+<rect x="782.22" y="264.74" width="25.91" height="1" fill="#c62828"/>
+<rect x="814.61" y="265.44" width="25.91" height="0.3" fill="#c62828"/>
+<path d="M584.69 24.48L584.69 265.74" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M473.29 24.48L473.29 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M473.29 265.74L858 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M503.73 265.74L503.73 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="503.73" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M536.11 265.74L536.11 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="536.11" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M568.5 265.74L568.5 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="568.5" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M600.88 265.74L600.88 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="600.88" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M633.26 265.74L633.26 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="633.26" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M665.64 265.74L665.64 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="665.64" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M698.03 265.74L698.03 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="698.03" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M730.41 265.74L730.41 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="730.41" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M762.79 265.74L762.79 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="762.79" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M795.18 265.74L795.18 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="795.18" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">9</text>
+<path d="M827.56 265.74L827.56 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="827.56" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="665.64" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">servers down at the same time</text>
+<path d="M473.29 265.74L469.79 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M473.29 226.83L469.79 226.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="229.53" font-size="10" fill="#1a1a1a" text-anchor="end">10%</text>
+<path d="M473.29 187.91L469.79 187.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="190.61" font-size="10" fill="#1a1a1a" text-anchor="end">20%</text>
+<path d="M473.29 149L469.79 149" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="151.7" font-size="10" fill="#1a1a1a" text-anchor="end">30%</text>
+<path d="M473.29 110.09L469.79 110.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="112.79" font-size="10" fill="#1a1a1a" text-anchor="end">40%</text>
+<path d="M473.29 71.18L469.79 71.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="73.88" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<path d="M473.29 32.26L469.79 32.26" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="466.79" y="34.96" font-size="10" fill="#1a1a1a" text-anchor="end">60%</text>
+<text x="591.16" y="44.36" font-size="10.5" fill="#c62828">two spares are</text>
+<text x="591.16" y="56.96" font-size="10.5" fill="#c62828">not enough</text>
+<text x="710.98" y="121.53" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">more than 2 down:</text>
+<text x="710.98" y="136.53" font-size="12.5" fill="#c62828" text-anchor="middle" font-weight="bold">57.8% of the time</text>
+<text x="710.98" y="171.29" font-size="10.5" fill="#1a1a1a" text-anchor="middle">on average 3 down, ± 1.7</text>
+<text x="665.64" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">300 servers, each down 1% of the time</text>
+</svg>

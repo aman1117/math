@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 766.68 282.8" width="1022.24" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23" width="746" height="252.8"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="766.68" height="282.8" fill="#ffffff"/>
+<rect x="295.1" y="49.93" width="59.52" height="27.05" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="250.46" y="106.28" width="148.8" height="27.05" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="183.14" y="162.64" width="283.43" height="27.05" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="83.94" y="219" width="481.83" height="27.05" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M324.86 78.11L324.86 100.04" fill="none" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M324.86 105.16L321.66 98.76 328.06 98.76Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M324.86 134.46L324.86 156.4" fill="none" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M324.86 161.52L321.66 155.12 328.06 155.12Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M324.86 190.82L324.86 212.76" fill="none" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M324.86 217.88L321.66 211.48 328.06 211.48Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="324.86" y="66.42" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1 page</text>
+<text x="16.63" y="66.42" font-size="11" fill="#1a1a1a">the root</text>
+<text x="335.49" y="94.6" font-size="11" fill="#d9730d" font-weight="bold">×200</text>
+<text x="324.86" y="122.78" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">200 pages</text>
+<text x="16.63" y="122.78" font-size="11" fill="#1a1a1a">one step down</text>
+<text x="335.49" y="150.96" font-size="11" fill="#d9730d" font-weight="bold">×200</text>
+<text x="590.57" y="122.65" font-size="10.5" fill="#777777">not enough yet</text>
+<text x="324.86" y="179.14" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">40,000 pages</text>
+<text x="16.63" y="179.14" font-size="11" fill="#1a1a1a">two steps</text>
+<text x="335.49" y="207.32" font-size="11" fill="#d9730d" font-weight="bold">×200</text>
+<text x="590.57" y="179.01" font-size="10.5" fill="#777777">not enough yet</text>
+<text x="324.86" y="235.5" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8,000,000 pages</text>
+<text x="16.63" y="235.5" font-size="11" fill="#1a1a1a">three steps</text>
+<text x="590.57" y="235.37" font-size="10.5" fill="#2e7d32">enough for 5,000,000 pages of rows</text>
+<text x="378" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">How many times must I multiply by 200 to reach 5,000,000? Three times</text>
+</svg>

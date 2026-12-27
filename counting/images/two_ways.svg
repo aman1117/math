@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48.39 -1 594.42 282.8" width="792.56" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="54.39" y="5" width="582.42" height="270.8"/></clipPath>
+</defs>
+<rect x="48.39" y="-1" width="594.42" height="282.8" fill="#ffffff"/>
+<rect x="369.39" y="58.33" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="416.96" y="58.33" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="179.09" y="105.91" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="321.81" y="105.91" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="369.39" y="105.91" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="416.96" y="105.91" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="179.09" y="153.48" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="226.66" y="153.48" width="47.58" height="47.58" fill="white" stroke="#dddddd" stroke-width="0.7"/>
+<rect x="179.09" y="58.33" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="226.66" y="58.33" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="274.24" y="58.33" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="321.81" y="58.33" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="226.66" y="105.91" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="274.24" y="105.91" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="274.24" y="153.48" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="321.81" y="153.48" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="369.39" y="153.48" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="416.96" y="153.48" width="47.58" height="47.58" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<text x="167.19" y="85.09" font-size="11" fill="#1a1a1a" text-anchor="end">customer 1</text>
+<text x="481.19" y="85.23" font-size="11.5" fill="#d9730d" font-weight="bold">4 minutes</text>
+<text x="167.19" y="132.67" font-size="11" fill="#1a1a1a" text-anchor="end">customer 2</text>
+<text x="481.19" y="132.8" font-size="11.5" fill="#d9730d" font-weight="bold">2 minutes</text>
+<text x="167.19" y="180.24" font-size="11" fill="#1a1a1a" text-anchor="end">customer 3</text>
+<text x="481.19" y="180.38" font-size="11.5" fill="#d9730d" font-weight="bold">4 minutes</text>
+<text x="202.87" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 1</text>
+<text x="202.87" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">1</text>
+<text x="250.45" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 2</text>
+<text x="250.45" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">2</text>
+<text x="298.02" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 3</text>
+<text x="298.02" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">3</text>
+<text x="345.6" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 4</text>
+<text x="345.6" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">2</text>
+<text x="393.18" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 5</text>
+<text x="393.18" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">1</text>
+<text x="440.75" y="46.63" font-size="9.5" fill="#777777" text-anchor="middle">minute 6</text>
+<text x="440.75" y="223.33" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">1</text>
+<text x="167.19" y="223.06" font-size="11" fill="#2e7d32" text-anchor="end" font-weight="bold">people inside</text>
+<text x="321.81" y="259.01" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">columns: 1 + 2 + 3 + 2 + 1 + 1 = 10</text>
+<text x="481.19" y="223.33" font-size="12" fill="#d9730d" font-weight="bold">rows: 4 + 2 + 4 = 10</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 864.9 333.2" width="1153.2" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="389.24" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="469.76" y="23.48" width="389.24" height="272.06"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="864.9" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="14.15" y="80.13" width="3.07" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="17.22" y="80.13" width="6.15" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="23.37" y="80.13" width="12.29" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="35.66" y="80.13" width="15.37" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="51.03" y="80.13" width="24.59" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="75.61" y="80.13" width="36.88" height="50.74" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="112.49" y="80.13" width="92.2" height="50.74" fill="#f7c1c1" stroke="#c62828" stroke-width="1.2"/>
+<rect x="204.69" y="80.13" width="116.79" height="50.74" fill="#f7c1c1" stroke="#c62828" stroke-width="1.2"/>
+<rect x="14.15" y="182.42" width="92.2" height="50.74" fill="#f7c1c1" stroke="#c62828" stroke-width="1.4"/>
+<rect x="106.35" y="182.42" width="92.2" height="50.74" fill="#f7c1c1" stroke="#c62828" stroke-width="1.4"/>
+<rect x="198.54" y="182.42" width="92.2" height="50.74" fill="#f7c1c1" stroke="#c62828" stroke-width="1.4"/>
+<rect x="290.74" y="182.42" width="92.2" height="50.74" fill="white" stroke="#c62828" stroke-width="1.4" stroke-dasharray="5.18 2.24"/>
+<path d="M321.48 249.53L321.48 69.49" fill="none" stroke="black" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M8 24.48L8 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8 294.54L395.24 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M14.15 294.54L14.15 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="14.15" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M75.61 294.54L75.61 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.61" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M137.08 294.54L137.08 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="137.08" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">400</text>
+<path d="M198.54 294.54L198.54 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="198.54" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">600</text>
+<path d="M260.01 294.54L260.01 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="260.01" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">800</text>
+<path d="M321.48 294.54L321.48 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.48" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<text x="201.62" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">sum of the errors (foreign clicks)</text>
+<text x="43.34" y="108.2" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<text x="63.32" y="108.2" font-size="10" fill="#1a1a1a" text-anchor="middle">80</text>
+<text x="94.05" y="108.2" font-size="10" fill="#1a1a1a" text-anchor="middle">120</text>
+<text x="158.59" y="108.2" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<text x="263.08" y="108.2" font-size="10" fill="#1a1a1a" text-anchor="middle">380</text>
+<text x="167.81" y="55.96" font-size="10.5" fill="#1a1a1a" text-anchor="middle">ten errors, laid end to end: 1,000 together, 100 on average</text>
+<text x="60.25" y="210.63" font-size="10.5" fill="black" text-anchor="middle">300</text>
+<text x="152.44" y="210.63" font-size="10.5" fill="black" text-anchor="middle">300</text>
+<text x="244.64" y="210.63" font-size="10.5" fill="black" text-anchor="middle">300</text>
+<text x="352.21" y="210.63" font-size="10.5" fill="#c62828" text-anchor="middle">no room</text>
+<text x="167.81" y="272.96" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">at most three of the ten can be 300 or more</text>
+<text x="201.62" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Markov: an average is a fixed budget</text>
+<g clip-path="url(#c1)">
+<path d="M496.02 44.03L580.2 63.58 664.38 83.12 748.56 102.67 832.75 122.22" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="496.02" cy="44.03" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="580.2" cy="63.58" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="664.38" cy="83.12" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="748.56" cy="102.67" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="832.75" cy="122.22" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<path d="M496.02 84.83L580.2 144.82 664.38 205.9 748.56 269.14" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="496.02" cy="84.83" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="580.2" cy="144.82" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="664.38" cy="205.9" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="748.56" cy="269.14" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<path d="M470.76 24.48L470.76 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M470.76 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M496.02 294.54L496.02 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="496.02" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M580.2 294.54L580.2 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="580.2" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M664.38 294.54L664.38 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="664.38" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M748.56 294.54L748.56 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="748.56" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M832.75 294.54L832.75 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="832.75" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="664.38" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">d: number of independent rows, the smallest count wins</text>
+<path d="M470.76 24.48L467.26 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">100%</text>
+<path d="M470.76 69.49L467.26 69.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="72.19" font-size="10" fill="#1a1a1a" text-anchor="end">10%</text>
+<path d="M470.76 114.5L467.26 114.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="117.2" font-size="10" fill="#1a1a1a" text-anchor="end">1%</text>
+<path d="M470.76 159.51L467.26 159.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="162.21" font-size="10" fill="#1a1a1a" text-anchor="end">0.1%</text>
+<path d="M470.76 204.52L467.26 204.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="207.22" font-size="10" fill="#1a1a1a" text-anchor="end">0.01%</text>
+<path d="M470.76 249.53L467.26 249.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="252.23" font-size="10" fill="#1a1a1a" text-anchor="end">0.001%</text>
+<path d="M470.76 294.54L467.26 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.26" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0.0001%</text>
+<text x="414.51" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 414.51 159.51)">answers that are too high by 1% of all events</text>
+<text x="664.38" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Each extra row makes a bad answer much rarer</text>
+<rect x="659.05" y="30.48" width="192.95" height="32.68" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<path d="M664.28 40.27L684.23 40.27" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="674.25" cy="40.27" r="3.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<text x="689.93" y="42.83" font-size="9.5" fill="#1a1a1a">the guarantee: (1/e) to the power of d</text>
+<path d="M664.28 53.38L684.23 53.38" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="674.25" cy="53.38" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="689.93" y="55.94" font-size="9.5" fill="#1a1a1a">measured in 300 sketches</text>
+</svg>
