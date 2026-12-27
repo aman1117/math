@@ -48,12 +48,17 @@ i64 matches(const std::vector<double>& rows, double lo, double hi) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Skipping files with their smallest and largest value.");
-    const i64 n_rows = std::max<i64>(1, args.integer("--rows", 40000, "rows, with values between 0 and 1000"));
-    const int n_files = static_cast<int>(std::clamp<i64>(args.integer("--files", 200, "files the rows are cut into"), 1, n_rows));
-    const double width = args.real("--width", 20, "width of the queried range");
-    const double mess = args.real("--mess", 10, "how far a row may be from its place in the third layout");
-    const int queries = static_cast<int>(std::max<i64>(1, args.integer("--queries", 300, "random queries per layout")));
+    const i64 n_rows = args.integer("--rows", 40000, "rows, with values between 0 and 1000");
+    const i64 files_wanted = args.integer("--files", 200, "files the rows are cut into (at most one per row)");
+    const double width = args.real("--width", 20, "width of the queried range (0 to 1000)");
+    const double mess = args.real("--mess", 10, "how far a value may be from its place in the second layout");
+    const i64 queries = args.integer("--queries", 300, "random queries per layout");
     args.done();
+    if (n_rows < 1 || n_rows > 5000000 || files_wanted < 1 || !(width >= 0 && width <= 1000) || !(mess >= 0) || queries < 1) {
+        print("--rows must be from 1 to 5,000,000, --files and --queries at least 1, --width from 0 to 1000, and --mess at least 0");
+        return 2;
+    }
+    const int n_files = static_cast<int>(std::min(files_wanted, n_rows));
     Random rng(0);
     std::vector<double> rows(static_cast<std::size_t>(n_rows));
     for (double& x : rows) x = rng.uniform(0, 1000);
@@ -66,7 +71,7 @@ int main(int argc, char** argv) {
         const std::vector<File> files = cut(order, n_files);
         double opened = 0;
         i64 missed = 0;
-        for (int q = 0; q < queries; ++q) {
+        for (i64 q = 0; q < queries; ++q) {
             const double lo = rng.uniform(0, 1000 - width), hi = lo + width;
             i64 found = 0;
             for (const File& file : files) {
@@ -75,13 +80,18 @@ int main(int argc, char** argv) {
             }
             missed += matches(rows, lo, hi) - found;
         }
-        opened /= queries;
+        opened /= static_cast<double>(queries);
         const std::string share = f("{:>8.1%}", opened / static_cast<double>(files.size()));
         print("  {:<34s} {:>14.1f} {} {:>12d}", name, opened, opened * 2 < n_files ? green(share) : red(share), missed);
     }
+    if (n_rows < 20 * n_files) {
+        print("\n  Rows per file: {:.2g}. The fewer rows a file has, the shorter is its interval, so here even a", static_cast<double>(n_rows) / n_files);
+        print("  random order skips files. Real files hold thousands of rows. Try fewer files.");
+        return 0;
+    }
     const double each = 1000.0 / n_files;
     print("\n  Sorted: a file covers {:g} of the values. The query covers {:g} / {:g} = {:g} files, and it usually", each, width, each, width / each);
-    print("  begins in the middle of one, so it touches about one more: {:g}.", width / each + 1);
+    print("  begins in the middle of one, so it touches about one more: {:g}.", std::min<double>(n_files, width / each + 1));
     print("  Random: every file holds small and large values, so its interval is almost everything.");
     print("  The overlap test is correct in all three cases. Only the first two let it say no.");
 }

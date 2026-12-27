@@ -217,7 +217,7 @@ void quantifiers(Checks& checks) {
         four.access(trace[i]);
         if (i >= 6 && i + 1 < trace.size()) next_one &= victim == trace[i + 1];
     }
-    checks.report("from the 7th request on it throws out exactly the key that is needed next", next_one);
+    checks.report("from the 7th to the 11th request it throws out exactly the key that is needed next", next_one);
     i64 shorter = 0;
     for (int n = 1; n <= 11; ++n) shorter += search_all_traces(Policy::fifo, 3, n).worse;
     checks.report("no sequence of 11 requests or fewer does this", shorter == 0);
@@ -479,6 +479,11 @@ void bounds(Checks& checks) {
         for (const double d : {0.1, 0.5, 1.0, 3.0, 10.0}) never_more &= most_in_a_window(in, d) <= size + rate * d + 1e-6;
     }
     checks.report("random buckets and traffic: never more than b + r · d in any window", never_more);
+    // The worst case of the promise is reached: 20,000 requests spread over 50 counters, then a new key.
+    std::vector<int> round_robin;
+    for (int i = 0; i < 20000; ++i) round_robin.push_back(i % 50);
+    round_robin.push_back(50);
+    checks.report("a new key after 20,000 requests in 50 counters is too high by exactly 400", space_saving(round_robin, 50).at(50) - 1 == 400);
     bool rules = true, triangle = true;
     for (int i = 0; i < 100000; ++i) {
         const double a = rng.uniform(-9, 9), b = rng.uniform(-9, 9), c = rng.uniform(-9, 9), u = a + rng.random(), v = b + rng.random(), k = rng.random();
@@ -561,8 +566,9 @@ void testing(Checks& checks) {
     checks.report("300 runs miss a bug of 1 in 1,000 with 74%, of 1 in 100 with 4.9%", near(std::pow(0.999, 300), 0.74, 5e-3) && near(std::pow(0.99, 300), 0.049, 5e-4));
     checks.report("0.99^300 = 0.0490, 0.999^3000 = 0.0497, e^−3 = 0.0498", near(std::pow(0.99, 300), 0.0490, 5e-5) && near(std::pow(0.999, 3000), 0.0497, 5e-5) && near(std::exp(-3), 0.0498, 5e-5));
     bool below = true;
-    for (int n = 4; n <= 100000; n += n / 7 + 1) below &= std::pow(1 - 3.0 / n, n) < 0.05;
-    checks.report("the rule of three: with p = 3/N all runs are clean with less than 5%", below);
+    for (int n = 3; n <= 100000; n += n / 7 + 1) below &= std::pow(1 - 3.0 / n, n) <= std::exp(-3) && std::exp(-3) < 0.05;
+    for (double y = -5; y <= 5; y += 0.01) below &= 1 - y <= std::exp(-y) + 1e-15;
+    checks.report("the rule of three: 1 − x ≤ e^−x, so with p = 3/N all runs are clean with at most e^−3 < 5%", below);
     const Search eleven = search_all_traces(Policy::fifo, 3, 11), twelve = search_all_traces(Policy::fifo, 3, 12);
     checks.report("FIFO: all 678,570 sequences of 11 requests pass", eleven.traces == 678570 && eleven.worse == 0);
     checks.report("8 of the 4,213,597 sequences of 12 requests fail", twelve.traces == 4213597 && twelve.worse == 8);

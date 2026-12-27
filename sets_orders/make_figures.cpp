@@ -466,7 +466,7 @@ void fig_overlaps() {
         ax.text(a2, -0.4, "end", ha("center"), va("top"), fontsize(10), color(GREY));
         ax.set_title(title);
     };
-    panel(*ax[0], apart, GREEN, PALE_GREEN, f("{} positions without a clash: one ends before the other starts", apart.size()));
+    panel(*ax[0], apart, GREEN, PALE_GREEN, f("{} positions without a clash: one is over when the other starts", apart.size()));
     panel(*ax[1], together, RED, PALE_RED, f("{} positions with a clash", together.size()));
     save(fig, "overlaps");
 }

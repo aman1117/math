@@ -70,12 +70,12 @@ int run_order(const std::vector<int>& order, std::string& text) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "One claim about a lock: tested, listed, explored and finally proved.");
     const int threads = static_cast<int>(args.integer("--threads", 3, "threads in step 5 (2 to 8)"));
-    const int tests = static_cast<int>(args.integer("--tests", 100000, "test runs in step 2"));
-    const double gap = args.real("--gap", 1, "nanoseconds between looking and setting in step 2");
+    const i64 tests = args.integer("--tests", 100000, "test runs in step 2");
+    const double gap = args.real("--gap", 1, "nanoseconds between looking and setting in step 2 (at most 10,000)");
     const i64 seed = args.integer("--seed", 0, "another seed gives other test runs");
     args.done();
-    if (threads < 2 || threads > 8) {
-        print("--threads must be from 2 to 8");
+    if (threads < 2 || threads > 8 || tests < 1 || tests > 1000000000 || !(gap > 0 && gap <= 10000)) {
+        print("--threads must be from 2 to 8, --tests from 1 to 1,000,000,000, and --gap more than 0 and at most 10,000");
         return 2;
     }
 
@@ -93,13 +93,14 @@ int main(int argc, char** argv) {
     print("STEP 2: test it {:,} times. In each test two threads ask for the lock at random moments", tests);
     print("  of the same millisecond. Between looking and setting, {:g} ns pass.\n", gap);
     Random rng(seed);
-    int failures = 0;
-    for (int i = 0; i < tests; ++i) failures += std::abs(rng.uniform(0, 1e6) - rng.uniform(0, 1e6)) < gap;
-    print("  tests: {:,}   failures: {}\n", tests, failures == 0 ? green("0") : red(f("{}", failures)));
+    i64 failures = 0;
+    for (i64 i = 0; i < tests; ++i) failures += std::abs(rng.uniform(0, 1e6) - rng.uniform(0, 1e6)) < gap;
+    print("  tests: {:,}   failures: {}\n", tests, failures == 0 ? green("0") : red(f("{:,}", failures)));
     print("  {}\n", failures == 0 ? "Would you ship it? Think before you go on." : "This time the tests were lucky and hit the bug.");
-    const double p = 2 * gap / 1e6, all_clean = std::pow(1 - p, tests);
+    const double p = 2 * gap / 1e6, all_clean = std::pow(1 - p, static_cast<double>(tests));
     print("  In this model both threads go in when they start less than {:g} ns apart. The chance is", gap);
-    print("  about 2 × {:g} / 1,000,000 = {:.2g} per test. So {} test series of this size find", gap, p, all_clean < 0.005 ? "hardly any" : f("{:.0%} of all", all_clean));
+    const std::string share = all_clean < 0.005 ? "hardly any" : all_clean > 0.995 ? "almost all" : f("{:.0%} of all", all_clean);
+    print("  about 2 × {:g} / 1,000,000 = {:.2g} per test. So {} test series of this size find", gap, p, share);
     print("  nothing. In a service where threads meet like this 1,000 times per second, it happens");
     print("  86.4 million times per day: about {} failures {}.", red(f("{:,.0f}", p * 86.4e6)), bold("every day"));
     next_step();

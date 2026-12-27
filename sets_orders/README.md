@@ -70,7 +70,7 @@ difference.)
 shards. Nobody is missing and nobody is there twice, so the four sizes add up to 12.
 
 **In symbols.** $\lvert A \rvert$ is the number of elements of $A$, "the size of A". $\emptyset$ is the empty set. $A \subseteq B$ ("A is a subset of
-B") means that every element of $A$ is also in $B$. For all sets $A$ and $B$:
+B") means that every element of $A$ is also in $B$. For all finite sets $A$ and $B$:
 
 ```math
 \lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert
@@ -117,7 +117,7 @@ dividing data over shards and copying it to replicas.
 | Jaccard index: $\lvert A \cap B \rvert / \lvert A \cup B \rvert$ | $O$ and $E$ are $4 / 6 = 0.67$ alike | [MinHash](../sketches/README.md#similar-sets-and-vectors-minhash-and-lsh) |
 | multiset or "bag": it counts how often a thing is there. Shared: the smaller count of each | "the cat the" and "the the the" share 2 words. Two bags are equal if nothing is lost and nothing is doubled | [evals: words two answers share](https://github.com/aman1117/ml/blob/main/evals/README.md#5-metrics-for-one-example-matching-answers) |
 | smallest missing number (also "mex") | messages 100, 101 and 103 are finished. Everything before 102 may be reported as done | [messaging: which offset is safe](https://github.com/aman1117/system-design/blob/main/messaging/README.md#13-retries-poison-messages-dlqs-and-parallelism-on-a-log) |
-| bit mask: one bit per element | `a \| b` is the union, `a & b` the intersection, `(a & b) == a` tests $A \subseteq B$ | [consensus: what is already placed](https://github.com/aman1117/system-design/blob/main/consensus/README.md#3-checking-linearizability-is-this-history-legal) |
+| bit mask: one bit per element | `a \| b` is the union, `a & b` the intersection, `(a & b) == a` tests $A \subseteq B$ | [vector search: who may see which document](https://github.com/aman1117/system-design/blob/main/interviews/33-vector-search-rag.md#62-partitioning-multi-tenancy-and-filtered-search) |
 | disjoint writes: $W_1 \cap W_2 = \emptyset$ | two transactions read the same 2 rows, and each changes a different one. No row is written twice, so nobody notices the conflict | [databases: write skew](https://github.com/aman1117/system-design/blob/main/databases/README.md#5-the-anomalies-one-interleaving-at-a-time) |
 | remove, then add: $(F \setminus R) \cup A$ | the files of a table after one commit | [stream_processing: the log is the table](https://github.com/aman1117/system-design/blob/main/stream_processing/README.md#61-the-log-is-the-table) |
 | count different things in a time window; nested sets | the keys a, b, a, c, a are 3 different ones. An LRU cache for 3 keys always holds everything that one for 2 keys holds | [caching: all sizes in one pass](https://github.com/aman1117/system-design/blob/main/caching/README.md#7-sizing-working-sets-hit-ratio-curves-mattson-and-che) |
@@ -205,7 +205,7 @@ reads the email address in an old message as a phone number. More relations that
 the columns, and you have the **inverse relation**. "Document contains word" becomes "word is in documents", and that is a search index.
 
 **Hiding in a class.** People whose published data look the same form a class. If every class has at least $k$ members, the data is **k-anonymous**:
-nobody can tell you from $k - 1$ others. Example: to check your password against a list of a billion leaked ones, the client sends only the first 5
+nobody can tell you from at least $k - 1$ others. Example: to check your password against a list of a billion leaked ones, the client sends only the first 5
 hexadecimal digits of its hash. There are $16^5 = 1{,}048{,}576$ possible beginnings, so each one fits about $10^9 / 1{,}048{,}576 \approx 954$ leaked
 passwords. The limit of the idea: if all $k$ people in a class share the same secret, the secret is out anyway.
 
@@ -240,8 +240,8 @@ answers with older posts. Nobody adds or deletes anything. Still, one post is ne
 
 - Page 1 shows the posts 7, 6 and 5. The last time is 10:04.
 - Page 2 asks for "older than 10:04" and gets the posts 3 and 2.
-- **Post 4 is lost.** Its time is exactly 10:04. It did not fit on page 1, and it is not older than 10:04. (With "10:04 or older" the posts 6 and 5
-  would come twice.)
+- **Post 4 is lost.** Its time is exactly 10:04. It did not fit on page 1, and it is not older than 10:04. ("10:04 or older" is no way out: page 2
+  would show 6, 5 and 4, its last time is 10:04 again, and so every page after it is the same.)
 
 The time alone leaves ties. So compare pairs (time, id). The last post shown is (10:04, 5). After it come (10:04, 4), (10:03, 3) and (10:02, 2).
 Nothing is lost and nothing comes twice.
@@ -361,7 +361,8 @@ direction of time.
 
 Before ($a_1$, $b_2$, $b_3$). Neither: there is no way from $a_2$ to $b_3$ or back. Before ($b_1$, $b_2$, $b_3$, $c_2$, $c_3$). Neither. After.
 
-Compare this with the clocks. If the first event came before, none of its numbers is larger. If neither came first, each clock is larger in one place.
+Compare this with the clocks. If the first event came before, none of its numbers is larger. If neither came first, each clock is larger in at least one
+place.
 
 </details>
 
@@ -373,7 +374,10 @@ V \le W \iff V_i \le W_i \text{ for every } i \qquad\qquad a \to b \iff V(a) \le
 ```
 
 For $a_1$ and $b_3$: $1 \le 1$, $0 \le 3$ and $0 \le 0$, so $a_1 \to b_3$. If neither $a \to b$ nor $b \to a$, the events are **concurrent**: neither
-can have influenced the other. An order in which some pairs can't be compared is a **partial order**.
+can have influenced the other.
+
+On clocks, $\le$ obeys three rules: $x \le x$; if $x \le y$ and $y \le x$, then $x = y$; and chains work ($x \le y$ and $y \le z$ give $x \le z$). An
+order with these three rules is a **partial order**. The rules do not say that any two things can be compared, and here some pairs can't.
 
 Back to the carts. $[2, 0]$ and $[1, 1]$ are each larger in one place, so the changes are concurrent: keep both and merge them. $[1, 1] \le [2, 1]$,
 so the first one is old and can go. (A tag that counts only the changes of one stored value is called a **version vector**. It is compared in the same
@@ -471,7 +475,8 @@ of the three makes the result wrong?
 Adding survives the first two accidents, but not the third. Other ways to count have other weak points. Let one worker send its running total 5, 8, 10
 instead:
 
-- The server keeps the *newest* message. A repeated 8 does no harm: 5, 8, 8, 10 gives 10. But in the order 5, 10, 8 the counter ends at 8.
+- The server keeps the *newest* message, the one that arrived last. A repeated 8 does no harm: 5, 8, 8, 10 gives 10. But in the order 5, 10, 8 the
+  counter ends at 8.
 - The server keeps the *larger* total. 5, 10, 8 gives 10, and 5, 8, 10, 8 gives 10. No accident can break it.
 
 ![Four operations, four accidents](images/faults.svg)
@@ -498,9 +503,10 @@ and not updated.
 **Why it is true** that these small rules, about two or three values, are enough for a thousand messages:
 
 1. *Groups.* The associative rule moves brackets until all of them start on the left:
-   $a \oplus (b \oplus (c \oplus d)) = (a \oplus b) \oplus (c \oplus d) = ((a \oplus b) \oplus c) \oplus d$. This works for any length. A group on the
-   right gives up its last value, $X \oplus (Y \oplus d) = (X \oplus Y) \oplus d$, and the bracket that is left is shorter. Go on like this until none
-   is left. So every grouping gives the same as reading from left to right.
+   $a \oplus (b \oplus (c \oplus d)) = (a \oplus b) \oplus (c \oplus d) = ((a \oplus b) \oplus c) \oplus d$. This works for any length. Say the last
+   operation is $X \oplus W$, and $W$ is a group. First bring $W$ itself into the form that reads from left to right. It then ends with one single value
+   $d$, so $W = Y \oplus d$. The rule takes $d$ out: $X \oplus (Y \oplus d) = (X \oplus Y) \oplus d$. The group that is left, $Y$, is shorter. Go on like this
+   until none is left. So every grouping gives the same as reading from left to right.
 2. *Order.* You can turn any order into any other one by swapping neighbours again and again. This is what bubble sort does. To swap two neighbours,
    put them in brackets (step 1) and use the commutative rule. So every order gives the same.
 3. *Repeats.* If a value arrives twice, bring the two copies next to each other (step 2), put them in brackets (step 1), and $a \oplus a = a$ removes
@@ -524,9 +530,9 @@ send a version number with the value, and accept only a larger version. Now "the
 
 If no answer comes back, the sender can't know whether the message or the answer was lost, so it must send again. That is why a network can promise
 "at least once", but not "exactly once". With an idempotent effect, "at least once" looks the same as "exactly once". Corrections work like this too.
-If 50 partitions have moved, a client with an old map
+If 50 partitions have moved, a client with an old map that asks for all of them
 [pays exactly 50 redirects](https://github.com/aman1117/system-design/blob/main/partitioning/README.md#7-request-routing-how-a-request-finds-its-partition):
-the first one repairs the entry, and asking again changes nothing.
+the first question about a partition repairs its entry, and asking again changes nothing.
 
 **Folds and monoids.** Combining a list from left to right, starting with some value $e$, is called a **fold**. If the operation is associative and
 $e$ changes nothing ($e \oplus a = a \oplus e = a$), the operation together with $e$ is a **monoid**: adding with 0, the maximum with $-\infty$, the
@@ -578,7 +584,7 @@ With XOR the second copy cancels the first one, as if the message had never come
 [messaging: what "exactly once" really means](https://github.com/aman1117/system-design/blob/main/messaging/README.md#8-delivery-semantics-at-most-once-at-least-once-exactly-once) ·
 [stream_processing: which results a mapper may combine](https://github.com/aman1117/system-design/blob/main/stream_processing/README.md#2-mapreduce-map-shuffle-reduce) ·
 [agents: which tool calls may be repeated](https://github.com/aman1117/ml/blob/main/agents/README.md#4-designing-tools-the-agent-computer-interface) ·
-[leaderboard: write the total, never "+35"](https://github.com/aman1117/system-design/blob/main/interviews/21-leaderboard.md#64-correctness-idempotency-ordering-rebuild)
+[leaderboard: write the new total, never an increment](https://github.com/aman1117/system-design/blob/main/interviews/21-leaderboard.md#64-correctness-idempotency-ordering-rebuild)
 
 ---
 
@@ -607,13 +613,13 @@ It has two properties:
 - It is the lowest such thing: if $x \le z$ and $y \le z$, then $x \sqcup y \le z$. ("Nothing is invented.")
 
 For numbers the join is the larger one, for sets it is the union, and for lists it is the larger number in every place:
-$[4, 0, 2] \sqcup [5, 3, 0] = [5, 3, 2]$. A partial order in which any two things have a join is called a **join semilattice**. (In this lesson
-"above" and "below" include "equal".)
+$[4, 0, 2] \sqcup [5, 3, 0] = [5, 3, 2]$. (Why? A list above both needs at least 5, 3 and 2 in the three places, and $[5, 3, 2]$ has no more than
+that.) A partial order in which any two things have a join is called a **join semilattice**. (In this lesson "above" and "below" include "equal".)
 
 ![The join of two lists as a corner, and three copies that end with the same total](images/join.svg)
 
 **What to look at:** on the left, "above" means at least as large in both places: to the right and up. Everything above both points fills a corner
-region, and the join is its lowest point. On the right, a quarter of all messages comes twice and some are lost. The blue copies all end at the true 75.
+region, and the join is its lowest point. On the right, many messages come twice and some are lost. The blue copies all end at the true 75.
 The red ones add what arrives and end at 62, 81 and 94.
 
 **Why it is true** that the copies agree.
@@ -624,11 +630,12 @@ properties, $z$ is above $x \sqcup y$ exactly when it is above $x$ and above $y$
 lowest thing above all of $a$, $b$ and $c$. There is only one such thing, because two of them would each be below the other. So they are equal:
 associative.
 
-*Part 2: a copy that has heard from everybody holds the right list.* Take the list of each data centre right after its last own like, and let $F$ be
-the join of these lists. Here $F = [5, 3, 2]$.
+*Part 2: a copy that has heard from everybody holds the right list.* Take the list of each data centre right after its last own like (or its first list,
+all 0, if it never had one), and let $F$ be the join of these lists. Here $F = [5, 3, 2]$. This is the true list: only A changes the first place, so
+nobody ever has more there than A itself after its last like, and that is the number of all likes of A. The same holds for B and C.
 
-- **No list is ever above** $F$. At the start all lists are 0. The list of a data centre only goes up, so after each of its own likes it is below its
-  last own list, and that one is below $F$. And if two lists are below $F$, then so is their join, because it is the *lowest* thing above them.
+- **Every list is always below** $F$. At the start all lists are 0. The list of a data centre only goes up, so after each of its own likes it is below
+  its last own list, and that one is below $F$. And if two lists are below $F$, then so is their join, because it is the *lowest* thing above them.
 - **A copy that has received the last list of every data centre**, directly or through others, is above all of them. So it is above $F$, again because
   $F$ is the lowest such thing.
 - Below $F$ and above $F$ means equal to $F$. Done.
@@ -647,7 +654,7 @@ grows. Types that are built in this way are called **CRDTs** (conflict-free repl
 
 **The other direction** is true as well. If an operation has the three properties, call $x \le y$ when $x \sqcup y = y$ ("y already contains x").
 Idempotent gives $x \le x$. Commutative says that two different things can't both be below each other. Associative makes chains work. So this is a
-partial order, and the operation is its join. So three small tests tell you whether your merge function is a join. (And make sure that every local
+partial order, and the operation is its join. So three small rules tell you whether your merge function is a join. (And make sure that every local
 change moves the state up.)
 
 <details><summary>The five short calculations</summary>
@@ -771,11 +778,12 @@ and $13 < 15$. Check start < end first.
 
 **Many intervals.** To find out whether any two of $n$ bookings clash, sort them by their start and compare only neighbours. Why is that enough? If no
 neighbours clash, each stay is over when the next one starts, and all later ones start even later. The same pass joins intervals that overlap, for
-example clicks with a pause limit of 30 minutes into one visit.
+example clicks with a pause limit of 30 minutes into one visit. (For joining, compare with the latest end so far, and not only with the neighbour: in
+$[0, 10)$, $[1, 2)$, $[5, 6)$ the last two are neighbours without a clash, but the first one covers both.)
 
 | More uses of intervals | Example | Used in |
 |---|---|---|
-| which blocks does a range touch? | blocks of 4 MB, bytes 6 to 14 MB: the blocks 1, 2 and 3 | [blob_storage: range requests](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#15-in-front-of-the-blobs-cdn-range-requests-and-video) |
+| which blocks does a range touch? | blocks of 4 MB, counted from 0, and the bytes from 6 to 14 MB: the blocks 1, 2 and 3 | [blob_storage: range requests](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#15-in-front-of-the-blobs-cdn-range-requests-and-video) |
 | cover a long interval with large ready-made pieces | 7 days up to 14:25 = 6 days + 23 hours + 60 minutes: 89 pieces, not 10,080 minutes | [probabilistic: question 19](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#16-interview-check) |
 | a clock that is only sure within ± ε | two times are certainly in order only if their intervals do not overlap, so a commit waits about 2ε | [replication: TrueTime](https://github.com/aman1117/system-design/blob/main/replication/README.md#9-time-and-order-physical-clocks-lamport-clocks-vector-clocks-hlc) |
 | cut points divide a line into pieces | readers use the snapshots 10 and 20. Of the versions 4, 7, 12 and 25 they can see only the newest one in $(0, 10]$, in $(10, 20]$ and after 20. Version 4 can go | [storage_engines: old versions](https://github.com/aman1117/system-design/blob/main/storage_engines/README.md#snapshots-and-sequence-numbers-mvcc-on-an-lsm-tree) |

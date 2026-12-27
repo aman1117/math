@@ -155,7 +155,10 @@ inline Problem which_query(Random& rng) {
 
 inline Clock random_clock(Random& rng, int n, int most) {
     Clock c;
-    for (int i = 0; i < n; ++i) c.push_back(pick(rng, 0, most));
+    do {  // not all 0: every version and every message has at least one event behind it
+        c.clear();
+        for (int i = 0; i < n; ++i) c.push_back(pick(rng, 0, most));
+    } while (std::count(c.begin(), c.end(), 0) == n);
     return c;
 }
 
@@ -181,12 +184,16 @@ inline Problem before_or_not(Random& rng) {
 }
 
 inline Problem clock_after_message(Random& rng) {
-    const Clock own = random_clock(rng, 3, 9), message = random_clock(rng, 3, 9);
-    const int me = pick(rng, 0, 2);
+    Clock own = random_clock(rng, 3, 9), message = random_clock(rng, 3, 9);
+    const int me = pick(rng, 0, 2), sender = (me + pick(rng, 1, 2)) % 3;
+    own[static_cast<std::size_t>(me)] = pick(rng, 1, 9);
+    message[static_cast<std::size_t>(me)] = pick(rng, 0, own[static_cast<std::size_t>(me)]);  // nobody knows more events of a server than the server itself
+    message[static_cast<std::size_t>(sender)] = pick(rng, 1, 9);                              // sending is an event too
     Clock now = larger_entries(own, message);
     ++now[static_cast<std::size_t>(me)];
     const int x = now[0] + now[1] + now[2];
-    return {f("The servers A, B and C use vector clocks. Server {} has the clock {}. A message with the clock {} arrives there. What is the sum of the three numbers of the new clock?", static_cast<char>('A' + me), repr(own), repr(message)), static_cast<double>(x), "",
+    return {f("The servers A, B and C use vector clocks. Server {} has the clock {}. A message of server {} with the clock {} arrives there. What is the sum of the three numbers of the new clock?", static_cast<char>('A' + me), repr(own),
+              static_cast<char>('A' + sender), repr(message)), static_cast<double>(x), "",
             f("Take the larger number in every place: {}.\nThen add 1 for the event itself, in the place of {}: {}. The sum is {}.", repr(larger_entries(own, message)), static_cast<char>('A' + me), repr(now), x), EXACT};
 }
 
@@ -229,7 +236,7 @@ inline Problem safe_operation(Random& rng) {
     const Case& c = cases[static_cast<std::size_t>(rng.below(static_cast<i64>(cases.size())))];
     std::vector<std::string> choices = {c.right};
     for (const std::string& w : wrong) choices.push_back(w.substr(0, w.find(" (")));
-    return {"Messages can arrive late, in any order, and more than once. Which receiver always ends with the right result?", 0, "", c.why + "\nThe others: " + join(wrong, "; ") + ".", 0.02, choices};
+    return {"Messages can arrive late, in any order, and more than once. Which receiver always ends with the same result as if every message had come once and in order?", 0, "", c.why + "\nThe others: " + join(wrong, "; ") + ".", 0.02, choices};
 }
 
 inline Problem combine_averages(Random& rng) {
@@ -255,7 +262,7 @@ inline Problem lowest_above(Random& rng) {
         std::sort(a.begin(), a.end()), std::sort(b.begin(), b.end());
         std::set<int> u(a.begin(), a.end());
         u.insert(b.begin(), b.end());
-        return {f("Sets of numbers are ordered by \"is contained in\". How many elements does the join (the least upper bound) of the sets [{}] and [{}] have?", listed(a), listed(b)), static_cast<double>(u.size()), "elements",
+        return {f("Sets of numbers are ordered by \"is contained in\". How many elements does the join (the least upper bound) of these two sets have?\n  first set: {}\n  second set: {}", listed(a), listed(b)), static_cast<double>(u.size()), "elements",
                 f("The smallest set that contains both is the union: {}. It has {} elements.", listed(std::vector<int>(u.begin(), u.end())), u.size()), EXACT};
     }
     if (kind == 1) {
@@ -271,10 +278,10 @@ inline Problem lowest_above(Random& rng) {
 // ---------------------------------------------------------------- intervals
 
 inline Problem nights_in_common(Random& rng) {
-    const int a1 = pick(rng, 1, 14), a2 = a1 + pick(rng, 2, 8), b1 = pick(rng, 1, 18), b2 = b1 + pick(rng, 2, 8);
+    const int a1 = pick(rng, 7, 16), a2 = a1 + pick(rng, 2, 8), b1 = a1 + pick(rng, -6, 7), b2 = b1 + pick(rng, 2, 8);
     const int x = std::max(0, std::min(a2, b2) - std::max(a1, b1));
     return {f("One stay is from day {} to day {}, another one from day {} to day {}. (The guest leaves on the last day, so that night does not count.) How many nights do they have in common?", a1, a2, b1, b2), static_cast<double>(x), "nights",
-            f("Later start: {}. Earlier end: {}.\n{}", std::max(a1, b1), std::min(a2, b2), x > 0 ? f("{} − {} = {} nights", std::min(a2, b2), std::max(a1, b1), x) : "One stay is over before the other one starts: 0 nights, no clash."), EXACT};
+            f("Later start: {}. Earlier end: {}.\n{}", std::max(a1, b1), std::min(a2, b2), x > 0 ? f("{} − {} = {} night{}", std::min(a2, b2), std::max(a1, b1), x, x == 1 ? "" : "s") : "One stay is over before the other one starts: 0 nights, no clash."), EXACT};
 }
 
 inline Problem files_to_open(Random& rng) {

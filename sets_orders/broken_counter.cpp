@@ -58,12 +58,17 @@ std::string verdict(int got, int truth) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Which ways of counting survive repeated and late messages?");
-    const int likes = static_cast<int>(args.integer("--likes", 1000, "how many likes the worker counts"));
-    const double twice = args.real("--twice", 0.1, "share of reports that are delivered twice");
-    const double late = args.real("--late", 0.3, "share of deliveries that are late");
-    const int delay = static_cast<int>(args.integer("--delay", 20, "a late report arrives up to this many reports after its turn"));
+    const i64 n_likes = args.integer("--likes", 1000, "how many likes the worker counts");
+    const double twice = args.real("--twice", 0.1, "share of reports that are delivered twice (0 to 1)");
+    const double late = args.real("--late", 0.3, "share of deliveries that are late (0 to 1)");
+    const i64 longest = args.integer("--delay", 20, "a late report arrives up to this many reports after its turn");
     const i64 seed = args.integer("--seed", 1, "another seed gives other accidents");
     args.done();
+    if (n_likes < 1 || n_likes > 2000000 || !(twice >= 0 && twice <= 1) || !(late >= 0 && late <= 1) || longest < 1 || longest > 1000000) {
+        print("--likes must be from 1 to 2,000,000, --twice and --late from 0 to 1, and --delay from 1 to 1,000,000");
+        return 2;
+    }
+    const int likes = static_cast<int>(n_likes), delay = static_cast<int>(longest);
 
     print("1. One worker counts {:,} likes. {:.0%} of the reports arrive twice, {:.0%} arrive late.\n", likes, twice, late);
     print("  {:<8s} {:>12s}  {:>14s} {:>14s} {:>14s}", "", "perfect", "some twice", "some late", "both");
@@ -72,7 +77,7 @@ int main(int argc, char** argv) {
         out("  {:<8s}", name);
         for (const auto& [t, l] : {std::pair(0.0, 0.0), {twice, 0.0}, {0.0, late}, {twice, late}}) {
             Random rng(seed);  // the same accidents for every way of counting
-            out("{}", verdict(count(deliver(likes, t, l, std::max(1, delay), rng)), likes));
+            out("{}", verdict(count(deliver(likes, t, l, delay, rng)), likes));
         }
         print("");
     }
@@ -86,7 +91,7 @@ int main(int argc, char** argv) {
     Random rng(seed);
     int one_number = 0, slots = 0;
     for (const int n : per_worker) {
-        const int total = larger(deliver(n, twice, late, std::max(1, delay), rng));
+        const int total = larger(deliver(n, twice, late, delay, rng));
         one_number = std::max(one_number, total), slots += total;
     }
     print("   the workers counted {}, together {:,}", repr(per_worker), likes);

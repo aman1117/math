@@ -118,10 +118,10 @@ void step_meaning(const History& h, int e) {
     }
     print("\n  Three things to see:");
     print("  1. The clock is simply this count.");
-    print("  2. The past always contains the FIRST events of a server, without a gap. So the");
-    print("     number 3 says exactly which three events are meant.");
-    print("  3. A message joins two pasts. 'The first 1' and 'the first 3' together are 'the first");
-    print("     3': that is why the receiver takes the larger number.");
+    print("  2. The past always contains the FIRST events of a server, without a gap. So a");
+    print("     number like 3 says exactly which three events are meant.");
+    print("  3. A message joins two pasts. For example, 'the first 1' and 'the first 3' together");
+    print("     are 'the first 3': that is why the receiver takes the larger number.");
 }
 
 void step_all_pairs(const History& h) {
@@ -192,7 +192,8 @@ void step_cuts(const History& h) {
         Clock bad = e.clock;
         bad[s.server] = s.number - 1;
         print("  {}  everything that happened before {}: {}", repr(e.clock), e.name(), h.consistent(e.clock) ? green("consistent") : red("inconsistent"));
-        print("  {}  the same without {}: {}. It contains the arrival of a message", repr(bad), s.name(), h.consistent(bad) ? green("consistent") : red("inconsistent"));
+        const std::string what = s.name() + (e.clock[s.server] > s.number ? " and what came after it" : "");
+        print("  {}  the same without {}: {}. It contains the arrival of a message", repr(bad), what, h.consistent(bad) ? green("consistent") : red("inconsistent"));
         print("  {}  that nobody has sent yet. After a restart from it, the message is sent and", repeat(" ", std::ssize(repr(bad))));
         print("  {}  counted a second time.", repeat(" ", std::ssize(repr(bad))));
     }
@@ -206,7 +207,8 @@ void step_cuts(const History& h) {
         if (i == cut.size()) break;
         ++cut[i];
     }
-    print("\n  Of all {} cuts through this picture only {} are consistent.", all, green(std::to_string(good)));
+    if (good < all) print("\n  Of all {} cuts through this picture only {} are consistent.", all, green(std::to_string(good)));
+    else print("  Without messages no effect can lose its cause: all {} cuts through this picture are consistent.", all);
 }
 
 }  // namespace
@@ -214,11 +216,19 @@ void step_cuts(const History& h) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Vector clocks: before, after or concurrent?");
     const i64 seed = args.integer("--seed", 0, "0 is the history of the README, any other number makes a random one");
-    const int events = static_cast<int>(args.integer("--events", 9, "how many events a random history has (3 to 12)"));
-    const int servers = static_cast<int>(args.integer("--servers", 3, "how many servers a random history has (2 to 4)"));
+    const i64 events = args.integer("--events", 9, "how many events a random history has (3 to 12)");
+    const i64 servers = args.integer("--servers", 3, "how many servers a random history has (2 to 4)");
     args.done();
+    if (events < 3 || events > 12 || servers < 2 || servers > 4) {
+        print("--events must be from 3 to 12 and --servers from 2 to 4");
+        return 2;
+    }
+    if (seed == 0 && (args.given("--events") || args.given("--servers"))) {
+        print("--events and --servers are for random histories: add --seed 1");
+        return 2;
+    }
     Random rng(seed);
-    const History h = seed == 0 ? readme_history() : random_history(std::clamp(servers, 2, 4), std::clamp(events, 3, 12), rng);
+    const History h = seed == 0 ? readme_history() : random_history(static_cast<int>(servers), static_cast<int>(events), rng);
 
     std::vector<std::pair<int, int>> pairs;
     if (seed == 0) {

@@ -8,7 +8,8 @@ check yourself. You don't have to trust anybody. Here is a complete one.
 
 > **Claim.** The hit ratio of a cache falls from 99% to 98% and the traffic stays the same. Then the database gets twice as many reads.
 >
-> 1. Take any number of reads and call it $R$. Before, 1% of them were misses. Now it is 2%. So the misses grew from $0.01 \cdot R$ to $0.02 \cdot R$.
+> 1. Take any number of reads above 0 and call it $R$. Before, 1% of them were misses. Now it is 2%. So the misses grew from $0.01 \cdot R$ to
+>    $0.02 \cdot R$.
 > 2. Every miss is one read of the database, a hit is none, and nobody else reads the database. (This is an assumption about the system.)
 > 3. $0.02 \cdot R$ divided by $0.01 \cdot R$ is 2. The $R$ cancels, so the answer is 2 for every $R$.
 
@@ -127,7 +128,7 @@ safe, but sometimes it stops one that did nothing wrong.
 | "The first rule that matches wins." | `if … else if … else`. A rule counts only when all rules before it did not match. A decision tree works in the same way. |
 | "Shared locks go together, all other pairs don't." | A truth table with a single "true": two locks fit on one row only if the first is shared *and* the second is shared. |
 | A bitmap index: one bit per row for "open", one for "urgent" | `open & urgent` answers "open and urgent?" for 64 rows with one instruction, and the sign \| does the same for "or". |
-| $a \land (b \lor c)$ as a list of groups | $(a \land b) \lor (a \land c)$. Every condition can be written like this: at least one group must be completely true. The name is **disjunctive normal form**. |
+| $a \land (b \lor c)$ as a list of groups | $(a \land b) \lor (a \land c)$. Every condition made of "and", "or" and "not" can be written like this (a group may also contain "not a"): at least one group must be completely true. The name is **disjunctive normal form**. |
 | "This guarantee is stronger than that one." | An arrow, and arrows form chains. Three promises about the order of reads and writes: strict serializable ⇒ linearizable ⇒ sequential. A store with a stronger promise can always replace one with a weaker promise. |
 
 **Your turn.** Lamport clocks give every event a number. They keep one promise: if event $a$ happened before event $b$, then $L(a) < L(b)$. You see
@@ -189,9 +190,9 @@ leader. "**Exactly one**" means at most one *and* at least one.
 
 1. *"One for all" is stronger than "for each its own".* If one machine has every write, then for each write there is a machine that has it, namely
    this one. So the second sentence implies the first. The converse is false, as the example shows.
-2. *"Not" turns every quantifier around.* "For all" is a long "and". "There exists" is a long "or". Take the three writes: "all are stored" is
-   $S_1 \land S_2 \land S_3$. With [De Morgan](#and-or-not-if-then), "not all are stored" is $\lnot S_1 \lor \lnot S_2 \lor \lnot S_3$: there is one
-   that is not stored. In general:
+2. *"Not" turns every quantifier around.* "For all" is a long "and". "There exists" is a long "or". Let $S_1$ be "write 1 is stored", and so on. "All
+   three are stored" is $S_1 \land S_2 \land S_3$. With [De Morgan](#and-or-not-if-then), "not all are stored" is
+   $\lnot S_1 \lor \lnot S_2 \lor \lnot S_3$: there is one that is not stored. In general, for any statement $P(x)$ about $x$:
 
    $$\lnot \forall x : P(x) \quad \text{is} \quad \exists x : \lnot P(x) \qquad\qquad \lnot \exists x : P(x) \quad \text{is} \quad \forall x : \lnot P(x)$$
 
@@ -202,8 +203,8 @@ leader. "**Exactly one**" means at most one *and* at least one.
 
 ![The content of a cache with 3 slots and of one with 4 slots after every request](images/more_memory.svg)
 
-**What to look at:** red requests are misses. The cache with 3 slots has 9 of them, the one with 4 slots has 10. From the 7th request on, the bigger
-cache always throws out exactly the key that is needed next.
+**What to look at:** red requests are misses. The cache with 3 slots has 9 of them, the one with 4 slots has 10. From the 7th to the 11th request,
+the bigger cache always throws out exactly the key that is needed next.
 
 The effect is called Belady's anomaly. Run `./run logic_proof/more_memory` to find it yourself: the program tries every sequence of requests. For
 these two caches it never happens with 11 requests or fewer.
@@ -372,7 +373,7 @@ And why is $2m$ always more than $n$? Rounding down takes away less than 1. So $
 
 **The proof tells you what you must protect.** It used two facts: at most one vote per server and term, and a majority for every winner. Break one of
 them and the proof is gone. A server that votes, crashes and *forgets* its vote can vote again in the same term. Then 5 servers give 6 votes, and
-there are two leaders. That is why Raft writes a vote to the disk *before* it answers.
+there can be two leaders. That is why Raft writes a vote to the disk *before* it answers.
 
 **Impossible for every program.** Contradiction can also show that something can't be done at all. Claim: if a network can lose messages, no sender
 can make sure that its message arrives *exactly once*.
@@ -398,7 +399,7 @@ The trick with **two situations that look the same** is behind most "impossible"
   moment client 2 writes $y$ on the second copy and then reads $x$ there. Suppose that both finish in less than 40 ms. Then no news of the other
   client has arrived. To each copy it looks as if the other client had done nothing, so both clients read the old value. But in a store that behaves
   like one single copy, one of the two writes came first, say the write of $x$ (the other case is a mirror image). Client 2 reads $x$ only after its
-  own write, so it must see the new $x$. Contradiction. So in such a store reads and writes
+  own write, so it must see the new $x$. Contradiction. So at least one client needs 40 ms or more for its write and its read: in such a store they
   [can't both be fast](https://github.com/aman1117/system-design/blob/main/consensus/README.md#2-consistency-models-precisely).
 
 The first two proofs are long, and here you only see the idea. The third one is complete.
@@ -476,9 +477,10 @@ There is a second reason, and it is worth remembering. Suppose $P$ is false for 
 the start. So there is a number just before it, and that one is fine. But then the step says that the next one is fine too. Contradiction. Many proofs
 about systems begin like this: "look at the *first* moment when something goes wrong".
 
-**Time instead of servers.** Let $P(t)$ be "after $t$ commands all replicas are in the same state". Start: they all begin empty. Step: if they are in
-the same state and run the same command, they are in the same state again. So they agree after a million commands. The step shows what you must
-protect: every replica runs the same commands in the same order, and no command uses its own clock or its own random numbers.
+**Time instead of servers.** Let $P(t)$ be "after $t$ commands all replicas are in the same state". Start: after 0 commands they are all empty. (A
+chain may begin at any number. This one begins at 0.) Step: if they are in the same state and run the same command, they are in the same state again.
+So they agree after a million commands. The step shows what you must protect: every replica runs the same commands in the same order, and no command
+uses its own clock or its own random numbers.
 
 **A real proof to read: no acknowledged write is lost.** The Raft algorithm promises this. When the leader of term $T$ has stored an entry of its own
 on a majority of the servers, the entry is *committed*, and only then the client gets its "OK". The claim: every later leader has this entry. The
@@ -497,7 +499,7 @@ proof below follows section 5.4.3 of the [Raft paper](https://raft.github.io/raf
 | 3 | The voter still had the entry when it voted. Only a leader can make it delete entries, and only entries that the leader does not have. By step 1 all leaders in between had this one. | uses step 1 |
 | 4 | By the vote rule, the log of the new leader was at least as new as the voter's. That leaves two cases. | cases |
 | 5 | *Case 1: both logs end with an entry of the same term.* The leader of that term wrote both entries, and leaders only append. So by the same-log rule the longer log contains the whole shorter one. The new leader has the longer one (or an equal one), so it has everything that the voter has, also our entry. Contradiction. | uses step 3 |
-| 6 | *Case 2: the last entry of the new leader has a higher term than the last entry of the voter.* That term is also higher than $T$, because the voter's log contains our entry of term $T$. The leader that wrote it came after $T$ and before $U$. By step 1 it had our entry. By the same-log rule the new leader has everything that was in front of this last entry, also our entry. Contradiction. ∎ | uses step 1 |
+| 6 | *Case 2: the last entry of the new leader has a higher term than the last entry of the voter.* That term is also higher than $T$, because the voter's log contains our entry of term $T$, and along a log the terms never go down. The leader that wrote it came after $T$ and before $U$. By step 1 it had our entry. By the same-log rule the new leader has everything that was in front of this last entry, also our entry. Contradiction. ∎ | uses step 1 |
 
 Look how many tools of this module work together here. And again the proof is a list of what you must protect: if a server forgets an entry that it
 has confirmed (step 2), or votes for an older log (step 4), acknowledged writes can be lost.
@@ -522,8 +524,9 @@ is the kept one with the same probability $\frac{1}{n}$.
 Start: after 1 request, it is kept with probability 1.
 
 Step: suppose that after $n$ requests each one is the kept one with probability $\frac{1}{n}$. Now request $n + 1$ comes. It is kept with probability
-$\frac{1}{n+1}$, by the rule. An old one is still there if it was the kept one and was not thrown away:
-$\frac{1}{n} \cdot \frac{n}{n+1} = \frac{1}{n+1}$. So all $n + 1$ requests have the same probability. ∎
+$\frac{1}{n+1}$, by the rule. An old one is still there if it was the kept one *and* was not thrown away. The new random choice does not depend on the
+old ones, so the two probabilities are multiplied: $\frac{1}{n} \cdot \frac{n}{n+1} = \frac{1}{n+1}$. So all $n + 1$ requests have the same
+probability. ∎
 
 It is the same calculation as for the servers. The method is called *reservoir sampling*.
 
@@ -604,7 +607,7 @@ last round "seen so far" means "all". That is the whole proof that the loop is r
 
 | Pattern | Example |
 |---|---|
-| **Something is conserved.** | A transfer takes 10 from x and adds 10 to y. So x + y never changes. If it was 100 and you read 110, you have *proof* that you saw a half-finished transfer. |
+| **Something is conserved.** | A transfer takes 10 from x and adds 10 to y. So x + y is the same after every complete transfer. If it was 100 and you read 110, you have *proof* that a transfer came between your two reads: you saw the old x and the new y. |
 | **Both sides grow together.** | A sketch adds 1 to exactly one counter for every request. So the sum of all counters is the number of requests. |
 | **Check and change in one step.** | "Add 2 rooms only if reserved + 2 is at most the total." This step can't break "reserved is at most the total", whoever comes first. With two separate steps somebody can come in between. **Compare-and-set** works in the same way: write only if the version is still the one that you read. |
 | **A number that only goes up.** | Every lease gets a higher number. The storage refuses any number below the highest one that it has seen. So a slow old owner can't overwrite the work of a new one. |
@@ -618,16 +621,17 @@ enough, even if the machine crashes many times in between.
 one pays out 80 and is right: $100 - 80 = 20$. After the merge it is $100 - 80 - 80 = -60$. An invariant of the parts is not an invariant of the
 whole. The repair is to split the money before: each replica may spend at most 50.
 
-**Your turn.** An LRU cache throws out the key that has not been used for the longest time. Prove: if an LRU cache with 3 slots has a hit, one with 4
-slots has a hit too. Hint: find an invariant that begins with "a cache with $k$ slots always holds …".
+**Your turn.** An LRU cache throws out the key that has not been used for the longest time. Two LRU caches get the same requests, one has 3 slots and
+one has 4. Prove: every hit in the small one is a hit in the big one too. Hint: find an invariant that begins with "a cache with $k$ slots always
+holds …".
 
 <details><summary>Answer</summary>
 
 Invariant: "a cache with $k$ slots always holds the $k$ most recently used different keys" (or all keys, as long as there are fewer).
 
 Start: no key was used yet, and the cache is empty. Step: the requested key becomes the most recent one. If it was in the cache, the $k$ most recent
-keys are the same as before, in a new order. If it was not, exactly the oldest of the $k$ keys drops out of the list, and this is the key that LRU
-throws out. So the invariant stays true.
+keys are the same as before, in a new order. If it was not, and the cache is full, exactly the oldest of the $k$ keys drops out of the list, and this
+is the key that LRU throws out. (If there is still room, nothing drops out and nothing is thrown out.) So the invariant stays true.
 
 The small cache holds the 3 most recent keys and the big one the 4 most recent. The 3 are among the 4. So every hit in the small cache is a hit in the
 big one. ∎
@@ -690,7 +694,8 @@ This is allowed because of the rules for inequalities:
 | $x \le u$ and $c > 0$ | $c \cdot x \le c \cdot u$ | at most 5 kg each: 4 of them weigh at most 20 kg |
 | $x \le u$ | $-x \ge -u$ | $2 \le 3$, but $-2 \ge -3$: a minus turns the sign around |
 
-The second rule follows from the first: $x + y \le u + y$, because $x \le u$. And $u + y \le u + v$, because $y \le v$. Now the chain.
+The second rule follows from the first, because adding the same number on both sides keeps the order: $x + y \le u + y$, because $x \le u$. And
+$u + y \le u + v$, because $y \le v$. Now the chain.
 
 The proof for the bucket: at the beginning there are at most $b$ tokens, because the bucket can't hold more. At most $r \cdot d$ tokens are added. The
 number of tokens never goes below 0, so nobody can take more tokens than there were at the beginning plus the added ones. One request takes one token.
@@ -701,16 +706,16 @@ Together: $N(d) \le b + r \cdot d$. ∎
 | Way | Why it works | Example |
 |---|---|---|
 | **Add the worst cases** | the second rule above | Kafka deletes a file 7 days after its last record, and a file can stay open for 7 days. So a record can live about 14 days, not 7. |
-| **Number × largest** | $n$ things, each at most $m$, are together at most $n \cdot m$ | 100 addresses, 10 failed logins per hour for each, 6 hours: at most 6,000 tries get through. |
+| **Number × largest** | $n$ things, each at most $m$, are together at most $n \cdot m$ | 100 addresses, 10 failed logins per hour for each, 6 hours: at most 6,000 wrong passwords can be tried. |
 | **A part and the whole** | what is in both lists is in each of them | 148 documents contain one word, 9,918 the other. At most 148 contain both. (It was 84.) |
 | **Smallest ≤ average ≤ largest** | see below | 50 counters add up to 20,000. The smallest one is at most 400. |
-| **A detour is never shorter** | $\lvert a - c \rvert \le \lvert a - b \rvert + \lvert b - c \rvert$, the **triangle inequality** | Two clocks are each at most 4 ms wrong. So they differ by at most 8 ms: go from one clock to the true time and from there to the other one. |
+| **A detour is never shorter** | $\lvert a - c \rvert \le \lvert a - b \rvert + \lvert b - c \rvert$, the **triangle inequality** (proof below) | Two clocks are each at most 4 ms wrong. So they differ by at most 8 ms: go from one clock to the true time and from there to the other one. |
 | **Nature sets a limit** | no program can beat it: a lower bound | New York and London are 5,570 km apart. Light in a fibre travels 200 km per ms. A round trip takes at least $2 \cdot 5570 / 200 \approx 56$ ms. |
 | **Compare with perfect** | nobody can be better than one who knows the future | In [one test](https://github.com/aman1117/system-design/blob/main/caching/README.md#6-eviction-ii-arc-w-tinylfu-s3-fifo-and-beladys-ceiling), LRU has 39.1% hits, and the best possible policy, which knows the future, has 58.3%. So no smarter policy can win more than 19.2 points. |
 
 *Smallest ≤ average.* Suppose all 50 counters were above the average, 400. Then their sum would be above $50 \cdot 400 = 20{,}000$. But the sum is
-exactly 20,000. Contradiction. So the smallest one is at most 400. This is how a sketch with few counters can promise something: a new key takes over
-the smallest counter, so its count is too high by at most 400.
+exactly 20,000. Contradiction. So the smallest one is at most 400. (In the same way, the largest one is at least 400.) This is how a sketch with few
+counters can promise something: a new key takes over the smallest counter, so its count is too high by at most 400.
 
 *A part and the whole, again.* In [the exercise with 8 shards](#proof-by-contradiction) you proved by contradiction that every shard needs to return
 only its own best documents. A bound shows it directly:
@@ -746,12 +751,17 @@ above 0. No frequent key can be missed. (The proof is in
 An absolute value is a sandwich too. "The time stamp $t$ of a message is at most 300 s away from now" means $\lvert \text{now} - t \rvert \le 300$,
 and that is $-300 \le \text{now} - t \le 300$: neither too old nor too far in the future.
 
+This also proves the triangle inequality. Let $u = a - b$ and $v = b - c$, so $u + v = a - c$. Every number lies between minus its absolute value and
+its absolute value: $-\lvert u \rvert \le u \le \lvert u \rvert$, and the same for $v$. Add the two sandwiches. Then $u + v$ is at most
+$\lvert u \rvert + \lvert v \rvert$ and at least minus that number. So $\lvert u + v \rvert \le \lvert u \rvert + \lvert v \rvert$. ∎
+
 **A goal** is best written as a bound. "A new version reaches at most 5% of the customers first" can be checked. "Only a few customers" can't.
 
 **Careful.** Two traps:
 
-- *"The bound tells me what usually happens."* It is the worst case. A sketch promised an error of at most 1,000, and the largest measured error
-  was 565. If you add many worst cases, the sum assumes that everything goes wrong at the same moment. That is safe, but it can be expensive: a server
+- *"The bound tells me what usually happens."* It is the worst case. A sketch promised that no count is wrong by more than 1,000, and the largest
+  error in [a test](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#7-heavy-hitters-misra-gries-space-saving-and-cms--heap)
+  was 825. If you add many worst cases, the sum assumes that everything goes wrong at the same moment. That is safe, but it can be expensive: a server
   for language models that reserves memory for the longest possible answer of every request may use as little as 20% of it
   ([serving](https://github.com/aman1117/ml/blob/main/serving/README.md#5-pagedattention-the-kv-cache-as-virtual-memory)).
 - *"Every part has a limit, so the whole has one."* Only if the *number* of parts has a limit too. A login that ends after 30 minutes without a click
@@ -793,7 +803,7 @@ clean runs you know: there is probably no *frequent* bug. About rare bugs you kn
 **What to look at:** follow the blue line (300 runs) to the left. The rarer the bug, the more surely all runs are clean. More runs only move the line:
 ten times the runs, ten times rarer bugs.
 
-**In symbols.** A test tries some inputs $x_1, \dots, x_N$. The claim is about all inputs:
+**In symbols.** Let $P(x)$ be "the program is right for the input $x$". A test tries some inputs $x_1, \dots, x_N$. The claim is about all inputs:
 
 ```math
 P(x_1) \land P(x_2) \land \dots \land P(x_N) \quad \text{does not imply} \quad \forall x : P(x)
@@ -805,13 +815,14 @@ people say: "0 failures in $N$ runs, so $p$ is below $3/N$, with 95% confidence"
 [rule of three](../statistics/README.md#confidence-intervals).
 
 **Why it is true.** First the number. Put $p = 3/N$ into $(1 - p)^N$. For 300 runs you get $0.99^{300} = 0.0490$, for 3,000 runs
-$0.999^{3000} = 0.0497$. For many runs it comes close to $e^{-3} = 0.0498$
-([The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm)). A larger $p$ makes the result smaller still.
+$0.999^{3000} = 0.0497$. Two examples are no proof, so here is one for every $N$ from 3 on: $1 - x$ is never more than $e^{-x}$
+([The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm)), so $(1 - 3/N)^N \le e^{-3} = 0.0498$. A larger $p$ makes the
+result smaller still.
 
 Then the words "does not imply". One counterexample is enough. The claim "a bigger FIFO cache never has more misses" is
 [false](#for-all-there-exists), but look how many tests it passes:
 
-- all 678,570 sequences with 11 requests,
+- all 678,570 sequences with 11 requests (1 2 1 and 7 9 7 count as one, because the names of the keys do not matter),
 - all but 8 of the 4,213,597 sequences with 12 requests,
 - 20,000 random sequences with 1,000 requests: every one of them.
 
@@ -850,7 +861,7 @@ Two sentences to remember, one for each side:
    $$b - \frac{F - t}{T} \ge 1 \quad \Longleftrightarrow \quad F - t \le (b - 1) \cdot T \quad \Longleftrightarrow \quad F + T - t \le b \cdot T$$
 
    A program compared both forms 12,000 times, and they always agreed. The three formulas show that they agree for *all* numbers, because each step is
-   allowed in both directions.
+   allowed in both directions. (And every request that gets through moves $F$ by exactly $T$, that is one token less. So the two forms stay in step.)
 
 **Which tool for which claim?**
 
@@ -872,7 +883,7 @@ Two sentences to remember, one for each side:
 5. Look for the place where you used each assumption. If you never used one, a step is missing, or you have proved more than you wanted.
 
 **Careful.** *"The difference is not significant, so nothing changed."* Two versions of a model are compared, and the test says "not significant". But
-the interval for the change goes from −7.4 to +0.9 points. A loss of 7 points is still possible. The test was too small to see it. Absence of evidence
+the interval for the change goes from −4.6 to +3.7 points. A loss of 4 points is still possible. The test was too small to see it. Absence of evidence
 is not evidence of absence.
 
 **Your turn.** Your team ran a crash test 3,000 times without an error. a) What can you say about the failure rate? b) All your servers together crash
@@ -905,7 +916,7 @@ b) Up to $0.001 \cdot 1{,}000{,}000 = 1000$ failures per year. "3,000 clean runs
 | "It is proved for 2 threads." | A proof by checking everything covers only what was checked. | For any number, use an invariant or induction. |
 | "It worked for the first 100 numbers." | Induction needs the step from *every* number to the next. | Show the start and the step. |
 | "Each replica keeps the rule, so the merged state keeps it." | 100 − 80 − 80 = −60. | Give each replica its own part of the budget. |
-| "The bound is what usually happens." | The promised error was 1,000, the largest real one 565. | A bound is about the worst case. |
+| "The bound is what usually happens." | The promised error was 1,000, the largest real one 825. | A bound is about the worst case. |
 | "The check passed, so the check works." | A check that can't fail always passes. | Break one rule on purpose and see it fail. |
 
 ## Mixed practice
@@ -922,9 +933,9 @@ There are at most 7 votes. 8 votes can't come from 7 servers that vote once. So 
 
 </details>
 
-**2.** *(Finish the last two steps.)* Claim: a tree in which every node has 2 children, with $d$ levels below the root, has $2^d$ leaves. Start: with
-$d = 0$ there is only the root, one leaf, and $2^0 = 1$. Step: suppose that a tree with $d$ levels has $2^d$ leaves. In the next level every leaf gets
-2 children. So now there are … leaves, and this is 2 to the power … .
+**2.** *(Finish the last two steps.)* A tree has $d$ levels below the root, and every node above the last level has 2 children. Claim: it has $2^d$
+leaves (the nodes of the last level). Start: with $d = 0$ there is only the root, one leaf, and $2^0 = 1$. Step: suppose that a tree with $d$ levels
+has $2^d$ leaves. In the next level every leaf gets 2 children. So now there are … leaves, and this is 2 to the power … .
 
 <details><summary>Answer</summary>
 
@@ -1001,7 +1012,7 @@ user gets an answer. A vendor promises 30 ms per write. Light in a fibre travels
 <details><summary>Answer</summary>
 
 The data must go there and the answer must come back: $2 \cdot 4000 / 200 = 40$ ms. This is a lower bound for every product. So the vendor answers the
-user before the second region has the write, or the second region is closer than 3,000 km. Ask which one it is.
+user before the second region has the write, or the second region is at most 3,000 km away. Ask which one it is.
 
 </details>
 

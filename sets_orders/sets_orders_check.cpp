@@ -202,6 +202,14 @@ void check_total_orders(Checks& checks) {
     checks.section("3. Total orders");
     const std::vector<Post> six = {{1005, 7}, {1004, 6}, {1004, 5}, {1004, 4}, {1003, 3}, {1002, 2}};
     checks.report("the cursor (time) loses post 4, the cursor (time, id) loses nothing", read_pages(six, 3, false) == std::vector<int>{7, 6, 5, 3, 2} && read_pages(six, 3, true) == std::vector<int>{7, 6, 5, 4, 3, 2});
+    // "10:04 or older" instead: the pages 2, 3 and 4 are all the same.
+    std::vector<int> or_older;
+    for (int page = 0, time = 1 << 20; page < 4; ++page) {
+        int n = 0, last = time;
+        for (const Post& p : six) if (p.time <= time && n < 3) or_older.push_back(p.id), last = p.time, ++n;
+        time = last;
+    }
+    checks.report("the cursor \"this time or older\" shows 6, 5, 4 again and again", or_older == std::vector<int>{7, 6, 5, 6, 5, 4, 6, 5, 4, 6, 5, 4});
     Random rng(1);
     bool complete = true;
     int lossy = 0;
@@ -629,6 +637,7 @@ void check_intervals(Checks& checks) {
     }
     checks.report("skipping files by smallest and largest value never loses a row (2,000 files)", no_loss);
     checks.report("after sorting, comparing neighbours finds a clash if there is one (2,000 lists)", neighbours);
+    checks.report("joining needs the latest end so far: [1, 2) and [5, 6) do not clash, [0, 10) covers both", !overlap({1, 2}, {5, 6}) && overlap({0, 10}, {1, 2}) && overlap({0, 10}, {5, 6}));
     // The two layouts of the picture: 24 files with 50 rows each.
     Random picture(2);
     std::vector<double> rows(1200);

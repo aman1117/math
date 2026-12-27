@@ -14,6 +14,8 @@ namespace logic_proof {
 using namespace lab;
 using review::Problem;
 
+constexpr double EXACT = 1e-3;  // for answers that are counted: forgetting a small part must not pass as right
+
 /// A question with fixed answers. The first choice is the right one.
 struct Situation {
     std::string question, why;
@@ -53,7 +55,7 @@ inline Problem rows_shown(Random& rng) {
               "All other tickets are neither open nor urgent. How many rows does this filter return?\ncustomer = 7 AND open OR urgent", n[0][0], n[0][1], n[0][2], n[1][0], n[1][1], n[1][2]),
             static_cast<double>(own + foreign), "rows",
             f("AND binds tighter than OR, so the filter means (customer = 7 AND open) OR urgent.\nCustomer 7: open or urgent: {} + {} + {} = {}\nCustomer 8: every urgent row as well: {} + {} = {}\nTogether {}. "
-              "The {} rows of customer 8 are a data leak. customer = 7 AND (open OR urgent) returns only {}.", n[0][0], n[0][1], n[0][2], own, n[1][1], n[1][2], foreign, own + foreign, foreign, own)};
+              "The {} rows of customer 8 are a data leak. customer = 7 AND (open OR urgent) returns only {}.", n[0][0], n[0][1], n[0][2], own, n[1][1], n[1][2], foreign, own + foreign, foreign, own), EXACT};
 }
 
 inline Problem not_all_of_them(Random& rng) {
@@ -73,8 +75,8 @@ inline Problem best_machine(Random& rng) {
     const int ab = static_cast<int>(rng.randint(3, 60)), bc = static_cast<int>(rng.randint(3, 60)), ac = static_cast<int>(rng.randint(3, 60)), lost = std::min({ab, bc, ac});
     return {f("Every acknowledged write is on two of the three machines: {} writes are on A and B, {} are on B and C, {} are on A and C. One machine must take over with the data it has. You choose the best one. "
               "How many acknowledged writes are lost?", ab, bc, ac), static_cast<double>(lost), "writes",
-            f("A does not have the writes on B and C: {} are lost.\nB does not have the writes on A and C: {}.\nC does not have the writes on A and B: {}.\nThe best choice loses {}. \"For every write there is a machine\" is not "
-              "\"there is a machine for every write\".", bc, ac, ab, lost)};
+            f("A does not have the writes on B and C: {} are lost.\nB does not have the writes on A and C: {}.\nC does not have the writes on A and B: {}.\nThe best choice loses {}. \"Every write is on some machine\" does not mean "
+              "\"some machine has every write\".", bc, ac, ab, lost), EXACT};
 }
 
 inline Problem what_disproves_it(Random& rng) {
@@ -96,14 +98,14 @@ inline Problem orders_to_try(Random& rng) {
     const int a = static_cast<int>(rng.randint(2, 8)), b = static_cast<int>(rng.randint(2, 7));
     const double x = choose(a + b, a);
     return {f("A checker tries every order in which the steps of two processes can mix. One process has {} steps, the other one has {}. Each keeps its own order. How many orders must it try?", a, b), x, "orders",
-            f("All {} steps: {}! orders. Divide by the orders inside each process, because these are fixed:\n{}! / ({}! × {}!) = {:,.0f}", a + b, a + b, a + b, a, b, x)};
+            f("All {} steps: {}! orders. Divide by the orders inside each process, because these are fixed:\n{}! / ({}! × {}!) = {:,.0f}", a + b, a + b, a + b, a, b, x), EXACT};
 }
 
 inline Problem flips_to_try(Random& rng) {
     const int message = static_cast<int>(rng.randint(4, 200)), tag = static_cast<int>(rng.choice(std::vector<int>{4, 8, 16, 32}));
     const int bits = 8 * (message + tag);
     return {f("A message of {} bytes travels with a checksum of {} bytes. You want to prove by checking everything that no single flipped bit stays unnoticed. How many cases are there?", message, tag), static_cast<double>(bits), "cases",
-            f("Every bit of the message and of the checksum can flip:\n({} + {}) × 8 = {:,}. Check them all, and it is a proof (for this message).", message, tag, bits)};
+            f("Every bit of the message and of the checksum can flip:\n({} + {}) × 8 = {:,}. Check them all, and it is a proof (for this message).", message, tag, bits), EXACT};
 }
 
 // ---------------------------------------------------------------- contradiction
@@ -113,7 +115,7 @@ inline Problem votes_given_twice(Random& rng) {
     const int twice = 2 * need - n;
     return {f("{} servers vote. A candidate needs {} votes to win. Suppose that two candidates win. At least how many servers must have voted for both of them?", n, need), static_cast<double>(twice), "",
             f("Two winners have at least 2 × {} = {} votes. If every server votes only once, there are at most {}.\nSo at least {} − {} = {} server{} voted twice. If a server can't vote twice, two winners are impossible.", need, 2 * need, n,
-              2 * need, n, twice, twice == 1 ? "" : "s")};
+              2 * need, n, twice, twice == 1 ? "" : "s"), EXACT};
 }
 
 inline Problem how_to_start(Random& rng) {
@@ -133,7 +135,7 @@ inline Problem how_to_start(Random& rng) {
 inline Problem keys_that_move(Random& rng) {
     const int n = static_cast<int>(rng.randint(2, 12)), keys = n * (n + 1) * static_cast<int>(rng.randint(2, 60)), x = keys / (n + 1);
     return {f("{:,} keys are spread evenly over {} servers. One more server joins and takes the same part from each old one, so that the load is even again. How many keys move?", keys, n), static_cast<double>(x), "keys",
-            f("After the step each of the {} servers has 1/{} of all keys. Only the keys of the new server have moved:\n{:,} / {} = {:,}. (Each old server gives {} of its {}.)", n + 1, n + 1, keys, n + 1, x, x / n, keys / n)};
+            f("After the step each of the {} servers has 1/{} of all keys. Only the keys of the new server have moved:\n{:,} / {} = {:,}. (Each old server gives {} of its {}.)", n + 1, n + 1, keys, n + 1, x, x / n, keys / n), EXACT};
 }
 
 inline Problem how_far_does_it_reach(Random& rng) {
@@ -158,7 +160,7 @@ inline Problem jobs_that_disappeared(Random& rng) {
     const int added = waiting + running + done + lost;
     return {f("A job is waiting, running or done, and jobs are never deleted. At one moment the counters show: {:,} added, {} waiting, {} running, {:,} done. How many jobs have disappeared?", added, waiting, running, done),
             static_cast<double>(lost), "jobs",
-            f("Every correct step keeps the invariant added = waiting + running + done.\n{} + {} + {:,} = {:,}, but {:,} were added. {:,} − {:,} = {}", waiting, running, done, added - lost, added, added, added - lost, lost)};
+            f("Every correct step keeps the invariant added = waiting + running + done.\n{} + {} + {:,} = {:,}, but {:,} were added. {:,} − {:,} = {}", waiting, running, done, added - lost, added, added, added - lost, lost), EXACT};
 }
 
 inline Problem which_step_breaks_it(Random& rng) {
@@ -168,8 +170,8 @@ inline Problem which_step_breaks_it(Random& rng) {
          {f("After {} seconds the lock is set to free, even if the thread is still inside.", seconds), f("A thread that waits gives up after {} seconds.", seconds), "Waiting threads are served in the order in which they came."}},
         {"The invariant is: reserved is at most total. Many programs reserve rooms at the same time. Which way can never break it?", "Check and change must be one step. With two steps somebody can come in between.",
          {"One statement: UPDATE rooms SET reserved = reserved + 1 WHERE reserved + 1 <= total", "Read reserved, compare it in the program, then write reserved + 1.", "Compare first, wait 10 ms, compare again, then write reserved + 1."}},
-        {f("Transfers move money between two accounts x and y, and x + y is always 100 before and after a transfer. A report reads x, then y, and finds {} in total. What does this prove?", 100 + more), "The sum is conserved by whole transfers only.",
-         {"The report saw a state in the middle of a transfer.", "A transfer has created money.", "Somebody has opened a third account."}},
+        {f("Transfers move money between two accounts x and y, and x + y is always 100 before and after a transfer. A report reads x, then y, and finds {} in total. What does this prove?", 100 + more), "Every complete transfer keeps the sum at 100. So the report read x before a transfer and y after it.",
+         {"A transfer came between the two reads: the report shows an old x and a new y.", "A transfer has created money.", "Somebody has opened a third account."}},
         {"Two replicas both see a balance of 100. The rule is: never below 0. Each one allows a payment of 80, and later they are merged. What happens?", "100 − 80 − 80 = −60. Each part kept the rule, the whole did not.",
          {"The merged balance is −60, although each replica kept the rule.", "The merged balance is 20.", "The merge refuses one of the payments automatically."}}});
 }
@@ -179,20 +181,20 @@ inline Problem which_step_breaks_it(Random& rng) {
 inline Problem burst_and_rate(Random& rng) {
     const int burst = static_cast<int>(rng.randint(2, 40)) * 10, rate = static_cast<int>(rng.randint(1, 30)) * 10, seconds = static_cast<int>(rng.randint(1, 20)), x = burst + rate * seconds;
     return {f("A token bucket holds at most {} tokens and gets {} new ones per second. A request takes one token. At most how many requests can get through in {} s?", burst, rate, seconds), static_cast<double>(x), "requests",
-            f("Add the worst case of each part:\nat most {} tokens at the start, at most {} × {} = {:,} new ones.\nTogether {:,}.", burst, rate, seconds, rate * seconds, x)};
+            f("Add the worst case of each part:\nat most {} tokens at the start, at most {} × {} = {:,} new ones.\nTogether {:,}.", burst, rate, seconds, rate * seconds, x), EXACT};
 }
 
 inline Problem smallest_counter(Random& rng) {
     const int k = static_cast<int>(rng.choice(std::vector<int>{8, 20, 50, 64, 100, 200, 500})), average = static_cast<int>(rng.randint(12, 900)), n = k * average;
-    return {f("A sketch counts {:,} requests with {} counters. Every request adds 1 to exactly one counter. A new key takes over the smallest counter, so its count is too high by the old value of that counter. "
-              "At most how large can this error be?", n, k), static_cast<double>(average), "",
-            f("The counters always add up to {:,} (an invariant). If all {} were above {:,} / {} = {}, the sum would be larger.\nSo the smallest one is at most {}.", n, k, n, k, average, average)};
+    return {f("A sketch has counted {:,} requests with {} counters. Every request added 1 to exactly one counter. Now a new key comes. It takes over the smallest counter, so its count is too high by the old value of that "
+              "counter. At most how large can this error be?", n, k), static_cast<double>(average), "",
+            f("The counters add up to {:,} (an invariant). If all {} were above {:,} / {} = {}, the sum would be larger.\nSo the smallest one is at most {}.", n, k, n, k, average, average), EXACT};
 }
 
 inline Problem two_clocks(Random& rng) {
     const int a = static_cast<int>(rng.randint(1, 40)), b = static_cast<int>(rng.randint(1, 40));
     return {f("The clock of machine A is at most {} ms wrong, the clock of machine B at most {} ms. Both machines write a time stamp at the same moment. By how many ms can the two stamps differ, at most?", a, b), static_cast<double>(a + b), "ms",
-            f("Go from one clock to the true time and from there to the other clock (triangle inequality):\n{} + {} = {} ms. So a smaller difference between two stamps says nothing about the order.", a, b, a + b)};
+            f("Go from one clock to the true time and from there to the other clock (triangle inequality):\n{} + {} = {} ms. So a smaller difference between two stamps says nothing about the order.", a, b, a + b), EXACT};
 }
 
 inline Problem light_in_a_fibre(Random& rng) {
@@ -207,13 +209,13 @@ inline Problem longest_life(Random& rng) {
     const int x = 24 * (open + keep) + check;
     return {f("A log file is closed at most {} day{} after its first record. It may be deleted {} day{} after its last record. A job that deletes such files runs every {} hour{}. How many hours can a record live, at most?", open,
               open == 1 ? "" : "s", keep, keep == 1 ? "" : "s", check, check == 1 ? "" : "s"), static_cast<double>(x), "hours",
-            f("Add the worst case of each part, for the first record of a file:\n{} × 24 = {} hours until the file is closed, {} × 24 = {} hours of waiting, {} until the job runs again.\nTogether {} hours.", open, 24 * open, keep, 24 * keep, check, x)};
+            f("Add the worst case of each part, for the first record of a file:\n{} × 24 = {} hours until the file is closed, {} × 24 = {} hours of waiting, {} until the job runs again.\nTogether {} hours.", open, 24 * open, keep, 24 * keep, check, x), EXACT};
 }
 
 inline Problem inside_the_sandwich(Random& rng) {
     const int k = static_cast<int>(rng.choice(std::vector<int>{10, 20, 50, 100, 200})), slack = static_cast<int>(rng.randint(5, 80)) * 10, n = k * slack, count = static_cast<int>(rng.randint(10, n / 3));
     return {f("A sketch counts {:,} requests and promises: counter ≤ true number ≤ counter + N/{}, where N is the number of all requests. The counter of a key shows {:,}. How many requests can this key have had, at most?", n, k, count),
-            static_cast<double>(count + slack), "requests", f("N/{} = {:,} / {} = {}.\nThe upper side of the sandwich: {:,} + {} = {:,}. (The lower side: at least {:,}.)", k, n, k, slack, count, slack, count + slack, count)};
+            static_cast<double>(count + slack), "requests", f("N/{} = {:,} / {} = {}.\nThe upper side of the sandwich: {:,} + {} = {:,}. (The lower side: at least {:,}.)", k, n, k, slack, count, slack, count + slack, count), EXACT};
 }
 
 // ---------------------------------------------------------------- testing is not proof

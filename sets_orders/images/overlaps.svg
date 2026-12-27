@@ -17,7 +17,7 @@
 <text x="215.5" y="284.6" font-size="10" fill="#1a1a1a" text-anchor="middle">starts later</text>
 <text x="124.41" y="307.31" font-size="10" fill="#777777" text-anchor="middle">start</text>
 <text x="306.59" y="307.31" font-size="10" fill="#777777" text-anchor="middle">end</text>
-<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">4 positions without a clash: one ends before the other starts</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">4 positions without a clash: one is over when the other starts</text>
 <rect x="557.41" y="51.21" width="182.17" height="243.25" fill="#f0f0f0"/>
 <rect x="557.41" y="36.51" width="182.17" height="14.7" fill="#9a9a9a"/>
 <rect x="466.33" y="60.57" width="209.5" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
