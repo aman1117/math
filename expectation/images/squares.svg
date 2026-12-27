@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 4.81 866 350.38" width="1154.67" height="467.17" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="28.81" width="854" height="320.38"/></clipPath>
+</defs>
+<rect x="-1" y="4.81" width="866" height="350.38" fill="#ffffff"/>
+<rect x="23.94" y="110.53" width="134.53" height="134.53" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="189.85" y="110.53" width="134.53" height="134.53" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="355.77" y="155.37" width="89.68" height="89.68" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="476.84" y="155.37" width="89.68" height="89.68" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="701.05" y="130.73" width="114.33" height="114.33" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M593.43 177.79L669.03 177.79" fill="none" stroke="black" stroke-width="2"/>
+<path d="M674.15 177.79L667.75 180.99 667.75 174.59Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M701.05 265.23L815.38 265.23" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M808.98 268.43L815.38 265.23 808.98 262.03" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M707.45 262.03L701.05 265.23 707.45 268.43" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="91.2" y="181.03" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3,600</text>
+<text x="91.2" y="268.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">40 − 100</text>
+<text x="91.2" y="281.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle">= -60 ms</text>
+<text x="257.12" y="181.03" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3,600</text>
+<text x="257.12" y="268.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">160 − 100</text>
+<text x="257.12" y="281.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle">= +60 ms</text>
+<text x="400.61" y="203.45" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1,600</text>
+<text x="400.61" y="268.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">60 − 100</text>
+<text x="400.61" y="281.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle">= -40 ms</text>
+<text x="521.68" y="203.45" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1,600</text>
+<text x="521.68" y="268.62" font-size="10.5" fill="#1a1a1a" text-anchor="middle">140 − 100</text>
+<text x="521.68" y="281.22" font-size="10.5" fill="#1a1a1a" text-anchor="middle">= +40 ms</text>
+<text x="633.79" y="162.09" font-size="11" fill="#1a1a1a" text-anchor="middle">average area</text>
+<text x="758.22" y="183.93" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">variance</text>
+<text x="758.22" y="198.33" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2,600 ms²</text>
+<text x="758.22" y="286.93" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">side = √2,600 = 51 ms</text>
+<text x="758.22" y="300.13" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">standard deviation</text>
+<text x="432" y="21.19" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Server B: each distance becomes a square. The variance is the average area, the standard deviation its side</text>
+</svg>
