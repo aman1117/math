@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.68 -1 893.09 311.6" width="1190.78" height="415.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="37.3" y="23.48" width="260.2" height="250.46"/></clipPath>
+<clipPath id="c1"><rect x="330.93" y="23.48" width="260.2" height="250.46"/></clipPath>
+<clipPath id="c2"><rect x="630.11" y="23.48" width="260.2" height="250.46"/></clipPath>
+</defs>
+<rect x="3.68" y="-1" width="893.09" height="311.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M38.3 243.71L296.51 243.71" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+<path d="M52.92 24.48L52.92 272.94" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<path d="M52.92 243.71L250.79 243.71" fill="none" stroke="#1a1a1a" stroke-width="3.2"/>
+<path d="M255.91 243.71L249.51 246.91 249.51 240.51Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M52.92 243.71L116.96 179.67" fill="none" stroke="#1f5fbf" stroke-width="3.2"/>
+<path d="M120.58 176.05L118.32 182.83 113.79 178.31Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M120.58 176.05L251.33 241.42" fill="none" stroke="#d9730d" stroke-width="3.2"/>
+<path d="M255.91 243.71L248.75 243.71 251.61 237.99Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M38.3 24.48L38.3 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M38.3 272.94L296.51 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M52.92 272.94L52.92 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.92" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M120.58 272.94L120.58 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="120.58" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M188.24 272.94L188.24 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="188.24" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M255.91 272.94L255.91 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="255.91" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="167.4" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">list pages</text>
+<path d="M38.3 243.71L34.8 243.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="31.8" y="246.41" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M38.3 176.05L34.8 176.05" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="31.8" y="178.75" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M38.3 108.38L34.8 108.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="31.8" y="111.08" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M38.3 40.72L34.8 40.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="31.8" y="43.42" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<text x="15.96" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 15.96 148.71)">articles</text>
+<text x="81.88" y="197.7" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">(1, 1)</text>
+<text x="198.39" y="199.32" font-size="11" fill="#d9730d" font-weight="bold">(2, −1)</text>
+<text x="215.31" y="264.14" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(3, 0)</text>
+<text x="167.4" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Start</text>
+<g clip-path="url(#c1)">
+<path d="M331.93 243.71L590.13 243.71" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+<path d="M346.54 24.48L346.54 272.94" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<path d="M346.54 243.71L539.47 147.25" fill="none" stroke="#1a1a1a" stroke-width="3.2"/>
+<path d="M544.05 144.96L539.75 150.68 536.89 144.96Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M346.54 243.71L474.59 115.66" fill="none" stroke="#1f5fbf" stroke-width="3.2"/>
+<path d="M478.21 112.04L475.95 118.83 471.42 114.3Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M478.21 112.04L539.47 142.67" fill="none" stroke="#d9730d" stroke-width="3.2"/>
+<path d="M544.05 144.96L536.89 144.96 539.75 139.23Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M331.93 24.48L331.93 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M331.93 272.94L590.13 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M346.54 272.94L346.54 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="346.54" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M412.38 272.94L412.38 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="412.38" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M478.21 272.94L478.21 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="478.21" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M544.05 272.94L544.05 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="544.05" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="461.03" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">list pages</text>
+<path d="M331.93 243.71L328.43 243.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="325.43" y="246.41" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M331.93 177.87L328.43 177.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="325.43" y="180.57" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M331.93 112.04L328.43 112.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="325.43" y="114.74" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M331.93 46.21L328.43 46.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="325.43" y="48.91" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<text x="407.51" y="165.7" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">4 · (1, 1)</text>
+<text x="516.07" y="124.89" font-size="11" fill="#d9730d" font-weight="bold">(2, −1)</text>
+<text x="546.97" y="159.3" font-size="11" fill="#1a1a1a" font-weight="bold">(6, 3)</text>
+<text x="461.03" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">One level later</text>
+<g clip-path="url(#c2)">
+<path d="M631.11 243.71L889.32 243.71" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+<path d="M645.73 24.48L645.73 272.94" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<path d="M645.73 243.71L832.43 88.13" fill="none" stroke="#1a1a1a" stroke-width="3.2"/>
+<path d="M836.36 84.85L833.5 91.4 829.4 86.49Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M645.73 243.71L811.56 77.88" fill="none" stroke="#1f5fbf" stroke-width="3.2"/>
+<path d="M815.18 74.26L812.92 81.04 808.39 76.52Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M815.18 74.26L831.78 82.56" fill="none" stroke="#d9730d" stroke-width="3.2"/>
+<path d="M836.36 84.85L829.21 84.85 832.07 79.12Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M631.11 24.48L631.11 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M631.11 272.94L889.32 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M645.73 272.94L645.73 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="645.73" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M698.68 272.94L698.68 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="698.68" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M751.64 272.94L751.64 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="751.64" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M804.59 272.94L804.59 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="804.59" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">15</text>
+<path d="M857.55 272.94L857.55 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="857.55" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="760.22" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">list pages</text>
+<path d="M631.11 243.71L627.61 243.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="624.61" y="246.41" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M631.11 190.76L627.61 190.76" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="624.61" y="193.46" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M631.11 137.8L627.61 137.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="624.61" y="140.5" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M631.11 84.85L627.61 84.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="624.61" y="87.55" font-size="10" fill="#1a1a1a" text-anchor="end">15</text>
+<path d="M631.11 31.89L627.61 31.89" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="624.61" y="34.59" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<text x="725.58" y="146.8" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">16 · (1, 1)</text>
+<text x="832.13" y="77.23" font-size="11" fill="#d9730d" font-weight="bold">(2, −1)</text>
+<text x="839.29" y="99.19" font-size="11" fill="#1a1a1a" font-weight="bold">(18, 15)</text>
+<text x="760.22" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Two levels later</text>
+</svg>
