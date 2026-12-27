@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 872.95 333.2" width="1163.93" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="40.96" y="23.48" width="389.82" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="469.18" y="23.48" width="389.82" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="872.95" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M49.72 242.07L427.84 242.07 427.84 76.3 426.87 96.53 425.9 110.8 423.96 130.73 422.02 144.7 420.08 155.39 417.18 167.77 414.27 177.36 410.39 187.42 406.51 195.41 401.66 203.41 398.75 207.43 395.85 211 390.03 217.06 387.12 219.64 383.24 222.71 376.45 227.23 368.7 231.33 359.97 234.9 354.16 236.77 348.34 238.3 342.52 239.53 336.7 240.49 329.92 241.3 323.13 241.81 316.34 242.05 309.56 242.03 302.77 241.78 295.01 241.21 280.47 239.41 265.93 236.68 258.17 234.86 250.41 232.78 235.87 228.18 221.33 222.63 207.75 216.53 194.18 209.44 181.58 201.87 174.79 197.35 168.97 193.2 157.34 184.06 146.67 174.54 140.85 168.82 136.01 163.72 126.31 152.51 121.46 146.32 116.62 139.68 111.77 132.52 107.89 126.38 100.13 112.8 96.25 105.24 92.38 97.07 85.59 81 79.77 64.94 76.86 55.9 73.96 46.03 69.11 27.31 65.23 9.64 61.35 -11.37 57.47 -37.21 54.56 -61.34 51.66 -91.95 49.72 -118.06Z" fill="#f7c1c1" fill-opacity="0.7"/>
+<path d="M49.72 -118.06L52.63 -80.82 54.56 -61.34 56.5 -44.7 60.38 -17.3 62.32 -5.74 65.23 9.64 68.14 23.15 71.05 35.19 73.96 46.03 76.86 55.9 80.74 67.79 84.62 78.48 88.5 88.19 92.38 97.07 97.22 107.18 102.07 116.38 106.92 124.78 112.74 134 118.55 142.39 124.37 150.09 131.16 158.3 137.95 165.8 144.73 172.68 152.49 179.88 160.25 186.45 168 192.48 175.76 198.01 184.48 203.71 193.21 208.89 201.94 213.62 213.57 219.26 225.2 224.21 236.84 228.52 249.44 232.5 262.05 235.8 274.65 238.42 287.26 240.37 298.89 241.53 310.53 242.05 321.19 241.9 331.86 241.1 342.52 239.53 352.22 237.32 360.94 234.55 369.67 230.87 377.42 226.64 384.21 221.98 390.03 217.06 394.88 212.1 399.72 206.14 403.6 200.42 407.48 193.56 411.36 185.14 414.27 177.36 417.18 167.77 419.11 159.92 421.05 150.36 422.99 138.24 424.93 121.8 425.9 110.8 426.87 96.53 427.84 76.3" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M41.96 242.07L429.78 242.07" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M119.52 240.38L119.52 145.41" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M122.72 151.81L119.52 145.41 116.32 151.81" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M116.32 233.98L119.52 240.38 122.72 233.98" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M410.39 240.38L410.39 189.11" fill="none" stroke="#c62828" stroke-width="1.8"/>
+<path d="M413.59 195.51L410.39 189.11 407.19 195.51" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M407.19 233.98L410.39 240.38 413.59 233.98" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M41.96 24.48L41.96 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 294.54L429.78 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 294.54L41.96 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.96" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M119.52 294.54L119.52 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="119.52" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.2</text>
+<path d="M197.09 294.54L197.09 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="197.09" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.4</text>
+<path d="M274.65 294.54L274.65 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="274.65" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.6</text>
+<path d="M352.22 294.54L352.22 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="352.22" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.8</text>
+<path d="M429.78 294.54L429.78 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="429.78" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1.0</text>
+<text x="235.87" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">q: the chance of &quot;yes&quot; that you believe in</text>
+<path d="M41.96 277.66L38.46 277.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="280.36" font-size="10" fill="#1a1a1a" text-anchor="end">0.4</text>
+<path d="M41.96 243.9L38.46 243.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="246.6" font-size="10" fill="#1a1a1a" text-anchor="end">0.6</text>
+<path d="M41.96 210.15L38.46 210.15" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="212.85" font-size="10" fill="#1a1a1a" text-anchor="end">0.8</text>
+<path d="M41.96 176.39L38.46 176.39" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="179.09" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M41.96 142.63L38.46 142.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="145.33" font-size="10" fill="#1a1a1a" text-anchor="end">1.2</text>
+<path d="M41.96 108.87L38.46 108.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="111.57" font-size="10" fill="#1a1a1a" text-anchor="end">1.4</text>
+<path d="M41.96 75.12L38.46 75.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="77.82" font-size="10" fill="#1a1a1a" text-anchor="end">1.6</text>
+<path d="M41.96 41.36L38.46 41.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="44.06" font-size="10" fill="#1a1a1a" text-anchor="end">1.8</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">average surprise (nats)</text>
+<text x="53.59" y="258.38" font-size="10.5" fill="#2e7d32" font-weight="bold">entropy 0.61: nobody can avoid it</text>
+<g clip-path="url(#c0)">
+<circle cx="313.43" cy="242.07" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="313.43" y="258.38" font-size="10.5" fill="#1a1a1a" text-anchor="middle">honest: q = 0.7</text>
+<text x="135.04" y="134.1" font-size="10.5" fill="#c62828" font-weight="bold">KL: the extra cost</text>
+<text x="135.04" y="146.7" font-size="10.5" fill="#c62828" font-weight="bold">of a wrong belief</text>
+<text x="107.89" y="71.74" font-size="10.5" fill="#1f5fbf" font-weight="bold">cross-entropy: what you pay</text>
+<text x="235.87" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">&quot;Yes&quot; really comes 70% of the time</text>
+<g clip-path="url(#c1)">
+<path d="M483.48 221.32L846.92 24.48 846.92 95.07 823.65 98.9 801.49 102.78 780.44 106.72 759.38 110.94 739.44 115.23 720.6 119.58 702.87 123.99 686.25 128.43 670.74 132.9 655.23 137.74 640.82 142.6 626.42 147.89 613.12 153.23 600.93 158.58 589.85 163.89 578.77 169.72 568.8 175.51 558.82 181.9 549.96 188.23 542.2 194.36 534.45 201.2 527.8 207.76 521.15 215.11 515.61 222.02 510.07 229.82 505.64 236.89 501.21 244.91 496.77 254.16 492.34 265.1 489.02 274.85 485.69 286.5 483.48 295.76Z" fill="#f7c1c1" fill-opacity="0.7"/>
+<path d="M483.48 221.32L846.92 24.48" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M483.48 295.76L485.69 286.5 489.02 274.85 492.34 265.1 496.77 254.16 501.21 244.91 505.64 236.89 510.07 229.82 515.61 222.02 521.15 215.11 527.8 207.76 534.45 201.2 542.2 194.36 549.96 188.23 558.82 181.9 568.8 175.51 578.77 169.72 589.85 163.89 600.93 158.58 613.12 153.23 626.42 147.89 640.82 142.6 655.23 137.74 670.74 132.9 686.25 128.43 702.87 123.99 720.6 119.58 739.44 115.23 759.38 110.94 780.44 106.72 801.49 102.78 823.65 98.9 846.92 95.07" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M470.18 24.48L470.18 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M470.18 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M470.18 294.54L470.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="470.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M525.58 294.54L525.58 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="525.58" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M580.99 294.54L580.99 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="580.99" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1.0</text>
+<path d="M636.39 294.54L636.39 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="636.39" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1.5</text>
+<path d="M691.79 294.54L691.79 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="691.79" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2.0</text>
+<path d="M747.19 294.54L747.19 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="747.19" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2.5</text>
+<path d="M802.6 294.54L802.6 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="802.6" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">3.0</text>
+<path d="M858 294.54L858 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">3.5</text>
+<text x="664.09" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M470.18 288.54L466.68 288.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="291.24" font-size="10" fill="#1a1a1a" text-anchor="end">−2.0</text>
+<path d="M470.18 258.53L466.68 258.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="261.23" font-size="10" fill="#1a1a1a" text-anchor="end">−1.5</text>
+<path d="M470.18 228.53L466.68 228.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="231.23" font-size="10" fill="#1a1a1a" text-anchor="end">−1.0</text>
+<path d="M470.18 198.52L466.68 198.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="201.22" font-size="10" fill="#1a1a1a" text-anchor="end">−0.5</text>
+<path d="M470.18 168.51L466.68 168.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="171.21" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M470.18 138.51L466.68 138.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="141.21" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M470.18 108.5L466.68 108.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="111.2" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M470.18 78.49L466.68 78.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="81.19" font-size="10" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M470.18 48.49L466.68 48.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="463.68" y="51.19" font-size="10" fill="#1a1a1a" text-anchor="end">2.0</text>
+<g clip-path="url(#c1)">
+<circle cx="580.99" cy="168.51" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="586.53" y="183.59" font-size="10.5" fill="#2e7d32" font-weight="bold">they touch only at x = 1</text>
+<text x="730.57" y="78.49" font-size="11" fill="#d9730d" text-anchor="end" font-weight="bold">the line x − 1</text>
+<text x="774.9" y="125.15" font-size="11" fill="#1f5fbf" font-weight="bold">the curve ln x</text>
+<text x="664.09" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Why KL is never negative: ln x stays below x − 1</text>
+</svg>

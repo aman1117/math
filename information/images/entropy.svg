@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 318.8" width="1155.27" height="425.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="40.96" y="23.48" width="385.04" height="257.66"/></clipPath>
+<clipPath id="c1"><rect x="473.96" y="23.48" width="385.04" height="257.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="318.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="41.96" y="209.12" width="191.52" height="71.02" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="233.48" y="138.11" width="95.76" height="142.03" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="329.24" y="67.09" width="47.88" height="213.05" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="377.12" y="67.09" width="47.88" height="213.05" fill="#eadcf3" stroke="#7b3fa0" stroke-width="1.6"/>
+<path d="M41.96 155.86L425 155.86" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M41.96 24.48L41.96 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 280.14L425 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M41.96 280.14L41.96 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.96" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M233.48 280.14L233.48 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="233.48" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1/2</text>
+<path d="M329.24 280.14L329.24 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="329.24" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3/4</text>
+<path d="M377.12 280.14L377.12 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="377.12" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">7/8</text>
+<path d="M425 280.14L425 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="425" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="233.48" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">width = probability</text>
+<path d="M41.96 280.14L38.46 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M41.96 244.63L38.46 244.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="247.33" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M41.96 209.12L38.46 209.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="211.82" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M41.96 173.62L38.46 173.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="176.32" font-size="10" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M41.96 138.11L38.46 138.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="140.81" font-size="10" fill="#1a1a1a" text-anchor="end">2.0</text>
+<path d="M41.96 102.6L38.46 102.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="105.3" font-size="10" fill="#1a1a1a" text-anchor="end">2.5</text>
+<path d="M41.96 67.09L38.46 67.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="69.79" font-size="10" fill="#1a1a1a" text-anchor="end">3.0</text>
+<path d="M41.96 31.58L38.46 31.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="35.46" y="34.28" font-size="10" fill="#1a1a1a" text-anchor="end">3.5</text>
+<text x="11.28" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 152.31)">height = surprise (bits)</text>
+<text x="137.72" y="202.02" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<text x="137.72" y="249.85" font-size="10" fill="#1a1a1a" text-anchor="middle">1/2·1</text>
+<text x="137.72" y="261.85" font-size="10" fill="#1a1a1a" text-anchor="middle">= 0.5</text>
+<text x="281.36" y="131" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">B</text>
+<text x="281.36" y="214.35" font-size="10" fill="#1a1a1a" text-anchor="middle">1/4·2</text>
+<text x="281.36" y="226.35" font-size="10" fill="#1a1a1a" text-anchor="middle">= 0.5</text>
+<text x="353.18" y="59.99" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">C</text>
+<text x="353.18" y="178.84" font-size="10" fill="#1a1a1a" text-anchor="middle">1/8·3</text>
+<text x="353.18" y="190.84" font-size="10" fill="#1a1a1a" text-anchor="middle">= 0.375</text>
+<text x="401.06" y="59.99" font-size="12" fill="#7b3fa0" text-anchor="middle" font-weight="bold">D</text>
+<text x="401.06" y="178.84" font-size="10" fill="#1a1a1a" text-anchor="middle">1/8·3</text>
+<text x="401.06" y="190.84" font-size="10" fill="#1a1a1a" text-anchor="middle">= 0.375</text>
+<text x="49.62" y="150.18" font-size="11" fill="#c62828" font-weight="bold">average height: 1.75 bits = entropy</text>
+<text x="233.48" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Four letters: each area is probability times surprise</text>
+<g clip-path="url(#c1)">
+<path d="M474.96 280.14L476.67 270.3 478.38 262.64 480.94 252.59 484.36 240.77 487.78 230.15 492.06 218.09 496.33 207.06 500.61 196.87 504.88 187.39 510.01 176.82 515.14 167.01 520.27 157.89 525.4 149.37 531.39 140.15 537.38 131.62 543.36 123.73 549.35 116.44 555.33 109.71 561.31 103.51 567.3 97.83 573.28 92.63 580.12 87.25 586.11 83.04 592.95 78.75 598.93 75.45 605.77 72.19 612.62 69.46 619.45 67.25 625.44 65.73 632.28 64.48 639.12 63.73 645.96 63.48 652.8 63.73 659.64 64.48 666.48 65.73 672.47 67.25 679.3 69.46 686.14 72.19 692.99 75.45 698.97 78.75 705.81 83.04 711.79 87.25 718.63 92.63 724.62 97.83 730.61 103.51 736.59 109.71 742.57 116.44 748.56 123.73 754.54 131.62 760.53 140.15 766.51 149.37 771.64 157.89 776.77 167.01 781.9 176.82 787.03 187.39 791.31 196.87 795.59 207.06 799.86 218.09 804.13 230.15 807.55 240.77 810.98 252.59 813.54 262.64 815.25 270.3 816.96 280.14" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M474.96 24.48L474.96 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M474.96 280.14L858 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M474.96 280.14L474.96 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="474.96" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M560.46 280.14L560.46 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="560.46" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0.25</text>
+<path d="M645.96 280.14L645.96 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="645.96" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M731.46 280.14L731.46 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="731.46" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0.75</text>
+<path d="M816.96 280.14L816.96 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="816.96" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="666.48" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">probability of &quot;yes&quot;</text>
+<path d="M474.96 280.14L471.46 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M474.96 236.81L471.46 236.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="239.51" font-size="10" fill="#1a1a1a" text-anchor="end">0.2</text>
+<path d="M474.96 193.48L471.46 193.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="196.18" font-size="10" fill="#1a1a1a" text-anchor="end">0.4</text>
+<path d="M474.96 150.14L471.46 150.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="152.84" font-size="10" fill="#1a1a1a" text-anchor="end">0.6</text>
+<path d="M474.96 106.81L471.46 106.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="109.51" font-size="10" fill="#1a1a1a" text-anchor="end">0.8</text>
+<path d="M474.96 63.48L471.46 63.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="468.46" y="66.18" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<text x="444.28" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 444.28 152.31)">entropy of one yes/no answer (bits)</text>
+<g clip-path="url(#c1)">
+<circle cx="645.96" cy="63.48" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="645.96" y="55.48" font-size="10.5" fill="#1a1a1a" text-anchor="middle">fair coin: 1 bit</text>
+<g clip-path="url(#c1)">
+<circle cx="731.46" cy="104.37" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="740.46" y="101.37" font-size="10.5" fill="#1a1a1a">3 of 4: 0.81 bits</text>
+<g clip-path="url(#c1)">
+<circle cx="813.54" cy="262.64" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="804.54" y="265.64" font-size="10.5" fill="#1a1a1a" text-anchor="end">99 of 100: 0.08 bits</text>
+<text x="666.48" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The more certain the answer, the less it tells you</text>
+</svg>

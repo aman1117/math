@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 333.2" width="1154.67" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="421" height="302.72"/></clipPath>
+<clipPath id="c1"><rect x="438" y="23.48" width="421" height="302.72"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="333.2" fill="#ffffff"/>
+<path d="M131.22 87.29L63.79 129.16" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M131.22 87.29L217.91 129.16" fill="none" stroke="#777777" stroke-width="1.4"/>
+<rect x="101.12" y="53.03" width="60.2" height="34.26" fill="white" rx="6.5" ry="6.5" stroke="#777777" stroke-width="1.4"/>
+<path d="M217.91 163.42L150.48 205.29" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M217.91 163.42L304.6 205.29" fill="none" stroke="#777777" stroke-width="1.4"/>
+<rect x="187.81" y="129.16" width="60.2" height="34.26" fill="white" rx="6.5" ry="6.5" stroke="#777777" stroke-width="1.4"/>
+<path d="M304.6 239.55L237.17 281.42" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M304.6 239.55L372.02 281.42" fill="none" stroke="#777777" stroke-width="1.4"/>
+<rect x="274.5" y="205.29" width="60.2" height="34.26" fill="white" rx="6.5" ry="6.5" stroke="#777777" stroke-width="1.4"/>
+<rect x="27.67" y="129.16" width="72.24" height="34.26" fill="#dbe8fb" rx="6.5" ry="6.5" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="114.36" y="205.29" width="72.24" height="34.26" fill="#fde5cc" rx="6.5" ry="6.5" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="201.05" y="281.42" width="72.24" height="34.26" fill="#cfe8cf" rx="6.5" ry="6.5" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="335.9" y="281.42" width="72.24" height="34.26" fill="#eadcf3" rx="6.5" ry="6.5" stroke="#7b3fa0" stroke-width="1.4"/>
+<text x="131.22" y="73.4" font-size="12" fill="#1a1a1a" text-anchor="middle">A?</text>
+<text x="217.91" y="149.53" font-size="12" fill="#1a1a1a" text-anchor="middle">B?</text>
+<text x="304.6" y="225.66" font-size="12" fill="#1a1a1a" text-anchor="middle">C?</text>
+<text x="63.79" y="149.53" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A = 0</text>
+<text x="150.48" y="225.66" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B = 10</text>
+<text x="237.17" y="301.79" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C = 110</text>
+<text x="372.02" y="301.79" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D = 111</text>
+<text x="87.87" y="111.06" font-size="10.5" fill="#777777" text-anchor="end">yes: 0</text>
+<text x="184.2" y="111.06" font-size="10.5" fill="#777777">no: 1</text>
+<text x="174.56" y="187.19" font-size="10.5" fill="#777777" text-anchor="end">yes: 0</text>
+<text x="270.89" y="187.19" font-size="10.5" fill="#777777">no: 1</text>
+<text x="261.25" y="263.32" font-size="10.5" fill="#777777" text-anchor="end">yes: 0</text>
+<text x="347.94" y="263.32" font-size="10.5" fill="#777777">no: 1</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The answers on the way to a letter are its code word</text>
+<rect x="500.19" y="46.18" width="174.69" height="58.9" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="2.2"/>
+<rect x="677.54" y="46.18" width="174.69" height="58.9" fill="white" stroke="#cccccc" stroke-width="0.8" opacity="0.55"/>
+<rect x="500.19" y="111.29" width="86.02" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="588.86" y="111.29" width="86.02" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="677.54" y="111.29" width="86.02" height="58.9" fill="#fde5cc" stroke="#d9730d" stroke-width="2.2"/>
+<rect x="766.22" y="111.29" width="86.02" height="58.9" fill="white" stroke="#cccccc" stroke-width="0.8" opacity="0.55"/>
+<rect x="500.19" y="176.39" width="41.68" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="544.53" y="176.39" width="41.68" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="588.86" y="176.39" width="41.68" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="633.2" y="176.39" width="41.68" height="58.9" fill="#dbe8fb" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="677.54" y="176.39" width="41.68" height="58.9" fill="#fde5cc" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="721.88" y="176.39" width="41.68" height="58.9" fill="#fde5cc" stroke="white" stroke-width="0.8" opacity="0.55"/>
+<rect x="766.22" y="176.39" width="41.68" height="58.9" fill="#cfe8cf" stroke="#2e7d32" stroke-width="2.2"/>
+<rect x="810.56" y="176.39" width="41.68" height="58.9" fill="#eadcf3" stroke="#7b3fa0" stroke-width="2.2"/>
+<path d="M501.07 250.8L673.99 250.8" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<path d="M667.59 254L673.99 250.8 667.59 247.6" fill="none" stroke="#1f5fbf" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M507.47 247.6L501.07 250.8 507.47 254" fill="none" stroke="#1f5fbf" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M678.43 250.8L762.67 250.8" fill="none" stroke="#d9730d" stroke-width="1.5"/>
+<path d="M756.27 254L762.67 250.8 756.27 247.6" fill="none" stroke="#d9730d" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M684.83 247.6L678.43 250.8 684.83 254" fill="none" stroke="#d9730d" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M767.11 250.8L807.01 250.8" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M800.61 254L807.01 250.8 800.61 247.6" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M773.51 247.6L767.11 250.8 773.51 254" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M811.44 250.8L851.35 250.8" fill="none" stroke="#7b3fa0" stroke-width="1.5"/>
+<path d="M844.95 254L851.35 250.8 844.95 247.6" fill="none" stroke="#7b3fa0" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M817.84 247.6L811.44 250.8 817.84 254" fill="none" stroke="#7b3fa0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="587.53" y="78.87" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A = 0</text>
+<text x="764.89" y="78.33" font-size="10" fill="#aaaaaa" text-anchor="middle">1</text>
+<text x="492.21" y="78.47" font-size="10.5" fill="#1a1a1a" text-anchor="end">1 bit</text>
+<text x="543.2" y="143.44" font-size="10" fill="#1f5fbf" text-anchor="middle">00</text>
+<text x="631.87" y="143.44" font-size="10" fill="#1f5fbf" text-anchor="middle">01</text>
+<text x="720.55" y="143.98" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B = 10</text>
+<text x="809.23" y="143.44" font-size="10" fill="#aaaaaa" text-anchor="middle">11</text>
+<text x="492.21" y="143.57" font-size="10.5" fill="#1a1a1a" text-anchor="end">2 bits</text>
+<text x="521.03" y="208.54" font-size="10" fill="#1f5fbf" text-anchor="middle">000</text>
+<text x="565.37" y="208.54" font-size="10" fill="#1f5fbf" text-anchor="middle">001</text>
+<text x="609.7" y="208.54" font-size="10" fill="#1f5fbf" text-anchor="middle">010</text>
+<text x="654.04" y="208.54" font-size="10" fill="#1f5fbf" text-anchor="middle">011</text>
+<text x="698.38" y="208.54" font-size="10" fill="#d9730d" text-anchor="middle">100</text>
+<text x="742.72" y="208.54" font-size="10" fill="#d9730d" text-anchor="middle">101</text>
+<text x="787.06" y="208.54" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C = 110</text>
+<text x="831.4" y="208.54" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">D = 111</text>
+<text x="492.21" y="208.68" font-size="10.5" fill="#1a1a1a" text-anchor="end">3 bits</text>
+<text x="587.53" y="275.79" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">1/2</text>
+<text x="720.55" y="275.79" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">1/4</text>
+<text x="787.06" y="275.79" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">1/8</text>
+<text x="831.4" y="275.79" font-size="11" fill="#7b3fa0" text-anchor="middle" font-weight="bold">1/8</text>
+<text x="676.21" y="308.65" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">1/2 + 1/4 + 1/8 + 1/8 = 1: the budget is used up</text>
+<text x="648.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A word blocks everything that starts with it</text>
+</svg>
