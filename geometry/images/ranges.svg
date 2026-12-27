@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 830.45 311.6" width="1107.27" height="415.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="47.07" y="23.48" width="365.38" height="250.46"/></clipPath>
+<clipPath id="c1"><rect x="457.62" y="23.48" width="365.38" height="250.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="830.45" height="311.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="64.59" y="65.89" width="40.57" height="207.05" fill="#d9730d"/>
+<rect x="122.54" y="117.65" width="40.57" height="155.29" fill="#d9730d"/>
+<rect x="180.5" y="234.12" width="40.57" height="38.82" fill="#d9730d"/>
+<rect x="238.45" y="263.23" width="40.57" height="9.71" fill="#d9730d"/>
+<rect x="296.41" y="270.51" width="40.57" height="2.43" fill="#d9730d"/>
+<rect x="354.36" y="272.33" width="40.57" height="0.61" fill="#d9730d"/>
+</g>
+<path d="M48.07 24.48L48.07 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M48.07 272.94L411.44 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M84.87 272.94L84.87 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="84.87" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M142.83 272.94L142.83 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="142.83" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M200.78 272.94L200.78 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="200.78" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M258.73 272.94L258.73 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="258.73" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M316.69 272.94L316.69 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="316.69" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">16</text>
+<path d="M374.64 272.94L374.64 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="374.64" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">32</text>
+<text x="229.76" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">length of a step, counted along columns and rows</text>
+<path d="M48.07 272.94L44.57 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="275.64" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M48.07 190.12L44.57 190.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="192.82" font-size="10" fill="#1a1a1a" text-anchor="end">20%</text>
+<path d="M48.07 107.3L44.57 107.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="110" font-size="10" fill="#1a1a1a" text-anchor="end">40%</text>
+<path d="M48.07 24.48L44.57 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">60%</text>
+<text x="11.28" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 148.71)">share of all steps</text>
+<text x="84.87" y="59.68" font-size="11" fill="#1a1a1a" text-anchor="middle">50%</text>
+<text x="142.83" y="111.44" font-size="11" fill="#1a1a1a" text-anchor="middle">38%</text>
+<text x="200.78" y="227.91" font-size="11" fill="#1a1a1a" text-anchor="middle">9%</text>
+<text x="258.73" y="257.02" font-size="11" fill="#1a1a1a" text-anchor="middle">2%</text>
+<text x="316.69" y="264.3" font-size="11" fill="#1a1a1a" text-anchor="middle">0.6%</text>
+<text x="374.64" y="266.12" font-size="11" fill="#1a1a1a" text-anchor="middle">0.1%</text>
+<text x="400.72" y="61.93" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="bold">average step: 1.99</text>
+<text x="400.72" y="76.33" font-size="12" fill="#1a1a1a" text-anchor="end" font-weight="bold">(Hilbert: always 1)</text>
+<text x="229.76" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Z-order: half of the steps are jumps</text>
+<g clip-path="url(#c1)">
+<path d="M469.64 265.41L480.65 257.88 491.66 250.35 502.67 242.82 524.69 227.77 546.72 212.71 590.76 182.59 634.81 152.47 678.85 122.36 722.9 92.24 766.94 62.13 810.99 32.01" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M469.64 269.18L480.65 265.41 491.66 261.65 502.67 257.88 524.69 250.35 546.72 242.82 590.76 227.77 634.81 212.71 678.85 197.65 722.9 182.59 766.94 167.53 810.99 152.47" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M469.64 269.18L480.65 263.08 491.66 256.01 502.67 249.14 524.69 234.58 546.72 219.76 590.76 190.22 634.81 160.11 678.85 130.41 722.9 100.62 766.94 70.46 810.99 40.39" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="469.64" cy="269.18" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="480.65" cy="263.08" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="491.66" cy="256.01" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="502.67" cy="249.14" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="524.69" cy="234.58" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="546.72" cy="219.76" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="590.76" cy="190.22" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="634.81" cy="160.11" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="678.85" cy="130.41" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="722.9" cy="100.62" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="766.94" cy="70.46" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="810.99" cy="40.39" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<path d="M469.64 269.18L480.65 265.43 491.66 261.67 502.67 257.94 524.69 250.43 546.72 242.94 590.76 227.94 634.81 212.96 678.85 197.92 722.9 182.96 766.94 167.95 810.99 153.01" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="469.64" cy="269.18" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="480.65" cy="265.43" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="491.66" cy="261.67" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="502.67" cy="257.94" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="524.69" cy="250.43" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="546.72" cy="242.94" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="590.76" cy="227.94" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="634.81" cy="212.96" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="678.85" cy="197.92" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="722.9" cy="182.96" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="766.94" cy="167.95" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="810.99" cy="153.01" r="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<path d="M458.62 24.48L458.62 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M458.62 272.94L822 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M458.62 272.94L458.62 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.62" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M546.72 272.94L546.72 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="546.72" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M634.81 272.94L634.81 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="634.81" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">16</text>
+<path d="M722.9 272.94L722.9 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="722.9" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">24</text>
+<path d="M810.99 272.94L810.99 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="810.99" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">32</text>
+<text x="640.31" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">side q of the square, in cells</text>
+<path d="M458.62 272.94L455.12 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="275.64" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M458.62 235.29L455.12 235.29" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="237.99" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M458.62 197.65L455.12 197.65" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="200.35" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M458.62 160L455.12 160" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="162.7" font-size="10" fill="#1a1a1a" text-anchor="end">30</text>
+<path d="M458.62 122.36L455.12 122.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="125.06" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M458.62 84.71L455.12 84.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="87.41" font-size="10" fill="#1a1a1a" text-anchor="end">50</text>
+<path d="M458.62 47.07L455.12 47.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.12" y="49.77" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<text x="430.73" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 430.73 148.71)">key ranges, on average</text>
+<text x="689.86" y="92.24" font-size="12" fill="#d9730d" text-anchor="end" font-weight="bold">Z-order: almost 2q</text>
+<text x="711.89" y="220.24" font-size="12" fill="#1f5fbf" font-weight="bold">Hilbert: q</text>
+<text x="640.31" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Key ranges for a q × q square</text>
+</svg>

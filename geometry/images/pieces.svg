@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 9.99 894.8 306.03" width="1193.07" height="408.04" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="33.51" width="211.7" height="260.09"/></clipPath>
+<clipPath id="c1"><rect x="228.7" y="33.51" width="211.7" height="260.09"/></clipPath>
+<clipPath id="c2"><rect x="452.4" y="33.51" width="211.7" height="260.09"/></clipPath>
+<clipPath id="c3"><rect x="676.1" y="33.51" width="211.7" height="260.09"/></clipPath>
+</defs>
+<rect x="-1" y="9.99" width="894.8" height="306.03" fill="#ffffff"/>
+<path d="M10.03 238.16L74.81 238.16 64.98 148.69 10.03 145.37Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M108.15 238.16L211.67 238.16 211.67 215.47 144.7 183.66Z" fill="#fde5cc" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M49.78 36.53L10.03 36.53 10.03 145.37 64.98 148.69 89.11 130.37Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M211.67 135.3L211.67 92.54 144.66 84.33 116.52 130.45 140.14 154.57Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M132.6 36.53L49.78 36.53 89.11 130.37 116.52 130.45 144.66 84.33Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M211.67 92.54L211.67 36.53 132.6 36.53 144.66 84.33Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M211.67 215.47L211.67 135.3 140.14 154.57 144.7 183.66Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M74.81 238.16L108.15 238.16 144.7 183.66 140.14 154.57 116.52 130.45 89.11 130.37 64.98 148.69Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M71.31 186.04L160.29 222.56" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="35.74" y="194.34" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">0</text>
+<text x="41.1" y="105.78" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">2</text>
+<text x="170.34" y="120.8" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">3</text>
+<text x="103.12" y="79.79" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">4</text>
+<text x="177.66" y="60.99" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">5</text>
+<text x="184.71" y="174.14" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">6</text>
+<text x="102.79" y="186.98" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
+<rect x="155.79" y="218.06" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<text x="110.85" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 1</text>
+<text x="110.85" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 22.8</text>
+<circle cx="152.52" cy="220.39" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M71.31 178.57L73.03 183.68 78.42 183.73 74.09 186.95 75.71 192.09 71.31 188.97 66.92 192.09 68.53 186.95 64.2 183.73 69.59 183.68Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="110.85" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 1 and 2</text>
+<path d="M435.37 156.17L435.37 104.93 356.71 99.19 337.24 123.43 342.07 160.51 369.78 176.03Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M342.07 160.51L337.24 123.43 285.15 106.13 233.73 132.98 233.73 152.64 305.38 188.25Z" fill="#fde5cc" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M378.51 238.16L435.37 238.16 435.37 156.17 369.78 176.03Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M337.24 123.43L356.71 99.19 347.79 36.53 288.48 36.53 285.15 106.13Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M288.48 36.53L233.73 36.53 233.73 132.98 285.15 106.13Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M435.37 104.93L435.37 36.53 347.79 36.53 356.71 99.19Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M233.73 238.16L301.04 238.16 305.38 188.25 233.73 152.64Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M301.04 238.16L378.51 238.16 369.78 176.03 342.07 160.51 305.38 188.25Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M381.05 118.71L293.68 146.43" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="385.24" y="137.47" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">0</text>
+<text x="405.69" y="204.99" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">2</text>
+<text x="316.09" y="81.91" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">3</text>
+<text x="256.94" y="79.07" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">4</text>
+<text x="390.06" y="71.37" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">5</text>
+<text x="264.98" y="207.15" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">6</text>
+<text x="342.42" y="213.87" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
+<rect x="289.18" y="141.93" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<text x="334.55" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 1</text>
+<text x="334.55" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 20.7</text>
+<circle cx="267.8" cy="134.81" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M381.05 111.23L382.77 116.34 388.16 116.4 383.83 119.61 385.44 124.76 381.05 121.63 376.65 124.76 378.27 119.61 373.94 116.4 379.33 116.34Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="334.55" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 3 and 4</text>
+<path d="M457.43 238.16L558.52 238.16 515.94 164.67 457.43 184.25Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M558.52 238.16L570.99 238.16 609.23 145.9 582.41 124.35 520.8 153.86 515.94 164.67Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M522.15 36.53L457.43 36.53 457.43 98.66 491.31 99.91 522.98 66.96Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M457.43 98.66L457.43 184.25 515.94 164.67 520.8 153.86 491.31 99.91Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M617.51 36.53L522.15 36.53 522.98 66.96 579.54 106.7Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M659.07 148.16L659.07 36.53 617.51 36.53 579.54 106.7 582.41 124.35 609.23 145.9Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M570.99 238.16L659.07 238.16 659.07 148.16 609.23 145.9Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M522.98 66.96L491.31 99.91 520.8 153.86 582.41 124.35 579.54 106.7Z" fill="#fde5cc" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M639.7 96.82L529.98 108.9" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="502.11" y="212.32" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">0</text>
+<text x="561.58" y="177.86" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">1</text>
+<text x="480.8" y="64.6" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">2</text>
+<text x="478" y="140.29" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">3</text>
+<text x="564.81" y="62.29" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">4</text>
+<text x="627.26" y="96.09" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">5</text>
+<text x="622.4" y="203.07" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">6</text>
+<rect x="525.48" y="104.4" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<text x="558.25" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 7</text>
+<text x="558.25" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 30.0</text>
+<circle cx="539.01" cy="104.01" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M639.7 89.35L641.42 94.46 646.81 94.51 642.48 97.73 644.1 102.87 639.7 99.75 635.31 102.87 636.92 97.73 632.59 94.51 637.98 94.46Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="558.25" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 5 and 6</text>
+<path d="M742.87 238.16L796.2 238.16 805.4 196.64 764.59 135.27 746.37 133.73 722.1 146.81Z" fill="#fde5cc" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M799.45 36.53L733.31 36.53 746.37 133.73 764.59 135.27 811.95 105.23Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M733.31 36.53L681.13 36.53 681.13 144.31 722.1 146.81 746.37 133.73Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M681.13 238.16L742.87 238.16 722.1 146.81 681.13 144.31Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M811.95 105.23L764.59 135.27 805.4 196.64 843.56 170.91 825.42 110.29Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M796.2 238.16L882.77 238.16 882.77 176.19 843.56 170.91 805.4 196.64Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M882.77 176.19L882.77 97.7 825.42 110.29 843.56 170.91Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M882.77 97.7L882.77 36.53 799.45 36.53 811.95 105.23 825.42 110.29Z" fill="white" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M740.51 172.79L761.37 186.59" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="770.03" y="87.1" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">1</text>
+<text x="710.46" y="95.1" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">2</text>
+<text x="703.9" y="202.63" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">3</text>
+<text x="813.17" y="155.12" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">4</text>
+<text x="849.55" y="209.08" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">5</text>
+<text x="858.65" y="141.52" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">6</text>
+<text x="843.76" y="73.68" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
+<rect x="756.87" y="182.09" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<text x="781.95" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 0</text>
+<text x="781.95" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 1.5</text>
+<circle cx="748.25" cy="198.4" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M740.51 165.31L742.22 170.42 747.61 170.48 743.29 173.69 744.9 178.84 740.51 175.71 736.11 178.84 737.72 173.69 733.4 170.48 738.79 170.42Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="781.95" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 7 and 8</text>
+<text x="26.78" y="306.5" font-size="12" fill="#1f5fbf" font-weight="bold">● stored vector, kept as the codes (1, 1, 7, 0)</text>
+<text x="339.26" y="306.5" font-size="12" fill="#d9730d" font-weight="bold">■ typical piece with this code</text>
+<text x="553.54" y="306.5" font-size="12" fill="#c62828" font-weight="bold">★ query</text>
+<text x="624.96" y="306.5" font-size="12" fill="#1a1a1a" font-weight="bold">the four together: 74.9, exact: 78.1</text>
+</svg>

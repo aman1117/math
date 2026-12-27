@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.54 -1 772.54 338.27" width="1030.05" height="451.02" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="8.55" y="23.48" width="377.9" height="302.72"/></clipPath>
+<clipPath id="c1"><rect x="426" y="23.48" width="337" height="302.72"/></clipPath>
+</defs>
+<rect x="-3.54" y="-1" width="772.54" height="338.27" fill="#ffffff"/>
+<path d="M269.32 329.57L270.29 321.68 270.99 313.75 271.4 305.81 271.54 297.86 271.4 289.91 270.99 281.97 270.29 274.05 269.32 266.16 268.08 258.3 266.56 250.5 264.77 242.75 262.72 235.07 260.39 227.46 257.8 219.94 254.95 212.52 251.84 205.2 248.48 197.99 244.87 190.91 241.02 183.95 236.92 177.14 232.59 170.47 228.03 163.95 223.25 157.6 218.24 151.42 213.02 145.42 207.6 139.61 201.98 133.98 196.16 128.56 190.16 123.34 183.98 118.34 177.63 113.55 171.12 108.99 164.45 104.66 157.63 100.57 150.68 96.71 143.59 93.1 136.38 89.74 129.06 86.63 121.64 83.78 114.12 81.19 106.52 78.87 98.84 76.81 91.09 75.02 83.28 73.5 75.43 72.26 67.54 71.29 59.61 70.6 51.67 70.18 43.72 70.04 35.77 70.18 27.83 70.6 19.91 71.29 12.02 72.26 4.16 73.5" fill="none" stroke="#cccccc" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M20.94 297.86L317.1 297.86" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M43.72 320.64L43.72 24.48" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M43.72 297.86L245.56 203.75" fill="none" stroke="#1f5fbf" stroke-width="2.6"/>
+<path d="M250.2 201.58L245.75 207.19 243.04 201.39Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M250.2 201.58L218.66 133.96" fill="none" stroke="#c62828" stroke-width="2.6"/>
+<path d="M216.5 129.32L222.1 133.76 216.3 136.47Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M43.72 297.86L212.83 132.89" fill="none" stroke="#333333" stroke-width="1.8"/>
+<path d="M216.5 129.32L214.15 136.08 209.68 131.49Z" fill="#333333" stroke="#333333" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M237.81 207.36L232.03 194.97 244.42 189.19" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="157.63" y="270.52" font-size="14" fill="#1f5fbf" font-weight="bold">z</text>
+<text x="248.76" y="145.92" font-size="11.5" fill="#c62828" font-weight="bold">j · t · z:</text>
+<text x="248.76" y="159.72" font-size="11.5" fill="#c62828" font-weight="bold">a small step at</text>
+<text x="248.76" y="173.52" font-size="11.5" fill="#c62828" font-weight="bold">a right angle</text>
+<text x="112.07" y="181.21" font-size="11.5" fill="#1a1a1a" text-anchor="middle" transform="rotate(-44 112.07 178.1)">(1 + j · t) · z</text>
+<text x="197.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Multiplying by 1 + j · t is almost a turn by t</text>
+<path d="M699.67 312.73L699.58 307.3 699.29 301.87 698.82 296.45 698.16 291.05 697.31 285.68 696.27 280.34 695.05 275.04 693.64 269.79 692.05 264.59 690.28 259.44 688.33 254.37 686.2 249.36 683.9 244.43 681.44 239.58 678.8 234.83 676 230.17 673.04 225.61 669.92 221.15 666.64 216.81 663.22 212.58 659.65 208.48 655.94 204.5 652.1 200.65 648.12 196.94 644.02 193.37 639.79 189.95 635.45 186.68 630.99 183.56 626.43 180.6 621.77 177.8 617.01 175.16 612.16 172.69 607.24 170.39 602.23 168.27 597.15 166.32 592.01 164.55 586.81 162.96 581.56 161.55 576.26 160.33 570.92 159.29 565.55 158.44 560.15 157.78 554.73 157.3 549.3 157.02 543.86 156.92" fill="none" stroke="#dddddd" stroke-width="7" stroke-linejoin="round"/>
+<path d="M543.86 312.73L746.42 312.73" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M543.86 312.73L543.86 40.06" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M699.67 312.73L699.67 190.36 603.56 67.98" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="699.67" cy="312.73" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="699.67" cy="190.36" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="603.56" cy="67.98" r="3" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<path d="M699.67 312.73L699.67 251.55 675.65 190.36 627.59 138.61 559.21 105.73" fill="none" stroke="#7b3fa0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="699.67" cy="312.73" r="3" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<circle cx="699.67" cy="251.55" r="3" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<circle cx="675.65" cy="190.36" r="3" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<circle cx="627.59" cy="138.61" r="3" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<circle cx="559.21" cy="105.73" r="3" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<path d="M699.67 312.73L699.67 297.44 698.17 282.14 695.17 266.99 690.68 252.14 684.73 237.72 677.36 223.89 668.64 210.79 658.63 198.54 647.42 187.27 635.1 177.1 621.79 168.14 607.59 160.49 592.65 154.24 577.09 149.45 561.06 146.18 544.7 144.5" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="699.67" cy="312.73" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="699.67" cy="297.44" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="698.17" cy="282.14" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="695.17" cy="266.99" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="690.68" cy="252.14" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="684.73" cy="237.72" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="677.36" cy="223.89" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="668.64" cy="210.79" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="658.63" cy="198.54" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="647.42" cy="187.27" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="635.1" cy="177.1" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="621.79" cy="168.14" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="607.59" cy="160.49" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="592.65" cy="154.24" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="577.09" cy="149.45" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="561.06" cy="146.18" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="544.7" cy="144.5" r="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<path d="M699.67 312.73L699.47 304.17 698.92 296.85 698.03 289.56 696.8 282.31 694.93 273.95 692.96 266.87 690.66 259.88 688.04 253.02 684.57 245.17 681.25 238.6 677.63 232.2 673.72 225.97 668.78 218.95 664.24 213.15 659.44 207.57 654.38 202.22 648.16 196.29 642.58 191.48 636.78 186.94 630.76 182.68 623.5 178.07 617.08 174.45 610.5 171.12 603.77 168.12 595.74 165.01 588.73 162.7 581.62 160.73 574.43 159.09 565.94 157.61 558.61 156.71 551.25 156.16 543.87 155.96" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round"/>
+<text x="612.91" y="67.84" font-size="11" fill="#d9730d" font-weight="bold">2 steps</text>
+<text x="570.12" y="104.02" font-size="11" fill="#7b3fa0" font-weight="bold">4 steps</text>
+<text x="555.61" y="139.68" font-size="11" fill="#2e7d32" font-weight="bold">16 steps</text>
+<text x="554.77" y="185.42" font-size="11" fill="#1f5fbf" font-weight="bold">200 steps</text>
+<text x="606.19" y="239.15" font-size="10.5" fill="#777777" text-anchor="middle">the circle</text>
+<text x="606.19" y="251.75" font-size="10.5" fill="#777777" text-anchor="middle">with radius 1</text>
+<circle cx="603.56" cy="67.98" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="559.21" cy="105.73" r="4" fill="#7b3fa0" stroke="#7b3fa0" stroke-width="1"/>
+<circle cx="544.7" cy="144.5" r="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="543.87" cy="155.96" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="594.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A quarter turn in n steps: (1 + j · θ/n)ⁿ</text>
+</svg>

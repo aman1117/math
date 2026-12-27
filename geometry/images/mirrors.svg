@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.22 -1 813.57 232.4" width="1084.75" height="309.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="13.22" y="5" width="801.57" height="220.4"/></clipPath>
+</defs>
+<rect x="7.22" y="-1" width="813.57" height="232.4" fill="#ffffff"/>
+<rect x="25.32" y="68.93" width="37.02" height="37.02" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="62.34" y="68.93" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="99.36" y="68.93" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="25.32" y="105.95" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="62.34" y="105.95" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="99.36" y="105.95" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="25.32" y="142.96" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="62.34" y="142.96" width="37.02" height="37.02" fill="white" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="99.36" y="142.96" width="37.02" height="37.02" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="217.81" y="68.93" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="254.83" y="68.93" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="291.84" y="68.93" width="37.02" height="37.02" fill="#fde5cc" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="217.81" y="105.95" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="254.83" y="105.95" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="291.84" y="105.95" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="217.81" y="142.96" width="37.02" height="37.02" fill="#fde5cc" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="254.83" y="142.96" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="291.84" y="142.96" width="37.02" height="37.02" fill="white" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="410.3" y="68.93" width="37.02" height="37.02" fill="#dcefdc" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="447.32" y="68.93" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="484.33" y="68.93" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="410.3" y="105.95" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="447.32" y="105.95" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="484.33" y="105.95" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="410.3" y="142.96" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="447.32" y="142.96" width="37.02" height="37.02" fill="white" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="484.33" y="142.96" width="37.02" height="37.02" fill="#dcefdc" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="575.02" y="96.69" width="55.53" height="55.53" fill="white" stroke="#cccccc" stroke-width="1.2"/>
+<rect x="660.16" y="96.69" width="55.53" height="55.53" fill="white" stroke="#cccccc" stroke-width="1.2"/>
+<rect x="745.3" y="96.69" width="55.53" height="55.53" fill="white" stroke="#cccccc" stroke-width="1.2"/>
+<path d="M149.33 124.45L199.73 124.45" fill="none" stroke="#333333" stroke-width="1.8"/>
+<path d="M204.85 124.45L198.45 127.65 198.45 121.25Z" fill="#333333" stroke="#333333" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M341.82 124.45L392.22 124.45" fill="none" stroke="#333333" stroke-width="1.8"/>
+<path d="M397.34 124.45L390.94 127.65 390.94 121.25Z" fill="#333333" stroke="#333333" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M80.85 61.53Q273.34 -0.07 460.95 59.96" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M465.82 61.53L458.75 62.62 460.7 56.53Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M584.28 142.96L621.29 105.95" fill="none" stroke="#1f5fbf" stroke-width="6" stroke-linejoin="round"/>
+<path d="M669.42 105.95L706.43 142.96" fill="none" stroke="#d9730d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M754.56 142.96L791.57 105.95" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linejoin="round"/>
+<text x="43.83" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="80.85" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="117.86" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="43.83" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="80.85" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="117.86" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="43.83" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7</text>
+<text x="80.85" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="117.86" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">9</text>
+<text x="80.85" y="205.26" font-size="11.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">the kernel</text>
+<text x="236.32" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="273.34" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="310.35" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="236.32" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="273.34" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="310.35" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="236.32" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">9</text>
+<text x="273.34" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="310.35" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7</text>
+<text x="273.34" y="205.26" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">mirrored: left ↔ right</text>
+<text x="428.81" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">9</text>
+<text x="465.82" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="502.84" y="90.95" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7</text>
+<text x="428.81" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="465.82" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="502.84" y="127.96" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="428.81" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="465.82" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="502.84" y="164.98" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="465.82" y="205.26" font-size="11.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">and top ↔ bottom</text>
+<text x="273.34" y="22.06" font-size="11.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">the same as one turn by 180°</text>
+<text x="602.79" y="171.57" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">a stroke</text>
+<text x="687.93" y="171.57" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">one mirror</text>
+<text x="773.06" y="171.57" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">two mirrors</text>
+</svg>
