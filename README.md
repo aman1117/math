@@ -21,12 +21,12 @@ checked by a small C++ program next to the text.
 - [Where the maths is used: system-design](where_used/system-design.md), [interviews, papers and case studies](where_used/interviews.md)
 - [Every symbol](SYMBOLS.md): what it means and how to say it
 
-**2. You want the most useful part first.** We went through both repos and wrote down every single use of mathematics: 8,113 uses in 1,535
-sections. These 36 lessons (of 262) cover 44% of them:
+**2. You want the most useful part first.** We went through both repos and wrote down every single use of mathematics: 8,168 uses in 1,553
+sections. These 36 lessons (of 262) cover 43% of them:
 
 - **Reading maths:** [Percent and percentage points](notation/README.md#percent-and-percentage-points), [Powers of ten and powers of two](notation/README.md#powers-of-ten-and-powers-of-two), [Sums and products](notation/README.md#sums-and-products), [Max, min and argmax](notation/README.md#max-min-and-argmax)
 - **Units, rates and estimates:** [Units and conversions](units/README.md#units-and-conversions), [Rates: amount, time and rate](units/README.md#rates-amount-time-and-rate), [Ratios and amplification](units/README.md#ratios-and-amplification), [Cost models](units/README.md#cost-models), [Rounding, significant digits and error](units/README.md#rounding-significant-digits-and-error), [Peaks, averages and headroom](units/README.md#peaks-averages-and-headroom)
-- **Functions and their shapes:** [Straight lines](functions/README.md#straight-lines), [Floor, ceiling and rounding](functions/README.md#floor-ceiling-and-rounding), [Minimum, maximum and clamping](functions/README.md#minimum-maximum-and-clamping), [Inverse proportion](functions/README.md#inverse-proportion), [Quadratic and power-law growth](functions/README.md#quadratic-and-power-law-growth), [Weighted averages and interpolation](functions/README.md#weighted-averages-and-interpolation), [What a function is](functions/README.md#what-a-function-is)
+- **Functions and their shapes:** [Straight lines](functions/README.md#straight-lines), [Floor, ceiling and rounding](functions/README.md#floor-ceiling-and-rounding), [Minimum, maximum and clamping](functions/README.md#minimum-maximum-and-clamping), [Inverse proportion](functions/README.md#inverse-proportion), [What a function is](functions/README.md#what-a-function-is), [Quadratic and power-law growth](functions/README.md#quadratic-and-power-law-growth), [Weighted averages and interpolation](functions/README.md#weighted-averages-and-interpolation)
 - **Exponents and logarithms:** [Exponents](exponents_logs/README.md#exponents), [Logarithms](exponents_logs/README.md#logarithms)
 - **Sequences and sums:** [Monotone sequences and limits](sequences_sums/README.md#monotone-sequences-and-limits)
 - **Counting:** [Multiply choices, add cases](counting/README.md#multiply-choices-add-cases), [The pigeonhole principle](counting/README.md#the-pigeonhole-principle)
