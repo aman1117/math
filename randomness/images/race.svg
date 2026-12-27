@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 333.2" width="1155.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="22.56" y="23.48" width="501.88" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="562.95" y="23.48" width="296.05" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M23.56 54.21L458.24 54.21" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 78.99L458.24 78.99" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 103.76L458.24 103.76" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 128.54L458.24 128.54" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 153.32L458.24 153.32" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 178.09L458.24 178.09" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 202.87L458.24 202.87" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 227.64L458.24 227.64" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 252.42L458.24 252.42" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 277.2L458.24 277.2" fill="none" stroke="#e3e3e3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M23.56 54.21L141.1 54.21" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 78.99L47.21 78.99" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 103.76L65.23 103.76" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 128.54L102 128.54" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 153.32L50.58 153.32" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 178.09L57.08 178.09" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 202.87L65.23 202.87" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 227.64L40.5 227.64" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 252.42L48.37 252.42" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23.56 277.2L83.75 277.2" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M23.56 24.48L23.56 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M23.56 294.54L523.44 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M23.56 294.54L23.56 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="23.56" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M110.5 294.54L110.5 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="110.5" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.2</text>
+<path d="M197.43 294.54L197.43 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="197.43" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.4</text>
+<path d="M284.37 294.54L284.37 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="284.37" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.6</text>
+<path d="M371.3 294.54L371.3 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="371.3" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0.8</text>
+<path d="M458.24 294.54L458.24 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.24" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="273.5" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">time at which the clock rings</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">ten races</text>
+<g clip-path="url(#c0)">
+<circle cx="310.73" cy="54.21" r="3.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="141.1" cy="54.21" r="5" fill="#d9730d" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="207.51" cy="54.21" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="57.59" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">B</text>
+<g clip-path="url(#c0)">
+<circle cx="332.58" cy="78.99" r="3.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="47.21" cy="78.99" r="5" fill="#d9730d" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="59.12" cy="78.99" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="82.36" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">B</text>
+<g clip-path="url(#c0)">
+<circle cx="65.23" cy="103.76" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="130.71" cy="103.76" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="158.37" cy="103.76" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="107.14" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<g clip-path="url(#c0)">
+<circle cx="102" cy="128.54" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="132.28" cy="128.54" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="306.82" cy="128.54" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="131.91" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<g clip-path="url(#c0)">
+<circle cx="50.58" cy="153.32" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="220.11" cy="153.32" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="270.7" cy="153.32" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="156.69" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<g clip-path="url(#c0)">
+<circle cx="78.17" cy="178.09" r="3.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="142.05" cy="178.09" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="57.08" cy="178.09" r="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="181.47" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">C</text>
+<g clip-path="url(#c0)">
+<circle cx="65.23" cy="202.87" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="101.69" cy="202.87" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="187.81" cy="202.87" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="206.24" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<g clip-path="url(#c0)">
+<circle cx="40.5" cy="227.64" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="87.25" cy="227.64" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="229.11" cy="227.64" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="231.02" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<g clip-path="url(#c0)">
+<circle cx="135.89" cy="252.42" r="3.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="48.37" cy="252.42" r="5" fill="#d9730d" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="455.76" cy="252.42" r="3.5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="255.8" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">B</text>
+<g clip-path="url(#c0)">
+<circle cx="104.2" cy="277.2" r="3.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="302.04" cy="277.2" r="3.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="83.75" cy="277.2" r="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<text x="488.67" y="280.57" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">C</text>
+<text x="488.67" y="35.85" font-size="10" fill="#777777" text-anchor="middle">winner</text>
+<text x="273.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The first clock to ring wins</text>
+<path d="M563.95 294.54L858 294.54" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M563.95 207.42L858 207.42" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M563.95 163.87L858 163.87" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M563.95 76.75L858 76.75" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<g clip-path="url(#c1)">
+<rect x="577.32" y="76.31" width="67.83" height="218.23" fill="#1f5fbf"/>
+<rect x="677.06" y="164.46" width="67.83" height="130.08" fill="#d9730d"/>
+<rect x="776.81" y="207.27" width="67.83" height="87.27" fill="#2e7d32"/>
+</g>
+<path d="M563.95 24.48L563.95 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M563.95 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M611.23 294.54L611.23 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="611.23" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">A, weight 5</text>
+<path d="M710.98 294.54L710.98 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="710.98" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">B, weight 3</text>
+<path d="M810.72 294.54L810.72 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="810.72" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">C, weight 2</text>
+<path d="M563.95 294.54L560.45 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="557.45" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M563.95 207.42L560.45 207.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="557.45" y="210.12" font-size="10" fill="#1a1a1a" text-anchor="end">20%</text>
+<path d="M563.95 163.87L560.45 163.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="557.45" y="166.57" font-size="10" fill="#1a1a1a" text-anchor="end">30%</text>
+<path d="M563.95 76.75L560.45 76.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="557.45" y="79.45" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<text x="611.23" y="67.47" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">50.1%</text>
+<text x="710.98" y="155.61" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">29.9%</text>
+<text x="810.72" y="198.43" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">20.0%</text>
+<text x="710.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Winners of 200,000 races</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 830.45 282.8" width="1107.27" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="47.07" y="23.48" width="368.71" height="221.66"/></clipPath>
+<clipPath id="c1"><rect x="454.29" y="23.48" width="368.71" height="221.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="830.45" height="282.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="64.74" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="107.75" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="150.77" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="193.79" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="236.8" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="279.82" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="322.83" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<rect x="365.85" y="152.62" width="32.26" height="91.52" fill="#2e7d32"/>
+<path d="M48.07 152.62L414.78 152.62" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+</g>
+<path d="M48.07 24.48L48.07 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M48.07 244.14L414.78 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M80.87 244.14L80.87 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="80.87" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M123.89 244.14L123.89 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="123.89" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M166.9 244.14L166.9 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="166.9" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M209.92 244.14L209.92 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="209.92" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M252.93 244.14L252.93 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="252.93" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M295.95 244.14L295.95 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="295.95" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M338.96 244.14L338.96 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.96" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M381.98 244.14L381.98 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="381.98" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="231.43" y="272.49" font-size="11" fill="#1a1a1a" text-anchor="middle">request number, in order of arrival</text>
+<path d="M48.07 244.14L44.57 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="246.84" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M48.07 152.62L44.57 152.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="155.31" font-size="10" fill="#1a1a1a" text-anchor="end">25%</text>
+<path d="M48.07 61.09L44.57 61.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.57" y="63.79" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<text x="11.28" y="137.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 134.31)">chance to have a seat at the end</text>
+<text x="80.87" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="123.89" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="166.9" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="209.92" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="252.93" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="295.95" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="338.96" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="381.98" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">25%</text>
+<text x="231.43" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Request i gets a seat with chance 2/i: fair</text>
+<g clip-path="url(#c1)">
+<rect x="471.96" y="178.98" width="32.26" height="65.16" fill="#d9730d"/>
+<rect x="514.97" y="178.98" width="32.26" height="65.16" fill="#d9730d"/>
+<rect x="557.99" y="200.7" width="32.26" height="43.44" fill="#d9730d"/>
+<rect x="601.01" y="186.22" width="32.26" height="57.92" fill="#d9730d"/>
+<rect x="644.02" y="166.92" width="32.26" height="77.22" fill="#d9730d"/>
+<rect x="687.04" y="141.17" width="32.26" height="102.97" fill="#d9730d"/>
+<rect x="730.05" y="106.85" width="32.26" height="137.29" fill="#d9730d"/>
+<rect x="773.07" y="61.09" width="32.26" height="183.05" fill="#d9730d"/>
+<path d="M455.29 152.62L822 152.62" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+</g>
+<path d="M455.29 24.48L455.29 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M455.29 244.14L822 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M488.09 244.14L488.09 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="488.09" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M531.11 244.14L531.11 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="531.11" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M574.12 244.14L574.12 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="574.12" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M617.14 244.14L617.14 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="617.14" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M660.15 244.14L660.15 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="660.15" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M703.17 244.14L703.17 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="703.17" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M746.18 244.14L746.18 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="746.18" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M789.2 244.14L789.2 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="789.2" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="638.64" y="272.49" font-size="11" fill="#1a1a1a" text-anchor="middle">request number, in order of arrival</text>
+<path d="M455.29 244.14L451.79 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="448.79" y="246.84" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
+<path d="M455.29 152.62L451.79 152.62" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="448.79" y="155.31" font-size="10" fill="#1a1a1a" text-anchor="end">25%</text>
+<path d="M455.29 61.09L451.79 61.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="448.79" y="63.79" font-size="10" fill="#1a1a1a" text-anchor="end">50%</text>
+<text x="488.09" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">18%</text>
+<text x="531.11" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">18%</text>
+<text x="574.12" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">12%</text>
+<text x="617.14" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">16%</text>
+<text x="660.15" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">21%</text>
+<text x="703.17" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">28%</text>
+<text x="746.18" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">38%</text>
+<text x="789.2" y="230.5" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">50%</text>
+<text x="638.64" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Every new request with chance 1/2: not fair</text>
+</svg>

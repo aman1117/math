@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 354.8" width="1251.27" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="538.35" height="308.22"/></clipPath>
+<clipPath id="c1"><rect x="582.97" y="23.48" width="348.03" height="308.22"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="354.8" fill="#ffffff"/>
+<rect x="216.07" y="37.75" width="116.21" height="30.62" fill="white" rx="5.03" ry="5.03" stroke="black" stroke-width="1.4"/>
+<path d="M272.3 70.9L135.6 120.84" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<path d="M130.79 122.6L135.7 117.4 137.9 123.41Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="77.51" y="125.53" width="102.8" height="30.62" fill="#dbe8fb" rx="5.03" ry="5.03" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M128.05 159.8L93.53 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M91.33 237.03L91.19 229.87 96.97 232.62Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="56.95" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M129.77 159.8L164.29 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M166.49 237.03L160.85 232.62 166.63 229.87Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="133.83" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M274.74 72.13L287.8 116.46" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<path d="M289.25 121.37L284.37 116.13 290.51 114.32Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="238.42" y="125.53" width="102.8" height="30.62" fill="#dbe8fb" rx="5.03" ry="5.03" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M288.96 159.8L254.44 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M252.24 237.03L252.1 229.87 257.88 232.62Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="217.86" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M290.68 159.8L325.2 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M327.4 237.03L321.76 232.62 327.54 229.87Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="294.73" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M276.09 70.78L443.9 121.24" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<path d="M448.81 122.71L441.76 123.93 443.6 117.8Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="399.32" y="125.53" width="102.8" height="30.62" fill="#dbe8fb" rx="5.03" ry="5.03" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M449.86 159.8L415.34 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M413.14 237.03L413 229.87 418.78 232.62Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="378.76" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<path d="M451.58 159.8L486.1 232.4" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M488.3 237.03L482.66 232.62 488.44 229.87Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="455.64" y="241.9" width="67.04" height="30.62" fill="#cfe8cf" rx="5.03" ry="5.03" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="274.17" y="56.57" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">A  B  C</text>
+<text x="128.91" y="144.35" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">?  ?  A</text>
+<text x="90.47" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">C  B  A</text>
+<text x="167.35" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">B  C  A</text>
+<text x="289.82" y="144.35" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">?  ?  B</text>
+<text x="251.38" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">C  A  B</text>
+<text x="328.26" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">A  C  B</text>
+<text x="450.72" y="144.35" font-size="13" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">?  ?  C</text>
+<text x="412.28" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">B  A  C</text>
+<text x="489.16" y="260.45" font-size="12" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">A  B  C</text>
+<text x="6" y="96.55" font-size="10.5" fill="#777777">last place:</text>
+<text x="6" y="109.15" font-size="10.5" fill="#777777">1 of 3</text>
+<text x="6" y="194.54" font-size="10.5" fill="#777777">middle:</text>
+<text x="6" y="207.14" font-size="10.5" fill="#777777">1 of 2</text>
+<text x="176.96" y="95.91" font-size="10.5" fill="#1f5fbf" text-anchor="middle">1/3</text>
+<text x="91.82" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="90.47" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="166.01" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="167.35" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="300.77" y="95.91" font-size="10.5" fill="#1f5fbf" text-anchor="middle">1/3</text>
+<text x="252.72" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="251.38" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="326.92" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="328.26" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="387.03" y="95.91" font-size="10.5" fill="#1f5fbf" text-anchor="middle">1/3</text>
+<text x="413.62" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="412.28" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="487.82" y="198.8" font-size="10.5" fill="#2e7d32" text-anchor="middle">1/2</text>
+<text x="489.16" y="292.02" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1/6</text>
+<text x="274.17" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Choose among those that are left: six runs, six orders</text>
+<g clip-path="url(#c1)">
+<rect x="599.7" y="126.55" width="39.6" height="204.15" fill="#f0b67f"/>
+<rect x="654.69" y="75.52" width="39.6" height="255.18" fill="#d9730d"/>
+<rect x="709.69" y="75.52" width="39.6" height="255.18" fill="#d9730d"/>
+<rect x="764.68" y="75.52" width="39.6" height="255.18" fill="#d9730d"/>
+<rect x="819.68" y="126.55" width="39.6" height="204.15" fill="#f0b67f"/>
+<rect x="874.67" y="126.55" width="39.6" height="204.15" fill="#f0b67f"/>
+<path d="M583.97 101.04L930 101.04" fill="none" stroke="black" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5.55 2.4"/>
+</g>
+<path d="M583.97 24.48L583.97 330.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M583.97 330.7L930 330.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M619.5 330.7L619.5 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="619.5" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">ABC</text>
+<path d="M674.49 330.7L674.49 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="674.49" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">ACB</text>
+<path d="M729.49 330.7L729.49 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="729.49" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">BAC</text>
+<path d="M784.48 330.7L784.48 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="784.48" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">BCA</text>
+<path d="M839.48 330.7L839.48 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="839.48" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">CAB</text>
+<path d="M894.47 330.7L894.47 334.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="894.47" y="344.7" font-size="10" fill="#1a1a1a" text-anchor="middle">CBA</text>
+<path d="M583.97 330.7L580.47 330.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="333.4" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M583.97 279.66L580.47 279.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="282.36" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M583.97 228.63L580.47 228.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="231.33" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M583.97 177.59L580.47 177.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="180.29" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M583.97 126.55L580.47 126.55" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="129.25" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M583.97 75.52L580.47 75.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="78.22" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M583.97 24.48L580.47 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="577.47" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<text x="561.63" y="180.56" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 561.63 177.59)">runs that end in this order (of 27)</text>
+<text x="619.5" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="674.49" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="729.49" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="784.48" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="839.48" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="894.47" y="231.87" font-size="12" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="756.98" y="60.49" font-size="10.5" fill="#1a1a1a" text-anchor="middle">fair would be 27 / 6 = 4.5 runs each</text>
+<text x="756.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Swap with anyone: not fair</text>
+</svg>
