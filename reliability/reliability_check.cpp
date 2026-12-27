@@ -1,5 +1,6 @@
 /// Checks every formula and every number of reliability/README.md: by hand, by listing all cases, or
 /// by simulation. If the text says it, this program computes it.
+#include <algorithm>
 #include <array>
 #include <cmath>
 
@@ -262,6 +263,16 @@ int main() {
         product &= close(1 / loss_rate(coded), mean_time_to_loss(coded), 5e-3);
     }
     checks.report("any 10 of 14: elimination fails in double precision, the ladder agrees with the product", worst > 0.5 && product, f("worst relative error of 48 repair times: {:.0f}{}", worst, negative ? ", some results are negative" : ""));
+    std::vector<double> errors;
+    int below_zero = 0;
+    for (int k = -500; k <= 500; ++k) {  // 2% per year changed in the 10th digit, a repair in 6 hours
+        const Group coded = {14, 4, (0.02 + k * 1e-11) / HOURS_PER_YEAR, 1 / 6.0};
+        const double solved = by_elimination(coded);
+        errors.push_back(std::abs(solved / mean_time_to_loss(coded) - 1)), below_zero += solved < 0;
+    }
+    std::sort(errors.begin(), errors.end());
+    checks.report("2% changed in the 10th digit: elimination is typically more than 100% wrong, and about half of its answers are negative", errors[500] > 1 && below_zero > 400 && below_zero < 600,
+                  f("median error {:.0f}%, {} of 1001 negative", 100 * errors[500], below_zero));
     checks.report("MTTDL 5.6 billion years; of a billion groups one is lost every 5.6 years", near(1 / per_year(3, 24) / 1e9, 5.6, 0.05) && near(1 / (1e9 * per_year(3, 24)), 5.6, 0.05));
     checks.report("two copies: 2.2e-6 per year, 2.2 of a million; 10 times faster: 10 and 100 times", close(per_year(2, 24), 2.2e-6, 0.01) && close(per_year(2, 24) / per_year(2, 2.4), 10) && close(per_year(3, 24) / per_year(3, 2.4), 100));
 

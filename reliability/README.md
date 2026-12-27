@@ -679,12 +679,12 @@ So read "eleven nines" as a statement about disks. AWS says itself that its dura
 malicious deletes". Against the rest you need other buildings, old versions, a delayed delete, and a backup that you have tested.
 
 **Computing it.** With real disks the two rates are more than 10,000 times apart. A normal equation solver subtracts numbers that
-are almost equal, step after step. For Reed-Solomon 10 + 4 its result in double precision is
-[mostly rounding error](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means):
-71% or 85% are missing, depending on the machine, and for some repair times it is even negative. The rule of the ladder,
-$(n - i) \lambda T_i = 1 + i \mu T_{i-1}$, only adds, multiplies and divides positive numbers, so almost no digits are lost.
-`system-design/blob_storage/durability.hpp` works this way.
-[Rounding errors that grow](../numerics/README.md#rounding-errors-that-grow) explains the trap.
+are almost equal, step after step. For Reed-Solomon 10 + 4 with a repair in 6 hours, its result in double precision is
+[mostly rounding error](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means),
+on every processor. Change the 2% in the 10th digit, and you get a completely different answer. The typical error is more than
+100%, and about half of the answers are even negative. The rule of the ladder, $(n - i) \lambda T_i = 1 + i \mu T_{i-1}$, only
+adds, multiplies and divides positive numbers, so almost no digits are lost. `system-design/blob_storage/durability.hpp` works
+this way. [Rounding errors that grow](../numerics/README.md#rounding-errors-that-grow) explains the trap.
 
 **Careful.** *"The MTTDL is 5.6 billion years, so my data is safe for billions of years."* This number (three copies, repair in
 one day) belongs to *one* group of three disks. With a billion groups you lose one every 5.6 years. Real disks also get old, and a

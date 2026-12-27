@@ -1,8 +1,8 @@
 /// Checks every formula and every number of numerics/README.md: by hand, by listing all numbers of a
 /// small format, with exact fractions, or by experiment. If the text says it, this program computes it.
 ///
-/// Numbers that depend on the order of the operations (the elimination, the training runs) differ
-/// between machines, so for those the check tests the claim, not the digits.
+/// The training runs give other numbers on other machines, so for those the check tests the claim, not
+/// the digits.
 #include <bit>
 #include <cmath>
 #include <limits>
@@ -24,6 +24,40 @@ namespace {
 bool near(double a, double b, double tolerance = 1e-9) { return std::abs(a - b) <= tolerance; }
 bool close(double a, double b, double relative) { return std::abs(a - b) <= relative * std::abs(b); }
 
+/// The equations of the disks, solved by elimination with exchanged lines, as solve() in common/linalg
+/// does it. z - x · y is calculated with one rounding (fused) or with two, whatever the compiler likes.
+double exchanged(const Group& g, bool fused) {
+    const auto minus_product = [fused](double z, double x, double y) {
+        const volatile double product = x * y;  // volatile: the compiler must not fuse it on its own
+        return fused ? std::fma(-x, y, z) : z - product;
+    };
+    const std::size_t m = static_cast<std::size_t>(g.lost) + 1;
+    std::vector<std::vector<double>> A(m, std::vector<double>(m + 1, 0));  // the last column is the right side
+    for (std::size_t i = 0; i < m; ++i) {
+        const double a = g.deaths(static_cast<int>(i)), b = g.repairs(static_cast<int>(i));
+        A[i][i] = a + b, A[i][m] = 1;
+        if (i + 1 < m) A[i][i + 1] = -a;
+        if (i > 0) A[i][i - 1] = -b;
+    }
+    for (std::size_t c = 0; c < m; ++c) {
+        std::size_t top = c;
+        for (std::size_t r = c + 1; r < m; ++r)
+            if (std::abs(A[r][c]) > std::abs(A[top][c])) top = r;
+        std::swap(A[top], A[c]);
+        for (std::size_t r = c + 1; r < m; ++r) {
+            const double k = A[r][c] / A[c][c];
+            for (std::size_t j = c; j <= m && k != 0; ++j) A[r][j] = minus_product(A[r][j], k, A[c][j]);
+        }
+    }
+    std::vector<double> x(m);
+    for (std::size_t r = m; r-- > 0;) {
+        double s = A[r][m];
+        for (std::size_t k = r + 1; k < m; ++k) s = minus_product(s, A[r][k], x[k]);
+        x[r] = s / A[r][r];
+    }
+    return x[0];
+}
+
 void floating_point(Checks& checks) {
     checks.section("1. Floating-point numbers");
     checks.report("0.1 + 0.2 = 0.30000000000000004, not 0.3; 1.1 + 2.2 = 3.3000000000000003, not 3.3",
@@ -32,6 +66,8 @@ void floating_point(Checks& checks) {
 
     const std::vector<double> expected = {0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 10, 12, 14};
     checks.report("the 28 numbers of the 6-bit format are those of the table", TINY.numbers() == expected);
+    checks.report("the gap does not change at 0.25; in the special row a number is 0.f times 2^(1 - b)", TINY.gap(0.1) == 0.0625 && TINY.gap(0.25) == 0.0625 && TINY.gap(0.5) == 0.125 && bits_of(TINY, 0.1875).exponent == "000" &&
+                                                                                                      bits_of(TINY, 0.1875).mantissa == "11" && 0.1875 == 0.75 * std::ldexp(1.0, 1 - TINY.bias()));
     checks.report("its bias is 3; 3.5 = 1.11 (binary) times 2^1 has sign 0, code 100, mantissa 11", TINY.bias() == 3 && bits_of(TINY, 3.5).sign == "0" && bits_of(TINY, 3.5).exponent == "100" && bits_of(TINY, 3.5).mantissa == "11");
     bool nearest = true;
     for (double x = 0; x < 15; x += 1 / 1024.0) {
@@ -84,6 +120,8 @@ void floating_point(Checks& checks) {
     bool never = true;
     for (int j = 1; j <= 60; ++j) never &= !(tenth * Fraction(BigInt(1).shifted_left(j)) == Fraction(BigInt((BigInt(1).shifted_left(j)).divided_by(10))));
     checks.report("1/10 is not n / 2^j for j up to 60; its binary digits repeat 0011", never && bits_of(FP64, 0.1).mantissa.substr(0, 16) == "1001100110011001");
+    const auto changed = [](double x, double y) { return std::bit_cast<std::uint64_t>(x) ^ std::bit_cast<std::uint64_t>(y); };
+    checks.report("40.3 and 40.4 differ down to the last bit, 120 and 121 in one bit near the front", std::countr_zero(changed(40.3, 40.4)) == 0 && std::countr_zero(changed(120, 121)) == 46 && std::popcount(changed(120, 121)) == 1);
     checks.report("exact in a double: 0.75, 2^60; not 0.6, not 2^60 + 1", Fraction::of(0.75) == Fraction(3) / Fraction(4) && !(Fraction::of(0.6) == Fraction(3) / Fraction(5)) &&
                                                                             static_cast<double>((1LL << 60) + 1) == std::ldexp(1.0, 60));
     checks.report("a float counts only to 2^24 = 16,777,216", 16777216.0f + 1.0f == 16777216.0f && 16777215.0f + 1.0f == 16777216.0f);
@@ -156,8 +194,7 @@ void growing_errors(Checks& checks) {
     const std::vector<double> plain_climbs = ladder<double>(g, as_double);
     for (std::size_t k = 0; k < climbs.size(); ++k) ladder_fine &= std::abs(plain_climbs[k] / climbs[k].value() - 1) < 1e-15;
     checks.report("b / a: 5,563, 12,053, 19,723, 28,927", near(factor[0], 5563, 0.5) && near(factor[1], 12053, 0.5) && near(factor[2], 19723, 0.5) && near(factor[3], 28927, 0.5));
-    checks.report("the error of the elimination grows by about b / a per line (3e-13, 3e-9, 7e-5 on our machine)", wrong[0] < 1e-12 && wrong[1] > wrong[0] * 1000 && wrong[1] < 1e-7 && wrong[2] > wrong[1] * 1000 && wrong[2] < 1e-3,
-                  f("{:.0e}, {:.0e}, {:.0e}, {:.0e}", wrong[0], wrong[1], wrong[2], wrong[3]));
+    checks.report("the error of the elimination grows by about b / a per line: 3e-13, 3e-9, 7e-5, 66%", f("{:.0e} {:.0e} {:.0e} {:.0%}", wrong[0], wrong[1], wrong[2], wrong[3]) == "3e-13 3e-09 7e-05 66%");
     bool always_one = true;
     Fraction back = 0;
     for (int i = 0; i <= g.lost; ++i) {
@@ -172,9 +209,30 @@ void growing_errors(Checks& checks) {
     checks.report("all errors of the ladder are below 1e-15", ladder_fine);
     const double product = factor[0] * factor[1] * factor[2] * factor[3] * std::ldexp(1.0, -53);
     checks.report("the factors together: 3.8e16, times u: 4.2", close(factor[0] * factor[1] * factor[2] * factor[3], 3.8e16, 0.01) && near(product, 4.2, 0.06));
-    checks.report("elimination is wrong by more than 50%, with both orders of the steps", std::abs(e.total / days - 1) > 0.5 && std::abs(by_solver(g) / days - 1) > 0.5, f("{:+.0%} and {:+.0%}", e.total / days - 1, by_solver(g) / days - 1));
+    bool solved = true;
+    for (int i = 0; i <= g.lost; ++i) {
+        Fraction here = 0, worse = 0, better = 0;  // the time that is left is the sum of all climbs from here on
+        for (int k = 0; k <= g.lost; ++k) {
+            const Fraction& climb = climbs[static_cast<std::size_t>(k)];
+            if (k >= i) here = here + climb;
+            if (k > i) worse = worse + climb;
+            if (i > 0 && k >= i - 1) better = better + climb;
+        }
+        const Fraction die = Fraction::of(g.deaths(i)), repair = Fraction::of(g.repairs(i));
+        solved &= (die + repair) * here == Fraction(1) + die * worse + repair * better;
+    }
+    checks.report("the ladder solves (a + b) · T = 1 + a · T(worse) + b · T(better) in every line, exactly", solved);
+    checks.report("with one piece missing: a = 13 · 2.3e-6 = 0.00003 and b = 1/6", near(g.die, 2.3e-6, 5e-8) && near(g.deaths(1), 0.00003, 5e-7) && near(g.repairs(1), 1 / 6.0));
+    checks.report("66% are missing after the elimination", near(e.total / days - 1, -0.66, 5e-3), f("{:+.1%}", e.total / days - 1));
+    checks.report("another order of the steps: 85% are missing if z - x · y has two roundings, 71% if it has one", near(exchanged(g, false) / days - 1, -0.85, 5e-3) && near(exchanged(g, true) / days - 1, -0.71, 5e-3),
+                  f("solve() on this machine: {:+.1%}", by_solver(g) / days - 1));
     const Group fast = ten_plus_four(3);
-    checks.report("a repair in 3 hours: a negative time, or 100% wrong", eliminate(fast).total < 0 || std::abs(eliminate(fast).total / exact_total(fast) - 1) > 0.9, f("{:.2e} hours", eliminate(fast).total));
+    checks.report("a repair in 3 hours: a negative time in all three", eliminate(fast).total < 0 && exchanged(fast, false) < 0 && exchanged(fast, true) < 0, f("{:.2e} hours", eliminate(fast).total));
+    Group nudged = g;
+    nudged.die = -std::log(1 - 0.02000000001) / 8766;
+    const double moved = exact_total(nudged);
+    checks.report("2% changed in the 10th digit: the right result changes in its 10th digit, too", f("{:.6e}", moved) == f("{:.6e}", days) && std::abs(moved / days - 1) > 1e-9 && std::abs(moved / days - 1) < 1e-8, f("{:.10e} and {:.10e}", days, moved));
+    checks.report("but the elimination changes from 66% to 37% too little", near(eliminate(nudged).total / moved - 1, -0.37, 5e-3), f("{:+.1%}", eliminate(nudged).total / moved - 1));
     Fraction sum = 0;
     for (const Fraction& c : climbs) sum = sum + c;
     checks.report("the exact fraction has about 800 digits at the top and at the bottom", sum.n.str().size() > 700 && sum.d.str().size() > 700, f("{} and {}", sum.n.str().size(), sum.d.str().size()));
@@ -202,6 +260,9 @@ void growing_errors(Checks& checks) {
     checks.report("the same start gives the same losses to the last bit (2,000 steps)", repeatable);
     checks.report("one weight 2e-16 larger: the first step agrees to 14 digits", std::abs(loss_a[0] / loss_b[0] - 1) < 1e-13 && f("{:.5f}", loss_a[0]) == "83.30793", f("{:.5f}", loss_a[0]));
     const double end = *std::max_element(distance.begin(), distance.end());
+    TinyRnn faster(NIGHT_SHIFT, 32, 0, 25, 0.2);  // a wrong update: every weight moves twice as far
+    const double loss_1 = faster.step(), loss_2 = faster.step();
+    checks.report("the loss of step 1 can't show a wrong update of the weights, the loss of step 2 does", loss_1 == loss_a[0] && std::abs(loss_2 / loss_a[1] - 1) > 1e-3, f("{:.4f} instead of {:.4f}", loss_2, loss_a[1]));
     checks.report("later the weights differ by more than 0.05", end > 0.05, f("{:.0e} after step 1, at most {:.2f}", distance[0], end));
     const auto learned = [](const std::vector<double>& l) { return average(std::vector<double>(l.end() - 500, l.end())) / 25; };
     std::vector<double> others;
@@ -323,6 +384,9 @@ void quantisation(Checks& checks) {
         ends.push_back(v);
     }
     checks.report("bf16: 10,000 updates of 0.0001 leave 1 at 1; with stochastic rounding the average is 2.00", weight == 1 && near(BF16.gap(1), 0.0078, 5e-5) && near(average(ends), 2, 0.01), f("{:.3f}", average(ends)));
+    double spread = 0;
+    for (const double v : ends) spread += (v - 2) * (v - 2) / static_cast<double>(ends.size());
+    checks.report("a single weight ends about 0.09 above or below 2", near(std::sqrt(spread), 0.09, 0.01), f("{:.3f}", std::sqrt(spread)));
     checks.report("maps: 1.1 billion × 672 bytes = 740 GB, × 3 bytes = 3.3 GB; 64 codes for 1,024 numbers", near(1.1 * 672, 740, 1) && near(1.1 * 3, 3.3) && 1024 / 64 == 16);
     const EvenGrid layer = EvenGrid::for_values({-0.6, 0.4}, 127);
     checks.report("your turn: step 0.0047, largest error 0.0024, and 0.001 becomes 0", near(layer.step, 0.0047, 5e-5) && near(layer.step / 2, 0.0024, 5e-5) && near(0.001 / layer.step, 0.21, 5e-3) && layer.code(0.001) == 0);
@@ -381,6 +445,9 @@ void search(Checks& checks) {
     double flat = 1;
     for (int i = 0; i < 10; ++i) flat -= flat * flat / (2 * flat);
     checks.report("x² = 0 has the slope 0 at its root: there Newton only halves the error", near(flat, std::ldexp(1.0, -10), 1e-15));
+    checks.report("Newton on the slope of a parabola lands at its lowest point in one step", near(newton([](double w) { return 6 * (w - 1.5); }, [](double) { return 6.0; }, 20, 1), 1.5, 1e-14));
+    const double cube = bisect([](double v) { return ((v - 3) * v + 3) * v - 1; }, 0, 2.7).first;  // (v - 1)^3, multiplied out
+    checks.report("rounding errors in f limit the answer: (x - 1)^3 = 0, multiplied out, is right only to about 5 digits", std::abs(cube - 1) > 1e-9 && std::abs(cube - 1) < 1e-4, f("{:.10f}", cube));
     double jump = 0;
     std::string path = "0";
     for (int i = 0; i < 3; ++i) jump -= (jump * jump * jump - 2 * jump + 2) / (3 * jump * jump - 2), path += f(" {:g}", jump);

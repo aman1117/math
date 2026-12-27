@@ -7,7 +7,7 @@
 /// and a problem with one valley, a line through 20 points, where the same change dies out.
 ///
 ///     ./run numerics/butterfly
-///     ./run numerics/butterfly --nudge 1e-9      a change a million times larger: how many steps earlier?
+///     ./run numerics/butterfly --nudge 1e-9      a change some million times larger: how many steps earlier?
 ///     ./run numerics/butterfly --nudge 0         no change: the difference must be exactly 0
 ///     ./run numerics/butterfly --hidden 8        a smaller network: does the difference grow here too?
 #include <cmath>
@@ -32,8 +32,8 @@ struct Run {
     TinyRnn net;
     std::vector<double> losses;
 };
-Run train(int hidden, i64 seed, int steps) {
-    Run r{TinyRnn(NIGHT_SHIFT, hidden, static_cast<u64>(seed)), {}};
+Run train(int hidden, u64 seed, int steps) {
+    Run r{TinyRnn(NIGHT_SHIFT, hidden, seed), {}};
     for (int s = 0; s < steps; ++s) r.losses.push_back(r.net.step());
     return r;
 }
@@ -42,13 +42,17 @@ Run train(int hidden, i64 seed, int steps) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Train a small recurrent network twice, with one weight changed in the 16th digit.");
-    const int steps = static_cast<int>(args.integer("--steps", 2000, "training steps of each run"));
-    const int hidden = static_cast<int>(args.integer("--hidden", 32, "memory cells of the network"));
+    const i64 asked_steps = args.integer("--steps", 2000, "training steps of each run"), asked_hidden = args.integer("--hidden", 32, "memory cells of the network");
     const double nudge = args.real("--nudge", 2.220446049250313e-16, "added to one weight of run B before the first step");
-    const i64 seed = args.integer("--seed", 0, "another seed gives other starting weights");
+    const u64 seed = static_cast<u64>(args.integer("--seed", 0, "another seed gives other starting weights"));
     args.done();
+    if (asked_steps < 1 || asked_steps > 20000 || asked_hidden < 1 || asked_hidden > 128 || std::abs(nudge) > 1) {
+        eprint("--steps must be from 1 to 20000, --hidden from 1 to 128, and --nudge from -1 to 1");
+        return 2;
+    }
+    const int steps = static_cast<int>(asked_steps), hidden = static_cast<int>(asked_hidden);
 
-    TinyRnn a(NIGHT_SHIFT, hidden, static_cast<u64>(seed)), b(NIGHT_SHIFT, hidden, static_cast<u64>(seed));
+    TinyRnn a(NIGHT_SHIFT, hidden, seed), b(NIGHT_SHIFT, hidden, seed);
     b.w[static_cast<std::size_t>(hidden * a.V)] += nudge;  // the first weight of the memory matrix
     print("{:,} weights, all equal in both runs, except one: in run B it is {:.2g} larger.\n", a.w.size(), nudge);
     print("  {:>6s} {:>10s} {:>10s} {:>14s} {:>20s}", "step", "loss A", "loss B", "difference", "largest difference");
@@ -81,8 +85,8 @@ int main(int argc, char** argv) {
     print("Control 2: has run B learned less? Average loss per character over the last quarter:");
     std::vector<double> others;
     double nearest = 1e300;
-    for (i64 other = seed + 1; other <= seed + 6; ++other) {
-        const Run r = train(hidden, other, steps);
+    for (u64 k = 1; k <= 6; ++k) {
+        const Run r = train(hidden, seed + k, steps);
         others.push_back(learned(r.losses)), nearest = std::min(nearest, TinyRnn::distance(a, r.net));
     }
     const auto [lo, hi] = std::minmax_element(others.begin(), others.end());

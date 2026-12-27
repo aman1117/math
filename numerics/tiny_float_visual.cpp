@@ -69,8 +69,8 @@ int main(int argc, char** argv) {
     for (const double x : all) line[static_cast<std::size_t>(std::lround(x / tiny.largest() * 69))] = '|';
     print("  {}", line);
     print("  0{}{:g}\n", repeat(" ", 68 - static_cast<long long>(f("{:g}", tiny.largest()).size()) + 1), tiny.largest());
-    print("  Between two powers of two the gaps are equal. At each power of two they double:");
-    print("  near 1 the gap is {:g}, near {:g} it is {:g}. Large numbers are rough, small ones fine.", tiny.epsilon(), tiny.largest(), tiny.gap(tiny.largest()));
+    print("  Between two powers of two the gaps are equal. At each power of two they double (not at {:g}, where the", tiny.smallest_normal());
+    print("  special row ends): near 1 the gap is {:g}, near {:g} it is {:g}. Large numbers are rough, small ones fine.", tiny.epsilon(), tiny.largest(), tiny.gap(tiny.largest()));
     next_step();
 
     print("STEP 2: store three decimal numbers in this format. Each becomes the nearest number of the list.\n");
@@ -145,8 +145,8 @@ int main(int argc, char** argv) {
     }
     print("  bf16 (16 bits, floating point) for the same weights:");
     for (const double w : weights) print("    {:>8.2f} {:>19.4f} {:>27s}", w, BF16.round(w), f("{:.2f}%", 100 * std::abs(BF16.round(w) - w) / std::abs(w)));
-    print("\n  A grid has the same absolute error everywhere: small weights suffer. Floating point has");
-    print("  the same relative error everywhere: at most {:.2f}% in bf16.", 100 * BF16.epsilon() / 2);
+    print("\n  A grid has the same limit for the absolute error everywhere: small weights suffer. Floating point");
+    print("  has the same limit for the relative error everywhere: {:.2f}% in bf16.", 100 * BF16.epsilon() / 2);
     next_step();
 
     print("STEP 7: solve an equation by halving. With a million objects algebra has no chance; three are enough here.\n");

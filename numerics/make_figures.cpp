@@ -135,7 +135,7 @@ void fig_adding() {
     save(fig, "adding");
 }
 
-// ---------------------------------------------------------------- 4. digits lost state by state
+// ---------------------------------------------------------------- 4. digits lost line by line
 
 void fig_lost_digits() {
     Figure fig(12, 4.6);
@@ -166,7 +166,7 @@ void fig_lost_digits() {
     a.set_xticks({0, 1, 2, 3, 4});
     a.set_xlabel("missing pieces");
     a.set_ylabel("relative error of the time to lose one more");
-    a.set_title("Each state multiplies the error", bold());
+    a.set_title("Each line multiplies the error", bold());
     Axes& b = *ax[1];
     std::vector<double> hours, by_elimination, by_ladder;
     for (double h = 1; h <= 100; h *= 1.05) {

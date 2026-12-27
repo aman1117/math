@@ -65,7 +65,7 @@
 <text x="371.15" y="69.47" font-size="10.5" fill="#c62828" text-anchor="end">× 28,927</text>
 <text x="386.61" y="274.76" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">ladder: only + × ÷</text>
 <text x="279.21" y="69.36" font-size="11" fill="#c62828" text-anchor="end" font-weight="bold">elimination</text>
-<text x="251.28" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Each state multiplies the error</text>
+<text x="251.28" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Each line multiplies the error</text>
 <g clip-path="url(#c1)">
 <circle cx="526.36" cy="65.61" r="2" fill="#c62828" stroke="#c62828" stroke-width="1"/>
 <circle cx="529.72" cy="65.6" r="2" fill="#c62828" stroke="#c62828" stroke-width="1"/>
