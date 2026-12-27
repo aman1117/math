@@ -177,7 +177,7 @@ Now the difference is obvious.
 **In symbols.** With $N$ values $x_1, \dots, x_N$ and their mean $\mu$:
 
 ```math
-\operatorname{Var}(X) = \mathbb{E}\big[(X - \mu)^2\big] = \frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2
+\mathrm{Var}(X) = \mathbb{E}\big[(X - \mu)^2\big] = \frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2
 ```
 
 "The variance is the average squared distance from the mean."
@@ -192,13 +192,13 @@ $\lvert x_i - \mu \rvert$ would not cancel either. But squares have two properti
 1. **The mean is exactly the point with the smallest average square.** Take any other centre $c$. Write $x_i - c = (x_i - \mu) + (\mu - c)$
    and multiply out the square. The middle term contains the sum of all deviations, which is 0, so it disappears. What is left:
 
-   $$\frac{1}{N} \sum_i (x_i - c)^2 = \operatorname{Var}(X) + (\mu - c)^2$$
+   $$\frac{1}{N} \sum_i (x_i - c)^2 = \mathrm{Var}(X) + (\mu - c)^2$$
 
    The extra part is never negative, so every other centre is worse. Mean and variance belong together.
 2. **Variances of independent quantities add up.** That is the next big idea, in [Adding random quantities](#adding-random-quantities).
 
 **A shortcut.** Put $c = 0$ into the formula above and move the last term to the other side:
-$\operatorname{Var}(X) = \mathbb{E}[X^2] - \mu^2$, "the mean of the squares minus the square of the mean". For B:
+$\mathrm{Var}(X) = \mathbb{E}[X^2] - \mu^2$, "the mean of the squares minus the square of the mean". For B:
 $(1600 + 25{,}600 + 3600 + 19{,}600) / 4 - 100^2 = 12{,}600 - 10{,}000 = 2600$.
 
 **Your turn.** What is the variance of 2, 4, 6?
@@ -237,7 +237,7 @@ the bands have nothing in common.
 **In symbols.**
 
 ```math
-\sigma = \sqrt{\operatorname{Var}(X)} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2}
+\sigma = \sqrt{\mathrm{Var}(X)} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2}
 ```
 
 "Sigma is the root of the average squared distance." Programs call it `std` or `sd`. Two rules follow directly:
@@ -361,7 +361,7 @@ $\sqrt{2} \approx 1.41$, not $1 + 1 = 2$, because in half of the cases the coins
 **In symbols.** If $X$ and $Y$ are independent:
 
 ```math
-\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) \qquad \operatorname{Var}(a X + b) = a^2 \operatorname{Var}(X)
+\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) \qquad \mathrm{Var}(a X + b) = a^2\,\mathrm{Var}(X)
 ```
 
 For $n$ independent copies with standard deviation $\sigma$ it follows:
@@ -381,7 +381,7 @@ systems can run closer to their limit.
 
 $$(d_x + d_y)^2 = d_x^2 + 2 d_x d_y + d_y^2$$
 
-Take the average of each term. The first and the last give $\operatorname{Var}(X)$ and $\operatorname{Var}(Y)$. The middle one gives 0: if $X$ and $Y$ are independent,
+Take the average of each term. The first and the last give $\mathrm{Var}(X)$ and $\mathrm{Var}(Y)$. The middle one gives 0: if $X$ and $Y$ are independent,
 then for every $d_x$ the $d_y$ is as often above 0 as below it, and the products cancel. For the coins the four products are
 $+1, -1, -1, +1$.
 
@@ -433,7 +433,7 @@ The average product is $140 / 4 = 35$. It is positive, because both deviations a
 the **correlation** $\rho$ ("rho"), a number between $-1$ and $+1$:
 
 ```math
-\operatorname{Cov}(X, Y) = \mathbb{E}\big[(X - \mu_X)(Y - \mu_Y)\big] \qquad \rho = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \sigma_Y}
+\mathrm{Cov}(X, Y) = \mathbb{E}\big[(X - \mu_X)(Y - \mu_Y)\big] \qquad \rho = \frac{\mathrm{Cov}(X, Y)}{\sigma_X \sigma_Y}
 ```
 
 Here $\sigma_X = 11.2$ and $\sigma_Y = 3.16$, so $\rho = 35 / (11.2 \cdot 3.16) = 0.99$: almost a perfect straight line.
@@ -447,7 +447,7 @@ average. On the left everything is green. On the right green and red cancel almo
 sum and of their difference. Multiplying out as in the [last lesson](#adding-random-quantities), but now *keeping* the middle term, gives $1 + 1 + 2\rho$
 for the sum and $1 + 1 - 2\rho$ for the difference. A variance is never negative. So $2 + 2\rho \ge 0$ and $2 - 2\rho \ge 0$, which means
 $-1 \le \rho \le 1$. The same calculation gives the full rule for sums:
-$\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2 \operatorname{Cov}(X, Y)$.
+$\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2 \thinspace \mathrm{Cov}(X, Y)$.
 
 **Careful.** Two different traps:
 
@@ -593,7 +593,7 @@ separately.
 ```math
 \begin{aligned}
 \mathbb{E}[X] &= \sum_g P(G = g) \cdot \mathbb{E}[X \mid G = g] \\
-\operatorname{Var}(X) &= \underbrace{\mathbb{E}[\operatorname{Var}(X \mid G)]}_{\text{inside}} + \underbrace{\operatorname{Var}(\mathbb{E}[X \mid G])}_{\text{between}}
+\mathrm{Var}(X) &= \underbrace{\mathbb{E}[\mathrm{Var}(X \mid G)]}_{\text{inside}} + \underbrace{\mathrm{Var}(\mathbb{E}[X \mid G])}_{\text{between}}
 \end{aligned}
 ```
 
@@ -737,7 +737,7 @@ $0.8 \cdot 1 + 0.2 \cdot 50 = 10.8$ ms. No single read takes that long; it is wh
 <details><summary>2. When may you add expected values, and when may you add variances?</summary>
 
 Expected values: always, even for dependent quantities. Variances: only if the quantities are independent (or at least uncorrelated). Otherwise add
-$2\operatorname{Cov}(X, Y)$. Standard deviations never add for independent quantities.
+$2 \thinspace \mathrm{Cov}(X, Y)$. Standard deviations never add for independent quantities.
 
 </details>
 

@@ -11,7 +11,9 @@
 #include "common/text.hpp"
 
 #if defined(_WIN32)
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #else
 #include <csignal>
@@ -104,9 +106,10 @@ int Child::wait() {
     handle_ = -1;
     return static_cast<int>(code);
 }
-void Child::stop() {
+void Child::kill() {
     if (handle_ != -1) TerminateProcess(reinterpret_cast<HANDLE>(handle_), 1), wait();
 }
+void Child::stop() { kill(); }
 std::string self_path() {
     char buf[4096];
     GetModuleFileNameA(nullptr, buf, sizeof buf);
@@ -154,7 +157,7 @@ RunResult run_program(const std::vector<std::string>& command, const std::string
     const auto t0 = std::chrono::steady_clock::now();
     int fd[2];
     pid_t p;
-    std::fflush(nullptr);
+    std::fflush(stdout), std::fflush(stderr);  // or the new process would print our unwritten text again
     {
         const std::lock_guard lock(starting);
         if (pipe(fd) != 0) throw std::runtime_error("pipe failed");
@@ -182,7 +185,7 @@ RunResult run_program(const std::vector<std::string>& command, const std::string
     return r;
 }
 Child::Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env, bool quiet) {
-    std::fflush(nullptr);
+    std::fflush(stdout), std::fflush(stderr);  // or the new process would print our unwritten text again
     const std::lock_guard lock(starting);
     const int null = quiet ? open("/dev/null", O_WRONLY) : -1;
     handle_ = launch(command, "", env, null, false);
@@ -195,7 +198,10 @@ int Child::wait() {
     return status_code(st);
 }
 void Child::stop() {
-    if (handle_ > 0) kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+}
+void Child::kill() {
+    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGKILL), wait();
 }
 std::string self_path() {
 #if defined(__APPLE__)

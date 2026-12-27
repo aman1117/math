@@ -1,0 +1,54 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Every module's check with four compilers, then every link, formula and command in the text.
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, cxx: g++ }
+          - { os: ubuntu-latest, cxx: clang++ }
+          - { os: macos-latest, cxx: clang++ }
+          - { os: windows-latest, cxx: cl }
+    runs-on: ${{ matrix.os }}
+    # GitHub sometimes has no free macOS machine; that alone must not turn the badge red.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v5
+      - if: runner.os != 'Windows'
+        run: ./run checks
+      - if: runner.os == 'Windows'
+        run: .\run.ps1 checks
+
+  # The same checks, stopping at the first memory error or undefined operation.
+  memory-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: LAB_SAFE=1 ./run checks
+
+  # Every program compiles, not only the checks.
+  build-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 4
+
+  # Links into the ml and system-design repositories point to sections that exist.
+  links-between-repositories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: math }
+      - uses: actions/checkout@v5
+        with: { repository: aman1117/ml, path: ml }
+      - uses: actions/checkout@v5
+        with: { repository: aman1117/system-design, path: system-design }
+      - run: cd math && ./run tools/docs_check --need-siblings
