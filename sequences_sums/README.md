@@ -915,7 +915,7 @@ Remember the last key instead of the position, and every page costs the same.
 
 </details>
 
-<details><summary>2. Derive 1 + r + ... + r^(n−1). When may you use 1/(1 − r)?</summary>
+<details><summary>2. Derive the sum 1 + r + r² + … with n terms. When may you use 1/(1 − r)?</summary>
 
 Multiply the sum $S$ by $r$: every term becomes the next one. Subtract: everything in the middle cancels, and $S - rS = 1 - r^n$. So
 $S = (1 - r^n)/(1 - r)$. If $r$ lies between −1 and 1, $r^n$ goes to 0, and the endless sum is $1/(1 - r)$. For $r = 1$ the sum is $n$. For

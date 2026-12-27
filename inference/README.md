@@ -1003,7 +1003,7 @@ raise at least one alarm?
 
 <details><summary>Answer</summary>
 
-1 − 0.99^50 = 39%. For at most 5% false alarms per release, Bonferroni says 0.05/50 = 0.001 for each metric.
+1 − 0.99⁵⁰ = 39%. For at most 5% false alarms per release, Bonferroni says 0.05/50 = 0.001 for each metric.
 
 </details>
 

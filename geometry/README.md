@@ -455,8 +455,8 @@ places.
 | You want | Formula | Example |
 |---|---|---|
 | the width of a map cell | width at the equator · cos φ | a [geohash](#grids-quadtrees-and-space-filling-curves) cell with 6 characters: 1,223 m at the equator, 805 m in Paris |
-| the width of a map tile on the ground (2^zoom tiles go once around the Earth) | 40,075 km / 2^zoom · cos φ | zoom 14 at 40° north: 2.446 · 0.766 = 1.87 km |
-| the surface of a sphere | 4πR² | the Earth: 510 million km². Divided by the 6 · 4^12 S2 cells of level 12 (see below): 5.07 km² per cell |
+| the width of a map tile on the ground ($2^{\text{zoom}}$ tiles go once around the Earth) | $40{,}075 \text{ km} / 2^{\text{zoom}} \cdot \cos \varphi$ | zoom 14 at 40° north: 2.446 · 0.766 = 1.87 km |
+| the surface of a sphere | 4πR² | the Earth: 510 million km². Divided by the 6 · 4¹² S2 cells of level 12 (see below): 5.07 km² per cell |
 
 *Why 4πR²?* Put a paper tube around the equator, as high as the sphere. It is 2πR around and 2R high, so its area is 4πR². Cut tube and sphere into
 thin rings at the same heights. At the latitude φ, the ring of the sphere is shorter by the factor cos φ. But its surface is tilted, so it is wider by
@@ -843,7 +843,7 @@ for one new point is fast, so it can be done
 
 **A vector in 64 bytes.** 1,024 numbers of 4 bytes are 4,096 bytes per vector. **Product quantisation** (PQ) needs 64. Cut the vector into 64 pieces
 with 16 numbers each. For every piece, k-means finds 256 typical pieces (the *centroids*). Store only the number of the closest one: one byte. You
-keep only 64 · 256 = 16,384 typical pieces in memory, but the codes can name 256^64 different vectors
+keep only 64 · 256 = 16,384 typical pieces in memory, but the codes can name 256⁶⁴ different vectors
 ([Multiply choices, add cases](../counting/README.md#multiply-choices-add-cases)).
 
 It is also fast, because a squared distance is a sum over all entries. So it splits into pieces without any error:
