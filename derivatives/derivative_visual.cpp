@@ -27,8 +27,8 @@ using namespace derivatives;
 namespace {
 
 void heading(int step, const std::string& text) { print("{}\n{}\n", repeat("=", 86), bold(f("STEP {}: {}", step, text))); }
-/// A number with a real minus sign, at least `width` characters wide.
-std::string num(double x, const std::string& spec, std::size_t width) { return rjust(replace_all(f(spec, x), "-", "−"), width); }
+/// A number with a real minus sign, at least `width` characters wide. (x + 0.0 turns −0 into 0.)
+std::string num(double x, const std::string& spec, std::size_t width) { return rjust(replace_all(f(spec, x + 0.0), "-", "−"), width); }
 
 void towards_a_hole(int tries) {
     heading(1, f("a client tries at most {} times. Each try fails with probability p.", tries));
@@ -59,17 +59,22 @@ void nudge_a_weight(double w, const TinyNet& net, double rate) {
         print("  The sign says: a larger weight makes the loss {}. So go {}.", s < 0 ? "smaller" : "larger", s < 0 ? "up" : "down");
         print("  The size says: the loss moves {:g} times as far as the weight.", std::abs(s));
     } else {
-        print("  A slope of 0: a small change has no effect. You are at the bottom already.");
+        print("  A slope of 0: a small change has no effect. {}", net.x == 0 ? "The input is 0, so this weight never matters." : "You are at the bottom already.");
     }
     print("\n  Now use it. Again and again, move the weight against its slope, by {:g} × slope:\n", rate);
     print("  {:>6s} {:>12s} {:>14s} {:>12s}", "", "weight", "loss", "slope");
     const double start = net.loss(w);
     double at = w;
     for (int k = 0; k <= 6; ++k) {
+        if (std::abs(at) > 1e9) {
+            print("  {:>6s} the weight is above a billion now", f("move {}", k));
+            break;
+        }
         print("  {:>6s} {} {:>14.6f} {}  {}", k ? f("move {}", k) : "start", num(at, "{:.4f}", 12), net.loss(at), num(net.slope(at), "{:.4f}", 12), blue(bar(std::min(net.loss(at), start), start, 24)));
         at -= rate * net.slope(at);
     }
-    if (net.loss(at) < start || start == 0) print("\n  That is how a network learns: slope, small move, slope, small move.");
+    if (s == 0) print("\n  Without a slope there is no move.");
+    else if (net.loss(at) < start) print("\n  That is how a network learns: slope, small move, slope, small move.");
     else print("\n  {}: each one jumps over the bottom and does not land lower. Try a smaller --rate.", red("The moves are too large"));
 }
 
@@ -99,16 +104,17 @@ void chain(double w, const TinyNet& net) {
         print("  {:<22s} {} {} {} {}", name, num(a, "{:g}", 10), num(b, "{:.6g}", 12), num(b - a, "{:+.4f}", 12), before == 0 ? "" : num((b - a) / before, "{:.2f}", 22));
     };
     row("weight w", w, w + h, 0);
-    row(f("prediction = {:g}·w", net.x), p, p2, h);
+    row(f("prediction = {}·w", num(net.x, "{:g}", 1)), p, p2, h);
     row(f("error = prediction − {:g}", net.y), d, d2, p2 - p);
     row("loss = error²", d * d, d2 * d2, d2 - d);
-    print("\n  Each step has its own simple slope: {:g}, 1 and 2 × error = {}. (The last quotient comes closer", net.x, num(2 * d, "{:g}", 1));
+    const std::string input = num(net.x, "{:g}", 1), slope = num(net.slope(w), "{:g}", 1);
+    print("\n  Each step has its own simple slope: {}, 1 and 2 × error = {}. (The last quotient comes closer", input, num(2 * d, "{:g}", 1));
     print("  to it when the nudge gets smaller.) Now walk {} and multiply by these slopes:\n", bold("backwards"));
     print("    loss               {}", red("1"));
     print("    error              1 × 2·({}) = {}", num(d, "{:g}", 1), red(num(2 * d, "{:g}", 1)));
     print("    prediction         {} × 1 = {}", num(2 * d, "{:g}", 1), red(num(2 * d, "{:g}", 1)));
-    print("    weight             {} × {:g} = {}", num(2 * d, "{:g}", 1), net.x, red(num(net.slope(w), "{:g}", 1)));
-    print("\n  {} is the slope that we measured in step 2, but nothing had to run twice.", green(num(net.slope(w), "{:g}", 1)));
+    print("    weight             {} × {} = {}", num(2 * d, "{:g}", 1), input, red(slope));
+    print("\n  {} is the slope that we measured in step 2, but nothing had to run twice.", green(slope));
     print("  This is backpropagation: slope that arrives from behind × local slope.");
 }
 
@@ -166,8 +172,12 @@ int main(int argc, char** argv) {
     const double rate = args.real("--rate", 0.1, "step 2: how far to follow the slope");
     const int tries = static_cast<int>(args.integer("--tries", 3, "step 1: how often the client tries"));
     args.done();
-    if (only < 0 || only > 7 || tries < 1) {
-        eprint("--step must be from 1 to 7, and --tries at least 1");
+    if (only < 0 || only > 7 || tries < 1 || tries > 1000) {
+        eprint("--step must be from 1 to 7, and --tries from 1 to 1000");
+        return 2;
+    }
+    if (!(rate > 0) || !(std::abs(w) <= 1e6) || !(std::abs(net.x) <= 1e6) || !(std::abs(net.y) <= 1e6)) {
+        eprint("--rate must be above 0, and --weight, --input and --target from -1000000 to 1000000");
         return 2;
     }
     for (int step = 1; step <= 7; ++step) {

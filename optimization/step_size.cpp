@@ -19,7 +19,7 @@ using namespace lab;
 
 namespace {
 
-const double TINY = 1e-9;  // rounding errors must not turn a factor of 1 into 0.9999999999999999
+const double TINY = 1e-12;  // rounding errors must not turn a factor of 1 into 0.9999999999999999
 
 /// Steps until |factor|^t is at most `goal`, or -1 if that never happens.
 int steps_until(double factor, double goal = 0.01) {
@@ -74,10 +74,14 @@ void two_weights(double ratio) {
     print("3. Two weights with the loss ½ (w1² + {:g} · w2²). Each has its own factor.\n", ratio);
     print("   {:>14s} {:>12s} {:>12s} {:>22s}", "learning rate", "factor of w1", "factor of w2", "steps for both");
     const double best = 2 / (1 + ratio);
-    for (const double lr : {0.1 * best, 0.5 * best, best, 1.05 * best, 2 / ratio, 1.05 * 2 / ratio}) {
+    for (const double lr : {0.1 * best, 0.5 * best, best, (best + 2 / ratio) / 2, 2 / ratio, 1.05 * 2 / ratio}) {
         const double f1 = 1 - lr, f2 = 1 - lr * ratio;
         const int slower = steps_until(f1) < 0 || steps_until(f2) < 0 ? -1 : std::max(steps_until(f1), steps_until(f2));
         print("   {:>14.4g} {:>12.3f} {:>12.3f} {:>22s}{}", lr, f1, f2, steps_text(slower), lr == best ? green("   the best that one rate can do") : "");
+    }
+    if (ratio < 1.5) {
+        print("\n   Both weights are about equally steep, so one learning rate suits both. Try a larger --ratio.");
+        return;
     }
     print("\n   w2 is steep: above 2 / {:g} = {:.4g} it explodes. w1 is flat: with such small rates it creeps.", ratio, 2 / ratio);
     print("   No single learning rate suits both. That is why momentum and Adam exist.");
@@ -93,8 +97,8 @@ int main(int argc, char** argv) {
     const int steps = static_cast<int>(args.integer("--steps", 8, "how many steps are shown"));
     const double ratio = args.real("--ratio", 10, "part 3: how many times steeper w2 is than w1");
     args.done();
-    if (a <= 0 || lr <= 0 || start == 0 || ratio < 1) {
-        eprint("curvature and learning rate must be positive, start must not be 0, and the ratio must be at least 1");
+    if (!(a > 0) || !(lr > 0) || !(std::abs(start) > 0 && std::abs(start) <= 1e6) || !(ratio >= 1) || steps < 0 || steps > 100) {
+        eprint("curvature and learning rate must be positive, start must not be 0 (and at most a million), the ratio at least 1, and steps from 0 to 100");
         return 2;
     }
     one_weight(a, lr, start, steps);

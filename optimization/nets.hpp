@@ -26,7 +26,7 @@ struct Activation {
     double (*slope)(double z);
 };
 inline Activation activation(const std::string& name) {
-    if (name == "relu") return {name, [](double z) { return z > 0 ? z : 0.0; }, [](double z) { return z > 0 ? 1.0 : 0.0; }};
+    if (name == "relu") return {name, [](double z) { return z <= 0 ? 0.0 : z; }, [](double z) { return z <= 0 ? 0.0 : 1.0; }};  // NaN stays NaN: an overflow must not look like a 0
     if (name == "tanh") return {name, [](double z) { return std::tanh(z); }, [](double z) { return 1 - std::tanh(z) * std::tanh(z); }};
     if (name == "linear") return {name, [](double z) { return z; }, [](double) { return 1.0; }};
     throw std::invalid_argument("unknown activation " + name);
@@ -80,6 +80,8 @@ inline Signal pass(const std::vector<lab::i64>& sizes, const Rule& sd, const Act
     }
     return s;
 }
+/// Does a network of this size fit into the memory of any laptop? (400 MB for the weights)
+inline bool fits(lab::i64 layers, lab::i64 width) { return layers <= 1000 && width <= 7000 && layers * width * width <= 50'000'000; }
 /// The same for `layers` layers of equal width.
 inline Signal pass(int layers, lab::i64 width, const Rule& sd, const Activation& f, lab::u64 seed, lab::i64 examples = 64) {
     return pass(std::vector<lab::i64>(static_cast<std::size_t>(layers) + 1, width), sd, f, seed, examples);

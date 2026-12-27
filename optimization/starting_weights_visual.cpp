@@ -176,8 +176,8 @@ int main(int argc, char** argv) {
     const int layers = static_cast<int>(args.integer("--layers", 20, "layers in steps 5 and 6"));
     const i64 seed = args.integer("--seed", 0, "another seed draws other weights");
     args.done();
-    if (width < 1 || layers < 2) {
-        eprint("--width must be at least 1 and --layers at least 2");
+    if (width < 1 || layers < 2 || layers > 500 || !fits(layers, width)) {
+        eprint("--width must be at least 1 and --layers from 2 to 500, with at most 50 million weights (layers × width × width)");
         return 2;
     }
     Generator rng(static_cast<u64>(seed));

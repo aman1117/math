@@ -28,7 +28,7 @@ This module stays with one input and one output. [Gradients and backpropagation]
 |---|---|
 | `derivative_visual.cpp` | **Step by step in your terminal:** change one number a little and watch the output. Step 3 belongs to lesson 3, and so on. |
 | `slope_check.cpp` | A gradient check in miniature. Choose a curve and a point, and see its slope by formula and by measurement, for every step size. `--wrong` puts a bug into the formula. |
-| `shortcuts.cpp` | How wrong is $1 - np$? For your own $n$ and $p$, and for a dozen places in system-design. |
+| `shortcuts.cpp` | How wrong is $1 - np$? For your own $n$ and $p$, and then 14 shortcuts of this kind with real numbers. |
 | `slopes.hpp` | The curves and their slopes. All programs here use them. |
 | `problems.hpp` | Practice problems with new numbers every time (`./run review/today --module derivatives`). |
 | `derivatives_check.cpp` | Checks every formula and every number on this page. |
@@ -102,8 +102,8 @@ $$\lim_{n \to \infty} \Big(1 - \frac1n\Big)^n = \frac1e = 0.368$$
 
 To see it, use that $(1 + \frac1m)^m$ goes to $e$ ([The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm)). Put $m = n - 1$. Then
 $1 - \frac1n = \frac{m}{m + 1}$, which is 1 divided by $1 + \frac1m$. So $(1 - \frac1n)^n$ is 1 divided by $(1 + \frac1m)^m \cdot (1 + \frac1m)$. The first factor goes to $e$, the second to 1.
-So the dead server is found with probability 63% in every second. That takes $1 / 0.632 = 1.58$ seconds on average
-([Geometric](../distributions/README.md#geometric-waiting-for-a-success)), in a group of any size.
+So in a large group the dead server is found with probability 63% in every second. That takes $1 / 0.632 = 1.58$ seconds on average
+([Geometric](../distributions/README.md#geometric-waiting-for-a-success)). The size of the group hardly matters: with 10 others it is 1.54 seconds, with a million 1.58.
 
 **More limits from the two repos:**
 
@@ -118,8 +118,9 @@ So the dead server is found with probability 63% in every second. That takes $1 
 **Careful.** *"Eventually consistent means consistent soon."* It is a limit: the probability that a read sees the last write goes to 1 as time passes. A limit says
 where a value goes, not when it gets there. 75%, 91%, 97% and more than 99% after 0, 1, 2 and 4 ms keep this promise. A system that needs a week keeps it, too. Always ask how fast.
 
-**Your turn.** An object is stored with $m$ parity shards in three zones. It must survive the loss of a zone and one more disk. The best code then
-stores $\frac{3m - 3}{2m - 3}$ bytes for each byte of data. (a) Compute it for $m = 3$ and $m = 6$. (b) Which number can no such code reach?
+**Your turn.** An object is cut into pieces, and $m$ parity shards are added: extra pieces that can replace lost ones. All pieces lie in three zones. The object must survive the loss of a zone and
+one more disk. The best code then stores $\frac{3m - 3}{2m - 3}$ bytes for each byte of data. (a) Compute it for $m = 3$ and $m = 6$. (b) Which number does it come closer and closer to when $m$
+grows, without ever reaching it?
 
 <details><summary>Answer</summary>
 
@@ -190,8 +191,8 @@ $8w - 40$. So the derivative is a function again, with one slope for each place:
 
 ![A smooth curve that becomes a straight line when you zoom in, and a corner that stays a corner](images/zoom.svg)
 
-**What to look at:** above, the closer you look, the straighter the curve, until it is the same as its tangent (dashed). That is what "it has a derivative" means, and
-such a function is called **differentiable**. Below, the corner of ReLU
+**What to look at:** each orange box is the next picture. Above, the closer you look, the straighter the curve, until you can't tell it from its tangent (dashed). That is what "it has a derivative"
+means, and such a function is called **differentiable**. Below, the corner of ReLU, the function $\max(0, x)$,
 stays a corner. From the left the slope is 0, from the right it is 1, so at the corner there is no single answer.
 
 This decides what a machine can learn. A hard switch gives 0 below a threshold and 1 above it. Its slope is 0 everywhere except at the jump, where it has none. Nudge a weight in front of
@@ -221,7 +222,7 @@ both sides the $3h^2$ cancels, and you get $3 + h^2$. For $h = 0.1$ that is 3.31
 ![Two ways to measure a slope, and their errors for steps from 1 down to 10 to the power −16](images/finite_difference.svg)
 
 **What to look at:** on the right, go from right to left, so the step gets smaller. First the error falls, because over a short step the curve hardly bends. Then it grows again, and the lines
-jump up and down: now rounding is larger than the thing you measure. (The two background colours belong to the green line.)
+jump up and down: now the error from rounding is larger than the error from the bend. (The two background colours belong to the green line.)
 
 Why does it grow? A `double` keeps about 16 digits, so values near 1 are wrong by about $10^{-16}$, and so is their difference. Dividing by a small $h$ makes this error large: about $10^{-16} / h$.
 With $h = 10^{-12}$ only 4 digits are right. With $h = 10^{-17}$ the computer says that the slope is 0, because $1 + 10^{-17}$ is stored as 1. With both sides and $h = 10^{-5}$ you
@@ -306,9 +307,9 @@ Say the product rule as "slope of the first times the second, plus the first tim
 
   $$\frac{u + \Delta u}{v + \Delta v} - \frac{u}{v} = \frac{\Delta u \cdot v - u \cdot \Delta v}{v (v + \Delta v)}$$
 
-  Divide by $h$ and let it go to 0. The top becomes $u' v - u v'$, and the bottom becomes $v^2$.
+  Divide by $h$ and let it go to 0. The top becomes $u' v - u v'$, and the bottom becomes $v^2$. (All this only where $v$ is not 0.)
 - *Negative powers and roots.* The quotient rule with $u = 1$ and $v = x$ gives $(\frac1x)' = \frac{0 \cdot x - 1 \cdot 1}{x^2} = -\frac{1}{x^2}$. For the root, multiply out
-  $(\sqrt{x + h} - \sqrt x)(\sqrt{x + h} + \sqrt x)$. Only $(x + h) - x = h$ is left. So the difference quotient of the root is $\frac{1}{\sqrt{x + h} + \sqrt x}$, and it goes to $\frac{1}{2 \sqrt x}$.
+  $(\sqrt{x + h} - \sqrt x)(\sqrt{x + h} + \sqrt x)$. Only $(x + h) - x = h$ is left. So the difference quotient of the root is $\frac{1}{\sqrt{x + h} + \sqrt x}$, and for $x > 0$ it goes to $\frac{1}{2 \sqrt x}$.
   All other powers follow in the [lesson on e](#slopes-of-sigmoid-tanh-exp-and-log).
 - *Pieces.* Max pooling passes on the largest of four numbers. Nudge a loser, and the maximum does not move: slope 0. Nudge the winner, and the maximum moves with it: slope 1. So the whole
   gradient goes to the winner. (Exactly at the corner of ReLU there is no slope. The programs of the ml repo use 0 there.)
@@ -413,7 +414,7 @@ do you use twice?
 
 Forwards: $u = 1.5$, $\hat y = 3$, loss 2. Backwards: the slope for $\hat y$ is the error, $3 - 1 = 2$. For $w_2$ the local slope is $u$, so $2 \cdot 1.5 = 3$. For $u$
 the local slope is $w_2$, so $2 \cdot 2 = 4$. For $w_1$ the
-local slope is 3, so $4 \cdot 3 = 12$. The 2 is used twice, for $w_2$ and for $u$.
+local slope is 3, so $4 \cdot 3 = 12$. The error, 2, is used twice: for $w_2$ and for $u$.
 
 </details>
 
@@ -442,7 +443,7 @@ survives in the best case? All of it, half, or a quarter? And after ten of them?
 
 Even in the best case only a quarter survives. After 10 layers that is at most $0.25^{10}$, one part in a million. The last column shows something practical: you can
 calculate the slope from the *output* alone, and
-the forward pass has the output already. The same works for tanh, with $1 - a^2$: at $z = 0.5$ the output is $a = 0.462$, and the slope is $1 - 0.462^2 = 0.786$.
+the forward pass has the output already. The same works for tanh, with $1 - a^2$: at $z = 0.5$ the output is $a = 0.4621$, and the slope is $1 - 0.4621^2 = 0.786$.
 
 **In symbols.**
 
@@ -498,7 +499,7 @@ that is *completely* wrong? Its sigmoid is saturated as well. The logarithm in t
 
 **What to look at:** the right answer has the score $z$. At $z = -6$ the model is sure of the wrong answer. With the loss $-\ln \sigma(z)$ the slope still has almost full
 strength. With a squared error it is 400 times weaker. On the far right
-both slopes go to 0: preference pairs that DPO already ranks correctly no longer change the model.
+both slopes go to 0. For example, DPO trains a chat model on pairs of a better and a worse answer. Pairs that the model already ranks clearly right hardly change it any more.
 
 **Careful.** *"The slope of the sigmoid is z(1 − z)."* At $z = 2$ this gives $-2$, although the curve goes up everywhere. The formula needs the *output* $a$. Many
 programs have a function like `return x * (1 - x);`. It is right
@@ -576,7 +577,7 @@ at most $e^{-p}$ (the lower fence from the last lesson, for $-p$), and you multi
 most $\frac12 (np)^2$ apart. So **the product $np$ has to be small**, not only $p$. (And if the steps are not independent? You still lose at most $np$: that is the
 [union bound](../probability/README.md#not-or-and).)
 
-The right side is close to the truth as long as each single $p$ is small. That is why it stands in so many formulas. In a
+The right side is close to the truth as long as each single $p$ is small: for $p$ up to 0.1 it is too high by at most $0.2 p$, whatever $n$ is. That is why it stands in so many formulas. In a
 [Bloom filter](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#3-bloom-filters) with $m$ bits,
 $kn$ writes leave a bit at 0 with probability $(1 - \frac1m)^{kn} \approx e^{-kn/m}$. The factors may even be different, because exponents add up:
 $(1 - p_1)(1 - p_2) \cdots \approx e^{-(p_1 + p_2 + \dots)}$. This turns the
@@ -585,7 +586,7 @@ $(1 - p_1)(1 - p_2) \cdots \approx e^{-(p_1 + p_2 + \dots)}$. This turns the
 ![Better and better curves for the exponential function, a shortcut that becomes negative, and two errors on log axes](images/small_changes.svg)
 
 **What to look at:** on the left, each further term follows the curve a little longer (see Taylor below). In the middle, each step fails with only 1%, and still the
-orange shortcut is useless at $n = 100$. The other shortcut, $e^{-np}$, lies on top of the truth. On the right, the steeper the line, the faster the error disappears.
+orange shortcut is useless at $n = 100$. The other shortcut, $e^{-np}$ (green), is hidden under the truth (blue). On the right, the steeper the line, the faster the error disappears.
 
 **When is it good enough?** If you write $x$ for $1 - e^{-x}$, your result is too high by a share of about $\frac{x}{2}$:
 
@@ -631,7 +632,7 @@ e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \dots
 ```
 
 Try it for $x = 1$: $1 + 1 + 0.5 + 0.1667 + 0.0417 + 0.0083 = 2.7167$, and $e = 2.7183$. If you stop early, the error is at most the next term, times $e^x$ if $x$ is
-positive. For every $x$ the factorial $n!$ grows faster than $x^n$, so this error goes to 0. Stopping a
+positive. (The reason is the sentence about the two cars again, once for each term. We leave out the details.) For every $x$ the factorial $n!$ grows faster than $x^n$, so this error goes to 0. Stopping a
 sum early when the rest is tiny is called **truncation**. [Truncated backpropagation](https://github.com/aman1117/ml/blob/main/rnn/README.md#truncated-bptt) does it with the far-away steps of a text.
 
 **Why a gradient check nudges both ways.** $f(x + h)$ and $f(x - h)$ both contain the same $\frac12 f'' h^2$. In the difference it cancels. What is left, divided by $2h$,
@@ -722,7 +723,8 @@ cost of the form $\frac{a}{t} + bt$ this becomes a rule that is easy to remember
 
 > **Miss the best value by 10%, and you pay about half a percent more. Miss it by 20%, and you pay about 2% more.** (Half of $0.1^2$, half of $0.2^2$.)
 
-So take a round number, and spend your time on something else. The same holds for a Bloom filter. With 10 bits per key, 7 hash functions are best and give 0.82% false
+So take a round number, and spend your time on something else. (The exact rule, also for large misses: [Bowls, saddles and flat regions](../optimization/README.md#bowls-saddles-and-flat-regions).)
+The same holds for a Bloom filter. With 10 bits per key, 7 hash functions are best and give 0.82% false
 alarms. With 5 it is 0.94%, with 9 it is 0.91%.
 
 **One valley, or several?**
@@ -731,15 +733,15 @@ alarms. With 5 it is 0.94%, with 9 it is 0.91%.
 
 **What to look at:** every orange line has the slope 0. Only in the first picture can you be sure that it marks the best point.
 
-If the second derivative is never negative, *everywhere*, the curve only ever bends upward. It is called **convex**. Then a point with slope 0 is the lowest point of all,
+If the second derivative is never negative, *everywhere*, the curve never bends downward. It is called **convex**. Then a point with slope 0 is the lowest point of all,
 and there is no second valley. The reason: the slope never falls. So to the left of this point it is never positive, and to the right it is never
-negative. The curve can't come down again. (If the second derivative is never positive, the curve only bends downward.
+negative. The curve can't come down again. (If the second derivative is never positive, the curve never bends upward.
 It is called **concave**, and a point with slope 0 is the highest of all.)
 
 For the same reason a convex curve never goes below any of its tangents. To the right of the touching point its slope is at least the slope of the line, to the left it is
 at most that. So on both sides the curve can only move away upward. The tangent of $e^x$ at 0 is $1 + x$, so $e^x \ge 1 + x$ for every $x$.
 [Jensen's inequality](../expectation/README.md#jensens-inequality) uses this
-as well. In the evals module, the second derivative of the loss for the temperature setting is an average of variances, and a variance is never negative. So there is only one best temperature.
+as well. In the evals module, the second derivative of the loss for $\beta = 1/T$ ($T$ is the temperature of the model) is an average of variances, and a variance is never negative. So this loss has only one valley.
 
 **What "second-order" means.** The slope says in which direction to go, but not how far. A second-order method also uses the bend:
 
@@ -855,7 +857,7 @@ than 120. 32 GB costs $96 + 37.5 = 133.5$ dollars, 11% more. Take 16.
 
 </details>
 
-**8.** In a recurrent network a unit computes $h = \tanh(w h_{\text{old}})$ with $w = 1$. Its output is 0.9 at each of 5 steps. How much of a nudge at the start arrives
+**8.** In a recurrent network a unit computes $h = \tanh(w h_{\text{old}} + x)$ with $w = 1$ and a new input $x$ in every step. Its output is 0.9 at each of 5 steps. How much of a nudge of the first $h_{\text{old}}$ arrives
 after 5 steps? What if its outputs were close to 0?
 
 <details><summary>Answer</summary>

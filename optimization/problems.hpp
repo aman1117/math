@@ -24,11 +24,10 @@ inline Problem best_number_of_groups(Random& rng) {
 }
 
 inline Problem snapshot_interval(Random& rng) {
-    const int best = static_cast<int>(rng.randint(4, 60)), loads = static_cast<int>(rng.randint(1, 5));
-    const double cost = best * best * loads / 2.0, x = best;
-    return {f("Writing a snapshot costs as much as replaying {:g} events. There are {} loads for each new event, and a load replays N/2 events on average. After how many events N should you take a snapshot, so "
-              "that the total work is smallest?", cost, loads), x, "events",
-            f("Work per event: {:g}/N for snapshots + {}·N/2 for replaying.\nBoth parts are equal at the best point: N² = 2 · {:g} / {} = {:g}\nN = {}", cost, loads, cost, loads, 2 * cost / loads, best)};
+    const int best = static_cast<int>(rng.randint(2, 30)) * 2, loads = static_cast<int>(rng.randint(1, 5)), cost = best * best / 2 * loads;  // even, so that the cost is a whole number
+    return {f("Writing a snapshot costs as much as replaying {:,} events. For each new event there {} {} load{}, and a load replays N/2 events on average. After how many events N should you take a snapshot, so "
+              "that the total work is smallest?", cost, loads == 1 ? "is" : "are", loads, loads == 1 ? "" : "s"), static_cast<double>(best), "events",
+            f("Work per event: {:,}/N for snapshots + {}·N/2 for replaying.\nBoth parts are equal at the best point: N² = 2 · {:,} / {} = {:,}\nN = {}", cost, loads, cost, loads, best * best, best)};
 }
 
 // ---------------------------------------------------------------- gradient descent
@@ -53,12 +52,12 @@ inline Problem after_three_steps(Random& rng) {
 
 inline Problem kind_of_flat_point(Random& rng) {
     const int a = static_cast<int>(rng.randint(1, 9)), b = static_cast<int>(rng.randint(1, 9)), kind = static_cast<int>(rng.below(3));
-    const std::string first = kind == 1 ? "−" : "", second = kind == 0 ? "+" : "−";
+    const std::string first = kind == 1 ? "−" : "", second = kind == 0 ? "+" : "−", A = a == 1 ? "" : f("{}", a), B = b == 1 ? "" : f("{}", b);  // x², not 1x²
     const std::vector<std::string> names = {"A local minimum", "A local maximum", "A saddle point"};
     std::vector<std::string> choices = {names[static_cast<std::size_t>(kind)]};
     for (int k = 0; k < 3; ++k) if (k != kind) choices.push_back(names[static_cast<std::size_t>(k)]);
     choices.push_back("Not a flat point: the slope is not 0 there");
-    return {f("The loss is L = {}{}x² {} {}y². What is the point (0, 0)?", first, a, second, b), 0, "",
+    return {f("The loss is L = {}{}x² {} {}y². What is the point (0, 0)?", first, A, second, B), 0, "",
             f("Both slopes, {}{}x and {}{}y, are 0 at (0, 0), so it is a flat point.\nAlong x the loss goes {}, along y it goes {}: {}.", first, 2 * a, kind == 0 ? "" : "−", 2 * b, kind == 1 ? "down" : "up",
               kind == 0 ? "up" : "down", kind == 0 ? "up in every direction, a local minimum" : kind == 1 ? "down in every direction, a local maximum" : "up in one direction and down in the other, a saddle"),
             0.02, choices};
@@ -68,7 +67,7 @@ inline Problem price_of_a_wrong_choice(Random& rng) {
     const int c = static_cast<int>(rng.randint(12, 40));
     const double factor = c / 10.0, x = ((factor + 1 / factor) / 2 - 1) * 100;
     return {f("A cost a/x + b·x is smallest at some best x. You choose {:.1f} times this value. How many percent more than the best choice does that cost?", factor), x, "%",
-            f("At the best x both parts are equal: call each one 1, together 2.\nNow one part is multiplied by {:.1f} and the other one divided by it: {:.1f} + {:.4g} = {:.4g}\n{:.4g} / 2 = {:.4g}: you take {:.1f} times the best value and pay only {:.3g}% more.",
+            f("At the best x both parts are equal: call each one 1, together 2.\nNow one part is multiplied by {:.1f} and the other one divided by it: {:.1f} + {:.4g} = {:.4g}\n{:.4g} / 2 = {:.4g}: you take {:.1f} times the best value and pay {:.4g}% more.",
               factor, factor, 1 / factor, factor + 1 / factor, factor + 1 / factor, (factor + 1 / factor) / 2, factor, x), 0.04};
 }
 

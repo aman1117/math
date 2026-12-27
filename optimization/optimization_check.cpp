@@ -112,6 +112,12 @@ void gradient_descent(Checks& checks) {
             }
     checks.report("other shapes: each step lowers the loss by at least ηg²(1 − ηa/2)", falls);
     checks.report("and gradient descent ends in a flat place", flat);
+    double far = 0, after_1000 = 0;
+    for (int t = 1; t <= 100000; ++t) {
+        far += std::exp(-far);  // the loss e^(−w) with η = 1
+        if (t == 1000) after_1000 = far;
+    }
+    checks.report("e^(−w): the slope goes to 0, but the weight moves on for ever", after_1000 > 6.9 && far > 11.5 && std::exp(-far) < 1e-5);
     checks.report("the test in the text: g = 8, d = 2, the loss falls by 12, from 16 to 4", near(2 * (8 - 2), 12) && near(4 * 4 - 2 * 2, 12));
     const auto mlp = [](double lr) {
         const double a = descend(1, lr, -4.5, 25).back(), b = descend(10, lr, 1.2, 25).back();
@@ -121,6 +127,8 @@ void gradient_descent(Checks& checks) {
     checks.report("the mlp picture: from 17 to 83 with 0.205, to almost 0 with 0.15, slowly with 0.02", near(start, 17.3, 0.05) && near(mlp(0.205), 82.6, 0.05) && mlp(0.15) < 0.01 && near(mlp(0.02), 3.7, 0.05), f("{:.1f} {:.4f} {:.1f}", mlp(0.205), mlp(0.15), mlp(0.02)));
     checks.report("condition number 1,000: the flat weight needs thousands of steps", std::log(100) / -std::log(1 - 0.002) > 2000);
     checks.report("Newton: slope / curvature arrives in one step", near(3.7 - (5 * 3.7) / 5, 0));
+    const double jump = std::tanh(1.2) * std::cosh(1.2) * std::cosh(1.2);  // slope / curvature of ln cosh w at 1.2
+    checks.report("on ln cosh the full step from 1.2 jumps across the valley and lands higher; half of it lands lower", 1.2 - jump < -1.2 && std::abs(1.2 - jump / 2) < 1.2);
     checks.report("your turn: 3w² with 0.3 gives 2, −1.6, 1.28, and the limit is 0.33", same(descend(6, 0.3, 2, 2), {2, -1.6, 1.28}) && near(2 / 6.0, 0.33, 5e-3));
 }
 
@@ -145,6 +153,7 @@ void bowls_and_saddles(Checks& checks) {
     };
     checks.report("from (0, 0) nothing moves; from (1, 0) the loss is below 0.01 after 13 steps", first_below(0, 0, 0.4999) == -1 && first_below(1, 0, 0.01) == 13);
     checks.report("from (0.001, 0.001): below 0.45 after 58 steps, below 0.01 after 81", first_below(0.001, 0.001, 0.45) == 58 && first_below(0.001, 0.001, 0.01) == 81);
+    checks.report("a start on the line A = −B runs into the saddle and stays there", first_below(0.5, -0.5, 0.501) > 0 && first_below(0.5, -0.5, 0.4999) == -1);
     checks.report("not convex: halfway between (1, 1) and (−1, −1) the loss is 0.5, not 0", L(0, 0) > (L(1, 1) + L(-1, -1)) / 2);
     bool convex = true;
     for (double u = -3; u <= 3; u += 0.25) for (double v = -3; v <= 3; v += 0.25) convex &= std::pow((u + v) / 2, 2) <= (u * u + v * v) / 2 + 1e-12 && std::exp((u + v) / 2) <= (std::exp(u) + std::exp(v)) / 2 + 1e-12;
@@ -307,6 +316,15 @@ void momentum_and_adam(Checks& checks) {
     checks.report("the valley with ratio 100: SGD 195 steps, momentum 59, Adam 57", std::abs(steps_in(100, 0) - 195) <= 2 && std::abs(steps_in(100, 1) - 59) <= 2 && std::abs(steps_in(100, 3) - 57) <= 2, f("{} {} {}", steps_in(100, 0), steps_in(100, 1), steps_in(100, 3)));
     checks.report("ratio 1,000: SGD 1,134, momentum 81", std::abs(steps_in(1000, 0) - 1134) <= 5 && std::abs(steps_in(1000, 1) - 81) <= 3, f("{} {}", steps_in(1000, 0), steps_in(1000, 1)));
 
+    const auto finer = [&](std::size_t which, int from, int to) {
+        const Valley valley;
+        int best = 1000;
+        for (int k = from; k <= to; ++k) best = std::min(best, steps_needed(all[which], valley, valley.point(-10, 1), std::pow(10.0, k / 1000.0), 1e-3, 300));
+        return best;
+    };
+    const int sgd_steps = finer(0, -1720, -1700), momentum_steps = finer(1, -2400, -2340), adam_steps = finer(3, -70, -20);
+    checks.report("a finer search near the best rates: 157, 56 and 54 steps", std::abs(sgd_steps - 157) <= 1 && std::abs(momentum_steps - 56) <= 1 && std::abs(adam_steps - 54) <= 1, f("{} {} {}", sgd_steps, momentum_steps, adam_steps));
+
     // The proof about momentum: inside the band every direction shrinks by √μ per step.
     const double mu = 0.9, low = std::pow(1 - std::sqrt(mu), 2), high = std::pow(1 + std::sqrt(mu), 2);
     bool band = true;
@@ -454,6 +472,10 @@ void starting_weights(Checks& checks) {
     }
     random.train(3000);
     checks.report("equal weights stay equal for 3,000 steps: 1.75, 1.75, loss 0.335", twins && near(equal.w[0][0], 1.75, 5e-3) && near(equal.w[1][1], 1.75, 5e-3) && near(equal.loss(), 0.335, 5e-4));
+    TinyNet apart = TinyNet::all_equal(0.5);
+    apart.v[1] = -0.3;
+    apart.train(3000);
+    checks.report("equal input weights but different output weights: the neurons separate and learn XOR", !apart.twins() && apart.loss() < 1e-12);
     checks.report("zeros never move: loss 0.5", still && near(zeros.loss(), 0.5));
     checks.report("random weights learn XOR: 1.28, 1.28 and 1.00, 1.00, loss 0", near(random.w[0][0], 1.28, 6e-3) && near(random.w[0][1], 1.28, 6e-3) && near(random.w[1][0], 1, 5e-3) && near(random.w[1][1], 1, 5e-3) && random.loss() < 1e-12 && !random.twins());
 
@@ -537,6 +559,10 @@ void starting_weights(Checks& checks) {
     checks.report("evenly between ±1/√n: standard deviation √(1/3n)", close(stddev(flat), std::sqrt(1 / 300.0), 0.01));
     const Signal grey = pass(10, 200, fixed(0.5 / std::sqrt(200)), activation("tanh"), 0, 100), green = pass(10, 200, rule("xavier"), activation("tanh"), 0, 100), red = pass(10, 200, fixed(4 / std::sqrt(200)), activation("tanh"), 0, 100);
     checks.report("tanh: half the size fades to 0, the right size stays spread out, 4 times the size sticks to ±1", grey.forward.back() < 0.001 && green.forward.back() > 0.2 && red.forward.back() > 0.85, f("{:.4f} {:.2f} {:.2f}", grey.forward.back(), green.forward.back(), red.forward.back()));
+    double outside = 0;
+    for (const double a : red.numbers.back()) outside += std::abs(a) > 0.9;
+    const double back = growth(std::vector<i64>(11, 200), fixed(4 / std::sqrt(200)), "tanh").second;
+    checks.report("4 times the size: most numbers are beyond ±0.9, but the gradient grows about 1.5 times per layer, 70 times in all", outside / (100 * 200) > 0.6 && near(back, 70, 10) && near(std::pow(back, 0.1), 1.5, 0.05), f("{:.0f}% and {:.0f}", outside / 200, back));
     checks.report("std 0.01 with 100 inputs: 0.1 per layer, a ten-billionth after 10", near(0.01 * std::sqrt(100), 0.1) && near(std::pow(0.1, 10), 1e-10, 1e-15));
     checks.report("your turn: 27 inputs → 0.27; 0.1 · √256 = 1.6, after 10 layers 110", near(std::sqrt(2 / 27.0), 0.27, 5e-3) && near(0.1 * std::sqrt(256), 1.6) && near(std::pow(1.6, 10), 110, 0.5));
 }

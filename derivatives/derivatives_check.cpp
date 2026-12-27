@@ -60,6 +60,7 @@ void limits(Checks& c) {
     for (double n = 2; n < 1000; ++n) turned &= near(missed(n), 1 / (std::pow(1 + 1 / (n - 1), n - 1) * (1 + 1 / (n - 1))), 1e-11);
     c.report("the same as 1 / ((1 + 1/m)^m · (1 + 1/m)) with m = n − 1", turned);
     c.report("found with probability 63% per second: 1.58 seconds", near(1 - 1 / std::numbers::e, 0.632, 5e-4) && near(1 / 0.632, 1.58, 5e-3));
+    c.report("with 10 others 1.54 seconds, with a million 1.58", near(1 / (1 - missed(10)), 1.54, 5e-3) && near(1 / (1 - missed(1e6)), 1.58, 5e-3));
     double seconds = 0;
     const int others = 60;
     for (int run = 0; run < 20000; ++run) {
@@ -253,7 +254,7 @@ void s_curves(Checks& c) {
     c.report("sigmoid at 0, 2, 6: 0.5, 0.881, 0.9975", near(s.value(0), 0.5) && near(s.value(2), 0.881, 5e-4) && near(s.value(6), 0.9975, 5e-5));
     c.report("a nudge of 0.01 comes out as 0.0025, 0.00105, 0.0000245", near(s.value(0.01) - 0.5, 0.0025, 1e-7) && near(s.value(2.01) - s.value(2), 0.00105, 5e-6) && near(s.value(6.01) - s.value(6), 0.0000245, 5e-8));
     c.report("a(1 − a): 0.250, 0.105, 0.00247", near(s.slope(0), 0.25) && near(s.slope(2), 0.105, 5e-4) && near(s.slope(6), 0.00247, 5e-6));
-    c.report("tanh at 0.5: output 0.462, slope 0.786", near(t.value(0.5), 0.462, 5e-4) && near(t.slope(0.5), 0.786, 5e-4));
+    c.report("tanh at 0.5: output 0.4621, slope 0.786", near(t.value(0.5), 0.4621, 5e-5) && near(1 - 0.4621 * 0.4621, 0.786, 5e-4) && near(t.slope(0.5), 0.786, 5e-4));
     bool all = true;
     int points = 0;
     for (const Curve& k : curves())
@@ -318,6 +319,10 @@ void small_changes(Checks& c) {
         }
     c.report("1 − x is wrong by at most x²/2 for e^(−x)", bound);
     c.report("1 − np ≤ (1 − p)^n ≤ e^(−np), and the ends are at most (np)²/2 apart", fences && apart);
+    bool any_n = true;
+    for (const double p : {1e-4, 0.001, 0.01, 0.1})
+        for (double n = 1; n < 50 / p; n = std::ceil(n * 1.01)) any_n &= std::exp(-n * p) - power(1 - p, n) <= 0.2 * p;
+    c.report("for p up to 0.1, e^(−np) is too high by at most 0.2p, whatever n is", any_n);
     c.report("each step fails with 1%: at n = 100 the shortcut says 0, the truth is 0.366", near(1 - 100 * 0.01, 0) && near(std::pow(0.99, 100), 0.366, 5e-4));
     c.report("factors that differ: the exponents add up", close((1 - 0.001) * (1 - 0.002) * (1 - 0.003), std::exp(-0.006), 1e-4));
     bool share = true;

@@ -170,30 +170,32 @@ goes to 0 exactly when the number lies between −1 and 1. And $-1 < 1 - \eta a 
 **And for any other loss?** Suppose the slope changes by at most $a$ when $w$ changes by 1. You stand where the slope is $g$, and walk the distance
 $d = \eta g$ downhill.
 
-1. On the way the slope may become smaller, but at the end it is still at least $g - a d$. So its average on the way is at least
-   $g - \frac{1}{2} a d$.
+1. On the way the slope may become smaller, but after the distance $t$ it is still at least $g - a t$, and at the end at least $g - a d$. So its
+   average on the way is at least $g - \frac{1}{2} a d$.
 2. The loss falls by distance times average slope, so by at least $d \cdot (g - \frac{1}{2} a d)$. Put in $d = \eta g$: at least
    $\eta g^2 \cdot (1 - \frac{1}{2} \eta a)$.
 3. The bracket is positive exactly when $\eta < 2/a$. Then every step lowers the loss, as long as $g$ is not 0.
 
 It is the same limit, for every shape. (Test it with $w = 4$ and $\eta = 0.25$: $g = 8$, $d = 2$, and the loss falls by $2 \cdot (8 - 2) = 12$, from
-16 to 4.) A loss that is never below 0 can't fall for ever. So the falls become smaller and smaller, and with them the slopes: gradient descent always
-ends in a flat place. Which kind of flat place is the [next lesson](#bowls-saddles-and-flat-regions).
+16 to 4.) A loss that is never below 0 can't lose a fixed amount again and again. So the falls go to 0, and with them the slopes: with such an $\eta$,
+gradient descent always comes to a flat place. (This place can be endlessly far away. On the loss $e^{-w}$ the weight moves on for ever, but more and
+more slowly.) Which kind of flat place? That is the [next lesson](#bowls-saddles-and-flat-regions).
 
 **Two weights: the steep one sets the limit, the flat one sets the speed.** The loss in the mlp module is $\frac{1}{2}(w_1^2 + 10 w_2^2)$, with the
 curvatures 1 and 10. Both weights share one $\eta$. The steep weight $w_2$ needs $\eta < 2/10$: that is why 0.205 explodes. But with 0.15, the flat
-weight $w_1$ is multiplied by only 0.85 per step. The largest curvature divided by the smallest, here 10, is the **condition number**. With 1,000
+weight $w_1$ shrinks only by the factor 0.85 per step. The largest curvature divided by the smallest, here 10, is the **condition number**. With 1,000
 instead of 10, $w_1$ needs thousands of steps. The [optimizers](#momentum-and-adam) help here.
 
 **If you know the curvature,** take $\eta = 1/a$. The step is then slope divided by curvature, and on a parabola it arrives at once. This is *Newton's
-method* ([Solving equations by search](../numerics/README.md#solving-equations-by-search)). It is perfect for one number. For a million weights the
-curvature is a table with a million rows and columns, which is too much.
+method* ([Solving equations by search](../numerics/README.md#solving-equations-by-search)). On other losses the full step can jump too far, even across
+the valley. The evals module then halves the step until the loss falls. For one number the curvature is easy to calculate. For a million weights it is a
+table with a million rows and columns, which is too much.
 
 **If new data arrives every hour,** you don't start again. Take a few steps on the new examples from the weights that you have. This is called
 *online* learning.
 
-**Careful.** *"The loss goes up, so my gradient is wrong."* Perhaps, but first divide the learning rate by 10. If the loss falls now, the gradient was
-right and the step was too long.
+**Careful.** *"The loss goes up, so my gradient is wrong."* Perhaps, but first divide the learning rate by 10. If the loss falls now, the gradient is
+probably right, and only the step was too long.
 
 **Your turn.** The loss is $3w^2$ and you start at $w = 2$. Which learning rates arrive? What does $\eta = 0.3$ do in the first two steps?
 
@@ -248,7 +250,7 @@ away from the red point. It looks finished for 50 steps, and then it falls.
 | upwards in every direction | local minimum, a bowl |
 | downwards in every direction | local maximum |
 | upwards in some directions, downwards in others | saddle point |
-| 0 in some direction, the rest upwards | not decided yet, look further |
+| 0 in some directions, the others all upwards or all downwards | not decided yet, look further |
 
 The best kind of loss has only one bowl. A function is **convex** if a straight line between any two of its points never runs below the curve. For the
 point in the middle this means
@@ -259,6 +261,10 @@ L\left(\frac{u + v}{2}\right) \le \frac{L(u) + L(v)}{2}
 
 "The loss halfway between u and v is at most the average of their losses."
 
+(In [Curvature, minima and convexity](../derivatives/README.md#curvature-minima-and-convexity), convex means that the second derivative is never negative.
+For a smooth curve both mean the same. This is how the old meaning gives the new one: the curve never goes below its tangent in the middle. So the
+average of its two ends is at least the average of the tangent there, and that is the height in the middle.)
+
 **Why it is true** that a convex loss has no wrong valleys. Let $w$ be a local minimum: nothing *near* it is lower. Suppose that somewhere far away
 there is a lower point $v$.
 
@@ -266,17 +272,18 @@ there is a lower point $v$.
 2. This line goes down from its first step on, because $L(v)$ is lower.
 3. So right next to $w$ there are lower points. But $w$ was a local minimum. The two can't both be true.
 
-So there is no lower $v$: in a convex loss every local minimum is the best point. Fitting a line, logistic regression and finding one temperature are
-such problems.
+So there is no lower $v$: in a convex loss every local minimum is the best point. Fitting a line, logistic regression and finding the best $1/T$ for a
+temperature $T$ are such problems.
 
 **The loss of a network is not convex.** The small example shows it. The points (1, 1) and (−1, −1) both have the loss 0. Halfway between them is
 (0, 0) with the loss 0.5, which is more than the average 0. Large networks have the same problem: exchange two hidden neurons together with their
 weights, and the loss is the same. Halfway between these two versions both neurons are equal, and
 [two equal neurons do the work of one](#starting-weights).
 
-**How do you leave a saddle?** Only the exact point holds you. Start at (0.001, 0.001) with $\eta = 0.1$. Every step multiplies both numbers by about
-1.1. For 58 steps the loss hardly moves (from 0.5 to 0.45). After 23 more it is below 0.01. A loss curve with a long flat part and a sudden fall often
-looks like this. Random first weights and the noise of small batches both keep you away from the exact point.
+**How do you leave a saddle?** Only the exact point holds you, and the few starts that run exactly into it (here the line $A = -B$). Start at (0.001,
+0.001) with $\eta = 0.1$. Every step multiplies both numbers by about 1.1. For 58 steps the loss hardly moves (from 0.5 to 0.45). After 23 more it is
+below 0.01. A loss curve with a long flat part and a sudden fall often looks like this. Random first weights and the noise of small batches both keep
+you away from the exact point.
 
 With many weights, saddles are the normal case. A flat place is a minimum only if *every* direction goes up, and among a million directions one way
 down is enough to leave. (This is an idea, not a proof.)
@@ -347,8 +354,8 @@ difference.
 ![Gradients of random batches, and the loss for the same amount of work](images/small_batches.svg)
 
 **What to look at:** on the left, single examples often point the wrong way (above the dotted line). Batches of 64 hardly ever do. On the right, both
-runs read the same number of examples. When the exact method has made its first step, after 10,000 examples, the small batches have almost finished.
-At the end they keep jumping, and the exact method wins.
+runs read the same number of examples. (The exact method takes steps with the rate 1, the noisy one with 0.1.) When the exact method has made its
+first step, after 10,000 examples, the small batches have almost finished. At the end they keep jumping, and the exact method wins.
 
 **Why not a larger batch?** Four times as many examples cost four times the work, but they only halve the noise. With a million examples, one exact
 step costs as much as 31,250 steps with 32 examples. Far from the minimum a rough direction is good enough, so many rough steps win.
@@ -358,7 +365,7 @@ of the example says 6 and the last one says 2, in every round. That is why a tra
 examples).
 
 **When a batch of 32 does not fit into memory,** calculate 4 batches of 8 and add up their gradients. The sum is 4 times the average, so divide each
-loss by 4. If you forget it, every step is 4 times too long. This is called *gradient accumulation*.
+loss by 4. If you forget it, every step of SGD is 4 times too long. (Adam, in the next lesson, hardly notices.) This is called *gradient accumulation*.
 
 **A slope through a random choice.** A chat model writes a random answer $y$ and gets a reward $r(y)$ for it. How do you follow a slope through a
 random choice? The average reward is $\sum_y \pi(y) \cdot r(y)$, where $\pi(y)$ ("pi of y") is the probability of the answer. The slope of a logarithm
@@ -368,7 +375,7 @@ $$\sum_y \pi'(y) \cdot r(y) = \sum_y \pi(y) \cdot r(y) \cdot (\ln \pi(y))' = \ma
 
 This is an expected value again, so random answers give an unbiased estimate of it. Write an answer, multiply its reward by the slope of the logarithm
 of its probability, and average. This is the **policy gradient** of reinforcement learning. A test with numbers: answer A has the probability
-$p = 0.25$ and the reward 1, answer B has the reward 0. The average reward is $p$, so its slope is 1. By sampling: A comes in 25% of the cases and
+$p = 0.25$ and the reward 1, answer B has the reward 0. The average reward is $p$, so its slope for $p$ is 1. By sampling: A comes in 25% of the cases and
 gives $1 \cdot \frac{1}{0.25} = 4$, B gives 0. The average is 1.
 
 **Your turn.** The gradients of single examples have the standard deviation 8. How large is the typical error of a batch of 64? How large must the
@@ -401,7 +408,7 @@ How does it do that?
 | always 1 | 1, 1.9, 2.71, 3.44 | 10 |
 | 1, −1, 1, −1, … | 1, −0.1, 0.91, −0.18 | between −0.53 and 0.53 |
 
-Steps that agree build up speed, up to 10 times. A zig-zag cancels itself. This is **momentum**.
+Steps that agree build up speed, up to 10 times. A zig-zag mostly cancels. This is **momentum**.
 
 *Second idea: divide by the usual size.* Adam keeps two running averages for each weight: $m$ of its gradient, and $v$ of its squared gradient. Take a
 weight with the gradients 2 and then 4:
@@ -445,7 +452,8 @@ Without it, the first step would be $0.2 / \sqrt{0.004} = 3.2$ learning rates lo
 is wrong by a known factor is multiplied by a constant, see [Counting distinct things](../sketches/README.md#counting-distinct-things-hyperloglog).)
 
 **And why does the size of the gradient cancel?** Multiply all gradients by a positive number $c$. Then $\hat{m}$ becomes $c$ times as large,
-$\hat{v}$ becomes $c^2$ times as large, and its root $c$ times. In the fraction $c$ cancels.
+$\hat{v}$ becomes $c^2$ times as large, and its root $c$ times. In the fraction $c$ cancels. (The tiny $\epsilon$ is not multiplied, but it only matters
+for gradients that are almost as tiny.)
 
 ![Running averages with and without correction, and the length of the steps](images/bias_correction.svg)
 
@@ -457,7 +465,7 @@ to the steps: too long for the first 1,000 steps. The correction removes it comp
 | Name | One step | Good to know |
 |---|---|---|
 | `SGD` | $w \leftarrow w - \eta g$ | |
-| `SGD` with momentum $\mu$ ("mew") | $v \leftarrow \mu v + g$, then $w \leftarrow w - \eta v$ | the cnn module writes $v \leftarrow \mu v - \eta g$ and $w \leftarrow w + v$: the same steps |
+| `SGD` with momentum $\mu$ ("mew") | $v \leftarrow \mu v + g$, then $w \leftarrow w - \eta v$ | the cnn module writes $v \leftarrow \mu v - \eta g$ and $w \leftarrow w + v$: the same steps, as long as $\eta$ stays the same |
 | AdaGrad (rnn, lstm) | $m \leftarrow m + g^2$, then $w \leftarrow w - \eta g / \sqrt{m + 10^{-8}}$ | a *sum* of squares only grows, so the steps shrink: with equal gradients 1, 0.71, 0.58, … |
 | `Adam` | see above | an average forgets, so the steps don't shrink by themselves |
 | `AdamW` | $w \leftarrow (1 - \eta \lambda) w$, then the step of Adam | see [Regularisation](#regularisation) |
@@ -465,13 +473,14 @@ to the steps: too long for the first 1,000 steps. The correction removes it comp
 Be careful with the letter $v$: for momentum it is the velocity, for Adam the average square.
 
 **How much does it help?** Remember the valley problem of [the steep and the flat weight](#gradient-descent-and-the-step-size). In
-`./run optimization/optimizers` the valley is 100 times steeper across than along. With the best learning rate for each, SGD needs 195 steps, momentum
-59 and Adam 57. In a valley that is 1,000 times steeper, SGD needs 1,134 steps and momentum only 81.
+`./run optimization/optimizers` the valley is 100 times steeper across than along. With the best of 51 learning rates for each, SGD needs 195 steps,
+momentum 59 and Adam 57. (A finer search brings SGD down to 157, but the others only to 56 and 54.) In a valley that is 1,000 times steeper, SGD needs
+1,134 steps and momentum only 81.
 
 ![Three paths down a narrow valley, and their losses](images/valley.svg)
 
-**What to look at:** the grey path of SGD goes straight, but in tiny steps. The orange and the blue path swing from side to side at first, and then
-they move along the valley with long steps.
+**What to look at:** after a few jumps at the start, the grey path of SGD goes straight, but in tiny steps. The orange and the blue path swing from side
+to side at first, and then they move along the valley with long steps.
 
 <details><summary>For the curious: why is momentum so much faster?</summary>
 
@@ -545,7 +554,8 @@ $\eta_t = \frac{\eta}{2} (1 + \cos(\pi p))$.
 adds noise: $\eta$ times a random number with the variance $\sigma^2$. Let $V$ be the variance of $d$. Variances add up:
 
 1. After one step the variance is $(1 - \eta)^2 V + \eta^2 \sigma^2$.
-2. After many steps nothing changes any more, so $V = (1 - \eta)^2 V + \eta^2 \sigma^2$.
+2. In every step the first part shrinks, so the start is forgotten. After many steps nothing changes any more:
+   $V = (1 - \eta)^2 V + \eta^2 \sigma^2$.
 3. Bring $V$ to one side: $V \cdot (2 \eta - \eta^2) = \eta^2 \sigma^2$, and divide by $\eta$: $V = \frac{\eta}{2 - \eta} \sigma^2$.
 
 This is never 0. For the example ($\sigma^2 = 5$) and $\eta = 0.1$ the typical distance is $\sqrt{V} = 0.51$, for ever. A smaller rate makes less
@@ -626,8 +636,8 @@ support.
 $s^2$. We answer $c$ times the reading.
 
 1. The error is $c \cdot (\theta + \text{noise}) - \theta = c \cdot \text{noise} - (1 - c) \cdot \theta$.
-2. Its average square is $E(c) = (1 - c)^2 \theta^2 + c^2 s^2$, because the mixed term is 0 on average. The first part is the systematic error,
-   squared (the **bias**). The second part is the **variance**.
+2. Its average square is $E(c) = (1 - c)^2 \theta^2 + c^2 s^2$, because the mixed term is 0 on average. The first part is the square of the systematic
+   error, the **bias**. The second part is the **variance**.
 3. Its slope is $E'(c) = -2(1 - c) \theta^2 + 2 c s^2$. At $c = 1$ this is $2 s^2$, which is positive. So if you go down from $c = 1$, the error falls
    at first. Always, whatever the truth is.
 4. The slope is 0 at $c = \frac{\theta^2}{\theta^2 + s^2}$. With $\theta = 2$ and $s = 1$ this is $4/5 = 0.8$: the best row of the table.
@@ -637,7 +647,7 @@ that was not used for training ([Overfitting and honest tests](../metrics/README
 
 ![A wild and a calm curve through ten points, and the error for every strength of the penalty](images/regularisation.svg)
 
-**What to look at:** on the left, the red curve goes through all ten points, and between them it is nonsense. Its largest weight is 345. The green
+**What to look at:** on the left, the red curve goes through all ten points, and between them it is nonsense. Its largest weight has the size 345. The green
 curve misses the points a little and is close to the truth. On the right, the error on the ten points only grows with $\lambda$. The error on new
 points first falls and then grows.
 
@@ -697,10 +707,11 @@ $n$ is the number of inputs of a neuron. Three questions are hidden in this sent
 A guess for the second one: a neuron has 100 inputs, each +1 or −1. Its 100 weights are also +1 or −1, tossed with a coin. How large is their weighted
 sum, usually: about 1, about 10 or about 100?
 
-**Why random?** Give two neurons of a layer the same first weights. They read the same inputs, so they calculate the same output. So they get the same
-gradient, and the same step. They stay twins for ever, and two neurons do the work of one. With zeros it is worse: in a network with tanh or ReLU no
-weight moves at all, because it starts [on a saddle](#bowls-saddles-and-flat-regions). A tiny network that learns XOR with two hidden neurons shows
-it. After 3,000 steps:
+**Why random?** Give two neurons of a layer the same first weights, both for their inputs and for their output. They read the same inputs, so they
+calculate the same result, and the next layer uses it in the same way. So they get the same gradient, and the same step. They stay twins for ever, and
+two neurons do the work of one. With zeros it is worse: in a network with tanh or ReLU no weight moves at all, because it starts
+[on a saddle](#bowls-saddles-and-flat-regions). A tiny network that learns XOR with two hidden neurons shows it. After 3,000 steps, these are the two
+input weights of each neuron:
 
 | First weights | Neuron 1 | Neuron 2 | Loss |
 |---|---|---|---|
@@ -788,8 +799,9 @@ number about the first weights that decides how large the signal becomes. (Progr
 coin would do as well.)
 
 **ReLU needs twice the variance: He's rule.** ReLU replaces every negative $z$ by 0. Go back to the 16 ways: the squares were 64 together, and the
-negative columns hold 32 of them, exactly half. That is always so. Turn the signs of all weights around, which is just as likely, and $z$ becomes
-$-z$. So both sides are equally heavy, and after ReLU only half of the average square is left. To make up for it, double the variance:
+negative columns hold 32 of them, exactly half. That is no accident. In all four rows of the last table, a weight is as likely to be $w$ as $-w$. So
+turn the signs of all weights around: this case is just as likely, and $z$ becomes $-z$. Both sides are equally heavy, and after ReLU only half of the
+average square is left. To make up for it, double the variance:
 
 ```math
 \frac{1}{2} \cdot n \cdot \mathrm{Var}(w) = 1 \qquad\Rightarrow\qquad \mathrm{std}(w) = \sqrt{\frac{2}{n}}
@@ -799,8 +811,10 @@ This answers the third question (He et al., 2015). Without the 2, every layer mu
 0.00003 is left.
 
 **The gradient needs the other number: Xavier's rule.** On the way back, each layer calculates $dA_{\text{prev}} = dZ \cdot W^\top$. One entry of it
-is a sum over all *outputs* of the layer. By the same proof, the gradient keeps its size when $n_{\text{out}} \cdot \mathrm{Var}(w) = 1$. So the
-signal asks for $1/n_{\text{in}}$ and the gradient for $1/n_{\text{out}}$. Xavier Glorot and Yoshua Bengio (2010) took the middle:
+is a sum over all *outputs* of the layer. So by the same proof, the gradient keeps its size when $n_{\text{out}} \cdot \mathrm{Var}(w) = 1$. (Here the
+proof has a small gap. $dZ$ was calculated from an output that came through the same weights, so it does depend on them a little. The second picture
+below measures the gradient: the rule is good all the same.) So without ReLU, the signal asks for $1/n_{\text{in}}$ and the gradient for
+$1/n_{\text{out}}$. Xavier Glorot and Yoshua Bengio (2010) took the middle:
 
 $$\mathrm{Var}(w) = \frac{2}{n_{\text{in}} + n_{\text{out}}}$$
 
@@ -811,8 +825,11 @@ inputs of the next.)
 ![Histograms of the numbers in a deep tanh network for three sizes of the weights](images/layers.svg)
 
 **What to look at:** a network with tanh and 200 neurons per layer, before any training. Grey: weights of half the right size, and after 10 layers all
-numbers are almost 0. Green: the right size. The numbers stay spread out (tanh always squeezes a little). Red: four times too large. All numbers sit
-at −1 or 1, where the [slope of tanh](../derivatives/README.md#slopes-of-sigmoid-tanh-exp-and-log) is almost 0, so almost no gradient comes back.
+numbers are almost 0. Green: the right size. The numbers stay spread out (tanh always squeezes a little). Red: four times too large. Most numbers sit
+close to −1 or 1, where the [slope of tanh](../derivatives/README.md#slopes-of-sigmoid-tanh-exp-and-log) is almost 0. Does the gradient fade then?
+No, it explodes. The numbers in between still let it through, and then it is multiplied by weights that are far too large. In every layer it becomes
+about 1.5 times as large, and after 10 layers about 70 times. (Try it:
+`./run optimization/deep_signal --activation tanh --layers 10 --width 200 --std 0.283`.)
 
 ![The size of the signal and of the gradient in 50 layers with ReLU, for four rules](images/depth.svg)
 
@@ -889,8 +906,8 @@ large weights.)
 
 **Why it is true.** Take a tiny piece $\varepsilon$ ("epsilon") of the budget away from $y$ and give it to $x$.
 
-1. One unit of $x$ uses $\partial g / \partial x$ of the budget and changes the cost by $\partial f / \partial x$. So the piece $\varepsilon$ changes
-   the cost by $\varepsilon$ times the fraction $\frac{\partial f / \partial x}{\partial g / \partial x}$.
+1. One unit of $x$ uses $\partial g / \partial x$ of the budget (this must not be 0) and changes the cost by $\partial f / \partial x$. So the piece
+   $\varepsilon$ changes the cost by $\varepsilon$ times the fraction $\frac{\partial f / \partial x}{\partial g / \partial x}$.
 2. At $y$ it is the same with $y$ instead of $x$, and with a minus sign, because $y$ gives the piece away.
 3. If the two fractions are different, then one of the two directions, towards $x$ or towards $y$, makes the total smaller, and the budget still
    holds. So the point was not the best one.
@@ -902,7 +919,7 @@ plain sum, the candidate is the best point.
 **What $\lambda$ tells you.** It is the price of the budget. One more unit of load raises the lowest cost by about 8. Check it with 0.1 units: the
 best split of 6.1 costs 24.8, which is 0.8 more. Economists call $\lambda$ the **shadow price**.
 
-**Back to the crawler.** A page that changes $c$ times a day at random and is visited $v$ times a day is up to date for the share
+**Back to the crawler.** A page that changes $c$ times a day at random and is visited $v$ times a day, at equal distances, is up to date for the share
 $\frac{v}{c}(1 - e^{-c/v})$ of the time.
 
 | Visits to page 1, page 2 | 9, 1 | 5, 5 | 7, 3 |
@@ -915,7 +932,8 @@ worth the same. That happens close to 7 to 3. Page 1 changes so fast that a new 
 ![A budget line that touches a level curve, and the freshness for every split of the visits](images/budget.svg)
 
 **What to look at:** on the left, every curve connects splits with the same cost. The blue budget line *touches* the green curve in the best point.
-Everywhere else it crosses cheaper curves, so you can still improve. On the right, the split 9 to 1 is even worse than 5 to 5.
+At every other point it crosses a curve, and on one side of the crossing the cost is lower, so you can still improve. On the right, the split 9 to 1 is
+even worse than 5 to 5.
 
 **The same idea in other places:**
 
@@ -951,7 +969,8 @@ A constraint first removes all forbidden options. Only then does the objective c
 - A budget that is not used up has the price $\lambda = 0$.
 - A place can also get nothing at all, if even its first unit is worth less than the others.
 - If all costs and limits are straight lines (**linear programming**), there are no slopes to make equal. The best point is a corner, where limits
-  meet. Check the corners. In the cluster scheduler, two users get equal shares of 9 CPUs and 18 GB, and both shares grow until the CPUs are used up.
+  meet. Check the corners. In the cluster scheduler, two users share 9 CPUs and 18 GB. The largest share of each user, of the CPUs or of the memory,
+  must be the same for both. These shares grow until the CPUs are used up.
 - If the future is uncertain, plan a few steps ahead, do only the first one, and plan again. A video player can choose its next segment like this
   (*model predictive control*).
 

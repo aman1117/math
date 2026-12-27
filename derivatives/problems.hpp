@@ -3,6 +3,7 @@
 /// Practice problems for this module. Each function fills in fresh numbers and writes the worked
 /// solution; ./run review/today mixes them with problems from other modules.
 
+#include <algorithm>
 #include <cmath>
 
 #include "derivatives/slopes.hpp"
@@ -130,7 +131,7 @@ inline Problem slope_of_a_gate(Random& rng) {
 inline Problem through_many_steps(Random& rng) {
     const int steps = static_cast<int>(rng.randint(2, 6)), pct = static_cast<int>(rng.randint(10, 94));
     const double a = pct / 100.0, one = 1 - a * a, x = 100 * std::pow(one, steps);
-    return {f("A signal goes through {} tanh units, one after the other. Each of them has the output {:g}, and all weights are 1. How many percent of a small nudge at the start arrive at the end?", steps, a), x, "%",
+    return {f("A signal goes through {} tanh units, one after the other. All weights are 1. Each unit also gets another input, and its output is {:g}. How many percent of a small nudge at the start arrive at the end?", steps, a), x, "%",
             f("One tanh unit passes on 1 − output² = 1 − {:.4g} = {:.4g}.\nA chain multiplies: {:.4g}^{} = {:.4g}%", a * a, one, one, steps, x)};
 }
 
@@ -168,7 +169,8 @@ inline Problem equal_ids(Random& rng) {
 }
 
 inline Problem follow_the_tangent(Random& rng) {
-    const int load = static_cast<int>(rng.randint(40, 85)), ms = static_cast<int>(rng.randint(60, 300)), s = static_cast<int>(rng.randint(2, 12)), step = static_cast<int>(rng.randint(1, 4)) * (rng.below(2) ? 1 : -1);
+    const int load = static_cast<int>(rng.randint(40, 85)), ms = static_cast<int>(rng.randint(60, 300)), step = static_cast<int>(rng.randint(1, 4)) * (rng.below(2) ? 1 : -1);
+    const int s = std::max(1, static_cast<int>(std::lround(ms / (100.0 - load))));  // as in a queue: the response time divided by the free capacity
     const double x = ms + s * step;
     return {f("At {}% load a service answers in {} ms. There the slope of the response time is {} ms per percentage point of load. What do you expect at {}% load?", load, ms, s, load + step), x, "ms",
             f("New value ≈ old value + slope × step:\n{} + {} × {} = {:g} ms. (Only for a small step: the curve bends upward.)", ms, s, in_formula(step), x)};
@@ -196,7 +198,7 @@ inline Problem valley_or_hill(Random& rng) {
     const std::string low = "a lowest point (a valley)", high = "a highest point (a hill)", open = "you can't tell from these two numbers", steep = "a point where the curve goes up";
     if (kind == 0) return {f("At x = {} the slope of a curve is 0 and its second derivative is {}. What do you find there?", at, size), 0, "", "A positive second derivative says that the slope is growing. It is 0 here, so it was negative before and is positive after: down, then up.", 0.02, {low, high, open, steep}};
     if (kind == 1) return {f("At x = {} the slope of a curve is 0 and its second derivative is −{}. What do you find there?", at, size), 0, "", "A negative second derivative says that the slope is falling. It is 0 here, so it was positive before and is negative after: up, then down.", 0.02, {high, low, open, steep}};
-    return {f("At x = {} the slope of a curve is 0 and its second derivative is 0, too. What do you find there?", at), 0, "", "x⁴ has a valley with these numbers, −x⁴ a hill, and x³ a flat step. Look at the slope on both sides.", 0.02, {open, low, high, steep}};
+    return {f("At x = {} the slope of a curve is 0 and its second derivative is 0, too. What do you find there?", at), 0, "", "At 0, x⁴ has a valley with the same two numbers, −x⁴ a hill, and x³ a flat step. So look at the slope on both sides.", 0.02, {open, low, high, steep}};
 }
 
 inline std::vector<review::Kind> problems() {
