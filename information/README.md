@@ -467,8 +467,8 @@ pieces of about 3 characters (BPE):
 
 | Tokens | Loss per token | Bytes per token | Bits per byte |
 |---|---|---|---|
-| characters | 2.368 nats | 1.002 | $2.368 / 0.693 / 1.002 = 3.41$ |
-| BPE, 4,096 pieces | 6.273 nats | 3.158 | $6.273 / 0.693 / 3.158 = 2.87$ |
+| characters | 2.332 nats | 1.002 | $2.332 / 0.693 / 1.002 = 3.36$ |
+| BPE, 4,096 pieces | 5.984 nats | 3.124 | $5.984 / 0.693 / 3.124 = 2.76$ |
 
 Per token, the second model looks much worse. But it has to guess only a third as often. For the whole text it is less surprised:
 
@@ -476,8 +476,8 @@ Per token, the second model looks much worse. But it has to guess only a third a
 \text{bits per byte} = \frac{\text{loss in nats per token} \, / \, \ln 2}{\text{bytes per token}}
 ```
 
-This is also a file size. The best code for a belief $q$ has words of the length $\log_2 (1/q)$, so a model with 2.87 bits per byte could compress
-this text to $2.87 / 8 = 0.36$ of its size. A language model *is* a compressor.
+This is also a file size. The best code for a belief $q$ has words of the length $\log_2 (1/q)$, so a model with 2.76 bits per byte could compress
+this text to $2.76 / 8 = 0.35$ of its size. A language model *is* a compressor.
 
 **Careful.** *"The loss went up, so the model makes more mistakes."* Not always. Take four yes/no predictions. Model A gives the right answers 0.6,
 0.6, 0.4 and 0.4: two are right, the loss is 0.71. Model B gives them 0.99, 0.99, 0.99 and 0.001: three are right, but the loss is 1.73. The one

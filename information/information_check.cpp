@@ -234,8 +234,8 @@ void check_cross_entropy(Checks& checks) {
     bool table = true;
     for (const auto& row : log) table &= near(std::exp(-row[0]), row[1], 5e-3) && near(std::exp(row[0]), row[2], row[2] > 10 ? 0.5 : 0.05);
     checks.report("reading a log: 2.3%, 5%, 36%, 40%, 79% and perplexities 44, 20, 2.8, 2.5, 1.3", table);
-    const double letters = 2.368 / LN2 / 1.002, pieces = 6.273 / LN2 / 3.158;
-    checks.report("bits per byte: 3.41 for characters, 2.87 for BPE, a file of 36%", near(letters, 3.41, 5e-3) && near(pieces, 2.87, 5e-3) && near(pieces / 8, 0.36, 5e-3));
+    const double letters = 2.332 / LN2 / 1.002, pieces = 5.984 / LN2 / 3.124;
+    checks.report("bits per byte: 3.36 for characters, 2.76 for BPE, a file of 35%", near(letters, 3.36, 5e-3) && near(pieces, 2.76, 5e-3) && near(pieces / 8, 0.35, 5e-3));
     const auto loss = [](const std::vector<double>& right) {
         double s = 0;
         for (const double x : right) s -= std::log(x);
