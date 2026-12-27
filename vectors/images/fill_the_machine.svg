@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 333.2" width="1155.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="414.22" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="464.4" y="23.48" width="394.6" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="333.2" fill="#ffffff"/>
+<rect x="77.59" y="95.55" width="36.19" height="42.64" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="77.59" y="138.19" width="36.19" height="42.64" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="164.12" y="95.55" width="36.19" height="42.64" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="164.12" y="138.19" width="36.19" height="42.64" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="233.35" y="95.55" width="36.19" height="42.64" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="233.35" y="138.19" width="36.19" height="42.64" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="299.43" y="95.55" width="36.19" height="42.64" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="299.43" y="138.19" width="36.19" height="42.64" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="368.66" y="95.55" width="36.19" height="42.64" fill="#dcefdc" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="368.66" y="138.19" width="36.19" height="42.64" fill="#dcefdc" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="42.19" y="119.84" font-size="11" fill="#777777" text-anchor="end">CPUs</text>
+<text x="42.19" y="162.48" font-size="11" fill="#777777" text-anchor="end">GiB</text>
+<text x="61.07" y="141.97" font-size="14" fill="#1a1a1a" text-anchor="middle">4 ·</text>
+<text x="95.68" y="120.24" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="95.68" y="162.89" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="139.74" y="141.97" font-size="14" fill="#1a1a1a" text-anchor="middle">+ 2 ·</text>
+<text x="182.22" y="120.24" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="182.22" y="162.89" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="216.83" y="141.97" font-size="14" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="251.45" y="120.24" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="251.45" y="162.89" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">8</text>
+<text x="284.49" y="141.97" font-size="14" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="317.53" y="120.24" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="317.53" y="162.89" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">16</text>
+<text x="352.14" y="141.97" font-size="14" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="386.76" y="120.24" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">10</text>
+<text x="386.76" y="162.89" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">24</text>
+<text x="95.68" y="83.7" font-size="10.5" fill="#1f5fbf" text-anchor="middle">web task</text>
+<text x="182.22" y="83.7" font-size="10.5" fill="#d9730d" text-anchor="middle">cache task</text>
+<text x="386.76" y="83.7" font-size="10.5" fill="#2e7d32" text-anchor="middle">the machine</text>
+<text x="229.42" y="221.1" font-size="11" fill="#1a1a1a" text-anchor="middle">Each row is calculated on its own:</text>
+<text x="229.42" y="254.27" font-size="11" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">CPUs  4 · 2 + 2 · 1 = 10          GiB  4 · 2 + 2 · 8 = 24</text>
+<text x="212.11" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The list: what the code sees</text>
+<g clip-path="url(#c1)">
+<rect x="465.4" y="45.25" width="350.53" height="249.29" fill="#f0f0f0" stroke="#2e7d32" stroke-width="1.8"/>
+</g>
+<path d="M465.4 294.54L499.09 214.69" fill="none" stroke="#eab27c" stroke-width="1.4"/>
+<path d="M500.46 211.44L500.77 216.35 496.72 214.64Z" fill="#eab27c" stroke="#eab27c" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M500.46 211.44L534.14 131.59" fill="none" stroke="#eab27c" stroke-width="1.4"/>
+<path d="M535.51 128.35L535.83 133.26 531.77 131.55Z" fill="#eab27c" stroke="#eab27c" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M535.51 128.35L569.2 48.5" fill="none" stroke="#eab27c" stroke-width="1.4"/>
+<path d="M570.56 45.25L570.88 50.16 566.83 48.45Z" fill="#eab27c" stroke="#eab27c" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M745.83 211.44L812.56 191.67" fill="none" stroke="#8fb0e3" stroke-width="1.4"/>
+<path d="M815.94 190.67L812.34 194.03 811.09 189.81Z" fill="#8fb0e3" stroke="#8fb0e3" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M465.4 294.54L530.6 275.22" fill="none" stroke="#1f5fbf" stroke-width="2.4"/>
+<path d="M535.51 273.77L530.28 278.65 528.47 272.52Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M535.51 273.77L600.71 254.45" fill="none" stroke="#1f5fbf" stroke-width="2.4"/>
+<path d="M605.62 252.99L600.39 257.88 598.57 251.74Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M605.62 252.99L670.81 233.67" fill="none" stroke="#1f5fbf" stroke-width="2.4"/>
+<path d="M675.72 232.22L670.5 237.1 668.68 230.97Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M675.72 232.22L740.92 212.9" fill="none" stroke="#1f5fbf" stroke-width="2.4"/>
+<path d="M745.83 211.44L740.6 216.33 738.78 210.19Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M745.83 211.44L778.89 133.07" fill="none" stroke="#d9730d" stroke-width="2.4"/>
+<path d="M780.88 128.35L781.34 135.49 775.45 133Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M780.88 128.35L813.95 49.97" fill="none" stroke="#d9730d" stroke-width="2.4"/>
+<path d="M815.94 45.25L816.4 52.39 810.5 49.91Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M465.4 24.48L465.4 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M465.4 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M465.4 294.54L465.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="465.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M535.51 294.54L535.51 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="535.51" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M605.62 294.54L605.62 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.62" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M675.72 294.54L675.72 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="675.72" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M745.83 294.54L745.83 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="745.83" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<path d="M815.94 294.54L815.94 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="815.94" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="661.7" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">CPUs</text>
+<path d="M465.4 294.54L461.9 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.9" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M465.4 211.44L461.9 211.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.9" y="214.14" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M465.4 128.35L461.9 128.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.9" y="131.05" font-size="10" fill="#1a1a1a" text-anchor="end">16</text>
+<path d="M465.4 45.25L461.9 45.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.9" y="47.95" font-size="10" fill="#1a1a1a" text-anchor="end">24</text>
+<text x="437.5" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 437.5 159.51)">memory (GiB)</text>
+<text x="808.93" y="286.99" font-size="10.5" fill="#2e7d32" text-anchor="end">free: 10 CPUs, 24 GiB</text>
+<text x="577.57" y="66.88" font-size="10" fill="#777777">3 cache tasks:</text>
+<text x="577.57" y="78.88" font-size="10" fill="#777777">7 CPUs left over</text>
+<text x="810.68" y="224.76" font-size="10" fill="#777777" text-anchor="end">5 web tasks:</text>
+<text x="810.68" y="236.76" font-size="10" fill="#777777" text-anchor="end">14 GiB left over</text>
+<text x="752.84" y="108.27" font-size="10.5" fill="#1a1a1a" text-anchor="end" font-weight="bold">4 web + 2 cache:</text>
+<text x="752.84" y="120.87" font-size="10.5" fill="#1a1a1a" text-anchor="end" font-weight="bold">nothing left</text>
+<g clip-path="url(#c1)">
+<circle cx="815.94" cy="45.25" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="661.7" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The arrow: what we picture</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 854.69 348.1" width="1139.58" height="464.13" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="437.12" height="317.12"/></clipPath>
+<clipPath id="c1"><rect x="465.93" y="23.48" width="381.26" height="317.12"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="854.69" height="348.1" fill="#ffffff"/>
+<rect x="43.17" y="146.59" width="41.7" height="35.45" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="43.17" y="182.04" width="41.7" height="35.45" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="144.69" y="146.59" width="41.7" height="35.45" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="144.69" y="182.04" width="41.7" height="35.45" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="246.22" y="146.59" width="41.7" height="35.45" fill="#f9dcdc" stroke="#c62828" stroke-width="1.4"/>
+<rect x="246.22" y="182.04" width="41.7" height="35.45" fill="#f9dcdc" stroke="#c62828" stroke-width="1.4"/>
+<text x="27.76" y="70.91" font-size="11.5" fill="#1a1a1a">How much of e is in g?</text>
+<text x="216.31" y="71.18" font-size="12.5" fill="#1f5fbf" font-weight="bold">g · e = 5 · 0.6 + 0 · 0.8 = 3</text>
+<text x="64.02" y="167.69" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="64.02" y="203.14" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="64.02" y="138.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">g</text>
+<text x="114.78" y="185.82" font-size="14" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="165.54" y="167.69" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1.8</text>
+<text x="165.54" y="203.14" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2.4</text>
+<text x="165.54" y="138.71" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">3 · e</text>
+<text x="216.31" y="185.82" font-size="14" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="267.07" y="167.69" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3.2</text>
+<text x="267.07" y="203.14" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">−2.4</text>
+<text x="267.07" y="138.71" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">the rest</text>
+<text x="64.02" y="237.19" font-size="11.5" fill="#1a1a1a" text-anchor="middle">length 5</text>
+<text x="165.54" y="237.19" font-size="11.5" fill="#1f5fbf" text-anchor="middle">length 3</text>
+<text x="267.07" y="237.19" font-size="11.5" fill="#c62828" text-anchor="middle">length 4</text>
+<text x="27.76" y="287.56" font-size="11.5" fill="#1a1a1a" xml:space="preserve">Right angle?  (3.2, −2.4) · e = 1.92 − 1.92 = 0</text>
+<text x="27.76" y="323.01" font-size="11.5" fill="#1a1a1a" xml:space="preserve">Pythagoras:  3² + 4² = 5²</text>
+<text x="223.56" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The list: what the code sees</text>
+<path d="M466.93 286.62L846.19 286.62" fill="none" stroke="#dddddd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M517.12 24.48L517.12 339.6" fill="none" stroke="#dddddd" stroke-width="1" stroke-linejoin="round"/>
+<path d="M483.66 331.23L707.87 32.29" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M550.59 242L795.99 286.62" fill="none" stroke="#bbbbbb" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+<path d="M684.44 63.52L795.99 286.62" fill="none" stroke="#bbbbbb" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+<path d="M517.12 286.62L790.87 286.62" fill="none" stroke="#333333" stroke-width="2.6"/>
+<path d="M795.99 286.62L789.59 289.82 789.59 283.42Z" fill="#333333" stroke="#333333" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M517.12 286.62L614.44 156.85" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M617.52 152.76L616.24 159.8 611.12 155.96Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M617.52 152.76L791.9 283.54" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<path d="M795.99 286.62L788.95 285.34 792.79 280.22Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M608.15 165.25L620.64 174.62 630.01 162.13" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="550.59" cy="242" r="3.5" fill="#999999" stroke="#999999" stroke-width="1"/>
+<circle cx="684.44" cy="63.52" r="3.5" fill="#999999" stroke="#999999" stroke-width="1"/>
+<rect x="641.42" y="266.3" width="24.71" height="13.86" fill="white" rx="1.65" ry="1.65"/>
+<text x="653.77" y="276.2" font-size="11" fill="#777777" text-anchor="middle">4.47</text>
+<rect x="747.39" y="170.93" width="24.71" height="13.86" fill="white" rx="1.65" ry="1.65"/>
+<text x="759.74" y="180.83" font-size="11" fill="#777777" text-anchor="middle">4.47</text>
+<path d="M517.12 286.62L548.09 245.32" fill="none" stroke="black" stroke-width="4"/>
+<path d="M550.59 242L549.55 247.72 545.39 244.6Z" fill="black" stroke="black" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="532.74" y="233.63" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<text x="572.9" y="169.49" font-size="12" fill="#1f5fbf" text-anchor="end" font-weight="bold">3 along e</text>
+<text x="719.02" y="196.98" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold" transform="rotate(37 719.02 193.74)">4 across</text>
+<text x="801.57" y="290.13" font-size="13" fill="#1a1a1a" font-weight="bold">g</text>
+<text x="712.33" y="46.84" font-size="10.5" fill="#777777">the line of e</text>
+<text x="656.56" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The arrow: what we picture</text>
+</svg>

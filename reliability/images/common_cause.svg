@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 333.2" width="1155.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="50.51" y="23.48" width="377.65" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="481.35" y="23.48" width="377.65" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M51.51 82.96L427.16 82.96" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.47"/>
+<path d="M76.01 54.83L157.67 111.08 239.33 167.33 321 223.58 402.66 279.83" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="76.01" cy="54.83" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="157.67" cy="111.08" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="239.33" cy="167.33" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="321" cy="223.58" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="402.66" cy="279.83" r="3.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<path d="M76.01 53.68L157.67 81.79 239.33 82.95 321 82.96 402.66 82.96" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="76.01" cy="53.68" r="3.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="157.67" cy="81.79" r="3.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="239.33" cy="82.95" r="3.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="321" cy="82.96" r="3.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="402.66" cy="82.96" r="3.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<path d="M51.51 24.48L51.51 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.51 294.54L427.16 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M76.01 294.54L76.01 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="76.01" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M157.67 294.54L157.67 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="157.67" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M239.33 294.54L239.33 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="239.33" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M321 294.54L321 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M402.66 294.54L402.66 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="402.66" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="239.33" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">number of copies (each is down 1% of the time)</text>
+<path d="M51.51 279.83L48.01 279.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="282.53" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−10</tspan></text>
+<path d="M51.51 251.71L48.01 251.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="254.41" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−9</tspan></text>
+<path d="M51.51 223.58L48.01 223.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="226.28" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−8</tspan></text>
+<path d="M51.51 195.46L48.01 195.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="198.16" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−7</tspan></text>
+<path d="M51.51 167.33L48.01 167.33" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="170.03" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−6</tspan></text>
+<path d="M51.51 139.21L48.01 139.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="141.91" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−5</tspan></text>
+<path d="M51.51 111.08L48.01 111.08" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="113.78" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−4</tspan></text>
+<path d="M51.51 82.96L48.01 82.96" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="85.66" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−3</tspan></text>
+<path d="M51.51 54.83L48.01 54.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="57.53" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−2</tspan></text>
+<path d="M51.51 26.71L48.01 26.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.01" y="29.41" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">−1</tspan></text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">share of time in which ALL are down</text>
+<text x="251.58" y="146.77" font-size="11" fill="#1f5fbf">only their own failures:</text>
+<text x="251.58" y="159.97" font-size="11" fill="#1f5fbf">100 times better per copy</text>
+<text x="239.33" y="56.75" font-size="11" fill="#d9730d" text-anchor="middle">with a common cause, 0.1% of the time:</text>
+<text x="239.33" y="69.95" font-size="11" fill="#d9730d" text-anchor="middle">the floor</text>
+<text x="239.33" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">More copies can't go below the common cause</text>
+<g clip-path="url(#c1)">
+<rect x="493.34" y="258.49" width="33.9" height="36.05" fill="#1f5fbf" opacity="0.75"/>
+<rect x="529.07" y="267.45" width="33.9" height="27.09" fill="#d9730d" opacity="0.85"/>
+<rect x="584.96" y="200.56" width="33.9" height="93.98" fill="#1f5fbf" opacity="0.75"/>
+<rect x="620.7" y="239.32" width="33.9" height="55.22" fill="#d9730d" opacity="0.85"/>
+<rect x="676.59" y="144.71" width="33.9" height="149.83" fill="#1f5fbf" opacity="0.75"/>
+<rect x="712.32" y="217.17" width="33.9" height="77.37" fill="#d9730d" opacity="0.85"/>
+<rect x="768.21" y="85.4" width="33.9" height="209.14" fill="#1f5fbf" opacity="0.75"/>
+<rect x="803.94" y="196.31" width="33.9" height="98.23" fill="#d9730d" opacity="0.85"/>
+</g>
+<path d="M482.35 24.48L482.35 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M528.16 294.54L528.16 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="528.16" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M619.78 294.54L619.78 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="619.78" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M711.4 294.54L711.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="711.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M803.03 294.54L803.03 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="803.03" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="670.17" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">number of copies</text>
+<path d="M482.35 294.54L478.85 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">1</tspan></text>
+<path d="M482.35 277.66L478.85 277.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 260.78L478.85 260.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="263.48" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">3</tspan></text>
+<path d="M482.35 243.9L478.85 243.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 227.03L478.85 227.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="229.73" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">5</tspan></text>
+<path d="M482.35 210.15L478.85 210.15" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 193.27L478.85 193.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="195.97" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">7</tspan></text>
+<path d="M482.35 176.39L478.85 176.39" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 159.51L478.85 159.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="162.21" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">9</tspan></text>
+<path d="M482.35 142.63L478.85 142.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 125.75L478.85 125.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="128.45" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">11</tspan></text>
+<path d="M482.35 108.87L478.85 108.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 92L478.85 92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="94.7" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">13</tspan></text>
+<path d="M482.35 75.12L478.85 75.12" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 58.24L478.85 58.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="60.94" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">15</tspan></text>
+<path d="M482.35 41.36L478.85 41.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M482.35 24.48L478.85 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="475.85" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">10<tspan dy="-3.8" font-size="7.2">17</tspan></text>
+<text x="446.44" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 446.44 159.51)">years until a piece of data is unreachable</text>
+<text x="601.91" y="194.57" font-size="10" fill="#1f5fbf" text-anchor="middle" font-weight="bold">× 2,700</text>
+<text x="637.65" y="233.33" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">× 46</text>
+<text x="693.54" y="138.72" font-size="10" fill="#1f5fbf" text-anchor="middle" font-weight="bold">× 2,000</text>
+<text x="729.27" y="211.18" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">× 21</text>
+<text x="785.16" y="79.41" font-size="10" fill="#1f5fbf" text-anchor="middle" font-weight="bold">× 3,300</text>
+<text x="820.89" y="190.32" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">× 17</text>
+<text x="491.51" y="49.53" font-size="11" fill="#1a1a1a">blue: if failures were independent</text>
+<text x="491.51" y="62.73" font-size="11" fill="#1a1a1a">orange: with failures in bursts, as observed</text>
+<text x="491.51" y="97.36" font-size="10.5" fill="#777777">&quot;× 46&quot;: 46 times as long</text>
+<text x="491.51" y="109.96" font-size="10.5" fill="#777777">as with one copy less</text>
+<text x="670.17" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Google's data centres (Ford et al., 2010)</text>
+</svg>

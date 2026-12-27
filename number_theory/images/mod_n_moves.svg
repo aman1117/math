@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902.45 304.4" width="1203.27" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="505.96" height="243.26"/></clipPath>
+<clipPath id="c1"><rect x="561.7" y="23.48" width="333.3" height="243.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902.45" height="304.4" fill="#ffffff"/>
+<rect x="94.53" y="81.55" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="94.53" y="146.41" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="128.58" y="81.55" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="128.58" y="146.41" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="162.63" y="81.55" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="162.63" y="146.41" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="196.69" y="81.55" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="196.69" y="146.41" width="34.05" height="46.7" fill="#d3ecec" stroke="white" stroke-width="1.5"/>
+<rect x="230.74" y="81.55" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="230.74" y="146.41" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="264.79" y="81.55" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="264.79" y="146.41" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="298.84" y="81.55" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="298.84" y="146.41" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="332.89" y="81.55" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="332.89" y="146.41" width="34.05" height="46.7" fill="#d3ecec" stroke="white" stroke-width="1.5"/>
+<rect x="366.94" y="81.55" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="366.94" y="146.41" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="400.99" y="81.55" width="34.05" height="46.7" fill="#dbe8fb" stroke="white" stroke-width="1.5"/>
+<rect x="400.99" y="146.41" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="435.04" y="81.55" width="34.05" height="46.7" fill="#fde5cc" stroke="white" stroke-width="1.5"/>
+<rect x="435.04" y="146.41" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="469.09" y="81.55" width="34.05" height="46.7" fill="#e6dcf3" stroke="white" stroke-width="1.5"/>
+<rect x="469.09" y="146.41" width="34.05" height="46.7" fill="#d3ecec" stroke="white" stroke-width="1.5"/>
+<text x="87.72" y="55.99" font-size="11" fill="#1a1a1a" text-anchor="end">hash h</text>
+<text x="87.72" y="107.87" font-size="11" fill="#1a1a1a" text-anchor="end">h % 3</text>
+<text x="87.72" y="172.72" font-size="11" fill="#1a1a1a" text-anchor="end">h % 4</text>
+<text x="111.56" y="55.99" font-size="11" fill="#777777" text-anchor="middle">0</text>
+<text x="111.56" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="111.56" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="111.56" y="219.02" font-size="9.5" fill="#2e7d32" text-anchor="middle">stays</text>
+<text x="145.61" y="55.99" font-size="11" fill="#777777" text-anchor="middle">1</text>
+<text x="145.61" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="145.61" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="145.61" y="219.02" font-size="9.5" fill="#2e7d32" text-anchor="middle">stays</text>
+<text x="179.66" y="55.99" font-size="11" fill="#777777" text-anchor="middle">2</text>
+<text x="179.66" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="179.66" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="179.66" y="219.02" font-size="9.5" fill="#2e7d32" text-anchor="middle">stays</text>
+<text x="213.71" y="55.99" font-size="11" fill="#777777" text-anchor="middle">3</text>
+<text x="213.71" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="213.71" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="213.71" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="247.76" y="55.99" font-size="11" fill="#777777" text-anchor="middle">4</text>
+<text x="247.76" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="247.76" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="247.76" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="281.81" y="55.99" font-size="11" fill="#777777" text-anchor="middle">5</text>
+<text x="281.81" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="281.81" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="281.81" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="315.86" y="55.99" font-size="11" fill="#777777" text-anchor="middle">6</text>
+<text x="315.86" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="315.86" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="315.86" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="349.92" y="55.99" font-size="11" fill="#777777" text-anchor="middle">7</text>
+<text x="349.92" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="349.92" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="349.92" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="383.97" y="55.99" font-size="11" fill="#777777" text-anchor="middle">8</text>
+<text x="383.97" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="383.97" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="383.97" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="418.02" y="55.99" font-size="11" fill="#777777" text-anchor="middle">9</text>
+<text x="418.02" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="418.02" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="418.02" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="452.07" y="55.99" font-size="11" fill="#777777" text-anchor="middle">10</text>
+<text x="452.07" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="452.07" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="452.07" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="486.12" y="55.99" font-size="11" fill="#777777" text-anchor="middle">11</text>
+<text x="486.12" y="108.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="486.12" y="173.26" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="486.12" y="219.02" font-size="9.5" fill="#c62828" text-anchor="middle">moves</text>
+<text x="298.84" y="255.74" font-size="11" fill="#1a1a1a" text-anchor="middle">3 of 12 keys keep their server. From 12 on, everything repeats.</text>
+<rect x="95.55" y="78.96" width="32.01" height="116.74" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<rect x="129.61" y="78.96" width="32.01" height="116.74" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<rect x="163.66" y="78.96" width="32.01" height="116.74" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<text x="257.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">From 3 to 4 servers: which hash values change their server?</text>
+<g clip-path="url(#c1)">
+<path d="M573.38 150.85L584.07 112.56 594.76 93.41 605.44 81.92 616.13 74.26 626.82 68.79 637.51 64.69 648.19 61.5 658.88 58.95 669.57 56.86 680.26 55.12 690.94 53.64 701.63 52.38 712.32 51.29 723 50.33 733.69 49.48 744.38 48.73 755.07 48.06 765.75 47.46 776.44 46.91 787.13 46.41 797.81 45.96 808.5 45.54 819.19 45.16 829.88 44.81 840.56 44.48 851.25 44.17 861.94 43.89 872.63 43.63 883.31 43.38" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="573.38" cy="149.59" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="584.07" cy="112.68" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="594.76" cy="92.38" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="616.13" cy="74.63" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="648.19" cy="61.76" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="690.94" cy="53.36" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="733.69" cy="49.87" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="776.44" cy="46.5" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="829.88" cy="44.68" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="883.31" cy="43.42" r="3" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<path d="M573.38 150.85L584.07 189.15 594.76 208.3 605.44 219.79 616.13 227.44 626.82 232.92 637.51 237.02 648.19 240.21 658.88 242.76 669.57 244.85 680.26 246.59 690.94 248.07 701.63 249.33 712.32 250.42 723 251.38 733.69 252.22 744.38 252.97 755.07 253.65 765.75 254.25 776.44 254.8 787.13 255.3 797.81 255.75 808.5 256.17 819.19 256.55 829.88 256.9 840.56 257.23 851.25 257.53 861.94 257.82 872.63 258.08 883.31 258.33" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8.14 3.52"/>
+</g>
+<path d="M562.7 24.48L562.7 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M562.7 265.74L894 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M562.7 265.74L562.7 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="562.7" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M616.13 265.74L616.13 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="616.13" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M669.57 265.74L669.57 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="669.57" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M723 265.74L723 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="723" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">15</text>
+<path d="M776.44 265.74L776.44 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="776.44" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<path d="M829.88 265.74L829.88 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="829.88" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">25</text>
+<path d="M883.31 265.74L883.31 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="883.31" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="728.35" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">servers before one is added</text>
+<path d="M562.7 265.74L559.2 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M562.7 219.79L559.2 219.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="222.49" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M562.7 173.83L559.2 173.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="176.53" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M562.7 127.88L559.2 127.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="130.58" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M562.7 81.92L559.2 81.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="84.62" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M562.7 35.97L559.2 35.97" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="556.2" y="38.67" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="529.24" y="148.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 529.24 145.11)">% of all keys</text>
+<text x="701.63" y="81.92" font-size="10.5" fill="#c62828" font-weight="bold">keys that move with h % n</text>
+<text x="658.88" y="233.57" font-size="10.5" fill="#2e7d32" font-weight="bold">keys that had to move</text>
+<text x="728.35" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">One server more, for any size</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 722.45 282.8" width="963.27" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="50.97" y="23.48" width="664.03" height="221.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="722.45" height="282.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="51.97" y="73.95" width="550.17" height="22.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="51.97" y="108.54" width="402.3" height="22.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="51.97" y="143.13" width="357.79" height="22.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="51.97" y="177.72" width="254.43" height="22.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="51.97" y="212.32" width="106.56" height="22.14" fill="#f7c1c1" stroke="#c62828" stroke-width="1.2"/>
+<path d="M258.68 244.14L258.68 60.8" fill="none" stroke="#d9730d" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6.66 2.88"/>
+</g>
+<path d="M51.97 24.48L51.97 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.97 244.14L714 244.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M51.97 244.14L51.97 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="51.97" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1 min</text>
+<path d="M199.84 244.14L199.84 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="199.84" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10 min</text>
+<path d="M347.71 244.14L347.71 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="347.71" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">100 min</text>
+<path d="M495.58 244.14L495.58 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="495.58" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000 min</text>
+<path d="M643.45 244.14L643.45 247.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.45" y="258.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10,000 min</text>
+<text x="382.99" y="272.49" font-size="11" fill="#1a1a1a" text-anchor="middle">allowed downtime per year (every step to the right is 10 times as much)</text>
+<path d="M51.97 85.02L48.47 85.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.47" y="87.72" font-size="10" fill="#1a1a1a" text-anchor="end">99%</text>
+<path d="M51.97 119.61L48.47 119.61" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.47" y="122.31" font-size="10" fill="#1a1a1a" text-anchor="end">99.9%</text>
+<path d="M51.97 154.2L48.47 154.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.47" y="156.9" font-size="10" fill="#1a1a1a" text-anchor="end">99.95%</text>
+<path d="M51.97 188.79L48.47 188.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.47" y="191.49" font-size="10" fill="#1a1a1a" text-anchor="end">99.99%</text>
+<path d="M51.97 223.38L48.47 223.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="45.47" y="226.08" font-size="10" fill="#1a1a1a" text-anchor="end">99.999%</text>
+<text x="607.08" y="88.12" font-size="11.5" fill="#1a1a1a" font-weight="bold">3.65 days</text>
+<text x="459.21" y="122.71" font-size="11.5" fill="#1a1a1a" font-weight="bold">8.76 h</text>
+<text x="414.7" y="157.31" font-size="11.5" fill="#1a1a1a" font-weight="bold">4.38 h</text>
+<text x="311.34" y="191.9" font-size="11.5" fill="#1a1a1a" font-weight="bold">52.6 min</text>
+<text x="163.48" y="226.49" font-size="11.5" fill="#1a1a1a" font-weight="bold">5.26 min</text>
+<text x="263.63" y="44.27" font-size="10.5" fill="#d9730d">one incident solved by a person:</text>
+<text x="263.63" y="56.87" font-size="10.5" fill="#d9730d">5 min to react + 20 min to find the cause</text>
+<text x="382.99" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">What is left for being down</text>
+</svg>

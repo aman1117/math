@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.85 -1 842.31 405.2" width="1123.08" height="540.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="16.85" y="23.48" width="397.31" height="374.72"/></clipPath>
+<clipPath id="c1"><rect x="449.85" y="23.48" width="397.31" height="374.72"/></clipPath>
+</defs>
+<rect x="10.85" y="-1" width="842.31" height="405.2" fill="#ffffff"/>
+<circle cx="215.5" cy="216.49" r="112.95" fill="none" stroke="#bbbbbb" stroke-width="1.5"/>
+<circle cx="215.5" cy="103.54" r="5.65" fill="#1f5fbf"/>
+<text x="215.5" y="69.75" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<text x="215.5" y="81.75" font-size="10" fill="#1a1a1a" text-anchor="middle">0000</text>
+<text x="215.5" y="131.63" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0</text>
+<circle cx="258.72" cy="112.14" r="5.65" fill="#1f5fbf"/>
+<text x="270.39" y="80.67" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="270.39" y="92.67" font-size="10" fill="#1a1a1a" text-anchor="middle">0001</text>
+<text x="249.21" y="138.34" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="295.36" cy="136.62" r="5.65" fill="#1f5fbf"/>
+<text x="316.93" y="111.76" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="316.93" y="123.76" font-size="10" fill="#1a1a1a" text-anchor="middle">0010</text>
+<text x="277.79" y="157.43" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="319.85" cy="173.26" r="5.65" fill="#1f5fbf"/>
+<text x="348.02" y="158.29" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="348.02" y="170.29" font-size="10" fill="#1a1a1a" text-anchor="middle">0011</text>
+<text x="296.89" y="186.01" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="328.45" cy="216.49" r="5.65" fill="#1f5fbf"/>
+<text x="358.94" y="213.19" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="358.94" y="225.19" font-size="10" fill="#1a1a1a" text-anchor="middle">0100</text>
+<text x="303.6" y="219.73" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="319.85" cy="259.71" r="5.65" fill="#1f5fbf"/>
+<text x="348.02" y="268.08" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="348.02" y="280.08" font-size="10" fill="#1a1a1a" text-anchor="middle">0101</text>
+<text x="296.89" y="253.44" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">5</text>
+<circle cx="295.36" cy="296.35" r="5.65" fill="#1f5fbf"/>
+<text x="316.93" y="314.62" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="316.93" y="326.62" font-size="10" fill="#1a1a1a" text-anchor="middle">0110</text>
+<text x="277.79" y="282.02" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">6</text>
+<circle cx="258.72" cy="320.84" r="5.65" fill="#1f5fbf"/>
+<text x="270.39" y="345.71" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="270.39" y="357.71" font-size="10" fill="#1a1a1a" text-anchor="middle">0111</text>
+<text x="249.21" y="301.12" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">7</text>
+<circle cx="215.5" cy="329.43" r="5.65" fill="#c62828"/>
+<text x="215.5" y="356.63" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="215.5" y="368.63" font-size="10" fill="#1a1a1a" text-anchor="middle">1000</text>
+<text x="215.5" y="307.82" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−8</text>
+<circle cx="172.28" cy="320.84" r="5.65" fill="#c62828"/>
+<text x="160.61" y="345.71" font-size="10" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="160.61" y="357.71" font-size="10" fill="#1a1a1a" text-anchor="middle">1001</text>
+<text x="181.79" y="301.12" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−7</text>
+<circle cx="135.64" cy="296.35" r="5.65" fill="#c62828"/>
+<text x="114.07" y="314.62" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<text x="114.07" y="326.62" font-size="10" fill="#1a1a1a" text-anchor="middle">1010</text>
+<text x="153.21" y="282.02" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−6</text>
+<circle cx="111.15" cy="259.71" r="5.65" fill="#c62828"/>
+<text x="82.98" y="268.08" font-size="10" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="82.98" y="280.08" font-size="10" fill="#1a1a1a" text-anchor="middle">1011</text>
+<text x="134.11" y="253.44" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−5</text>
+<circle cx="102.55" cy="216.49" r="5.65" fill="#c62828"/>
+<text x="72.06" y="213.19" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="72.06" y="225.19" font-size="10" fill="#1a1a1a" text-anchor="middle">1100</text>
+<text x="127.4" y="219.73" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−4</text>
+<circle cx="111.15" cy="173.26" r="5.65" fill="#c62828"/>
+<text x="82.98" y="158.29" font-size="10" fill="#1a1a1a" text-anchor="middle">13</text>
+<text x="82.98" y="170.29" font-size="10" fill="#1a1a1a" text-anchor="middle">1101</text>
+<text x="134.11" y="186.01" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−3</text>
+<circle cx="135.64" cy="136.62" r="5.65" fill="#c62828"/>
+<text x="114.07" y="111.76" font-size="10" fill="#1a1a1a" text-anchor="middle">14</text>
+<text x="114.07" y="123.76" font-size="10" fill="#1a1a1a" text-anchor="middle">1110</text>
+<text x="153.21" y="157.43" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−2</text>
+<circle cx="172.28" cy="112.14" r="5.65" fill="#c62828"/>
+<text x="160.61" y="80.67" font-size="10" fill="#1a1a1a" text-anchor="middle">15</text>
+<text x="160.61" y="92.67" font-size="10" fill="#1a1a1a" text-anchor="middle">1111</text>
+<text x="181.79" y="138.34" font-size="12" fill="#c62828" text-anchor="middle" font-weight="bold">−1</text>
+<text x="215.5" y="198.99" font-size="10.5" fill="#1a1a1a" text-anchor="middle">inside: signed</text>
+<text x="215.5" y="221.58" font-size="10.5" fill="#1a1a1a" text-anchor="middle">outside: unsigned</text>
+<text x="215.5" y="244.17" font-size="10.5" fill="#777777" text-anchor="middle">+1 is one step clockwise</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">4 bits: one circle, two ways to name the points</text>
+<circle cx="648.5" cy="216.49" r="112.95" fill="none" stroke="#bbbbbb" stroke-width="1.5"/>
+<path d="M721.39 140.77Q673.51 90.76 614.82 116.58" fill="none" stroke="#1f5fbf" stroke-width="1.6"/>
+<path d="M610.13 118.64L614.7 113.13 617.28 118.99Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="648.5" cy="103.54" r="6.78" fill="#1f5fbf"/>
+<text x="648.5" y="84.19" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0</text>
+<circle cx="691.72" cy="112.14" r="6.78" fill="#1f5fbf"/>
+<text x="700.37" y="94.51" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="728.36" cy="136.62" r="10.17" fill="#1a1a1a"/>
+<text x="744.34" y="124.7" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="752.85" cy="173.26" r="6.78" fill="#d9730d"/>
+<text x="773.72" y="167.86" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="761.45" cy="216.49" r="6.78" fill="#d9730d"/>
+<text x="784.03" y="219.73" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="752.85" cy="259.71" r="6.78" fill="#d9730d"/>
+<text x="773.72" y="271.59" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">5</text>
+<circle cx="728.36" cy="296.35" r="6.78" fill="#d9730d"/>
+<text x="744.34" y="315.56" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<circle cx="691.72" cy="320.84" r="6.78" fill="#d9730d"/>
+<text x="700.37" y="344.94" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">7</text>
+<circle cx="648.5" cy="329.43" r="6.78" fill="#d9730d"/>
+<text x="648.5" y="355.26" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">8</text>
+<circle cx="605.28" cy="320.84" r="6.78" fill="#d9730d"/>
+<text x="596.63" y="344.94" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">9</text>
+<circle cx="568.64" cy="296.35" r="6.78" fill="#777777"/>
+<text x="552.66" y="315.56" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">10</text>
+<circle cx="544.15" cy="259.71" r="6.78" fill="#1f5fbf"/>
+<text x="523.28" y="271.59" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">11</text>
+<circle cx="535.55" cy="216.49" r="6.78" fill="#1f5fbf"/>
+<text x="512.97" y="219.73" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">12</text>
+<circle cx="544.15" cy="173.26" r="6.78" fill="#1f5fbf"/>
+<text x="523.28" y="167.86" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">13</text>
+<circle cx="568.64" cy="136.62" r="6.78" fill="#1f5fbf"/>
+<text x="552.66" y="123.89" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">14</text>
+<circle cx="605.28" cy="112.14" r="6.78" fill="#1f5fbf"/>
+<text x="596.63" y="94.51" font-size="12" fill="#1f5fbf" text-anchor="middle" font-weight="bold">15</text>
+<text x="650.76" y="161.07" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">15 is 3 steps back,</text>
+<text x="650.76" y="173.67" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">so it is OLDER than 2</text>
+<text x="693.68" y="258.99" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">newer than 2</text>
+<text x="592.03" y="221.72" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">older than 2</text>
+<text x="648.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A counter that wraps: seen from 2, half is past, half is future</text>
+</svg>

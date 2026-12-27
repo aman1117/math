@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 282.8" width="1154.67" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="421" height="252.32"/></clipPath>
+<clipPath id="c1"><rect x="438" y="23.48" width="421" height="252.32"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="282.8" fill="#ffffff"/>
+<path d="M33.93 31.63L82.18 31.63 82.18 55.23 82.18 72.4 229.47 113.88 229.47 156.79 122.81 185.4 122.81 228.31 122.81 239.04 33.93 239.04Z" fill="#dbe8fb"/>
+<path d="M33.93 63.82L414.84 63.82" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M33.93 135.34L414.84 135.34" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M33.93 206.86L414.84 206.86" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M64.58 68.44L131.49 127.33" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M135.33 130.71L128.41 128.88 132.64 124.08Z" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M211.36 140.48L264.42 197.95" fill="none" stroke="#2e7d32" stroke-width="2.8"/>
+<path d="M267.89 201.71L261.2 199.18 265.9 194.84Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M331.25 200.42L384.7 74.97" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M386.7 70.26L387.14 77.4 381.25 74.89Z" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M82.18 31.63L82.18 55.23 82.18 72.4 229.47 113.88 229.47 156.79 122.81 185.4 122.81 228.31 122.81 239.04" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="26.32" y="67.33" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">A</text>
+<text x="26.32" y="138.85" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">B</text>
+<text x="26.32" y="210.37" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">C</text>
+<circle cx="59.33" cy="63.82" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="59.33" y="49.45" font-size="10.5" fill="#1f5fbf" text-anchor="middle">a1</text>
+<circle cx="74.56" cy="135.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="74.56" y="120.97" font-size="10.5" fill="#1f5fbf" text-anchor="middle">b1</text>
+<circle cx="99.96" cy="206.86" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="99.96" y="226.89" font-size="10.5" fill="#1f5fbf" text-anchor="middle">c1</text>
+<circle cx="140.59" cy="135.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="140.59" y="155.37" font-size="10.5" fill="#1f5fbf" text-anchor="middle">b2</text>
+<circle cx="181.22" cy="63.82" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="181.22" y="49.45" font-size="10.5" fill="#777777" text-anchor="middle">a2</text>
+<circle cx="206.61" cy="135.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="206.61" y="155.37" font-size="10.5" fill="#1f5fbf" text-anchor="middle">b3</text>
+<circle cx="272.64" cy="206.86" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="272.64" y="226.89" font-size="10.5" fill="#777777" text-anchor="middle">c2</text>
+<circle cx="328.5" cy="206.86" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="328.5" y="226.89" font-size="10.5" fill="#777777" text-anchor="middle">c3</text>
+<circle cx="389.45" cy="63.82" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="389.45" y="49.45" font-size="10.5" fill="#777777" text-anchor="middle">a3</text>
+<text x="221.85" y="265.48" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">the message of b3 is still on its way: possible</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The cut (1, 3, 1) is consistent</text>
+<path d="M466.93 31.63L515.18 31.63 515.18 55.23 515.18 72.4 596.44 113.88 596.44 156.79 728.49 185.4 728.49 228.31 728.49 239.04 466.93 239.04Z" fill="#dbe8fb"/>
+<path d="M466.93 63.82L847.84 63.82" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M466.93 135.34L847.84 135.34" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M466.93 206.86L847.84 206.86" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M497.58 68.44L564.49 127.33" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M568.33 130.71L561.41 128.88 565.64 124.08Z" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M644.36 140.48L697.42 197.95" fill="none" stroke="#c62828" stroke-width="2.8"/>
+<path d="M700.89 201.71L694.2 199.18 698.9 194.84Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M764.25 200.42L817.7 74.97" fill="none" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M819.7 70.26L820.14 77.4 814.25 74.89Z" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M515.18 31.63L515.18 55.23 515.18 72.4 596.44 113.88 596.44 156.79 728.49 185.4 728.49 228.31 728.49 239.04" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="459.32" y="67.33" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">A</text>
+<text x="459.32" y="138.85" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">B</text>
+<text x="459.32" y="210.37" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="bold">C</text>
+<circle cx="492.33" cy="63.82" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="492.33" y="49.45" font-size="10.5" fill="#1f5fbf" text-anchor="middle">a1</text>
+<circle cx="507.56" cy="135.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="507.56" y="120.97" font-size="10.5" fill="#1f5fbf" text-anchor="middle">b1</text>
+<circle cx="532.96" cy="206.86" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="532.96" y="226.89" font-size="10.5" fill="#1f5fbf" text-anchor="middle">c1</text>
+<circle cx="573.59" cy="135.34" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="573.59" y="155.37" font-size="10.5" fill="#1f5fbf" text-anchor="middle">b2</text>
+<circle cx="614.22" cy="63.82" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="614.22" y="49.45" font-size="10.5" fill="#777777" text-anchor="middle">a2</text>
+<circle cx="639.61" cy="135.34" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="639.61" y="155.37" font-size="10.5" fill="#777777" text-anchor="middle">b3</text>
+<circle cx="705.64" cy="206.86" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="705.64" y="226.89" font-size="10.5" fill="#1f5fbf" text-anchor="middle">c2</text>
+<circle cx="761.5" cy="206.86" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="761.5" y="226.89" font-size="10.5" fill="#777777" text-anchor="middle">c3</text>
+<circle cx="822.45" cy="63.82" r="4.5" fill="#b5b5b5" stroke="#b5b5b5" stroke-width="1"/>
+<text x="822.45" y="49.45" font-size="10.5" fill="#777777" text-anchor="middle">a3</text>
+<text x="654.85" y="265.48" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">c2 received a message that b3 has not sent yet: impossible</text>
+<text x="648.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The cut (1, 2, 2) is not consistent</text>
+</svg>

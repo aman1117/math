@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.94 -1 847.59 304.4" width="1130.12" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="494.56" height="231.26"/></clipPath>
+<clipPath id="c1"><rect x="546.74" y="23.48" width="283.46" height="231.26"/></clipPath>
+</defs>
+<rect x="-10.94" y="-1" width="847.59" height="304.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M26.12 253.74L26.12 187.61" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M85.77 253.74L85.77 99.43" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M168.11 253.74L168.11 187.61" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M215.39 253.74L215.39 99.43" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M245.88 253.74L245.88 187.61" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M395.22 253.74L395.22 99.43" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M461.64 253.74L461.64 187.61" fill="none" stroke="#8fb8ee" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<path d="M8 253.74L500.56 253.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.92 253.74L33.92 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="33.92" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−9</tspan></text>
+<text x="33.92" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1 ns</text>
+<path d="M111.7 253.74L111.7 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="111.7" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−6</tspan></text>
+<text x="111.7" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1 µs</text>
+<path d="M189.47 253.74L189.47 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="189.47" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">−3</tspan></text>
+<text x="189.47" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1 ms</text>
+<path d="M267.24 253.74L267.24 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="267.24" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">0</tspan></text>
+<text x="267.24" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1 s</text>
+<path d="M345.01 253.74L345.01 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="345.01" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">3</tspan></text>
+<text x="345.01" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">17 min</text>
+<path d="M422.79 253.74L422.79 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="422.79" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10<tspan dy="-3.8" font-size="7.2">6</tspan></text>
+<text x="422.79" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">12 days</text>
+<text x="254.28" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">seconds: from one mark to the next, 1,000 times longer</text>
+<text x="26.12" y="153.86" font-size="10.5" fill="#1a1a1a" text-anchor="middle">a read from</text>
+<text x="26.12" y="166.99" font-size="10.5" fill="#1a1a1a" text-anchor="middle">the L1 cache</text>
+<text x="26.12" y="180.11" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5 ns</text>
+<text x="85.77" y="78.81" font-size="10.5" fill="#1a1a1a" text-anchor="middle">from memory</text>
+<text x="85.77" y="91.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">100 ns</text>
+<text x="168.11" y="166.99" font-size="10.5" fill="#1a1a1a" text-anchor="middle">from an SSD</text>
+<text x="168.11" y="180.11" font-size="10.5" fill="#1a1a1a" text-anchor="middle">150 µs</text>
+<text x="215.39" y="78.81" font-size="10.5" fill="#1a1a1a" text-anchor="middle">a disk seek</text>
+<text x="215.39" y="91.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">10 ms</text>
+<text x="242.88" y="140.74" font-size="10.5" fill="#1a1a1a">California to the</text>
+<text x="242.88" y="153.86" font-size="10.5" fill="#1a1a1a">Netherlands</text>
+<text x="242.88" y="166.99" font-size="10.5" fill="#1a1a1a">and back</text>
+<text x="242.88" y="180.11" font-size="10.5" fill="#1a1a1a">150 ms</text>
+<text x="395.22" y="78.81" font-size="10.5" fill="#1a1a1a" text-anchor="middle">one day</text>
+<text x="395.22" y="91.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">86,400 s</text>
+<text x="461.64" y="166.99" font-size="10.5" fill="#1a1a1a" text-anchor="middle">one year</text>
+<text x="461.64" y="180.11" font-size="10.5" fill="#1a1a1a" text-anchor="middle">3.2·10<tspan dy="-3.99" font-size="7.56">7</tspan><tspan dy="3.99"> s</tspan></text>
+<circle cx="26.12" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="85.77" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="168.11" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="215.39" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="245.88" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="395.22" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="461.64" cy="253.74" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<text x="254.28" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">From a cache read to a year: about 17 powers of ten</text>
+<g clip-path="url(#c1)">
+<rect x="560.53" y="222.3" width="28.23" height="31.44" fill="#c75b00"/>
+<rect x="606.06" y="190.1" width="28.23" height="63.64" fill="#c75b00"/>
+<rect x="651.59" y="157.13" width="28.23" height="96.61" fill="#c75b00"/>
+<rect x="697.12" y="123.37" width="28.23" height="130.37" fill="#c75b00"/>
+<rect x="742.65" y="88.8" width="28.23" height="164.94" fill="#c75b00"/>
+<rect x="788.18" y="53.4" width="28.23" height="200.34" fill="#c75b00"/>
+</g>
+<path d="M547.74 24.48L547.74 253.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M547.74 253.74L829.2 253.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M574.65 253.74L574.65 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="574.65" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">KiB</text>
+<path d="M620.18 253.74L620.18 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="620.18" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">MiB</text>
+<path d="M665.7 253.74L665.7 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="665.7" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">GiB</text>
+<path d="M711.23 253.74L711.23 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="711.23" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">TiB</text>
+<path d="M756.76 253.74L756.76 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="756.76" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">PiB</text>
+<path d="M802.29 253.74L802.29 257.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="802.29" y="267.74" font-size="10" fill="#1a1a1a" text-anchor="middle">EiB</text>
+<path d="M547.74 253.74L544.24 253.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="256.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M547.74 227.54L544.24 227.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="230.24" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M547.74 201.34L544.24 201.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="204.04" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M547.74 175.14L544.24 175.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="177.84" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M547.74 148.94L544.24 148.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="151.64" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M547.74 122.73L544.24 122.73" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="125.43" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M547.74 96.53L544.24 96.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="99.23" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<path d="M547.74 70.33L544.24 70.33" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="73.03" font-size="10" fill="#1a1a1a" text-anchor="end">14</text>
+<path d="M547.74 44.13L544.24 44.13" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.24" y="46.83" font-size="10" fill="#1a1a1a" text-anchor="end">16</text>
+<text x="519.84" y="142.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 519.84 139.11)">larger than kB, MB, GB, ... by (%)</text>
+<text x="574.65" y="216.16" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2.4%</text>
+<text x="620.18" y="183.97" font-size="10.5" fill="#1a1a1a" text-anchor="middle">4.9%</text>
+<text x="665.7" y="151" font-size="10.5" fill="#1a1a1a" text-anchor="middle">7.4%</text>
+<text x="711.23" y="117.24" font-size="10.5" fill="#1a1a1a" text-anchor="middle">10.0%</text>
+<text x="756.76" y="82.67" font-size="10.5" fill="#1a1a1a" text-anchor="middle">12.6%</text>
+<text x="802.29" y="47.27" font-size="10.5" fill="#1a1a1a" text-anchor="middle">15.3%</text>
+<text x="688.47" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The gap between the prefixes grows</text>
+</svg>

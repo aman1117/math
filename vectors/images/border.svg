@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="73.77 -1 471 363.3" width="628" height="484.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="81.07" y="23.48" width="457.05" height="331.52"/></clipPath>
+</defs>
+<rect x="73.77" y="-1" width="471" height="363.3" fill="#ffffff"/>
+<path d="M82.07 85.94L439.49 354 537.13 354 537.13 24.48 82.07 24.48Z" fill="#eef7ee"/>
+<path d="M82.07 85.94L439.49 354 82.07 354Z" fill="#fdf0f0"/>
+<path d="M82.07 275.54L537.13 275.54" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M160.53 354L160.53 24.48" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M82.07 216.7L265.14 354" fill="none" stroke="#c62828" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M82.07 85.94L439.49 354" fill="none" stroke="#333333" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M174.48 24.48L537.13 296.46" fill="none" stroke="#2e7d32" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4.81 2.08"/>
+<path d="M160.53 275.54L314.37 70.42" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M317.45 66.32L316.17 73.36 311.05 69.52Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M306.98 254.62L369.75 170.93" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M313.89 245.42L304.68 238.51 297.78 247.72" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="323.72" y="61.09" font-size="12" fill="#1f5fbf" font-weight="bold">w = (3, 4)</text>
+<text x="374.98" y="141.15" font-size="11" fill="#d9730d" font-weight="bold">(4, 2): score 10,</text>
+<text x="374.98" y="154.35" font-size="11" fill="#d9730d" font-weight="bold">distance 10 / 5 = 2</text>
+<text x="476.98" y="236.31" font-size="10.5" fill="#2e7d32">score 10</text>
+<text x="398.52" y="314.77" font-size="10.5" fill="#1a1a1a" font-weight="bold">score 0: the border</text>
+<text x="270.37" y="347.72" font-size="10.5" fill="#c62828">score −10</text>
+<text x="87.3" y="42.79" font-size="11" fill="#2e7d32">+ side</text>
+<text x="87.3" y="347.72" font-size="11" fill="#c62828">− side</text>
+<circle cx="369.75" cy="170.93" r="4.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<text x="309.6" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A neuron draws one straight border, at a right angle to its weights</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 836.44 254" width="1115.26" height="338.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="816" height="192.86"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="836.44" height="254" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="131.62" y="47.38" width="285.28" height="38.17" fill="#cfe8cf"/>
+<rect x="416.9" y="47.38" width="1.9" height="38.17" fill="#c62828"/>
+<rect x="418.8" y="47.38" width="142.64" height="38.17" fill="#cfe8cf"/>
+<rect x="561.44" y="47.38" width="5.71" height="38.17" fill="#c62828"/>
+<rect x="567.15" y="47.38" width="245.34" height="38.17" fill="#cfe8cf"/>
+<rect x="812.49" y="47.38" width="3.8" height="38.17" fill="#c62828"/>
+<rect x="131.62" y="131.36" width="224.42" height="38.17" fill="#cfe8cf"/>
+<rect x="356.04" y="131.36" width="3.8" height="38.17" fill="#c62828"/>
+<rect x="359.85" y="131.36" width="224.42" height="38.17" fill="#cfe8cf"/>
+<rect x="584.27" y="131.36" width="3.8" height="38.17" fill="#c62828"/>
+<rect x="588.07" y="131.36" width="224.42" height="38.17" fill="#cfe8cf"/>
+<rect x="812.49" y="131.36" width="3.8" height="38.17" fill="#c62828"/>
+</g>
+<path d="M131.62 180.99L359.85 180.99" fill="none" stroke="#1f5fbf" stroke-width="1.8"/>
+<path d="M353.45 184.19L359.85 180.99 353.45 177.79" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M138.02 177.79L131.62 180.99 138.02 184.19" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M8 215.34L822 215.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M131.62 215.34L131.62 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="131.62" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M245.73 215.34L245.73 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="245.73" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M359.85 215.34L359.85 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="359.85" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M473.96 215.34L473.96 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="473.96" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">15</text>
+<path d="M588.07 215.34L588.07 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="588.07" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<path d="M702.18 215.34L702.18 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="702.18" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">25</text>
+<path d="M816.29 215.34L816.29 218.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="816.29" y="229.34" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="415" y="243.69" font-size="11" fill="#1a1a1a" text-anchor="middle">day of the month</text>
+<text x="274.26" y="69.57" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 300 h</text>
+<text x="417.85" y="40.6" font-size="10.5" fill="#c62828" text-anchor="middle">down 2 h</text>
+<text x="490.12" y="69.57" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 150 h</text>
+<text x="564.3" y="40.6" font-size="10.5" fill="#c62828" text-anchor="middle">down 6 h</text>
+<text x="689.82" y="69.57" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 258 h</text>
+<text x="808.69" y="40.6" font-size="10.5" fill="#c62828" text-anchor="middle">down 4 h</text>
+<text x="243.83" y="153.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 236 h</text>
+<text x="357.94" y="124.58" font-size="10.5" fill="#c62828" text-anchor="middle">down 4 h</text>
+<text x="472.06" y="153.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 236 h</text>
+<text x="586.17" y="124.58" font-size="10.5" fill="#c62828" text-anchor="middle">down 4 h</text>
+<text x="700.28" y="153.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle">up 236 h</text>
+<text x="808.69" y="124.58" font-size="10.5" fill="#c62828" text-anchor="middle">down 4 h</text>
+<text x="122.11" y="69.57" font-size="11.5" fill="#1a1a1a" text-anchor="end" font-weight="bold">what happened</text>
+<text x="122.11" y="153.55" font-size="11.5" fill="#1a1a1a" text-anchor="end" font-weight="bold">average cycles</text>
+<text x="245.73" y="198.4" font-size="11" fill="#1f5fbf" text-anchor="middle">from failure to failure: 240 h</text>
+<text x="415" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Up 708 of 720 hours: 98.3% available</text>
+</svg>

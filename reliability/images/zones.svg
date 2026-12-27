@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 318.8" width="1155.27" height="425.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23.48" width="238.69" height="257.66"/></clipPath>
+<clipPath id="c1"><rect x="295.37" y="23.48" width="238.69" height="257.66"/></clipPath>
+<clipPath id="c2"><rect x="584.8" y="23.48" width="274.2" height="257.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="318.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="48.13" y="140.69" width="54.97" height="139.45" fill="#dbe8fb"/>
+<rect x="48.13" y="94.21" width="54.97" height="46.48" fill="#fde5cc"/>
+<rect x="48.13" y="70.96" width="54.97" height="23.24" fill="#c62828"/>
+<rect x="48.13" y="94.21" width="54.97" height="185.93" fill="none" stroke="black" stroke-width="1.8"/>
+<rect x="124.48" y="140.69" width="54.97" height="139.45" fill="#dbe8fb"/>
+<rect x="124.48" y="94.21" width="54.97" height="46.48" fill="#fde5cc"/>
+<rect x="124.48" y="70.96" width="54.97" height="23.24" fill="#c62828"/>
+<rect x="124.48" y="94.21" width="54.97" height="185.93" fill="none" stroke="black" stroke-width="1.8"/>
+<rect x="200.83" y="94.21" width="54.97" height="185.93" fill="white" stroke="#777777" stroke-width="1.2" stroke-dasharray="4.44 1.92"/>
+</g>
+<path d="M33.62 24.48L33.62 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 280.14L270.31 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M75.61 280.14L75.61 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="75.61" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 1</text>
+<path d="M151.97 280.14L151.97 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="151.97" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 2</text>
+<path d="M228.32 280.14L228.32 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="228.32" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 3</text>
+<path d="M33.62 280.14L30.12 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M33.62 210.41L30.12 210.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="213.11" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 140.69L30.12 140.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="143.39" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M33.62 70.96L30.12 70.96" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="73.66" font-size="10" fill="#1a1a1a" text-anchor="end">9</text>
+<text x="11.28" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 152.31)">servers</text>
+<text x="75.61" y="64.01" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">1 too much</text>
+<text x="75.61" y="206.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">own</text>
+<text x="75.61" y="219.55" font-size="10.5" fill="#1a1a1a" text-anchor="middle">work: 6</text>
+<text x="75.61" y="120.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+3</text>
+<text x="151.97" y="64.01" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">1 too much</text>
+<text x="151.97" y="206.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">own</text>
+<text x="151.97" y="219.55" font-size="10.5" fill="#1a1a1a" text-anchor="middle">work: 6</text>
+<text x="151.97" y="120.55" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+3</text>
+<text x="228.32" y="190.41" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">lost</text>
+<text x="151.97" y="15.75" font-size="13" fill="#c62828" text-anchor="middle" font-weight="bold">24 servers, 8 per zone: not enough</text>
+<g clip-path="url(#c1)">
+<rect x="310.88" y="140.69" width="54.97" height="139.45" fill="#dbe8fb"/>
+<rect x="310.88" y="70.96" width="54.97" height="69.73" fill="#fde5cc"/>
+<rect x="310.88" y="70.96" width="54.97" height="209.18" fill="none" stroke="black" stroke-width="1.8"/>
+<rect x="387.23" y="140.69" width="54.97" height="139.45" fill="#dbe8fb"/>
+<rect x="387.23" y="70.96" width="54.97" height="69.73" fill="#fde5cc"/>
+<rect x="387.23" y="70.96" width="54.97" height="209.18" fill="none" stroke="black" stroke-width="1.8"/>
+<rect x="463.58" y="70.96" width="54.97" height="209.18" fill="white" stroke="#777777" stroke-width="1.2" stroke-dasharray="4.44 1.92"/>
+</g>
+<path d="M296.37 24.48L296.37 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M296.37 280.14L533.06 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M338.37 280.14L338.37 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.37" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 1</text>
+<path d="M414.72 280.14L414.72 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="414.72" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 2</text>
+<path d="M491.07 280.14L491.07 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="491.07" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">zone 3</text>
+<path d="M296.37 280.14L292.87 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="289.87" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M296.37 210.41L292.87 210.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="289.87" y="213.11" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M296.37 140.69L292.87 140.69" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="289.87" y="143.39" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M296.37 70.96L292.87 70.96" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="289.87" y="73.66" font-size="10" fill="#1a1a1a" text-anchor="end">9</text>
+<text x="338.37" y="206.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">own</text>
+<text x="338.37" y="219.55" font-size="10.5" fill="#1a1a1a" text-anchor="middle">work: 6</text>
+<text x="338.37" y="108.93" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+3</text>
+<text x="414.72" y="206.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">own</text>
+<text x="414.72" y="219.55" font-size="10.5" fill="#1a1a1a" text-anchor="middle">work: 6</text>
+<text x="414.72" y="108.93" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+3</text>
+<text x="491.07" y="178.79" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">lost</text>
+<text x="414.72" y="15.75" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">27 servers, 9 per zone: works</text>
+<g clip-path="url(#c2)">
+<rect x="598.18" y="63.48" width="25.85" height="216.66" fill="#1f5fbf" opacity="0.75"/>
+<rect x="635.11" y="171.81" width="25.85" height="108.33" fill="#1f5fbf" opacity="0.75"/>
+<rect x="672.04" y="207.92" width="25.85" height="72.22" fill="#1f5fbf" opacity="0.75"/>
+<rect x="708.98" y="225.97" width="25.85" height="54.17" fill="#1f5fbf" opacity="0.75"/>
+<rect x="745.91" y="236.81" width="25.85" height="43.33" fill="#1f5fbf" opacity="0.75"/>
+<rect x="782.84" y="244.03" width="25.85" height="36.11" fill="#1f5fbf" opacity="0.75"/>
+<rect x="819.77" y="249.19" width="25.85" height="30.95" fill="#1f5fbf" opacity="0.75"/>
+<path d="M611.1 171.81L648.04 207.92 684.97 225.97 721.9 236.81 758.84 244.03 795.77 249.19 832.7 253.06" fill="none" stroke="#c62828" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+<circle cx="611.1" cy="171.81" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="648.04" cy="207.92" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="684.97" cy="225.97" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="721.9" cy="236.81" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="758.84" cy="244.03" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="795.77" cy="249.19" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="832.7" cy="253.06" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+</g>
+<path d="M585.8 24.48L585.8 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M585.8 280.14L858 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M611.1 280.14L611.1 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="611.1" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M648.04 280.14L648.04 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="648.04" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M684.97 280.14L684.97 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="684.97" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M721.9 280.14L721.9 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="721.9" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M758.84 280.14L758.84 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="758.84" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M795.77 280.14L795.77 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="795.77" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M832.7 280.14L832.7 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="832.7" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="721.9" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">number of zones</text>
+<path d="M585.8 280.14L582.3 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M585.8 236.81L582.3 236.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="239.51" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M585.8 193.48L582.3 193.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="196.18" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M585.8 150.14L582.3 150.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="152.84" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M585.8 106.81L582.3 106.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="109.51" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M585.8 63.48L582.3 63.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="579.3" y="66.18" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="552.34" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 552.34 152.31)">extra servers you must buy (%)</text>
+<text x="611.1" y="56.94" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+100%</text>
+<text x="648.04" y="165.27" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+50%</text>
+<text x="684.97" y="201.38" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+33%</text>
+<text x="721.9" y="219.44" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+25%</text>
+<text x="758.84" y="230.27" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+20%</text>
+<text x="795.77" y="237.49" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+17%</text>
+<text x="832.7" y="242.65" font-size="10.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">+14%</text>
+<text x="707.13" y="142.35" font-size="10.5" fill="#c62828">red: the wrong guess</text>
+<text x="707.13" y="154.95" font-size="10.5" fill="#c62828">&quot;one zone's share more&quot;</text>
+<text x="721.9" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The price of losing one zone</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 838.78 354.8" width="1118.37" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="426.48" height="293.66"/></clipPath>
+<clipPath id="c1"><rect x="498.78" y="23.48" width="332.55" height="293.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="838.78" height="354.8" fill="#ffffff"/>
+<rect x="83.42" y="74.37" width="40.01" height="34.54" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="83.42" y="108.91" width="40.01" height="34.54" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="159.96" y="74.37" width="40.01" height="34.54" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="159.96" y="108.91" width="40.01" height="34.54" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="243.47" y="74.37" width="40.01" height="34.54" fill="white" stroke="#777777" stroke-width="1.4"/>
+<rect x="243.47" y="108.91" width="40.01" height="34.54" fill="white" stroke="#777777" stroke-width="1.4"/>
+<rect x="83.42" y="201.01" width="40.01" height="34.54" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="83.42" y="235.55" width="40.01" height="34.54" fill="#f0f0f0" stroke="#333333" stroke-width="1.4"/>
+<rect x="159.96" y="201.01" width="40.01" height="34.54" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="159.96" y="235.55" width="40.01" height="34.54" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="243.47" y="201.01" width="40.01" height="34.54" fill="white" stroke="#777777" stroke-width="1.4"/>
+<rect x="243.47" y="235.55" width="40.01" height="34.54" fill="white" stroke="#777777" stroke-width="1.4"/>
+<text x="103.42" y="95.01" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="103.42" y="129.55" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="141.7" y="112.69" font-size="14" fill="#1a1a1a" text-anchor="middle">·</text>
+<text x="179.97" y="95.01" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="179.97" y="129.55" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="221.72" y="112.69" font-size="14" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="263.47" y="95.01" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">12</text>
+<text x="263.47" y="129.55" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="312.19" y="112.69" font-size="14" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="340.02" y="112.96" font-size="15" fill="#1f5fbf" font-weight="bold">sum: 14</text>
+<text x="73.85" y="94.47" font-size="10.5" fill="#777777" text-anchor="end">CPU</text>
+<text x="73.85" y="129.01" font-size="10.5" fill="#777777" text-anchor="end">memory</text>
+<text x="179.97" y="67.46" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">machine A</text>
+<text x="103.42" y="67.46" font-size="10.5" fill="#333333" text-anchor="middle" font-weight="bold">task</text>
+<text x="263.47" y="67.46" font-size="10.5" fill="#777777" text-anchor="middle">multiply in pairs</text>
+<text x="103.42" y="221.66" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="103.42" y="256.19" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="141.7" y="239.33" font-size="14" fill="#1a1a1a" text-anchor="middle">·</text>
+<text x="179.97" y="221.66" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="179.97" y="256.19" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="221.72" y="239.33" font-size="14" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="263.47" y="221.66" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="263.47" y="256.19" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="312.19" y="239.33" font-size="14" fill="#1a1a1a" text-anchor="middle">→</text>
+<text x="340.02" y="239.6" font-size="15" fill="#d9730d" font-weight="bold">sum: 10</text>
+<text x="73.85" y="221.12" font-size="10.5" fill="#777777" text-anchor="end">CPU</text>
+<text x="73.85" y="255.65" font-size="10.5" fill="#777777" text-anchor="end">memory</text>
+<text x="179.97" y="194.1" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">machine B</text>
+<text x="103.42" y="194.1" font-size="10.5" fill="#333333" text-anchor="middle" font-weight="bold">task</text>
+<text x="263.47" y="194.1" font-size="10.5" fill="#777777" text-anchor="middle">multiply in pairs</text>
+<text x="221.72" y="302.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">14 &gt; 10: the task goes to machine A</text>
+<text x="218.24" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The list: what the code sees</text>
+<g clip-path="url(#c1)">
+<path d="M499.78 292.81L830.33 292.81" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M523.11 24.48L523.11 316.14" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<path d="M523.11 292.81L751.58 216.65" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M756.44 215.03L751.38 220.09 749.36 214.02Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M523.11 292.81L599.27 64.34" fill="none" stroke="#d9730d" stroke-width="2.2"/>
+<path d="M600.89 59.48L601.9 66.56 595.83 64.54Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M523.11 292.81L596.31 256.21" fill="none" stroke="#333333" stroke-width="3"/>
+<path d="M600.89 253.92L596.59 259.64 593.73 253.92Z" fill="#333333" stroke="#333333" stroke-width="0.6" stroke-linejoin="round"/>
+<g clip-path="url(#c1)">
+<path d="M600.89 253.92L756.44 215.03" fill="none" stroke="#1f5fbf" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+<path d="M600.89 253.92L600.89 59.48" fill="none" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M499.78 24.48L499.78 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M499.78 316.14L830.33 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M523.11 316.14L523.11 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="523.11" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M600.89 316.14L600.89 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="600.89" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M678.66 316.14L678.66 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="678.66" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M756.44 316.14L756.44 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="756.44" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="665.05" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">free CPU (tenths of a machine)</text>
+<path d="M499.78 292.81L496.28 292.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="493.28" y="295.51" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M499.78 215.03L496.28 215.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="493.28" y="217.73" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M499.78 137.26L496.28 137.26" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="493.28" y="139.96" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M499.78 59.48L496.28 59.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="493.28" y="62.18" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<text x="477.44" y="173.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 477.44 170.31)">free memory (tenths)</text>
+<text x="762.27" y="216.33" font-size="12" fill="#1f5fbf" font-weight="bold">A (6, 2)</text>
+<text x="600.89" y="49.76" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">B (2, 6)</text>
+<text x="590" y="288.14" font-size="12" fill="#333333" font-weight="bold">task (2, 1)</text>
+<text x="682.55" y="206.68" font-size="10.5" fill="#1f5fbf" text-anchor="middle" transform="rotate(-14 682.55 203.84)">tips √17 = 4.1 apart</text>
+<text x="608.66" y="151.76" font-size="10.5" fill="#d9730d">tips √25 = 5 apart</text>
+<text x="665.05" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The arrow: what we picture</text>
+</svg>

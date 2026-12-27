@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 333.2" width="1154.67" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="421" height="302.72"/></clipPath>
+<clipPath id="c1"><rect x="438" y="23.48" width="421" height="302.72"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="333.2" fill="#ffffff"/>
+<rect x="124.41" y="51.21" width="182.17" height="243.25" fill="#f0f0f0"/>
+<rect x="124.41" y="36.51" width="182.17" height="14.7" fill="#9a9a9a"/>
+<rect x="33.33" y="60.57" width="54.65" height="14.7" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="33.33" y="131.85" width="91.09" height="14.7" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="306.59" y="203.13" width="91.09" height="14.7" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="352.13" y="274.41" width="45.54" height="14.7" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="215.5" y="46.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">the old booking</text>
+<text x="215.5" y="70.75" font-size="10" fill="#1a1a1a" text-anchor="middle">ends earlier</text>
+<text x="215.5" y="142.03" font-size="10" fill="#1a1a1a" text-anchor="middle">ends exactly at the start</text>
+<text x="215.5" y="213.31" font-size="10" fill="#1a1a1a" text-anchor="middle">starts exactly at the end</text>
+<text x="215.5" y="284.6" font-size="10" fill="#1a1a1a" text-anchor="middle">starts later</text>
+<text x="124.41" y="307.31" font-size="10" fill="#777777" text-anchor="middle">start</text>
+<text x="306.59" y="307.31" font-size="10" fill="#777777" text-anchor="middle">end</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">4 positions without a clash: one ends before the other starts</text>
+<rect x="557.41" y="51.21" width="182.17" height="243.25" fill="#f0f0f0"/>
+<rect x="557.41" y="36.51" width="182.17" height="14.7" fill="#9a9a9a"/>
+<rect x="466.33" y="60.57" width="209.5" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="466.33" y="87.3" width="273.26" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="466.33" y="114.03" width="364.35" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="557.41" y="140.76" width="118.41" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="557.41" y="167.49" width="182.17" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="557.41" y="194.22" width="273.26" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="621.17" y="220.95" width="54.65" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="621.17" y="247.68" width="118.41" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="621.17" y="274.41" width="209.5" height="14.7" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="557.41" y="60.57" width="118.41" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="557.41" y="87.3" width="182.17" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="557.41" y="114.03" width="182.17" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="557.41" y="140.76" width="118.41" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="557.41" y="167.49" width="182.17" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="557.41" y="194.22" width="182.17" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="621.17" y="220.95" width="54.65" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="621.17" y="247.68" width="118.41" height="14.7" fill="#c62828" opacity="0.45"/>
+<rect x="621.17" y="274.41" width="118.41" height="14.7" fill="#c62828" opacity="0.45"/>
+<text x="648.5" y="46.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">the old booking</text>
+<text x="557.41" y="307.31" font-size="10" fill="#777777" text-anchor="middle">start</text>
+<text x="739.59" y="307.31" font-size="10" fill="#777777" text-anchor="middle">end</text>
+<text x="648.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">9 positions with a clash</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 304.4" width="1154.67" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="421" height="273.92"/></clipPath>
+<clipPath id="c1"><rect x="438" y="27.36" width="421" height="266.15"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="304.4" fill="#ffffff"/>
+<circle cx="112.01" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="112.01" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<circle cx="162.49" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="162.49" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<circle cx="212.98" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="212.98" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<circle cx="263.46" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="263.46" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<circle cx="313.94" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="313.94" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<circle cx="364.42" cy="80.85" r="13.63" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="364.42" cy="213.5" r="13.63" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M113.47 100.8L207.8 190.03" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M211.52 193.55L204.67 191.48 209.07 186.83Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M164.3 100.28L357.99 191.88" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M362.61 194.07L355.46 194.23 358.2 188.44Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M212.04 101.19L165.82 188.63" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M163.43 193.16L163.59 186.01 169.25 189Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M264.39 101.19L310.61 188.63" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M313.01 193.16L307.19 189 312.84 186.01Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M312.13 100.28L118.45 191.88" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M113.82 194.07L118.24 188.44 120.97 194.23Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M362.97 100.8L268.63 190.03" fill="none" stroke="#7fa3d9" stroke-width="1.6"/>
+<path d="M264.91 193.55L267.36 186.83 271.76 191.48Z" fill="#7fa3d9" stroke="#7fa3d9" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="112.01" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="112.01" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="162.49" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="162.49" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="212.98" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="212.98" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="263.46" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="263.46" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="313.94" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="313.94" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="364.42" y="84.36" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="364.42" y="217.01" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="71.63" y="84.09" font-size="12" fill="#1f5fbf" text-anchor="end" font-weight="bold">x</text>
+<text x="71.63" y="216.74" font-size="12" fill="#d9730d" text-anchor="end" font-weight="bold">3x mod 7</text>
+<text x="238.22" y="276.02" font-size="10.5" fill="#1a1a1a" text-anchor="middle">every number is hit exactly once: the product stays the same</text>
+<text x="215.5" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Multiplying by 3 only shuffles 1 to 6</text>
+<circle cx="648.5" cy="69.35" r="18.22" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.4"/>
+<circle cx="727.38" cy="114.9" r="18.22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="727.38" cy="205.98" r="18.22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="648.5" cy="251.53" r="18.22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="569.62" cy="205.98" r="18.22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<circle cx="569.62" cy="114.9" r="18.22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M668.22 80.74L703.23 100.95" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M707.66 103.51L700.52 103.08 703.72 97.54Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M727.38 137.67L727.38 178.09" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M727.38 183.21L724.18 176.81 730.58 176.81Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M707.66 217.37L672.65 237.58" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M668.22 240.14L672.16 234.17 675.36 239.71Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M628.78 240.14L593.77 219.93" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M589.34 217.37L596.48 217.8 593.28 223.34Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M569.62 183.21L569.62 142.79" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M569.62 137.67L572.82 144.07 566.42 144.07Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M589.34 103.51L624.35 83.3" fill="none" stroke="#777777" stroke-width="1.6"/>
+<path d="M628.78 80.74L624.84 86.71 621.64 81.17Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="648.5" y="72.86" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="648.5" y="44.82" font-size="12.5" fill="#2e7d32" text-anchor="middle">3<tspan dy="-4.75" font-size="9">0</tspan><tspan dy="4.75"> = 3</tspan><tspan dy="-4.75" font-size="9">6</tspan><tspan dy="4.75"> = 1</tspan></text>
+<text x="727.38" y="118.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="773.96" y="99.14" font-size="12.5" fill="#777777" text-anchor="middle">3<tspan dy="-4.75" font-size="9">1</tspan></text>
+<text x="727.38" y="209.49" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="773.96" y="228.49" font-size="12.5" fill="#777777" text-anchor="middle">3<tspan dy="-4.75" font-size="9">2</tspan></text>
+<text x="648.5" y="255.04" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="648.5" y="282.81" font-size="12.5" fill="#777777" text-anchor="middle">3<tspan dy="-4.75" font-size="9">3</tspan></text>
+<text x="569.62" y="209.49" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="523.04" y="228.49" font-size="12.5" fill="#777777" text-anchor="middle">3<tspan dy="-4.75" font-size="9">4</tspan></text>
+<text x="569.62" y="118.41" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="523.04" y="99.14" font-size="12.5" fill="#777777" text-anchor="middle">3<tspan dy="-4.75" font-size="9">5</tspan></text>
+<text x="648.5" y="156.81" font-size="11" fill="#777777" text-anchor="middle">times 3,</text>
+<text x="648.5" y="170.01" font-size="11" fill="#777777" text-anchor="middle">mod 7</text>
+<text x="648.5" y="19.63" font-size="13" fill="#1a1a1a" text-anchor="middle">The powers of 3: after 6 steps you are back at 1</text>
+</svg>

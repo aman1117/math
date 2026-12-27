@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 873.7 318.8" width="1164.93" height="425.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="375.6" height="257.66"/></clipPath>
+<clipPath id="c1"><rect x="483.41" y="23.48" width="375.59" height="257.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="873.7" height="318.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M44.74 51.87L406.28 280.14" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M44.74 51.87L225.51 280.14" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M44.74 51.87L105 280.14" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M44.74 51.87L62.82 280.14" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M44.74 24.48L44.74 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 280.14L418.34 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 280.14L44.74 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="44.74" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M105 280.14L105 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="105" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M165.25 280.14L165.25 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="165.25" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M225.51 280.14L225.51 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="225.51" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">15</text>
+<path d="M285.77 280.14L285.77 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="285.77" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">20</text>
+<path d="M346.03 280.14L346.03 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="346.03" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">25</text>
+<path d="M406.28 280.14L406.28 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="406.28" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="231.54" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">day</text>
+<path d="M44.74 280.14L41.24 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 234.49L41.24 234.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="237.19" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M44.74 188.83L41.24 188.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="191.53" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M44.74 143.18L41.24 143.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="145.88" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M44.74 97.53L41.24 97.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="100.23" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M44.74 51.87L41.24 51.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="54.57" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<text x="11.28" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 152.31)">error budget that is left (%)</text>
+<text x="231.54" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">How long the budget lasts</text>
+<rect x="241.58" y="30.48" width="170.75" height="58.9" fill="#ffffff" rx="3" ry="3" stroke="#cccccc" stroke-width="0.8" opacity="0.88"/>
+<path d="M246.81 40.27L266.76 40.27" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="272.46" y="42.83" font-size="9.5" fill="#1a1a1a">burn rate 1: empty after 30 days</text>
+<path d="M246.81 53.38L266.76 53.38" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="272.46" y="55.94" font-size="9.5" fill="#1a1a1a">burn rate 2: empty after 15 days</text>
+<path d="M246.81 66.48L266.76 66.48" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="272.46" y="69.05" font-size="9.5" fill="#1a1a1a">burn rate 6: empty after 5 days</text>
+<path d="M246.81 79.59L266.76 79.59" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="272.46" y="82.16" font-size="9.5" fill="#1a1a1a">burn rate 20: empty after 36 h</text>
+<g clip-path="url(#c1)">
+<path d="M626.69 111.6L627.92 112.38 629.15 113.15 630.38 113.93 631.61 114.7 632.84 115.48 634.06 116.25 635.29 117.03 636.52 117.8 637.75 118.58 638.98 119.35 640.21 120.12 641.43 120.9 642.66 121.67 643.89 122.45 645.12 123.22 646.35 124 647.58 124.77 648.81 125.55 650.03 126.32 651.26 127.09 652.49 127.87 653.72 128.64 654.95 129.42 656.18 130.19 657.4 130.97 658.63 131.74 659.86 132.52 661.09 133.29 662.32 134.06 663.55 134.84 664.77 135.61 666 136.39 667.23 137.16 668.46 137.94 669.69 138.71 670.92 139.49 672.14 140.26 673.37 141.04 674.6 141.81 675.83 142.58 677.06 143.36 678.29 144.13 679.51 144.91 680.74 145.68 681.97 146.46 683.2 147.23 684.43 148.01 685.66 148.78 686.88 149.55 688.11 150.33 689.34 151.1 690.57 151.88 691.8 152.65 693.03 153.43 694.25 154.2 695.48 154.98 696.71 155.75 697.94 156.53 699.17 157.3 700.4 158.07 701.63 158.85 702.85 159.62 704.08 160.4 705.31 161.17 706.54 161.95 707.77 162.72 709 163.5 710.22 164.27 711.45 165.04 712.68 165.82 713.91 166.59 715.14 167.37 716.37 168.14 717.59 168.92 718.82 169.69 720.05 170.47 721.28 171.24 722.51 172.01 723.74 172.79 724.96 173.56 726.19 174.34 727.42 175.11 728.65 175.89 729.88 176.66 731.11 177.44 732.33 178.21 733.56 178.99 734.79 179.76 736.02 180.53 737.25 181.31 738.48 182.08 739.7 182.86 740.93 183.63 742.16 184.41 743.39 185.18 744.62 185.96 745.85 186.73 747.07 187.5 748.3 188.28 749.53 189.05 750.76 189.83 751.99 190.6 753.22 191.38 754.44 192.15 755.67 192.93 756.9 193.7 758.13 194.47 759.36 195.25 760.59 196.02 761.82 196.8 763.04 197.57 764.27 198.35 765.5 199.12 766.73 199.9 767.96 200.67 769.19 201.45 770.41 202.22 771.64 202.99 772.87 203.77 774.1 204.54 775.33 205.32 776.56 206.09 777.78 206.87 779.01 207.64 780.24 208.42 781.47 209.19 782.7 209.96 783.93 210.74 785.15 211.51 786.38 212.29 787.61 213.06 788.84 213.84 790.07 214.61 791.3 215.39 792.52 216.16 793.75 216.93 794.98 217.71 796.21 218.48 797.44 219.26 798.67 220.03 799.89 220.81 801.12 221.58 802.35 222.36 803.58 223.13 804.81 223.91 806.04 224.68 807.26 225.45 808.49 226.23 809.72 227 810.95 227.78 812.18 228.55 813.41 229.33 814.63 230.1 815.86 230.88 817.09 231.65 818.32 232.42 819.55 233.2 820.78 233.97 822.01 234.75 823.23 235.52 824.46 236.3 825.69 237.07 826.92 237.85 828.15 238.62 829.38 239.39 830.6 240.17 831.83 240.94 833.06 241.72 834.29 242.49 835.52 243.27 836.75 244.04 837.97 244.82 839.2 245.59 840.43 246.37 841.66 247.14 842.89 247.91 844.12 248.69 845.34 249.46 846.57 250.24 847.8 251.01 849.03 251.79 850.26 252.56 851.49 253.34 852.71 254.11 852.92 254.24" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="626.69" cy="111.6" r="4" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<path d="M579.99 51.34L852.92 223.42" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="579.99" cy="51.34" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<path d="M644.22 280.14L644.22 122.65" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.47"/>
+<path d="M484.41 122.65L644.22 122.65" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.47"/>
+<circle cx="644.22" cy="122.65" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<path d="M484.41 24.48L484.41 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M484.41 280.14L858 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M484.41 280.14L484.41 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="484.41" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0.1%</text>
+<path d="M607.24 280.14L607.24 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="607.24" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1%</text>
+<path d="M730.08 280.14L730.08 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="730.08" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10%</text>
+<path d="M852.92 280.14L852.92 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="852.92" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">100%</text>
+<text x="671.2" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">error rate (allowed: 0.1%)</text>
+<path d="M484.41 249.32L480.91 249.32" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.91" y="252.02" font-size="10" fill="#1a1a1a" text-anchor="end">1 min</text>
+<path d="M484.41 171.87L480.91 171.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.91" y="174.57" font-size="10" fill="#1a1a1a" text-anchor="end">10 min</text>
+<path d="M484.41 111.6L480.91 111.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.91" y="114.3" font-size="10" fill="#1a1a1a" text-anchor="end">1 h</text>
+<path d="M484.41 51.34L480.91 51.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.91" y="54.04" font-size="10" fill="#1a1a1a" text-anchor="end">6 h</text>
+<text x="437.62" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 437.62 152.31)">time until somebody is called</text>
+<text x="633.96" y="148.32" font-size="11" fill="#c62828" text-anchor="end" font-weight="bold">2% used in 1 hour</text>
+<text x="591.89" y="45.48" font-size="11" fill="#d9730d" font-weight="bold">5% used in 6 hours</text>
+<text x="488.51" y="117.51" font-size="11" fill="#1a1a1a">2% errors: 43 min</text>
+<text x="815.94" y="254.02" font-size="11" fill="#1a1a1a" text-anchor="end">total outage: 52 s</text>
+<circle cx="852.92" cy="254.24" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<text x="671.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The worse it is, the faster the alarm</text>
+</svg>

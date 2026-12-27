@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -7 814 276" width="1085.33" height="368" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="-1" y="-1" width="802" height="264"/></clipPath>
+</defs>
+<rect x="-7" y="-7" width="814" height="276" fill="#ffffff"/>
+<rect x="366" y="10" width="420" height="244" fill="#f6f6f6" rx="8" ry="8" stroke="#bbbbbb" stroke-width="1"/>
+<path d="M312 120L346.88 120" fill="none" stroke="#777777" stroke-width="2"/>
+<path d="M352 120L345.6 123.2 345.6 116.8Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="20" y="128.1" font-size="30" fill="#1a1a1a" xml:space="preserve">z  =</text>
+<text x="119" y="133.66" font-size="58" fill="#1f5fbf" text-anchor="middle">Σ</text>
+<text x="119" y="77.13" font-size="19" fill="#2e7d32" text-anchor="middle" font-style="italic">n</text>
+<text x="119" y="171.13" font-size="19" fill="#c75b00" text-anchor="middle" font-style="italic">i = 1</text>
+<text x="155" y="128.64" font-size="32" fill="#7b1fa2"><tspan font-style="italic">w</tspan><tspan dy="6.4" font-size="23.04" font-style="italic">i</tspan><tspan dy="-6.4"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.4" font-size="23.04" font-style="italic">i</tspan></text>
+<text x="238" y="128.1" font-size="30" fill="#c62828" xml:space="preserve">+  b</text>
+<text x="384" y="51.91" font-size="14.5" fill="#1f5fbf" class="m">double z = 0;</text>
+<text x="544" y="50.83" font-size="10.5" fill="#777777">start with nothing</text>
+<text x="384" y="105.92" font-size="14.5" fill="#1a1a1a" class="m">for (</text>
+<text x="427.64" y="105.92" font-size="14.5" fill="#c75b00" class="m">int i = 1</text>
+<text x="506.21" y="105.92" font-size="14.5" fill="#1a1a1a" class="m">;</text>
+<text x="523.66" y="105.92" font-size="14.5" fill="#2e7d32" class="m">i &lt;= n</text>
+<text x="576.04" y="105.92" font-size="14.5" fill="#1a1a1a" class="m">; ++i)</text>
+<text x="642" y="104.83" font-size="10.5" fill="#777777">the last i is n</text>
+<text x="418.92" y="159.91" font-size="14.5" fill="#1f5fbf" class="m">z +=</text>
+<text x="462.56" y="159.91" font-size="14.5" fill="#7b1fa2" class="m">w[i - 1] * x[i - 1]</text>
+<text x="628.41" y="159.91" font-size="14.5" fill="#1a1a1a" class="m">;</text>
+<text x="657" y="158.84" font-size="10.5" fill="#777777"><tspan font-style="italic">x</tspan><tspan dy="2.1" font-size="7.56">1</tspan><tspan dy="-2.1"> is x[0]</tspan></text>
+<text x="384" y="213.91" font-size="14.5" fill="#c62828" class="m">z += b;</text>
+<text x="544" y="212.84" font-size="10.5" fill="#777777">after the loop: added once</text>
+<text x="20" y="214.48" font-size="11.5" fill="#1a1a1a">With the neuron of lesson 1:</text>
+<text x="20" y="231.73" font-size="11.5" fill="#1a1a1a" xml:space="preserve">z = 0  →  2  →  3  →  0  →  4</text>
+<circle cx="88" cy="98" r="8" fill="#1f5fbf"/>
+<circle cx="84" cy="166" r="8" fill="#c75b00"/>
+<circle cx="97" cy="71" r="8" fill="#2e7d32"/>
+<circle cx="186" cy="88" r="8" fill="#7b1fa2"/>
+<circle cx="268" cy="88" r="8" fill="#c62828"/>
+<circle cx="440.74" cy="29" r="8" fill="#1f5fbf"/>
+<circle cx="466.93" cy="83" r="8" fill="#c75b00"/>
+<circle cx="549.85" cy="83" r="8" fill="#2e7d32"/>
+<circle cx="436.37" cy="137" r="8" fill="#1f5fbf"/>
+<circle cx="545.49" cy="137" r="8" fill="#7b1fa2"/>
+<circle cx="414.55" cy="191" r="8" fill="#c62828"/>
+<text x="88" y="100.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text x="84" y="168.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">2</text>
+<text x="97" y="73.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">3</text>
+<text x="186" y="90.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="268" y="90.83" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="440.74" y="31.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text x="466.93" y="85.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">2</text>
+<text x="549.85" y="85.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">3</text>
+<text x="436.37" y="139.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text x="545.49" y="139.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="414.55" y="193.84" font-size="10.5" fill="white" text-anchor="middle" font-weight="bold">5</text>
+</svg>

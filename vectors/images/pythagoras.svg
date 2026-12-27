@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48.9 -1 708.47 354.8" width="944.63" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="54.9" y="23.48" width="295.02" height="324.32"/></clipPath>
+<clipPath id="c1"><rect x="447.45" y="23.48" width="303.92" height="324.32"/></clipPath>
+</defs>
+<rect x="48.9" y="-1" width="708.47" height="354.8" fill="#ffffff"/>
+<path d="M88.46 281.68L186.13 281.68 88.46 151.45Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.36 281.68L316.36 184.01 186.13 281.68Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M316.36 53.78L218.69 53.78 316.36 184.01Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M88.46 53.78L88.46 151.45 218.69 53.78Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M186.13 281.68L316.36 184.01 218.69 53.78 88.46 151.45Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="121.02" y="241.51" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<text x="272.95" y="252.37" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<text x="283.8" y="100.43" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<text x="131.87" y="89.58" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">6</text>
+<text x="202.41" y="171.78" font-size="15" fill="#1f5fbf" text-anchor="middle" font-weight="bold">c² = 25</text>
+<text x="137.3" y="300.45" font-size="12" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="251.25" y="300.45" font-size="12" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="324.5" y="236.09" font-size="12" fill="#1a1a1a">3</text>
+<text x="324.5" y="122.14" font-size="12" fill="#1a1a1a">4</text>
+<text x="267.53" y="45.64" font-size="12" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="153.57" y="45.64" font-size="12" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="80.32" y="105.86" font-size="12" fill="#1a1a1a" text-anchor="end">3</text>
+<text x="80.32" y="219.81" font-size="12" fill="#1a1a1a" text-anchor="end">4</text>
+<text x="202.41" y="328.5" font-size="12.5" fill="#1a1a1a" text-anchor="middle">7 · 7 = 49 = 4 · 6 + 25</text>
+<text x="202.41" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Two numbers: four triangles in a square</text>
+<path d="M562.69 318.24L623.89 318.24 674.48 283.97 613.28 283.97Z" fill="#f0f0f0" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+<path d="M562.69 73.44L623.89 73.44 674.48 39.17 613.28 39.17Z" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M562.69 318.24L674.48 283.97 674.48 39.17Z" fill="#dbe8fb" fill-opacity="0.75"/>
+<path d="M562.69 318.24L562.69 73.44" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M623.89 318.24L623.89 73.44" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M613.28 283.97L613.28 39.17" fill="none" stroke="#cccccc" stroke-width="1" stroke-linejoin="round"/>
+<path d="M562.69 318.24L623.89 318.24" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M623.89 318.24L674.48 283.97" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M562.69 318.24L674.48 283.97" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M674.48 283.97L674.48 39.17" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M562.69 318.24L672.58 43.92" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M674.48 39.17L675.07 46.3 669.13 43.92Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M660.83 288.15L660.83 273.87 674.48 269.69" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="593.29" y="334.38" font-size="12" fill="#d9730d" text-anchor="middle" font-weight="bold">3</text>
+<text x="655.51" y="310.26" font-size="12" fill="#d9730d" font-weight="bold">4</text>
+<path d="M530.05 283.39L605.96 304.14" fill="none" stroke="#2e7d32" stroke-width="1.1"/>
+<path d="M599.82 305.36L605.96 304.14 601.3 299.96" fill="none" stroke="#2e7d32" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="493.33" y="269.73" font-size="11" fill="#2e7d32" text-anchor="middle">on the floor:</text>
+<text x="493.33" y="282.93" font-size="11" fill="#2e7d32" text-anchor="middle">√(3² + 4²) = 5</text>
+<text x="679.99" y="168.21" font-size="11" fill="#2e7d32">straight up: 12</text>
+<text x="553.51" y="126.93" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">the arrow:</text>
+<text x="553.51" y="140.13" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">√(5² + 12²) = 13</text>
+<text x="599.41" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Three numbers: the same step again</text>
+</svg>

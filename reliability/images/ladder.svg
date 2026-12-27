@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 275.6" width="1154.67" height="367.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="854" height="245.12"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="275.6" fill="#ffffff"/>
+<rect x="25.72" y="117.99" width="102.56" height="67.33" fill="#cfe8cf" rx="10.65" ry="10.65" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="262.39" y="117.99" width="102.56" height="67.33" fill="#dbe8fb" rx="10.65" ry="10.65" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="499.06" y="117.99" width="102.56" height="67.33" fill="#dbe8fb" rx="10.65" ry="10.65" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="735.72" y="117.99" width="102.56" height="67.33" fill="#f7c1c1" rx="10.65" ry="10.65" stroke="#c62828" stroke-width="1.8"/>
+<path d="M133.8 135.19L251.75 135.19" fill="none" stroke="#c62828" stroke-width="2"/>
+<path d="M256.87 135.19L250.47 138.39 250.47 131.99Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M370.47 135.19L488.41 135.19" fill="none" stroke="#c62828" stroke-width="2"/>
+<path d="M493.53 135.19L487.13 138.39 487.13 131.99Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M256.87 168.11L138.92 168.11" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M133.8 168.11L140.2 164.91 140.2 171.31Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M607.13 135.19L725.08 135.19" fill="none" stroke="#c62828" stroke-width="2"/>
+<path d="M730.2 135.19L723.8 138.39 723.8 131.99Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M493.53 168.11L375.59 168.11" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M370.47 168.11L376.87 164.91 376.87 171.31Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="77" y="147.69" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3 copies</text>
+<text x="77" y="162.09" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">left</text>
+<text x="313.67" y="147.69" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2 copies</text>
+<text x="313.67" y="162.09" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">left</text>
+<text x="550.33" y="147.69" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1 copy</text>
+<text x="550.33" y="162.09" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">left</text>
+<text x="787" y="147.69" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">data</text>
+<text x="787" y="162.09" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">lost</text>
+<text x="195.33" y="111.41" font-size="10.5" fill="#c62828" text-anchor="middle">a disk dies:</text>
+<text x="195.33" y="124.01" font-size="10.5" fill="#c62828" text-anchor="middle">3 × λ = 0.03 per day</text>
+<rect x="131.26" y="36.3" width="128.15" height="18.26" fill="#f4f4f4" rx="3.85" ry="3.85" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="195.33" y="48.4" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">average climb: 33 days</text>
+<text x="432" y="111.41" font-size="10.5" fill="#c62828" text-anchor="middle">a disk dies:</text>
+<text x="432" y="124.01" font-size="10.5" fill="#c62828" text-anchor="middle">2 × λ = 0.02 per day</text>
+<text x="195.33" y="184.96" font-size="10.5" fill="#2e7d32" text-anchor="middle">repaired:</text>
+<text x="195.33" y="197.56" font-size="10.5" fill="#2e7d32" text-anchor="middle">1 × μ = 1 per day</text>
+<text x="313.67" y="246.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">the next death wins</text>
+<text x="313.67" y="259.53" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2 of 100 races</text>
+<rect x="360.28" y="36.3" width="143.44" height="18.26" fill="#f4f4f4" rx="3.85" ry="3.85" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="432" y="48.4" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">average climb: 1,717 days</text>
+<text x="668.67" y="111.41" font-size="10.5" fill="#c62828" text-anchor="middle">a disk dies:</text>
+<text x="668.67" y="124.01" font-size="10.5" fill="#c62828" text-anchor="middle">1 × λ = 0.01 per day</text>
+<text x="432" y="184.96" font-size="10.5" fill="#2e7d32" text-anchor="middle">repaired:</text>
+<text x="432" y="197.56" font-size="10.5" fill="#2e7d32" text-anchor="middle">2 × μ = 2 per day</text>
+<text x="550.33" y="246.93" font-size="10.5" fill="#1a1a1a" text-anchor="middle">the next death wins</text>
+<text x="550.33" y="259.53" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5 of 100 races</text>
+<rect x="590.83" y="36.3" width="155.67" height="18.26" fill="#f4f4f4" rx="3.85" ry="3.85" stroke="#bbbbbb" stroke-width="0.8"/>
+<text x="668.67" y="48.4" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">average climb: 343,433 days</text>
+<text x="432" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Three copies: every state in the middle is a race between a death and a repair</text>
+</svg>

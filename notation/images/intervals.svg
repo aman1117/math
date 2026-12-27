@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -7 834 282" width="1112" height="376" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="-1" y="-1" width="822" height="270"/></clipPath>
+</defs>
+<rect x="-7" y="-7" width="834" height="282" fill="#ffffff"/>
+<path d="M110 232L110 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M156 232L156 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M202 232L202 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M248 232L248 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M294 232L294 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<path d="M340 232L340 50" fill="none" stroke="#e2e2e2" stroke-width="1" stroke-linejoin="round"/>
+<rect x="547" y="69" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="593" y="69" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="639" y="69" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="685" y="95" width="42" height="22" fill="#fde5cc" stroke="#c75b00" stroke-width="1.2"/>
+<rect x="731" y="95" width="42" height="22" fill="#fde5cc" stroke="#c75b00" stroke-width="1.2"/>
+<rect x="547" y="160" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="593" y="160" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="639" y="160" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="685" y="160" width="42" height="22" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="685" y="186" width="42" height="22" fill="#fde5cc" stroke="#c75b00" stroke-width="1.2"/>
+<rect x="731" y="186" width="42" height="22" fill="#fde5cc" stroke="#c75b00" stroke-width="1.2"/>
+<rect x="777" y="186" width="42" height="22" fill="#fde5cc" stroke="#c75b00" stroke-width="1.2"/>
+<rect x="681" y="155" width="50" height="58" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<path d="M156 68L294 68" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round"/>
+<path d="M156 112L294 112" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<path d="M156 156L294 156" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round"/>
+<path d="M156 200L294 200" fill="none" stroke="#1f5fbf" stroke-width="4" stroke-linejoin="round"/>
+<text x="190" y="21.24" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A square bracket keeps the end, a round one leaves it out</text>
+<text x="110" y="246.97" font-size="11" fill="#777777" text-anchor="middle">2</text>
+<text x="156" y="246.97" font-size="11" fill="#777777" text-anchor="middle">3</text>
+<text x="202" y="246.97" font-size="11" fill="#777777" text-anchor="middle">4</text>
+<text x="248" y="246.97" font-size="11" fill="#777777" text-anchor="middle">5</text>
+<text x="294" y="246.97" font-size="11" fill="#777777" text-anchor="middle">6</text>
+<text x="340" y="246.97" font-size="11" fill="#777777" text-anchor="middle">7</text>
+<circle cx="156" cy="68" r="5.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="2.2"/>
+<circle cx="294" cy="68" r="5.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="2.2"/>
+<text x="36" y="71.78" font-size="14" fill="#1a1a1a">[3, 6]</text>
+<text x="354" y="70.97" font-size="11" fill="#777777">4 whole numbers</text>
+<circle cx="156" cy="112" r="5.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="2.2"/>
+<circle cx="294" cy="112" r="5.5" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+<text x="36" y="115.78" font-size="14" fill="#1a1a1a" font-weight="bold">[3, 6)</text>
+<text x="354" y="114.97" font-size="11" fill="#2e7d32">3 whole numbers</text>
+<circle cx="156" cy="156" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="2.2"/>
+<circle cx="294" cy="156" r="5.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="2.2"/>
+<text x="36" y="159.78" font-size="14" fill="#1a1a1a">(3, 6]</text>
+<text x="354" y="158.97" font-size="11" fill="#777777">3 whole numbers</text>
+<circle cx="156" cy="200" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="2.2"/>
+<circle cx="294" cy="200" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="2.2"/>
+<text x="36" y="203.78" font-size="14" fill="#1a1a1a">(3, 6)</text>
+<text x="354" y="202.97" font-size="11" fill="#777777">2 whole numbers</text>
+<text x="655" y="21.24" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Anna leaves on day 6, Ben arrives on day 6</text>
+<text x="533" y="55.83" font-size="10.5" fill="#777777" text-anchor="end">night</text>
+<text x="568" y="55.97" font-size="11" fill="#777777" text-anchor="middle">3</text>
+<text x="614" y="55.97" font-size="11" fill="#777777" text-anchor="middle">4</text>
+<text x="660" y="55.97" font-size="11" fill="#777777" text-anchor="middle">5</text>
+<text x="706" y="55.97" font-size="11" fill="#777777" text-anchor="middle">6</text>
+<text x="752" y="55.97" font-size="11" fill="#777777" text-anchor="middle">7</text>
+<text x="798" y="55.97" font-size="11" fill="#777777" text-anchor="middle">8</text>
+<text x="533" y="83.24" font-size="12" fill="#1f5fbf" text-anchor="end">Anna [3, 6)</text>
+<text x="533" y="109.24" font-size="12" fill="#c75b00" text-anchor="end">Ben [6, 8)</text>
+<text x="683" y="131.97" font-size="11" fill="#2e7d32" text-anchor="middle">every night has exactly one guest</text>
+<text x="533" y="174.24" font-size="12" fill="#1f5fbf" text-anchor="end">Anna [3, 6]</text>
+<text x="533" y="200.24" font-size="12" fill="#c75b00" text-anchor="end">Ben [6, 8]</text>
+<text x="683" y="234.97" font-size="11" fill="#c62828" text-anchor="middle">with both ends included, night 6 is booked twice</text>
+</svg>

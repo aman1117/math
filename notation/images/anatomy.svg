@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -7 814 304" width="1085.33" height="405.33" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="-1" y="-1" width="802" height="292"/></clipPath>
+</defs>
+<rect x="-7" y="-7" width="814" height="304" fill="#ffffff"/>
+<rect x="545" y="85" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="589" y="85" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="633" y="85" width="44" height="44" fill="#e6f4e6" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="677" y="85" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="545" y="129" width="44" height="44" fill="#e6f4e6" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="589" y="129" width="44" height="44" fill="#e6f4e6" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="633" y="129" width="44" height="44" fill="#8fd18f" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="677" y="129" width="44" height="44" fill="#e6f4e6" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="545" y="173" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="589" y="173" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="633" y="173" width="44" height="44" fill="#e6f4e6" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="677" y="173" width="44" height="44" fill="white" stroke="#bbbbbb" stroke-width="1"/>
+<path d="M179 100L198 82 217 100" fill="none" stroke="#c75b00" stroke-width="5" stroke-linejoin="round"/>
+<path d="M141.54 48.28L180.46 80.72" fill="none" stroke="#c75b00" stroke-width="1.3"/>
+<path d="M173.5 79.08L180.46 80.72 177.6 74.16" fill="none" stroke="#c75b00" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M94 148.13L152 151.87" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<path d="M145.41 154.65L152 151.87 145.82 148.27" fill="none" stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="196" y="180.4" font-size="120" fill="#1a1a1a" text-anchor="middle" font-style="italic">x</text>
+<text x="232" y="198.42" font-size="46" fill="#2e7d32" font-style="italic">ij</text>
+<text x="232" y="108.42" font-size="46" fill="#7b1fa2">2</text>
+<text x="92" y="24.37" font-size="11" fill="#c75b00" text-anchor="middle">a mark: a new name</text>
+<text x="92" y="37.57" font-size="11" fill="#c75b00" text-anchor="middle">&quot;x hat&quot;, an estimate of x</text>
+<text x="62" y="150.97" font-size="11" fill="#1a1a1a" text-anchor="middle">the name</text>
+<text x="292" y="82.37" font-size="11" fill="#7b1fa2">above: a power</text>
+<text x="292" y="95.57" font-size="11" fill="#7b1fa2">&quot;squared&quot;, x times x</text>
+<text x="292" y="186.37" font-size="11" fill="#2e7d32">below: an index</text>
+<text x="292" y="199.57" font-size="11" fill="#2e7d32">which one? row i, column j</text>
+<text x="20" y="252.97" font-size="11" fill="#777777">in C++</text>
+<text x="72" y="254.05" font-size="15" fill="#c75b00" class="m">x_hat</text>
+<text x="117.15" y="254.05" font-size="15" fill="#2e7d32" class="m">[i][j]</text>
+<text x="180.36" y="254.05" font-size="15" fill="#7b1fa2" class="m">* x_hat[i][j]</text>
+<text x="567" y="110.51" font-size="13" fill="#777777" text-anchor="middle">4</text>
+<text x="611" y="110.51" font-size="13" fill="#777777" text-anchor="middle">0</text>
+<text x="655" y="110.51" font-size="13" fill="#777777" text-anchor="middle">9</text>
+<text x="699" y="110.51" font-size="13" fill="#777777" text-anchor="middle">1</text>
+<text x="567" y="154.51" font-size="13" fill="#777777" text-anchor="middle">3</text>
+<text x="611" y="154.51" font-size="13" fill="#777777" text-anchor="middle">8</text>
+<text x="655" y="155.59" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7</text>
+<text x="699" y="154.51" font-size="13" fill="#777777" text-anchor="middle">5</text>
+<text x="567" y="198.51" font-size="13" fill="#777777" text-anchor="middle">6</text>
+<text x="611" y="198.51" font-size="13" fill="#777777" text-anchor="middle">2</text>
+<text x="655" y="198.51" font-size="13" fill="#777777" text-anchor="middle">0</text>
+<text x="699" y="198.51" font-size="13" fill="#777777" text-anchor="middle">4</text>
+<text x="567" y="75.97" font-size="11" fill="#777777" text-anchor="middle">1</text>
+<text x="611" y="75.97" font-size="11" fill="#777777" text-anchor="middle">2</text>
+<text x="655" y="75.97" font-size="11" fill="#2e7d32" text-anchor="middle">3</text>
+<text x="699" y="75.97" font-size="11" fill="#777777" text-anchor="middle">4</text>
+<text x="533" y="109.97" font-size="11" fill="#777777" text-anchor="middle">1</text>
+<text x="533" y="153.97" font-size="11" fill="#2e7d32" text-anchor="middle">2</text>
+<text x="533" y="197.97" font-size="11" fill="#777777" text-anchor="middle">3</text>
+<text x="633" y="55.97" font-size="11" fill="#2e7d32" text-anchor="middle">column j</text>
+<text x="515" y="153.97" font-size="11" fill="#2e7d32" text-anchor="middle" transform="rotate(-90 515 151)">row i</text>
+<text x="633" y="26.86" font-size="18" fill="#1a1a1a" text-anchor="middle"><tspan font-style="italic">W</tspan><tspan dy="3.6" font-size="12.96">23</tspan><tspan dy="-3.6"> = 7</tspan></text>
+<text x="633" y="252.97" font-size="11" fill="#777777" text-anchor="middle">row 2, column 3, in C++</text>
+<text x="633" y="273.78" font-size="14" fill="#2e7d32" text-anchor="middle" class="m">W[1][2]</text>
+</svg>
