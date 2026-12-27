@@ -799,8 +799,8 @@ is not a polynomial. We do not prove that here. Note what it does *not* say: not
 **Why tanh?** Any bend stops the collapse. Five properties make `tanh` a good one for some jobs:
 
 1. **It is bounded**: its values stay between two fixed numbers. A recurrent network feeds its state back in, step after step. Start with 0.1 and
-   multiply by 1.5 each time: 333 after 20 steps, 64 million after 50. Put a tanh around each step and the number settles at 0.86. It can't get past
-   1.
+   multiply by 1.5 each time: 333 after 20 steps, 64 million after 50. Put a tanh around each step and the number settles at 0.86. It can never
+   get past 1.
 2. **It has both signs.** New content must be able to push a memory up *or* down. A sigmoid is always positive. It can say "how much", but not "in
    which direction".
 3. **Its middle is 0.** No input, no output: $\tanh(0) = 0$. A sigmoid answers 0.5 to nothing at all, and the next layer has to learn to ignore that.

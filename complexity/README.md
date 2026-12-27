@@ -958,7 +958,7 @@ $2^{10} = 1024$. So $2^{20}$ is a little more than a million, and you need … l
 
 <details><summary>Answer</summary>
 
-20.
+20 looks.
 
 </details>
 
