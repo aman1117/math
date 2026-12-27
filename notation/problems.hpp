@@ -25,6 +25,10 @@ inline std::string list(const std::vector<int>& v) {
     for (const int x : v) s.push_back(num(x));
     return join(s, ", ");
 }
+/// The tolerance when only the exact whole number is right: in a counting problem "one too many" is the typical mistake.
+inline double exact(double x) { return 0.3 / std::max(1.0, std::abs(x)); }
+/// "1 + 2", "1 + 2 + 3", "1 + ... + 7".
+inline std::string one_to(int n) { return n == 2 ? "1 + 2" : n == 3 ? "1 + 2 + 3" : "1 + ... + " + std::to_string(n); }
 }  // namespace detail
 
 // ---------------------------------------------------------------- letters, subscripts and decorations
@@ -34,7 +38,7 @@ inline Problem neuron_by_hand(Random& rng) {
     const int x1 = pick(rng, 1, 9), x2 = pick(rng, 1, 9), w1 = pick(rng, 2, 6), w2 = -pick(rng, 1, 5), b = pick(rng, 1, 20);
     const double z = w1 * x1 + w2 * x2 + b;
     return {f("A neuron calculates z = w₁x₁ + w₂x₂ + b. The inputs are x₁ = {}, x₂ = {}, the weights are w₁ = {}, w₂ = {}, and b = {}. What is z?", x1, x2, w1, num(w2), b), z, "",
-            f("Two names side by side are multiplied:\n{} · {} + {} · {} + {} = {} − {} + {} = {}", w1, x1, factor(w2), x2, b, w1 * x1, -w2 * x2, b, num(z))};
+            f("Two names side by side are multiplied:\n{} · {} + {} · {} + {} = {} − {} + {} = {}", w1, x1, factor(w2), x2, b, w1 * x1, -w2 * x2, b, num(z)), exact(z)};
 }
 
 inline Problem cell_of_a_table(Random& rng) {
@@ -78,7 +82,7 @@ inline Problem sum_from_to(Random& rng) {
     int s = 0;
     for (int i = a; i <= last; ++i) terms.push_back(c * i + d), s += terms.back();
     return {f("What is Σ ({}i + {}), the sum for i from {} to {}?", c, d, a, last), static_cast<double>(s), "",
-            f("i = {} is the first round and i = {} the last one, both included: {} rounds.\nThe terms are {}. Together: {}", a, last, n, list(terms), s)};
+            f("i = {} is the first round and i = {} the last one, both included: {} rounds.\nThe terms are {}. Together: {}", a, last, n, list(terms), s), exact(s)};
 }
 
 inline Problem masked_average(Random& rng) {
@@ -95,15 +99,15 @@ inline Problem nested_sum(Random& rng) {
     const int m = pick(rng, 2, 6), n = pick(rng, 2, 9);
     const int si = m * (m + 1) / 2, sj = n * (n + 1) / 2;
     return {f("What is Σ Σ i·j, if i runs from 1 to {} in the first sum and j from 1 to {} in the second one?", m, n), static_cast<double>(si * sj), "",
-            f("In the inner loop i is a common factor and may go outside: i · (1 + ... + {}) = i · {}.\nThen {} is a common factor of the outer loop: (1 + ... + {}) · {} = {} · {} = {}", n, sj, sj, m, sj, si, sj, si * sj)};
+            f("In the inner loop i is a common factor and may go outside: i · ({}) = i · {}.\nThen {} is a common factor of the outer loop: ({}) · {} = {} · {} = {}", one_to(n), sj, sj, one_to(m), sj, si, sj, si * sj), exact(si * sj)};
 }
 
 inline Problem chain_of_services(Random& rng) {
     using namespace detail;
     const int a = pick(rng, 90, 99), b = pick(rng, 90, 99), c = pick(rng, 90, 99);
     const double x = a * b * c / 1e4;
-    return {f("Three services stand in a chain and fail independently. They are up {}%, {}% and {}% of the time. How many percent of the time is the whole chain up? (It is the product of the three.)", a, b, c), x, "%",
-            f("{:.2f} · {:.2f} · {:.2f} = {:.4f}, that is {:.4g}%.\nThe loop for a product starts at 1, not at 0.", a / 100.0, b / 100.0, c / 100.0, x / 100, x)};
+    return {f("Three services stand in a chain and fail independently. They are up {}%, {}% and {}% of the time. How many percent of the time is the whole chain up? (It is the product of the three. One digit after the point is enough.)", a, b, c), x, "%",
+            f("{:.2f} · {:.2f} · {:.2f} = {:.4f}, that is {:.4g}%.\nThe loop for a product starts at 1, not at 0.", a / 100.0, b / 100.0, c / 100.0, x / 100, x), 0.002};  // 100 minus the three losses is close, but not the product
 }
 
 inline Problem backlog_growth(Random& rng) {
@@ -126,7 +130,7 @@ inline Problem how_many_whole_numbers(Random& rng) {
     const bool lo = kind < 2, hi = kind % 2 == 1;
     const int count = len - 1 + lo + hi;
     return {f("How many whole numbers are in the interval {}{}, {}{}?", lo ? "[" : "(", a, b, hi ? "]" : ")"), static_cast<double>(count), "",
-            f("[{}, {}) has {} − {} = {} whole numbers.\nHere {} is {} and {} is {}, so the count is {}.", a, b, b, a, len, a, lo ? "included" : "left out", b, hi ? "included" : "left out", count)};
+            f("[{}, {}) has {} − {} = {} whole numbers.\nHere {} is {} and {} is {}, so the count is {}.", a, b, b, a, len, a, lo ? "included" : "left out", b, hi ? "included" : "left out", count), exact(count)};
 }
 
 inline Problem owner_of_a_key(Random& rng) {
@@ -161,7 +165,7 @@ inline Problem newest_visible_version(Random& rng) {
     const std::size_t k = static_cast<std::size_t>(pick(rng, 0, 3));
     const int snapshot = pick(rng, v[k], v[k + 1] - 1);
     return {f("A row was written at the times {}. A transaction reads the version max(v), taken over all v with v ≤ {}. Which one is that?", list(v), snapshot), static_cast<double>(v[k]), "",
-            f("The condition below the sign filters first: only versions up to {} are allowed.\nThe largest of them is {}. (With ≤, a version written exactly at {} is also allowed.)", snapshot, v[k], snapshot)};
+            f("The condition below the sign filters first: only versions up to {} are allowed.\nThe largest of them is {}. (With ≤, a version written exactly at {} is also allowed.)", snapshot, v[k], snapshot), exact(v[k])};
 }
 
 inline Problem last_of_all(Random& rng) {
@@ -170,14 +174,14 @@ inline Problem last_of_all(Random& rng) {
     for (int i = 0; i < 6; ++i) t.push_back(pick(rng, 5, 60) * 10);
     const int a = std::max(t[0], t[1]), b = std::max(t[2], t[3]), c = std::max(t[4], t[5]), all = std::max({a, b, c});
     return {f("A page uses three connections. The files on them are complete after ({}, {}), ({}, {}) and ({}, {}) ms. After how many ms is the whole page complete?", t[0], t[1], t[2], t[3], t[4], t[5]), static_cast<double>(all), "ms",
-            f("Each connection is ready when its last file is: {}, {} and {} ms.\nThe page is ready when the last connection is: max = {} ms. This is the max of all six numbers, however they are grouped.", a, b, c, all)};
+            f("Each connection is ready when its last file is: {}, {} and {} ms.\nThe page is ready when the last connection is: max = {} ms. This is the max of all six numbers, however they are grouped.", a, b, c, all), exact(all)};
 }
 
 // ---------------------------------------------------------------- approximately, much less, proportional
 
 inline Problem leave_out_the_small_part(Random& rng) {
     using namespace detail;
-    const int b = pick(rng, 2, 40) * 50, ratio = pick(rng, 5, 60);
+    const int b = pick(rng, 2, 40) * 50, ratio = pick(rng, 5, 40);  // above 50, a / b would also count as right
     const double a = b / static_cast<double>(ratio), x = 100 * a / (a + b);
     return {f("A formula contains a + b with b = {}, and a is {} times smaller than b. You leave a out. How many percent of the exact value are missing?", b, ratio), x, "%",
             f("The missing part is a, as a share of a + b. Only the ratio counts, so take a = 1 and b = {}:\n1 / {} = {:.4g}%. This is always a little less than a / b = 1/{} = {:.4g}%.", ratio, ratio + 1, x, ratio, 100.0 / ratio)};
@@ -208,7 +212,7 @@ inline Problem misses_after_a_change(Random& rng) {
     const int miss1 = up ? miss0 - step : miss0 + step;
     const double x = 100.0 * std::abs(miss1 - miss0) / miss0;
     return {f("The hit ratio of a cache {} from {}% to {}%. The traffic stays the same. By how many percent does the number of misses {}?", up ? "rises" : "falls", 100 - miss0, 100 - miss1, up ? "fall" : "rise"), x, "%",
-            f("Look at the misses: they go from {}% to {}% of the traffic.\nThe change of {} points is taken from the old value {}: {} / {} = {:.4g}%", miss0, miss1, step, miss0, step, miss0, x)};
+            f("Look at the misses: they go from {}% to {}% of the traffic.\nThe change of {} point{} is taken from the old value {}: {} / {} = {:.4g}%", miss0, miss1, step, step == 1 ? "" : "s", miss0, step, miss0, x)};
 }
 
 inline Problem undo_a_fall(Random& rng) {
@@ -224,7 +228,7 @@ inline Problem share_of_a_share(Random& rng) {
     const int a = pick(rng, 2, 40), b = pick(rng, 1, 30);
     const double x = a * b / 100.0;
     return {f("{}% of all requests go to a new version. {}% of the requests to the new version fail. How many percent of ALL requests fail because of it?", a, b), x, "%",
-            f("\"Of\" means times: {:.2f} · {:.2f} = {:.4g}, that is {:.4g}%.\nWith counts: of 10,000 requests, {} go to the new version, and {:g} of them fail.", a / 100.0, b / 100.0, x / 100, x, a * 100, x * 100)};
+            f("\"Of\" means times: {:.2f} · {:.2f} = {:.4g}, that is {:.4g}%.\nWith counts: of 10,000 requests, {:,} go to the new version, and {:,.0f} of them fail.", a / 100.0, b / 100.0, x / 100, x, a * 100, x * 100)};
 }
 
 inline Problem chain_of_changes(Random& rng) {
@@ -232,7 +236,7 @@ inline Problem chain_of_changes(Random& rng) {
     const int start = pick(rng, 2, 40) * 10, up = pick(rng, 1, 10) * 10, down = pick(rng, 1, 8) * 10;
     const double x = start * (1 + up / 100.0) * (1 - down / 100.0);
     return {f("A bill of {} dollars rises by {}% and then falls by {}%. How many dollars is it now?", start, up, down), x, "dollars",
-            f("Every change is a factor, taken from the value before it:\n{} · {:g} · {:g} = {:.6g}. (Adding {} − {} percent would be wrong.)", start, 1 + up / 100.0, 1 - down / 100.0, x, up, down)};
+            f("Every change is a factor, taken from the value before it:\n{} · {:g} · {:g} = {:.6g}. (Adding {} − {} percent would be wrong.)", start, 1 + up / 100.0, 1 - down / 100.0, x, up, down), 0.005};  // +10% and −10%: "unchanged" is only 1% off
 }
 
 // ---------------------------------------------------------------- powers of ten and powers of two

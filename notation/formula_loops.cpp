@@ -91,7 +91,6 @@ const std::vector<Formula>& formulas() {
          {"double H = 0;", "for (int i = 1; i <= N; ++i) H += std::pow(i, -alpha);      // here i itself is used, so it starts at 1"},
          "N and α: how many keys, and how fast their popularity falls.", "", {3, 1}, {},
          [](const Numbers& v, const Numbers&) {
-             if (v.size() != 2 || v[0] < 1) return print("    needs two numbers: N (at least 1) and α");
              const int N = static_cast<int>(v[0]);
              double H = 0;
              row({"i", "i^(−α)", "H so far"});
@@ -141,7 +140,7 @@ const std::vector<Formula>& formulas() {
              result(f("χ² = {}", num(x)));
          }},
         {"peak", "ml/distributed, section 5", "peak = max_t Σ_{i ≤ t} Δᵢ", "the peak is the max over t of the sum of all delta i with i up to t",
-         {"double now = 0, peak = 0;", "for (double d : changes) now += d, peak = std::max(peak, now);      // two loops in one"},
+         {"double now = 0, peak = 0;      // 0 is right here: before the first step nothing is in use", "for (double d : changes) now += d, peak = std::max(peak, now);      // two loops in one"},
          "Δᵢ: how much memory step i takes (+) or gives back (−).", "", {40, 30, -50, 60, -80}, {},
          [](const Numbers& v, const Numbers&) {
              double now = 0, peak = 0;
@@ -165,6 +164,23 @@ const std::vector<Formula>& formulas() {
     return all;
 }
 
+/// Why the formula says nothing about these numbers: a service that is up 150% of the time, an average of nothing.
+/// Empty if they are fine.
+std::string objection(const std::string& name, const Numbers& v, const Numbers& w) {
+    const auto outside = [](const Numbers& x, double lo, double hi) { return std::any_of(x.begin(), x.end(), [&](double e) { return !(e >= lo && e <= hi); }); };
+    const auto all_zero = [](const Numbers& x) { return std::all_of(x.begin(), x.end(), [](double e) { return e == 0; }); };
+    const double most = 1e9;
+    if (outside(v, -most, most) || outside(w, -most, most)) return "every number must lie between -10^9 and 10^9";
+    if (name == "lag" && outside(v, 0, most)) return "a consumer owns 0 or more partitions";
+    if (name == "masked" && (outside(w, 0, most) || all_zero(w))) return "the weights must be 0 or more, and one of them above 0: if nothing counts, L would be 0 / 0";
+    if (name == "chain" && outside(v, 0, 1)) return "a share of the time lies between 0 and 1";
+    if (name == "zipf" && (v.size() != 2 || outside({v[0]}, 1, 1e7) || outside({v[1]}, 0, 10))) return "--values needs two numbers: N (1 to 10 million) and alpha (0 to 10)";
+    if (name == "softmax" && outside(v, -700, 700)) return "e^710 is too large for a double. Subtract the largest score from all scores first: the shares stay the same";
+    if (name == "chi2" && (outside(v, 0, most) || all_zero(v))) return "counts are 0 or more, and one of them is above 0";
+    if (name == "bm25" && outside(v, 0, most)) return "a word occurs 0 or more times in a text";
+    return "";
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -178,6 +194,10 @@ int main(int argc, char** argv) {
     args.done();
     if (values.empty() || weights.size() != (it.weights.empty() ? 0 : values.size())) {
         eprint("--formula {} needs {}", name, it.weights.empty() ? "--values with at least one number, and no --weights" : "--values and --weights with the same length");
+        return 2;
+    }
+    if (const std::string why = objection(name, values, weights); !why.empty()) {
+        eprint("--formula {}: {}", name, why);
         return 2;
     }
 

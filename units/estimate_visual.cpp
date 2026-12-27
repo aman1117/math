@@ -44,7 +44,7 @@ std::string text(Rough r) { return (r.digit == 1 ? "" : f("{} × ", r.digit)) + 
 std::string plain(double x) { return x >= 1000 || x == std::floor(x) ? f("{:,.0f}", x) : f("{:.4g}", x); }
 
 double servers(double clicks_per_second, double peak, double per_server) {
-    return std::ceil(clicks_per_second * peak / (per_server * 0.7) - 1e-9);
+    return std::max(1.0, std::ceil(clicks_per_second * peak / (per_server * 0.7) - 1e-9));
 }
 
 }  // namespace
@@ -54,15 +54,18 @@ int main(int argc, char** argv) {
     const double links = args.real("--links", 100, "new links per day, in millions");
     const double clicks = args.real("--clicks", 100, "clicks per link");
     const double bytes = args.real("--bytes", 500, "bytes stored per link");
-    const double peak =
-        std::clamp(args.real("--peak", 3, "busiest moment divided by the average (1 to 15)"), 1.0, 15.0);
+    const double peak = args.real("--peak", 3, "busiest moment divided by the average (1 to 15)");
     const double server = args.real("--server", 20000, "clicks per second that one server answers");
     args.done();
     for (const double x : {links, clicks, bytes, server})
-        if (!(x > 0 && x < 1e12)) {
-            eprint("  Every number must be larger than 0 and smaller than 10^12.");
+        if (!(x >= 0.001 && x <= 1e6)) {
+            eprint("  --links (in millions), --clicks, --bytes and --server must be from 0.001 to 1,000,000.");
             return 2;
         }
+    if (!(peak >= 1 && peak <= 15)) {
+        eprint("  --peak must be from 1 to 15: the busiest moment is never below the average.");
+        return 2;
+    }
     const std::string L = plain(links) + " M link/day", C = plain(clicks) + " click/link", B = plain(bytes) + " B/link";
 
     print("STEP 1: write down what you know, every number with its unit.\n");
@@ -91,8 +94,9 @@ int main(int argc, char** argv) {
     const double head = a.digit * b.digit * std::pow(10.0, a.zeros + b.zeros - 5);
     print("STEP 3: now without a calculator. One digit and a power of ten are enough.\n");
     print("  {} M ≈ {},   {} ≈ {},   86,400 ≈ 10^5\n", plain(links), text(a), plain(clicks), text(b));
+    const auto signed_text = [](int n) { return (n < 0 ? "−" : "") + std::to_string(std::abs(n)); };
     print("  Digits:   {} · {} = {}        Zeros:   {} + {} − 5 = {}", a.digit, b.digit, a.digit * b.digit, a.zeros,
-          b.zeros, a.zeros + b.zeros - 5);
+          b.zeros < 0 ? "(" + signed_text(b.zeros) + ")" : signed_text(b.zeros), signed_text(a.zeros + b.zeros - 5));
     print("  Together: {} click/s\n", bold(number_text(head)));
     print("  exact    {:>12s}  {}", plain(per_second), bar(per_second, std::max(per_second, head), 40));
     print("  in head  {:>12s}  {}", plain(head), green(bar(head, std::max(per_second, head), 40)));
@@ -113,7 +117,7 @@ int main(int argc, char** argv) {
     for (int h = 0; h < 24; h += 2) {
         const double load = day[static_cast<std::size_t>(h)];
         const int width = static_cast<int>(std::lround(load / peak * 50)),
-                  fits = std::min(width, static_cast<int>(std::lround(capacity / peak * 50)));
+                  fits = static_cast<int>(std::lround(std::min(load, capacity) / peak * 50));
         print("  {:02d}:00 {}{}", h, green(repeat("█", fits)), red(repeat(dim("x") == "x" ? "▒" : "█", width - fits)));
     }
     print("\n  Overloaded in {} of 24 hours, every day.", red(f("{}", moments_above(day, capacity))));
@@ -172,8 +176,13 @@ int main(int argc, char** argv) {
         print("  {:<22s} {:>18s} {:>16s}  {}{}", g.name, g.could_be, plain(g.fewest) + " to " + plain(g.most),
               repeat(" ", from), yellow(repeat("█", to - from)));
     }
-    print("\n  In a product every factor has the same power: twice the factor, twice the result.");
-    print("  So the guess you know LEAST decides, not the largest number. Here it is \"{}\":", widest->name);
-    print("  {}.", widest->advice);
+    print("\n  In a product every factor has the same power: twice the factor, twice the result");
+    print("  (or half of it, if you divide by the factor, as by the clicks of one server).");
+    if (widest->most == widest->fewest) {
+        print("  Here no guess matters: one server is enough in every case.");
+    } else {
+        print("  So the guess you know LEAST decides, not the largest number. Here it is \"{}\":", widest->name);
+        print("  {}.", widest->advice);
+    }
     print("\nNow do the video site in units/README.md (\"Fermi estimates\") with pen and paper.");
 }

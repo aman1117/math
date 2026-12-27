@@ -180,7 +180,7 @@ long one takes, 0.5 s) is one over the **frequency** $f$ (how many per second, 2
 | the cheaper side | compare two rates | an author posts 0.4 times a day, a follower looks 10 times a day: do the work when somebody posts |
 
 "Per" does not have to mean time: 3 lost orders per 1,000 orders is a rate too. And look at the backlog. If the rate in is larger than the rate out,
-you never catch up, however long you wait.
+or just as large, you never catch up, however long you wait.
 
 **Why it is true.** First let the rate stay the same. "2 pictures per second" means that every second adds 2. After 3 seconds you have
 $2 + 2 + 2 = 2 \cdot 3$. Adding the same number again and again is multiplying, so amount = rate × time. Divide both sides by the time, and you get
@@ -224,8 +224,8 @@ at most 16 kB of new data at a time, and every time it also wrote its list of fr
 ([Roblox's report](https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021)). How many bytes went to disk for one useful
 byte: 5, 50 or 500?
 
-**Small example.** A **ratio** says how many times one number fits into another. Use the same unit for both: 7,800 kB / 16 kB ≈ 490. So almost 500.
-The ratio of the work that is done to the work that was asked for is called an **amplification factor**.
+**Small example.** A **ratio** says how many times one number fits into another. Use the same unit for both: 7,800 kB / 16 kB ≈ 490. So almost 500,
+and more when less than 16 kB was saved. The ratio of the work that is done to the work that was asked for is called an **amplification factor**.
 
 Often it grows in steps. One page view calls 4 services, and each service asks the database 3 times. That makes $4 \cdot 3 = 12$ queries.
 
@@ -254,7 +254,7 @@ $\frac{y_2}{y_1} = \frac{x_2}{x_1}$. That is why you can scale a known case with
 $x_2 y_2 = x_1 y_1$. Divide both sides by $x_2$.
 
 *The chain:* 4 calls with 3 queries each are 4 groups of 3, and that is $4 \cdot 3$. It also works with averages. The total number of queries is the
-number of calls times the average number per call, because this is how an average is made.
+number of calls times the average number per call, because this is how an average is made. But it must be the average *per call*, see *Careful*.
 
 **Ratios that you will meet again and again:**
 
@@ -270,6 +270,11 @@ number of calls times the average number per call, because this is how an averag
 bytes still takes 1 ms, so its time is not proportional to its size. That is a [straight line](../functions/README.md#straight-lines) that does not
 start at 0. What sharing costs: [Limits of parallel speed-up](../complexity/README.md#limits-of-parallel-speed-up). And an average fan-out hides the
 extreme: one post of an account with 100 million followers makes 100 million entries.
+
+*"A user has 200 followers on average, so a post makes 200 copies on average."* That holds if posting often has nothing to do with having many
+followers. Take two users: one has 10 followers and posts once, the other has 1,000 followers and posts 9 times. The average user has 505 followers.
+But the 10 posts make $10 + 9{,}000 = 9{,}010$ copies, 901 per post. The chain needs followers per *post*, not per *user*, and famous people usually
+post more. So the 463,000 in the table is a first guess, and probably too low.
 
 **Your turn.** A storage system keeps 3 copies of everything. Each copy writes the data once to a log, and then about 10 times more while it sorts its
 files in the background. Users write 200 MB/s. How much do all disks write together?
@@ -340,7 +345,8 @@ look like a wave too: [Waves](../signals/README.md#waves).)
    $$\max_t \left(a_t + b_t\right) \le \max_t a_t + \max_t b_t$$
 
 3. **So a mixture is flatter.** Averages add up exactly: $30 + 30 = 60$. Peaks add up to at most 120. So the peak factor of the mixture is at most
-   $120 / 60 = 2$, like the parts, and it is smaller if the peaks come at different times.
+   $120 / 60 = 2$, like the parts, and it is smaller if the peaks come at different times. (If the parts have different peak factors, the mixture is
+   never above the larger one. With 2 and 5: $2 \cdot 30 + 5 \cdot 30 = 210$ is less than $5 \cdot 60 = 300$.)
 
 **Peak or average?** Ask: *does it pile up?*
 
@@ -459,7 +465,7 @@ dollars per month. With 5% it is 650 dollars. This is why large systems keep onl
 [LLM platform: with GPUs that are always busy, a token costs a quarter](https://github.com/aman1117/system-design/blob/main/interviews/24-llm-serving-platform.md#11-cost).
 
 When is a higher fixed cost worth it? Divide the extra cost by the saving per month, and you have the **payback time**: 819,000 dollars more at the
-start and 5,750 dollars less per month need 142 months. More in [Break-even points](../decisions/README.md#break-even-points).
+start and 5,750 dollars less per month need 142.4 months, almost 12 years. More in [Break-even points](../decisions/README.md#break-even-points).
 
 ---
 
@@ -521,7 +527,8 @@ independently of each other, at least one is late with probability $1 - 0.99^4 =
 ([Percentiles and tail latency](../averages_tails/README.md#percentiles-and-tail-latency)). That is what the slack is for.
 
 A second trap: a fixed split wastes what a part does not use. A customer may send 100 requests per second, 10 through each of 10 gateways. It sends
-150, but half of them always go to one gateway. That one gets 82.5 and lets 10 through. The other nine get 7.5 each. Together:
+150. Half of them always go to one gateway, the other 75 are spread over all ten, 7.5 each. The one gateway gets $75 + 7.5 = 82.5$ and lets 10
+through. The other nine get 7.5 each and let everything through. Together:
 $10 + 9 \cdot 7.5 = 77.5$, not 100.
 
 **Your turn.** A fraud check has 100 ms. Reading the request takes 3 ms. Then two lookups run at the same time, 5 ms and 15 ms. Then rules 3 ms, a
@@ -669,8 +676,8 @@ In 20 of the 32 cases the product of five guesses is as good as a single guess. 
 **What to look at:** on the right, the worst possible error grows very fast, but the usual error grows slowly. (Here each guess is wrong by a random
 factor of at most 2. Why it grows so slowly: [Adding random quantities](../expectation/README.md#adding-random-quantities).)
 
-This needs one condition: a guess must be too low as easily as too high. If you are an optimist every time, nothing cancels. Try it with
-`./run units/guesses`.
+This counts all 32 cases as equally likely. So it needs two conditions. A guess must be too low as easily as too high: if you are an optimist every
+time, nothing cancels. And one wrong guess must not pull the others with it. Try it with `./run units/guesses`.
 
 ### Complete estimate 1: a URL shortener
 
@@ -730,8 +737,9 @@ world this is possible. If we had mixed up bits and bytes, we would get 36%, and
 else. It can also find a wrong assumption.
 
 **What follows:** the evening needs twice the average, about 170 Tbit/s. If one server sends 40 Gbit/s, that is more than 4,000 servers only for
-sending. And uploads? 500 hours of video per minute are 30,000 hours per hour, so 30,000 uploads run at every moment. At 10 Mbit/s each that is 0.3
-Tbit/s. The site sends 280 times as much as it receives. So this design is about delivery: put copies close to the viewers.
+sending. And uploads? 500 hours of video per minute are 30,000 hours per hour. That is as if 30,000 uploads ran at every moment, each as fast as the
+video plays. At 10 Mbit/s each that is 0.3 Tbit/s. The site sends 280 times as much as it receives. So this design is about delivery: put copies close
+to the viewers.
 
 ### Which guess matters?
 
@@ -745,8 +753,8 @@ one guess at a time, as far as it could be wrong. This is called a **sensitivity
 **What to look at:** the longest bar. Memory per connection could be half or double, and the number of servers follows it.
 
 - **In a product, the least certain factor decides.** Every factor has the same power: write 1.1 in front of one of them, and you can move it to the
-  front of the whole product. So 10% more of *any* factor is 10% more of the result. Look for the guess that you know least, and measure that one
-  first.
+  front of the whole product. So 10% more of *any* factor is 10% more of the result. (If you divide by it, the result gets $1 / 1.1 = 0.91$ times as
+  large, 9% less.) Look for the guess that you know least, and measure that one first.
 - **In a sum, the largest part decides.** 10% of a part is 10% of *that part*, not of the total. The URL shortener costs 52,600 dollars a month:
   16,500 for storage, 11,500 for the cache, 11,300 for traffic, 7,000 for statistics and 6,300 for servers. Storage that is 10% cheaper saves 1,650
   dollars, 3.1% of the bill. Servers that are 10% cheaper save only 1.2%.
@@ -760,10 +768,10 @@ Some small estimates of the same kind:
 | Every process reserves ids for 60 s and renews every 10 s. How long may the store of the ids be down? | at least $60 - 10 = 50$ s |
 | How long should a cluster wait before it elects a new leader? | much longer than a round trip (20 ms), much shorter than the time between two failures (months): some hundred ms |
 
-**Careful.** *"I checked it: I did the calculation again."* Then you make the same mistake again. A second route has to start from another fact. Jon
-Bentley tells a famous case ([1984](https://gwern.net/doc/math/1984-bentley.pdf)): how much water flows out of the Mississippi in a day? One man
-multiplies width, depth and speed of the river near the sea. Another multiplies the area that the river drains by the rain that falls on it. Both get
-about half a cubic mile.
+**Careful.** *"I checked it: I did the calculation again."* Then you make the same mistake again. A second route must calculate in another way, or you
+repeat your slip. To find a wrong *assumption*, it must also start from another fact. Jon Bentley tells a famous case
+([1984](https://gwern.net/doc/math/1984-bentley.pdf)): how much water flows out of the Mississippi in a day? One man multiplies width, depth and speed
+of the river near the sea. Another multiplies the area that the river drains by the rain that falls on it. Both get about half a cubic mile.
 
 **Your turn.** A news feed has 500 million users. Each one loads the feed 10 times a day, and one load is 20 KB. The peak is 3 times the average. How
 many Gbit/s does it need at the peak? Do it in your head. Then check it by a second route.

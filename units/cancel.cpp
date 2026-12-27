@@ -6,7 +6,7 @@
 ///     ./run units/cancel "100 M link/day" "100 click/link" "/ 86400 s/day"
 ///     ./run units/cancel "500 M user" "10 load/user/day" "20 KB/load" "8 bit/B" "/ 86400 s/day"
 ///
-/// Any word can be a unit. Known prefixes: K, M, G, T, P for B and bit, m, µ, n for s; and "100 M" is
+/// Any word can be a unit. Known prefixes: K, M, G, T, P for B and bit (or b), m, µ, n for s; and "100 M" is
 /// 100 million. The program does no conversion for you: 3,600 s/h or 8 bit/B is a factor to type.
 #include "common/args.hpp"
 #include "units/units.hpp"

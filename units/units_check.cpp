@@ -90,6 +90,12 @@ int main() {
         million &= near(quantity(text).value, 1e6) && quantity(text).unit == quantity("1 B").unit;
     checks.report("a million bytes, typed in six ways",
                   million && near(quantity("2e-3 s").value, 0.002) && near(quantity("5 event").value, 5));
+    checks.report("Mb/s is Mbit/s; Mbps, 1.2.3, 0,5 and a second number in one factor are refused",
+                  near(in("Mbit/s", {"60 Mb/s"}), 60) && refuses([] { return quantity("60 Mbps"); }) &&
+                      refuses([] { return quantity("60 MBps"); }) && refuses([] { return quantity("1.2.3 s"); }) &&
+                      refuses([] { return quantity("0,5 s"); }) && refuses([] { return quantity("5 GB / 3 s"); }));
+    checks.report("a result that is too large for a double is refused",
+                  refuses([] { return units::result(chain({"1e300 B", "1e300 B"})); }));
     bool undone = true;
     const std::vector<std::string> words = {"B", "bit", "s", "h", "click", "user"};
     for (int run = 0; run < 2000; ++run) {
@@ -158,6 +164,8 @@ int main() {
                   near(3 * 20000 / 12000.0, 5) && near(6 * 4 / 12.0, 2) && 4 * 6 == 12 * 2);
     checks.report("2,315 posts × 200 followers = 463,000 per second",
                   2315 * 200 == 463000 && about(500e6 * 0.4 / 86400, 2315, 0.001));
+    checks.report("two users: 505 followers on average, but 9,010 copies of 10 posts are 901 per post",
+                  (10 + 1000) / 2 == 505 && 1 * 10 + 9 * 1000 == 9010 && 9010 / (1 + 9) == 901);
     checks.report("7 billion weights × 2 B = 14 GB; 10^8 × 768 × 4 B = 307 GB",
                   near(7e9 * 2, 14e9) && about(1e8 * 768 * 4, 307e9, 0.001));
     checks.report("a fifth of the links of 30 days are 600 million; × 300 B = 180 GB of cache",
@@ -194,7 +202,7 @@ int main() {
     }
     checks.report("20,000 random days: peak of the sum ≤ sum of the peaks", below);
     checks.report("... and the mixture never has a larger peak factor than both of its parts; no factor is below 1",
-                  flatter);
+                  flatter && 2 * 30 + 5 * 30 == 210 && 210 < 5 * 60);
     const std::vector<double> day = units::day_curve(3, 20, 10);
     const double over = units::moments_above(day, 120000 / clicks) / 10.0;
     checks.report("the made-up day: average 1, peak 3, 6 servers too weak for 9 hours",
@@ -237,8 +245,9 @@ int main() {
     checks.report("16 KB per request instead of 1 KB: 14 MB/s instead of 1",
                   about(megabytes_per_second(16), 14) && about(megabytes_per_second(1), 1, 0.02),
                   f("{:.1f} and {:.1f}", megabytes_per_second(16), megabytes_per_second(1)));
-    checks.report("payback time: 819,000 / 5,750 = 142 months; one token: 0.00000397 dollars",
-                  about(819000 / 5750.0, 142, 0.005) && about(per_million(2, 140, 1) / 1e6, 0.00000397, 0.001));
+    checks.report("payback time: 819,000 / 5,750 = 142.4 months, almost 12 years; one token: 0.00000397 dollars",
+                  near(819000 / 5750.0, 142.4, 0.05) && 142 * 5750 < 819000 && about(142.4 / 12, 11.9, 0.003) &&
+                      about(per_million(2, 140, 1) / 1e6, 0.00000397, 0.001));
     checks.report("1.5 million dollars over 36 months: about 42,000; 36 months at 2.3 cents: 83 cents",
                   about(1.5e6 / 36, 42000) && about(0.023 * 36, 0.83, 0.003));
     const double logs = in("GB/month", {"10,000 request/s", "1 KB/request", "2,592,000 s/month"});
@@ -399,6 +408,8 @@ int main() {
     checks.report("the bill: 52,600 dollars; 10% off the storage saves 3.1%, off the servers 1.2%",
                   16500 + 11500 + 11300 + 7000 + 6300 == 52600 && about(1650 / 52600.0, 0.031, 0.02) &&
                       about(630 / 52600.0, 0.012, 0.01));
+    checks.report("servers of 44 instead of 40 Gbit/s, 10% more: 0.91 times as many servers, 9% less",
+                  about((2 * site * 1000 / 44) / (2 * site * 1000 / 40), 0.91, 0.002));
     checks.report("small estimates: 30,000 places, 86%, 50 s",
                   near(2e8 * 0.018 / 120, 30000, 1e-6) && about(60 * 1.2 * 1.2, 86, 0.01) && 60 - 10 == 50);
     checks.report("the Mississippi: 1 · 1/250 · 120 and 1000 · 1000 / 5000 / 365 cubic miles a day, both about half",

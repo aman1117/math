@@ -14,6 +14,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <map>
+#include <regex>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -72,11 +73,15 @@ inline std::pair<double, std::string> basic(const std::string& name) {
         {"", 1},     {"k", 1e3},  {"K", 1e3},     {"M", 1e6},        {"G", 1e9},           {"T", 1e12},
         {"P", 1e15}, {"E", 1e18}, {"Ki", 1024.0}, {"Mi", 1048576.0}, {"Gi", 1073741824.0}, {"Ti", 1099511627776.0}};
     static const std::map<std::string, double> of_time = {{"", 1}, {"m", 1e-3}, {"µ", 1e-6}, {"u", 1e-6}, {"n", 1e-9}};
-    for (const std::string& unit : {std::string("bit"), std::string("B"), std::string("s")}) {
+    for (const std::string& unit : {std::string("bit"), std::string("B"), std::string("b"), std::string("s")}) {
         if (!name.ends_with(unit)) continue;
         const auto& prefixes = unit == "s" ? of_time : of_data;
         const auto it = prefixes.find(name.substr(0, name.size() - unit.size()));
-        if (it != prefixes.end()) return {it->second, unit};
+        if (it != prefixes.end()) return {it->second, unit == "b" ? "bit" : unit};  // Mb is another spelling of Mbit
+    }
+    if (name.ends_with("bps") || name.ends_with("Bps")) {  // else "Mbps" would become a unit of its own
+        const std::string prefix = name.substr(0, name.size() - 3), size = name.ends_with("bps") ? "bit/s" : "B/s";
+        if (of_data.count(prefix)) throw std::invalid_argument("write \"" + prefix + size + "\", not \"" + name + "\"");
     }
     const bool plural = name.size() > 3 && name.ends_with("s") && !name.ends_with("ss") && !name.ends_with("ies");
     if (plural) return basic(name.substr(0, name.size() - 1));  // "links" and "link" are the same unit
@@ -98,24 +103,34 @@ inline Written take_apart(const std::string& text) {
     if (power < t.size() && t[end] == 'e' && digits.find(t[power]) != std::string::npos)
         end = std::min(t.find_first_not_of(digits, power), t.size());
     Written w{t.substr(0, end), {}, {}};
+    // 86,400 or 2.5 or 7.3e21, but not 1.2.3, and not 0,5: a comma only separates groups of three digits.
+    static const std::regex number(R"((\d{1,3}(,\d{3})+|\d*)(\.\d*)?(e[-+]?\d+)?)");
+    if (!std::regex_match(w.number, number))
+        throw std::invalid_argument("this is not a number: \"" + w.number + "\" (write 0.5 with a point)");
     std::string rest = strip(t.substr(end));
-    if (!rest.empty() && std::string("kMGT").find(rest[0]) != std::string::npos &&
+    if (!rest.empty() && std::string("kKMGT").find(rest[0]) != std::string::npos &&
         (rest.size() == 1 || rest[1] == ' ')) {  // 100 M = 100 million
         w.number += " " + rest.substr(0, 1);
         rest = strip(rest.substr(1));
     }
     const std::vector<std::string> sides = split(rest, "/");
     for (std::size_t i = 0; i < sides.size(); ++i)
-        for (const std::string& name : split(replace_all(sides[i], "·", " ")))
-            if (name != "1") (i == 0 ? w.above : w.below).push_back(name);
+        for (const std::string& name : split(replace_all(sides[i], "·", " "))) {
+            if (name == "1") continue;
+            if (digits.find(name[0]) != std::string::npos)
+                throw std::invalid_argument("one number for each factor, please: write \"" + name +
+                                            " ...\" as a factor of its own");
+            (i == 0 ? w.above : w.below).push_back(name);
+        }
     return w;
 }
 
 inline Quantity quantity(const std::string& text) {
     const Written w = take_apart(text);
     const std::vector<std::string> number = split(w.number);
-    Quantity q{std::stod(replace_all(number[0], ",", "")), {}};
-    if (number.size() > 1) q.value *= number[1] == "k" ? 1e3 : number[1] == "M" ? 1e6 : number[1] == "G" ? 1e9 : 1e12;
+    Quantity q{std::strtod(replace_all(number[0], ",", "").c_str(), nullptr), {}};
+    if (number.size() > 1)
+        q.value *= number[1] == "k" || number[1] == "K" ? 1e3 : number[1] == "M" ? 1e6 : number[1] == "G" ? 1e9 : 1e12;
     const auto times = [&](const std::string& name, int exponent) {
         const auto [size, unit] = basic(name);
         q = q * Quantity{exponent > 0 ? size : 1 / size, {{unit, exponent}}};
@@ -182,6 +197,7 @@ inline Chain chain(const std::vector<std::string>& typed) {
 inline Quantity result(const Chain& c) {
     Quantity q{1, {}};
     for (const Factor& x : c) q = x.divide ? q / x.q : q * x.q;
+    if (!std::isfinite(q.value)) throw std::invalid_argument("the result is too large for a double");
     return q;
 }
 

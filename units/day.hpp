@@ -28,9 +28,10 @@ inline std::vector<double> day_curve(double peak, int busiest = 20, int per_hour
     return load;
 }
 
-/// How many of these moments have a load above `capacity`?
+/// How many of these moments have a load above `capacity`? (A rounding error is not an overload.)
 inline int moments_above(const std::vector<double>& load, double capacity) {
-    return static_cast<int>(std::count_if(load.begin(), load.end(), [&](double x) { return x > capacity; }));
+    return static_cast<int>(
+        std::count_if(load.begin(), load.end(), [&](double x) { return x > capacity * (1 + 1e-9); }));
 }
 
 }  // namespace units

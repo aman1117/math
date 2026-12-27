@@ -215,6 +215,7 @@ void about(Checks& checks) {
         shares &= near(all, 1, 1e-12);
     }
     checks.report("the relative error is always below a / b", below);
+    checks.report("a negative small part costs a little more than its share: 1 / 99 is 1.01%, not 1%", near(1 / 99.0, 0.0101, 5e-5) && 1 / 99.0 > 1 / 100.0);
     checks.report("in a fraction the factor is exactly 1 + a / b", inverse);
     checks.report("x / (1 + x) at both ends: 99% for x = 99, 1% for x = 0.01", near(99 / 100.0, 0.99) && near(0.01 / 1.01, 0.01, 1e-4));
     checks.report("the constant cancels in a ratio", ratio);

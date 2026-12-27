@@ -50,8 +50,8 @@ inline Problem bytes_per_day(Random& rng) {
 }
 
 inline Problem last_byte(Random& rng) {
-    const int mb = static_cast<int>(rng.randint(1, 20)), gbit = rng.choice(std::vector<int>{1, 2, 5, 10}),
-              km = static_cast<int>(rng.randint(2, 60)) * 200;
+    const int mb = static_cast<int>(rng.randint(3, 20)), gbit = rng.choice(std::vector<int>{1, 2, 5, 10}),
+              km = static_cast<int>(rng.randint(4, 60)) * 200;  // neither part is so small that you could forget it
     const double push = mb * 8.0 / gbit, way = km / 200.0, x = push + way;
     return {f("You send {} MB through a cable of {} Gbit/s to a city {:,} km away. Light in the cable covers 200 km "
               "per millisecond. After how many milliseconds has the last byte arrived?",
@@ -64,7 +64,7 @@ inline Problem last_byte(Random& rng) {
 }
 
 inline Problem catch_up(Random& rng) {
-    const int can = static_cast<int>(rng.randint(5, 30)) * 100,
+    const int can = static_cast<int>(rng.randint(9, 30)) * 100,
               burst = can + static_cast<int>(rng.randint(1, 15)) * 100,
               length = static_cast<int>(rng.randint(1, 12)) * 10;
     const int later = can - static_cast<int>(rng.randint(1, 4)) * 100;
@@ -194,8 +194,8 @@ inline Problem price_steps(Random& rng) {
 }
 
 inline Problem share_of_the_fixed_cost(Random& rng) {
-    const int fixed = static_cast<int>(rng.randint(2, 40)) * 100, per_thousand = static_cast<int>(rng.randint(1, 9)),
-              thousands = static_cast<int>(rng.randint(2, 80)) * 10;
+    const int fixed = static_cast<int>(rng.randint(2, 40)) * 100, per_thousand = static_cast<int>(rng.randint(2, 9)),
+              thousands = static_cast<int>(rng.randint(20, 80)) * 10;
     const double total = fixed + per_thousand * static_cast<double>(thousands), x = total * 100 / (thousands * 1000.0);
     return {
         f("A system costs {:,} dollars a month even without customers, plus {} dollars for every 1,000 orders. This "
@@ -224,7 +224,8 @@ inline Problem page_budget(Random& rng) {
           "One after the other: {} + {} + {} = {} ms.\n"
           "{} − {} = {} ms",
           slowest, before, slowest, after, before + slowest + after, budget, before + slowest + after,
-          budget - before - slowest - after)};
+          budget - before - slowest - after),
+        0.3 / x};  // every millisecond counts, or a forgotten short step would pass
 }
 
 inline Problem split_by_weight(Random& rng) {
@@ -285,8 +286,12 @@ inline Problem peak_bandwidth(Random& rng) {
 }
 
 inline Problem part_of_a_bill(Random& rng) {
-    const int storage = static_cast<int>(rng.randint(5, 60)), servers = static_cast<int>(rng.randint(5, 60)),
-              traffic = static_cast<int>(rng.randint(5, 60)), cheaper = static_cast<int>(rng.randint(2, 8)) * 5;
+    int storage, servers, traffic;
+    do {
+        storage = static_cast<int>(rng.randint(5, 60)), servers = static_cast<int>(rng.randint(5, 60)),
+        traffic = static_cast<int>(rng.randint(5, 60));
+    } while (std::abs(storage + servers + traffic - 100) < 5);  // with 100 you could forget to divide by the total
+    const int cheaper = static_cast<int>(rng.randint(2, 8)) * 5;
     const int which = static_cast<int>(rng.below(3)),
               part = which == 0   ? storage
                      : which == 1 ? servers

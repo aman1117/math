@@ -145,7 +145,7 @@ void best_of(const std::vector<double>& scores) {
         std::vector<double> t;
         for (const double s : scores) t.push_back(fn(s));
         const auto it = std::max_element(t.begin(), t.end());
-        print("  {:<22} max {:>10}   argmax {}", name, number(round_to(*it, 4)), it - t.begin() + 1);
+        print("  {:<22} max {:>10}   argmax {}", name, replace_all(f("{:.6g}", *it), "-", "−"), it - t.begin() + 1);
     };
     show("sᵢ / 2", [](double s) { return s / 2; });
     show("sᵢ + 100", [](double s) { return s + 100; });
@@ -218,8 +218,14 @@ int main(int argc, char** argv) {
     const double bytes = args.real("--bytes", 6e12, "step 7: how much is copied");
     const double speed = args.real("--speed", 2e8, "step 7: bytes per second");
     args.done();
-    if (first < 1 || first > 7 || scores.empty() || !(bytes > 0) || !(speed > 0)) {
-        eprint("--step must be 1 to 7, --scores needs a number, --bytes and --speed must be above 0");
+    const auto within = [](const std::vector<double>& v, double lo, double hi) { return std::all_of(v.begin(), v.end(), [&](double e) { return e >= lo && e <= hi; }); };
+    std::string wrong;
+    if (first < 1 || first > 7) wrong = "--step must be 1 to 7";
+    else if (scores.empty() || !within(scores, -500, 500)) wrong = "--scores needs one or more numbers from -500 to 500 (e^710 is too large for a double)";
+    else if (!within(changes, -100, 10000)) wrong = "--changes needs numbers from -100 to 10000: nothing can fall by more than 100%";
+    else if (!within({bytes, speed}, 1, 1e24)) wrong = "--bytes and --speed must lie between 1 and 1e24";
+    if (!wrong.empty()) {
+        eprint("{}", wrong);
         return 2;
     }
     for (i64 step = first; step <= 7; ++step) {

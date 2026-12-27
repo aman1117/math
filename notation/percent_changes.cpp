@@ -21,7 +21,7 @@ namespace {
 /// "+27%" or "−27%". The plain word "percent" hides the base; the caller must name it.
 std::string signed_percent(double fraction) {
     const double p = round_to(fraction * 100, 2);
-    return (p < 0 ? "−" : p > 0 ? "+" : "") + f("{:,.4g}%", std::abs(p));
+    return (p < 0 ? "−" : p > 0 ? "+" : "") + (std::abs(p) >= 1000 ? f("{:,.0f}%", std::abs(p)) : f("{:.4g}%", std::abs(p)));
 }
 
 /// The value after all changes, each one taken from the value before it.
@@ -38,8 +38,8 @@ int main(int argc, char** argv) {
     const double to = args.real("--to", 98, "hit ratio after, in percent");
     const std::vector<double> changes = args.reals("--changes", {50, -50}, "a chain of changes in percent");
     args.done();
-    if (!(from > 0 && from < 100 && to >= 0 && to <= 100) || changes.empty() || std::any_of(changes.begin(), changes.end(), [](double c) { return c < -100; })) {
-        eprint("--from must be between 0 and 100, --to from 0 to 100, and --changes needs numbers of at least -100");
+    if (!(from > 0 && from < 100 && to >= 0 && to <= 100) || changes.empty() || std::any_of(changes.begin(), changes.end(), [](double c) { return !(c >= -100 && c <= 10000); })) {
+        eprint("--from must be between 0 and 100, --to from 0 to 100, and --changes needs numbers from -100 to 10000");
         return 2;
     }
 

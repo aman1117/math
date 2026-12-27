@@ -92,7 +92,7 @@ These are the marks you will meet. None of them has a fixed meaning, but each on
 
 | Mark | Say | Usual meaning | Example from the repos |
 |---|---|---|---|
-| $\hat{f}$ | f hat | an estimate or a prediction; without the hat it is the truth | $\hat{f}(x)$ is the count that a sketch reports, $f(x)$ is the real count |
+| $\hat{f}$ | f hat | an estimate or a prediction; without the hat it is the truth | $\hat{f}(x)$ is the count that a sketch (a small counter that is only roughly right) reports, $f(x)$ is the real count |
 | $\bar{s}$ | s bar | the average of all $s_i$ | the mean score of a test |
 | $\tilde{h}$ | h tilde | a changed or not yet final version of $h$ | the new memory that a GRU cell proposes |
 | $y^\ast$ | y star | the best one, or the true one | $n^\ast$ is the best number of servers |
@@ -150,7 +150,7 @@ In C++: `y_hat[1] = sigma(w[0] * x[1][0] + w[1] * x[1][1] + b);`
 [attention: a hat-like wave, arrows, a star and a bar in one block](https://github.com/aman1117/ml/blob/main/attention/README.md#1-seq2seq-the-encoder-decoder) ·
 [probabilistic: the estimate and the truth](https://github.com/aman1117/system-design/blob/main/probabilistic/README.md#6-count-min-sketch-and-count-sketch) ·
 [security: a chain of hashes](https://github.com/aman1117/system-design/blob/main/security/README.md#16-audit-logs-and-transparency-hash-chains-and-merkle-trees) ·
-[observability: an experiment with six Greek letters](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change)
+[observability: an experiment with eight Greek letters](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change)
 
 ---
 
@@ -210,13 +210,14 @@ What stands below the sign tells you which rounds the loop makes:
 | $\sum_a \sum_b$ | over all a, and for each a over all b | a loop inside a loop |
 
 - **Where does the sum end?** It takes the product or fraction to its right and stops at the next plus or minus. So $\sum_i w_i x_i + b$ adds $b$ once, after the loop. With brackets,
-  $\sum_i (w_i x_i + b)$, it is added in every round.
+  $\sum_i (w_i x_i + b)$, it is added in every round. (A minus directly behind the sign belongs to the term: $\sum_i -x_i$ adds up the numbers $-x_i$.)
 - **Switches have their own signs.** $[h > 0]$, also written $\mathbb{1}[h > 0]$, is 1 if the statement is true and 0 if not: `h > 0 ? 1 : 0`. And $\delta_{ij}$ ("delta i j", the Kronecker
   delta) is `i == j ? 1 : 0`. So $\sum_j \delta_{ij} x_j = x_i$: the loop visits every $x_j$ and keeps only one.
 
 **Why it is true** that you may rearrange sums. Three rules cover almost everything in the two repos.
 
-1. *Any order, any groups.* $2 + 3 = 3 + 2$, so the order of the terms never matters. That is why $\sum_i (x_i + y_i) = \sum_i x_i + \sum_i y_i$. It is also why two sum signs can change
+1. *Any order, any groups.* You may swap two neighbours, $2 + 3 = 3 + 2$, and you may choose what to add first, $(2 + 3) + 4 = 2 + (3 + 4)$. By swapping neighbours you can reach every order, so
+   the order never matters. (If a sum has no end, this is safe as long as no term is negative.) That is why $\sum_i (x_i + y_i) = \sum_i x_i + \sum_i y_i$. It is also why two sum signs can change
    places: a table can be added row by row or column by column. In the picture both ways give 24, because both add the same 12 numbers.
 2. *A common factor may go outside.* $5 \cdot 2 + 5 \cdot 3 + 5 \cdot 4 = 5 \cdot (2 + 3 + 4) = 45$. In general $\sum_i c \cdot x_i = c \cdot \sum_i x_i$, if $c$ does not depend on $i$.
 3. *The sum of nothing is 0, the product of nothing is 1.* Cut a list into two parts. Then total = part 1 + part 2, wherever you cut. Cut at the very end: part 1 is the whole
@@ -261,7 +262,7 @@ Does a sixth consumer help? Then everybody owns 2 partitions: `./run notation/fo
 
 ## Sets and intervals
 
-**The question.** Anna books a hotel room: she arrives on day 3 and leaves on day 6. Ben wants the same room from day 6 to day 8. How many nights does Anna pay, 3 or 4? And is there a night that
+**The question.** Anna books a hotel room: she arrives on day 3 and leaves on day 6. Ben wants the same room from day 6 to day 8. How many nights does Anna pay for, 3 or 4? And is there a night that
 both of them need? The database of the hotel interview asks for `night >= checkin AND night < checkout`. Why does only one of the two signs have a "="?
 
 **Small example.** Anna sleeps there in the nights 3, 4 and 5. That is $6 - 3 = 3$ nights. Ben needs the nights 6 and 7, that is $8 - 6 = 2$. No night is
@@ -301,8 +302,8 @@ The two bars around a *number* mean something else: $\lvert -5 \rvert = 5$, its 
 
 **Why it is true** that half-open intervals fit together. Two short proofs.
 
-1. *Counting is a subtraction.* The whole numbers in $[a, b)$ are $a, a + 1, a + 2, \dots, b - 1$. Subtract $a$ from each one: $0, 1, 2, \dots, b - a - 1$. These are the
-   positions of a C++ array with $b - a$ elements. So there are exactly $b - a$ of them. For Anna: $6 - 3 = 3$.
+1. *Counting is a subtraction.* Let $a$ and $b$ be whole numbers, $a \le b$. The whole numbers in $[a, b)$ are $a, a + 1, a + 2, \dots, b - 1$. Subtract $a$ from each one:
+   $0, 1, 2, \dots, b - a - 1$. These are the positions of a C++ array with $b - a$ elements. So there are exactly $b - a$ of them. For Anna: $6 - 3 = 3$.
 2. *No gap and no overlap.* Cut the range from $a$ to $c$ at a point $b$. Take any $x$ in $[a, c)$. Either $x < b$ or $x \ge b$, never both and never neither. In the first case $x$
    lies in $[a, b)$ and not in $[b, c)$, in the second case it is the other way round. So every $x$ has exactly one home. With closed intervals the point $b$ has two homes, with open ones it has none.
 
@@ -364,15 +365,17 @@ for (int i = 0; i < n; ++i)
 - **A condition below the sign** filters first: $\max_{v \le 7} v$ looks only at the $v$ up to 7. A database reads the newest version of a row that is not newer than its snapshot in exactly this way.
 - **Ties.** If two values are equally large, there is one max but two places. The loop above keeps the first one, because it uses `>` and not `>=`. Say which rule you use, or two programs will disagree.
 - **Top-k** means the $k$ largest instead of only one. An **argsort** lists the places of all values in sorted order.
-- **The peak of a running total** is $\max_t \sum_{i \le t} \Delta_i$: add the changes one by one and remember the largest total. A program that takes 40, takes 30, gives back 50 and takes 60 MB has 40, 70, 20 and 80 MB
-  in use. The peak is 80 MB. (`./run notation/formula_loops --formula peak`)
+- **The peak of a running total** is $\max_t \sum_{i \le t} \Delta_i$: add the changes one by one and remember the largest total. (Before the first change it is 0: the empty sum.)
+  A program that takes 40, takes 30, gives back 50 and takes 60 MB has 40, 70, 20 and 80 MB in use. The peak is 80 MB. (`./run notation/formula_loops --formula peak`)
 
 ![The same four scores, divided by 2, and after a softmax](images/argmax.svg)
 
-**What to look at:** the max is a height, the argmax is a place on the axis below. When the scores are divided by 2 or go through a softmax, the height changes and the place does not.
+**What to look at:** the max is a height, the argmax is a place on the axis below. When the scores are divided by 2, the height changes and the place does not. The same happens in a
+[softmax](../exponents_logs/README.md#softmax-temperature-and-log-sum-exp), which turns scores into positive shares that add up to 1.
 
-**Why it is true** that only the keys of the failed server move. Let server $j$ be the winner. That means: $s_j \ge s_i$ for every server $i$. Remove any other server. The inequality still holds for all servers that are
-left, so $j$ still wins. The winner only changes if the winner itself is removed. Two more facts follow from the same inequality:
+**Why it is true** that only the keys of the failed server move. A score depends only on the key and on its own server, so a failure changes no other score. Let server $j$ be the winner. That means:
+$s_j \ge s_i$ for every server $i$. Remove any other server. The inequality still holds for all servers that are left, so $j$ still wins. The winner only changes if the winner itself is
+removed. Two more facts follow from the same inequality:
 
 - **The max of several groups is the max of their maxima.** Let $m$ be the largest of the group winners. It is one of the numbers. And every number is at most as large as its own group winner, which is
   at most $m$. So $m$ is the max of everything. That is why every shard may look for its own maximum, and one last comparison is enough.
@@ -382,12 +385,13 @@ left, so $j$ still wins. The winner only changes if the winner itself is removed
 **Careful.** *"I can start the loop with best = 0."* This works until all values are negative. A language model scores the answers A, B and C with the logarithms of probabilities, for example $-4.2$, $-1.3$ and $-2.7$. No
 value is larger than 0, so the loop finds no winner. The max of nothing must be the number that never wins: $-\infty$. It plays the same role as 0 for a sum and 1 for a product. For $\min$ it is $+\infty$.
 
-**Your turn.** A web page opens three connections at the same time. The last bytes arrive after (120, 340), (95, 410) and (200, 180) ms. When is the page complete? Does the answer depend on which file travels on which connection?
+**Your turn.** A web page opens three connections at the same time. The last bytes arrive after (120, 340), (95, 410) and (200, 180) ms. When is the page complete? Does it matter which two files share a
+connection, if the six times stay the same?
 
 <details><summary>Answer</summary>
 
 The connections finish after $\max(120, 340) = 340$, 410 and 200 ms. The page is complete when the last one is: $\max(340, 410, 200) = 410$ ms. The max of the groups is the max of all six numbers, so
-it does not matter how the files are grouped. (It *does* matter for the time when the first useful part arrives.)
+for these six times it does not matter how the files are grouped. (It *does* matter for the time when the first useful part arrives.)
 
 </details>
 
@@ -408,8 +412,9 @@ observability module says that the number of users is $n \propto 1/\delta^2$, wh
 **Small example.** Three signs say "not exactly". Each one says something different.
 
 - **About:** $2^{10} = 1024 \approx 1000$. The difference is 24, that is 2.3% of 1024.
-- **Much less:** a disk fails once in 1,000 hours, and a repair takes 10 hours. The rates are $\lambda = 0.001$ and $\mu = 0.1$ per hour. The time until the first of the two happens is
-  $1 / (\lambda + \mu) = 1 / 0.101 = 9.90$ hours. Leave $\lambda$ out: $1 / 0.1 = 10$ hours. That is only 1% wrong, because $\lambda$ is 100 times smaller than $\mu$.
+- **Much less:** a disk fails once in 1,000 hours, and a repair takes 10 hours. The rates are $\lambda = 0.001$ and $\mu = 0.1$ per hour.
+  Two rates [add up](../distributions/README.md#exponential-waiting-without-memory), so on average the first of the two happens after $1 / (\lambda + \mu) = 1 / 0.101 = 9.90$ hours.
+  Leave $\lambda$ out: $1 / 0.1 = 10$ hours. That is only 1% wrong, because $\lambda$ is 100 times smaller than $\mu$.
 - **Proportional:** half the effect needs four times the users, every time.
 
 | $\delta$ (points) | 4 | 2 | 1 | 0.5 |
@@ -434,11 +439,13 @@ So the answer is 40,000. The last row shows what "proportional" means: this prod
 
 **What to look at:** on the left, the orange part is hardly visible when it is 100 times smaller. On the right, every halving of the effect multiplies the bar by 4, whatever the constant is.
 
-**Why it is true** that you may leave out the small part. Use $b$ in the place of $a + b$. What is missing is $a$. As a share of the exact value that is $\frac{a}{a + b}$, and because $a + b$ is larger than $b$,
+**Why it is true** that you may leave out the small part. Let $a$ and $b$ be positive. Use $b$ in the place of $a + b$. What is missing is $a$.
+As a share of the exact value that is $\frac{a}{a + b}$, and because $a + b$ is larger than $b$,
 
 $$\frac{a}{a + b} < \frac{a}{b}$$
 
-So the relative error is always smaller than $a / b$. If $a$ is 1% of $b$, you lose less than 1%. In a fraction it is just as good: $1 / b$ is larger than $1 / (a + b)$ by the factor $\frac{a + b}{b} = 1 + \frac{a}{b}$, in the example
+So the relative error is always smaller than $a / b$. If $a$ is 1% of $b$, you lose less than 1%. (If the small part is negative, the error is a little *larger* than its share: $100 - 1 = 99$, and
+$1 / 99 = 1.01$%.) In a fraction it is just as good: $1 / b$ is larger than $1 / (a + b)$ by the factor $\frac{a + b}{b} = 1 + \frac{a}{b}$, in the example
 by 1.01. "Much less" has no fixed limit. It depends on how exact you must be: 10 times smaller costs up to 10%, 100 times smaller up to 1%.
 
 **Try both ends of a formula.** After a miss, a copy stays in the cache for some time. In this time $x$ more requests arrive on average, and all of them are hits. One miss and $x$ hits: the hit ratio is $\frac{x}{1 + x}$.
@@ -603,8 +610,8 @@ least $b + 1$. Then the first number wins, whatever stands in front: $2 \cdot 10
 
 **Why the gap grows.** $2^{10} = 1024 = 1.024 \cdot 10^3$. With three such factors, $2^{30} = 1.024^3 \cdot 10^9 = 1.074 \cdot 10^9$. Every step to the next prefix brings one more factor of 1.024.
 
-**Careful.** *"My new 1 TB disk has only 931 GB. Somebody took 69 GB."* Nothing is missing. The disk has $10^{12}$ bytes, and $10^{12} / 2^{30} = 931$. The maker counts in GB, the computer counts in GiB and
-sometimes writes GB. Also, `16 KB` in a configuration file usually means 16,384 bytes. If 5% matter to you, look it up.
+**Careful.** *"My new 1 TB disk has only 931 GB. Somebody took 69 GB."* Nothing is missing. The disk has $10^{12}$ bytes, and $10^{12} / 2^{30} = 931$. The maker counts in GB. Some systems, Windows for example,
+count in GiB but write GB. Also, `16 KB` in a configuration file usually means 16,384 bytes. If 5% matter to you, look it up.
 
 **Your turn.** Amazon S3 is designed for 11 nines of durability: a stored object gets lost with a probability of $10^{-11}$ per year. You store 10 million objects. How many do you lose per year on average, and how long does it take to lose one? Which is larger, 1.3e-8 or 5e-9?
 
@@ -797,7 +804,7 @@ Four times the users, or four times the time with the same traffic. The constant
 
 <details><summary>6. When may you drop a term from a formula?</summary>
 
-When it is added to something much larger. The relative error is then below the ratio of the two: 1% if the term is 100 times smaller. I say the ratio aloud, so that others can check it. I may never drop a small *factor*, and I am careful if the large terms cancel.
+When it is added to something much larger. The relative error is then below the ratio of the two: 1% if the term is 100 times smaller. I say the ratio aloud, so that others can check it. I may never drop a small *factor*, and I am careful if a term is negative or if the large terms cancel.
 
 </details>
 
