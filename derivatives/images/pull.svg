@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 695.98 311.6" width="927.97" height="415.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="46.52" y="23.48" width="639.68" height="250.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="695.98" height="311.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="47.52" y="24.48" width="318.84" height="248.46" fill="#f7c1c1" opacity="0.35"/>
+<rect x="366.36" y="24.48" width="318.84" height="248.46" fill="#cfe8cf" opacity="0.4"/>
+<path d="M47.52 52.16L100.66 52.36 138.92 52.79 168.68 53.57 192.06 54.73 213.32 56.55 223.94 57.88 232.45 59.22 240.95 60.84 247.33 62.29 255.83 64.57 262.21 66.59 270.71 69.75 277.08 72.52 283.46 75.67 289.84 79.24 296.22 83.26 302.59 87.76 308.97 92.76 315.35 98.29 321.72 104.33 328.1 110.88 334.48 117.92 340.85 125.4 353.61 141.42 376.99 172.34 385.49 183.27 396.12 196.16 406.75 207.89 413.12 214.28 419.5 220.15 423.75 223.77 430.13 228.77 436.5 233.27 442.88 237.29 449.26 240.86 455.64 244.01 462.01 246.78 470.51 249.94 479.02 252.57 487.52 254.75 496.02 256.54 506.65 258.34 517.28 259.74 527.91 260.82 540.66 261.8 553.41 262.52 583.17 263.53 623.56 264.11 685.2 264.37" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M47.52 264.37L113.41 264.08 155.93 263.38 187.81 262.12 202.69 261.12 215.44 259.94 226.07 258.69 234.57 257.46 245.2 255.62 253.7 253.86 262.21 251.86 272.83 249 304.72 239.1 315.35 236.16 321.72 234.75 328.1 233.7 334.48 233.1 338.73 232.99 345.1 233.26 349.36 233.74 355.73 234.91 362.11 236.57 372.74 240.18 393.99 248.72 402.5 251.93 411 254.76 417.37 256.58 425.88 258.61 434.38 260.21 442.88 261.42 451.38 262.32 462.01 263.1 472.64 263.61 504.52 264.26 549.16 264.42 685.2 264.45" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M47.52 24.48L47.52 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M47.52 272.94L685.2 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M47.52 272.94L47.52 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="47.52" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">−8</text>
+<path d="M127.23 272.94L127.23 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="127.23" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">−6</text>
+<path d="M206.94 272.94L206.94 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="206.94" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">−4</text>
+<path d="M286.65 272.94L286.65 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="286.65" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">−2</text>
+<path d="M366.36 272.94L366.36 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="366.36" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M446.07 272.94L446.07 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="446.07" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M525.78 272.94L525.78 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="525.78" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M605.49 272.94L605.49 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.49" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M685.2 272.94L685.2 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="685.2" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="366.36" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">score z of the right answer</text>
+<path d="M47.52 264.45L44.02 264.45" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="267.15" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M47.52 211.36L44.02 211.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="214.06" font-size="10" fill="#1a1a1a" text-anchor="end">0.25</text>
+<path d="M47.52 158.27L44.02 158.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="160.97" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M47.52 105.18L44.02 105.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="107.88" font-size="10" fill="#1a1a1a" text-anchor="end">0.75</text>
+<path d="M47.52 52.09L44.02 52.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.02" y="54.79" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<text x="11.28" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 148.71)">size of the slope (the pull)</text>
+<g clip-path="url(#c0)">
+<circle cx="127.23" cy="52.61" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="127.23" cy="263.92" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="55.49" y="75.45" font-size="11" fill="#1f5fbf" font-weight="bold">very wrong: full pull, 0.998</text>
+<text x="55.49" y="251.7" font-size="11" fill="#a5570a" font-weight="bold">very wrong, but no pull: 0.002</text>
+<text x="414.19" y="184.37" font-size="11" fill="#1f5fbf">loss −ln σ(z):</text>
+<text x="414.19" y="197.57" font-size="11" fill="#1f5fbf">pull σ(−z)</text>
+<text x="489.91" y="246.18" font-size="11" fill="#a5570a">loss ½(1 − σ(z))²</text>
+<text x="206.94" y="41.47" font-size="10.5" fill="#8e1f1f" text-anchor="middle">the model prefers the wrong answer</text>
+<text x="525.78" y="41.47" font-size="10.5" fill="#2e7d32" text-anchor="middle">the model prefers the right answer</text>
+<text x="366.36" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">With the logarithm, wrong answers pull hard</text>
+</svg>

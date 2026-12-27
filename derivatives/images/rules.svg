@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.22 -1 936.53 340.4" width="1248.7" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5.78" y="23.48" width="299.12" height="309.92"/></clipPath>
+<clipPath id="c1"><rect x="318.44" y="23.48" width="299.12" height="309.92"/></clipPath>
+<clipPath id="c2"><rect x="631.03" y="23.48" width="299.27" height="309.92"/></clipPath>
+</defs>
+<rect x="-0.22" y="-1" width="936.53" height="340.4" fill="#ffffff"/>
+<rect x="39.19" y="100.11" width="162.06" height="162.06" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="201.25" y="100.11" width="29.71" height="162.06" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="39.19" y="70.4" width="162.06" height="29.71" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="201.25" y="70.4" width="29.71" height="29.71" fill="#f7c1c1" stroke="#c62828" stroke-width="1.4"/>
+<text x="120.22" y="185.73" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="bold">x²</text>
+<text x="216.11" y="184.38" font-size="12" fill="#a5570a" text-anchor="middle" font-weight="bold">x·h</text>
+<text x="120.22" y="88.49" font-size="12" fill="#a5570a" text-anchor="middle" font-weight="bold">x·h</text>
+<path d="M242.07 55.26L220.05 81.14" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M221.55 75.06L220.05 81.14 225.81 78.69" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="249.87" y="49.06" font-size="11" fill="#c62828" text-anchor="middle">corner h²</text>
+<text x="120.22" y="277.66" font-size="12" fill="#1a1a1a" text-anchor="middle">x</text>
+<text x="216.11" y="277.66" font-size="12" fill="#1a1a1a" text-anchor="middle">h</text>
+<text x="136.43" y="311.69" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">grows by 2·x·h + h²</text>
+<text x="155.33" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">x²: two strips, so the slope is 2x</text>
+<path d="M390.03 204.1L468 249.12 468 159.08 390.03 114.06Z" fill="#c4d9f6" stroke="#1f5fbf" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M545.97 204.1L468 249.12 468 159.08 545.97 114.06Z" fill="#aecbf2" stroke="#1f5fbf" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M468 69.05L390.03 114.06 468 159.08 545.97 114.06Z" fill="#eaf2fd" stroke="#1f5fbf" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M390.03 95.16L468 140.18 468 125.77 390.03 80.75Z" fill="#f9cf9f" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M545.97 95.16L468 140.18 468 125.77 545.97 80.75Z" fill="#f5bd80" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M468 35.73L390.03 80.75 468 125.77 545.97 80.75Z" fill="#fdeedd" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M361.18 220.76L439.15 265.77 439.15 175.74 361.18 130.72Z" fill="#f9cf9f" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M451.63 258.57L439.15 265.77 439.15 175.74 451.63 168.54Z" fill="#f5bd80" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M373.65 123.52L361.18 130.72 439.15 175.74 451.63 168.54Z" fill="#fdeedd" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M484.37 258.57L496.85 265.77 496.85 175.74 484.37 168.54Z" fill="#f9cf9f" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M574.82 220.76L496.85 265.77 496.85 175.74 574.82 130.72Z" fill="#f5bd80" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M562.35 123.52L484.37 168.54 496.85 175.74 574.82 130.72Z" fill="#fdeedd" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="468" y="83.99" font-size="12" fill="#a5570a" text-anchor="middle" font-weight="bold">x²·h</text>
+<text x="400.16" y="201.49" font-size="12" fill="#a5570a" text-anchor="middle" font-weight="bold">x²·h</text>
+<text x="535.84" y="201.49" font-size="12" fill="#a5570a" text-anchor="middle" font-weight="bold">x²·h</text>
+<text x="468" y="318.89" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">grows by 3·x²·h + small edges</text>
+<text x="468" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">x³: three slabs, so the slope is 3x²</text>
+<rect x="676.4" y="121.65" width="177.48" height="133.11" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.4"/>
+<rect x="853.88" y="121.65" width="19.97" height="133.11" fill="#fde5cc" stroke="#d9730d" stroke-width="1.4"/>
+<rect x="676.4" y="94.14" width="177.48" height="27.51" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.4"/>
+<rect x="853.88" y="94.14" width="19.97" height="27.51" fill="#f7c1c1" stroke="#c62828" stroke-width="1.4"/>
+<text x="765.14" y="191.98" font-size="14" fill="#1f5fbf" text-anchor="middle" font-weight="bold">u·v = 4·3</text>
+<text x="879.17" y="184.57" font-size="11" fill="#a5570a" font-weight="bold">0.1·3</text>
+<text x="879.17" y="197.77" font-size="11" fill="#a5570a" font-weight="bold">= 0.3</text>
+<text x="765.14" y="110.86" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">4·0.2 = 0.8</text>
+<path d="M886.86 87.76L867.01 104.19" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M869.54 98.46L867.01 104.19 873.11 102.77" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="904.9" y="69.38" font-size="10.5" fill="#c62828" text-anchor="middle">0.1·0.2</text>
+<text x="904.9" y="81.98" font-size="10.5" fill="#c62828" text-anchor="middle">= 0.02</text>
+<text x="765.14" y="269.08" font-size="12" fill="#1a1a1a" text-anchor="middle">u = 4</text>
+<text x="863.86" y="267.95" font-size="10.5" fill="#1a1a1a" text-anchor="middle">+0.1</text>
+<text x="671.08" y="191.44" font-size="12" fill="#1a1a1a" text-anchor="end">v = 3</text>
+<text x="671.08" y="110.73" font-size="10.5" fill="#1a1a1a" text-anchor="end">+0.2</text>
+<text x="774.01" y="297.03" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">grows by 0.3 + 0.8 + a corner of 0.02</text>
+<text x="780.67" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">u·v: one strip for each side</text>
+</svg>

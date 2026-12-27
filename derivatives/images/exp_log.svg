@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902.45 354.8" width="1203.27" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="17.06" y="23.48" width="419.77" height="293.66"/></clipPath>
+<clipPath id="c1"><rect x="475.23" y="23.48" width="419.77" height="293.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902.45" height="354.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M37.05 290.06L132 290.06 132 275.77Z" fill="#fde5cc" fill-opacity="0.75"/>
+<path d="M188.97 290.06L283.91 290.06 283.91 219.31Z" fill="#fde5cc" fill-opacity="0.75"/>
+<path d="M302.9 290.06L397.85 290.06 397.85 55.16Z" fill="#fde5cc" fill-opacity="0.75"/>
+<path d="M18.06 285.75L41.7 284.54 65.34 282.98 87.02 281.16 106.72 279.11 126.42 276.59 144.15 273.82 159.91 270.89 175.67 267.43 191.43 263.34 205.23 259.17 219.02 254.34 230.84 249.6 242.66 244.24 254.48 238.17 266.3 231.29 276.15 224.86 287.97 216.22 297.82 208.15 307.67 199.19 317.53 189.26 327.38 178.24 335.26 168.56 345.11 155.28 352.99 143.61 360.87 130.94 368.75 117.17 376.63 102.21 384.51 85.95 392.39 68.29 398.3 54.04 406.18 33.62 412.09 17.15" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M37.05 290.06L143.39 274.06" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M132 290.06L132 275.77" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M37.05 290.06L132 290.06" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M188.97 290.06L295.31 210.82" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M283.91 290.06L283.91 219.31" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M188.97 290.06L283.91 290.06" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M302.9 290.06L409.24 26.97" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397.85 290.06L397.85 55.16" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M302.9 290.06L397.85 290.06" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M18.06 24.48L18.06 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M18.06 316.14L435.83 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M56.04 316.14L56.04 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="56.04" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">−2</text>
+<path d="M150.99 316.14L150.99 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="150.99" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">−1</text>
+<path d="M245.93 316.14L245.93 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="245.93" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M340.88 316.14L340.88 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="340.88" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M435.83 316.14L435.83 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="435.83" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="226.94" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M18.06 290.06L14.56 290.06" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="292.76" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M18.06 242.63L14.56 242.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="245.33" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M18.06 195.21L14.56 195.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="197.91" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M18.06 147.78L14.56 147.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="150.48" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M18.06 100.36L14.56 100.36" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="103.06" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M18.06 52.93L14.56 52.93" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="11.56" y="55.63" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<g clip-path="url(#c0)">
+<circle cx="132" cy="275.77" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="138.64" y="285.75" font-size="10.5" fill="#2e7d32" font-weight="bold">0.30</text>
+<text x="84.52" y="303.62" font-size="10.5" fill="#a5570a" text-anchor="middle" font-weight="bold">1</text>
+<g clip-path="url(#c0)">
+<circle cx="283.91" cy="219.31" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="278.22" y="273.08" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">1.49</text>
+<text x="236.44" y="303.62" font-size="10.5" fill="#a5570a" text-anchor="middle" font-weight="bold">1</text>
+<g clip-path="url(#c0)">
+<circle cx="397.85" cy="55.16" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="392.15" y="227.12" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">4.95</text>
+<text x="350.38" y="303.62" font-size="10.5" fill="#a5570a" text-anchor="middle" font-weight="bold">1</text>
+<text x="27.55" y="61.67" font-size="11" fill="#1a1a1a">the tangent goes 1 to the side</text>
+<text x="27.55" y="74.87" font-size="11" fill="#1a1a1a">and the whole height up:</text>
+<text x="27.55" y="88.07" font-size="11" fill="#1a1a1a">slope = height / 1 = height</text>
+<text x="226.94" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">e to the power x: the slope is the height</text>
+<g clip-path="url(#c1)">
+<path d="M484.85 318.93L486.19 308.89 488.88 292.32 491.56 278.96 495.58 262.77 499.61 249.65 503.63 238.62 509 226.2 514.37 215.67 519.74 206.52 526.44 196.57 533.15 187.86 541.2 178.67 549.25 170.56 558.65 162.16 569.38 153.66 580.11 146.08 592.19 138.45 604.26 131.57 617.68 124.65 632.44 117.75 648.54 110.94 664.64 104.74 682.08 98.59 699.53 92.94 719.65 86.95 739.78 81.43 761.25 76 784.06 70.65 808.21 65.4 833.7 60.27 860.53 55.24 887.37 50.55" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M476.23 177.25L894 177.25" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="1.1 1.81"/>
+<path d="M493.47 258.72L525.3 192.06" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M514.69 206.42L570.39 148.09" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M559.12 155.16L658.59 103.08" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M744.8 78.68L870.79 52.3" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+<path d="M476.23 24.48L476.23 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M476.23 316.14L894 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M476.23 316.14L476.23 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="476.23" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M509.39 316.14L509.39 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="509.39" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M542.54 316.14L542.54 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="542.54" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M608.86 316.14L608.86 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="608.86" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M675.17 316.14L675.17 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="675.17" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M741.48 316.14L741.48 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="741.48" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M807.79 316.14L807.79 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="807.79" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M874.11 316.14L874.11 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="874.11" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="685.12" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">x</text>
+<path d="M476.23 316.14L472.73 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="318.84" font-size="10" fill="#1a1a1a" text-anchor="end">−2.0</text>
+<path d="M476.23 281.42L472.73 281.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="284.12" font-size="10" fill="#1a1a1a" text-anchor="end">−1.5</text>
+<path d="M476.23 246.7L472.73 246.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="249.4" font-size="10" fill="#1a1a1a" text-anchor="end">−1.0</text>
+<path d="M476.23 211.98L472.73 211.98" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="214.68" font-size="10" fill="#1a1a1a" text-anchor="end">−0.5</text>
+<path d="M476.23 177.25L472.73 177.25" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="179.95" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M476.23 142.53L472.73 142.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="145.23" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M476.23 107.81L472.73 107.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="110.51" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M476.23 73.09L472.73 73.09" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="75.79" font-size="10" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M476.23 38.37L472.73 38.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.73" y="41.07" font-size="10" fill="#1a1a1a" text-anchor="end">2.0</text>
+<g clip-path="url(#c1)">
+<circle cx="509.39" cy="225.39" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="542.54" cy="177.25" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="608.86" cy="129.12" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="807.79" cy="65.49" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="520" y="238.36" font-size="10.5" fill="#a5570a" font-weight="bold">x = 0.5: slope 2</text>
+<text x="555.81" y="193.92" font-size="10.5" fill="#a5570a" font-weight="bold">x = 1: slope 1</text>
+<text x="618.8" y="146.01" font-size="10.5" fill="#a5570a" font-weight="bold">x = 2: slope 1/2</text>
+<text x="807.79" y="89.06" font-size="10.5" fill="#a5570a" text-anchor="middle" font-weight="bold">x = 5: slope 1/5</text>
+<text x="685.12" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">ln x: the slope is 1/x</text>
+</svg>

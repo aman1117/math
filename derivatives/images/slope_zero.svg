@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 936.9 281.25" width="1249.2" height="375" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23.48" width="220.5" height="250.32"/></clipPath>
+<clipPath id="c1"><rect x="241.5" y="23.48" width="220.5" height="250.32"/></clipPath>
+<clipPath id="c2"><rect x="476" y="23.48" width="220.5" height="250.32"/></clipPath>
+<clipPath id="c3"><rect x="710.5" y="23.48" width="220.5" height="250.32"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="936.9" height="281.25" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M8 67.61L14.55 79.11 21.11 89.89 28.76 101.58 35.31 110.82 42.96 120.71 49.52 128.41 56.07 135.4 62.62 141.69 69.18 147.26 75.73 152.12 83.38 156.89 89.94 160.2 96.49 162.81 104.14 164.95 110.7 166.02 117.25 166.38 123.81 166.02 130.36 164.95 136.91 163.18 144.56 160.2 151.12 156.89 158.77 152.12 165.32 147.26 171.88 141.69 178.43 135.4 186.08 127.18 192.63 119.36 199.19 110.82 205.74 101.58 213.39 89.89 219.94 79.11 226.5 67.61" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M91.03 166.38L143.47 166.38" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M8 24.48L8 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M8 272.8L226.5 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<g clip-path="url(#c0)">
+<circle cx="117.25" cy="166.38" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="117.25" y="245.58" font-size="10.5" fill="#1a1a1a" text-anchor="middle">slope − 0 +</text>
+<text x="117.25" y="258.18" font-size="10.5" fill="#1a1a1a" text-anchor="middle">second derivative &gt; 0</text>
+<text x="117.25" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">valley</text>
+<g clip-path="url(#c1)">
+<path d="M242.5 168.39L249.06 156.9 256.7 144.38 263.26 134.43 269.81 125.18 277.46 115.3 284.01 107.59 290.57 100.6 297.12 94.32 304.77 87.89 311.33 83.15 317.88 79.12 324.44 75.8 332.08 72.83 338.64 71.05 345.19 69.98 351.75 69.63 358.31 69.98 364.86 71.05 371.42 72.83 379.06 75.8 385.62 79.12 392.17 83.15 398.73 87.89 406.38 94.32 412.93 100.6 419.49 107.59 426.04 115.3 433.69 125.18 440.24 134.43 446.8 144.38 453.35 155.05 461 168.39" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M325.53 69.63L377.97 69.63" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M242.5 24.48L242.5 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M242.5 272.8L461 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<g clip-path="url(#c1)">
+<circle cx="351.75" cy="69.63" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="351.75" y="245.58" font-size="10.5" fill="#1a1a1a" text-anchor="middle">slope + 0 −</text>
+<text x="351.75" y="258.18" font-size="10.5" fill="#1a1a1a" text-anchor="middle">second derivative &lt; 0</text>
+<text x="351.75" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">hill</text>
+<g clip-path="url(#c2)">
+<path d="M477 206.49L482.46 196.63 487.93 187.75 493.39 179.81 498.85 172.75 504.31 166.52 510.87 160.06 516.33 155.48 522.88 150.84 529.44 147.07 537.09 143.65 544.74 141.15 552.38 139.41 560.03 138.31 568.77 137.64 577.51 137.39 600.45 137.2 607.01 136.88 613.56 136.27 621.21 135.09 627.76 133.56 634.32 131.46 640.88 128.71 648.52 124.55 655.08 120.07 659.45 116.56 662.73 113.64 669.28 107 675.84 99.23 682.39 90.24 688.95 79.93 695.5 68.22" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M560.03 137.35L612.47 137.35" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M477 24.48L477 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M477 272.8L695.5 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<g clip-path="url(#c2)">
+<circle cx="586.25" cy="137.35" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="586.25" y="245.58" font-size="10.5" fill="#1a1a1a" text-anchor="middle">slope + 0 +</text>
+<text x="586.25" y="258.18" font-size="10.5" fill="#1a1a1a" text-anchor="middle">second derivative = 0</text>
+<text x="586.25" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">step</text>
+<g clip-path="url(#c3)">
+<path d="M711.5 58.56L715.87 83.01 718.05 93.73 721.33 108.05 723.52 116.49 726.79 127.6 728.98 134.04 732.26 142.34 734.44 147.03 737.72 152.9 741 157.49 744.27 160.91 747.55 163.29 750.83 164.73 754.11 165.34 756.29 165.35 758.48 165.06 761.75 164.14 765.03 162.72 768.31 160.88 771.59 158.71 778.14 153.67 794.53 139.98 798.9 136.68 803.27 133.72 807.64 131.16 812.01 129.06 816.38 127.47 819.66 126.61 824.03 125.93 828.4 125.77 832.77 126.12 838.23 127.22 842.6 128.55 846.97 130.23 862.26 137.33 867.73 139.64 872.1 141.09 876.47 141.99 880.84 142.16 883.02 141.9 885.21 141.37 887.39 140.56 889.58 139.42 892.86 137.05 896.13 133.77 898.32 131.04 900.5 127.83 902.69 124.09 905.97 117.44 908.15 112.26 912.52 99.9 916.89 84.64 921.26 66.12 925.63 44.01 930 17.92" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M728.99 165.38L781.43 165.38" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M801.3 125.76L853.74 125.76" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M853.29 142.2L905.73 142.2" fill="none" stroke="#d9730d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M711.5 24.48L711.5 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M711.5 272.8L930 272.8" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<g clip-path="url(#c3)">
+<circle cx="755.21" cy="165.38" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="827.52" cy="125.76" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="879.51" cy="142.2" r="3.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="820.75" y="245.58" font-size="10.5" fill="#1a1a1a" text-anchor="middle">slope 0 three times,</text>
+<text x="820.75" y="258.18" font-size="10.5" fill="#1a1a1a" text-anchor="middle">only one is the best</text>
+<text x="820.75" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">two valleys</text>
+</svg>
