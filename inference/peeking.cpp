@@ -43,14 +43,15 @@ Outcome play(const Plan& plan, const std::vector<Values>& paths, int planned) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "What happens if you look at a test every day and stop when it looks good?");
-    const int looks = static_cast<int>(args.integer("--looks", 20, "how often you look"));
+    const i64 often = args.integer("--looks", 20, "how often you look");
     const double effect = args.real("--effect", 2.8, "the real effect, in standard errors at the planned end");
-    const int tests = static_cast<int>(args.integer("--tests", 20000, "how many tests are simulated"));
+    const i64 repeats = args.integer("--tests", 20000, "how many tests are simulated");
     args.done();
-    if (looks < 1 || looks > 200 || tests < 1) {
-        eprint("--looks must lie between 1 and 200, and --tests above 0");
+    if (often < 1 || often > 200 || repeats < 1 || repeats > 100'000 || !std::isfinite(effect)) {
+        eprint("--looks must lie between 1 and 200, --tests between 1 and 100,000, and --effect must be a number");
         return 2;
     }
+    const int looks = static_cast<int>(often), tests = static_cast<int>(repeats);
     Generator rng(0);
 
     print("1. A change that does nothing, and the usual limit |z| > 1.96 at every look.\n");

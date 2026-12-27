@@ -40,12 +40,14 @@ struct Block {
 
 /// Several matrices next to each other, each under its name.
 void show(const std::vector<Block>& blocks, int decimals = 0) {
-    const int width = decimals ? decimals + 4 : 4;
+    std::size_t width = decimals ? static_cast<std::size_t>(decimals) + 4 : 4;
+    for (const Block& b : blocks)
+        for (i64 i = 0; i < b.m.size(); ++i) width = std::max(width, f("{:.{}f}", b.m[i], decimals).size() + 1);
     std::string head = "  ";
     i64 rows = 0;
     for (const Block& b : blocks) {
         const i64 cols = b.m.dim(-1);
-        head += "  " + bold(center(b.name, static_cast<std::size_t>(cols * width + 1)));
+        head += "  " + bold(center(b.name, static_cast<std::size_t>(cols) * width + 1));
         rows = std::max(rows, b.m.ndim() == 1 ? 1 : b.m.dim(0));
     }
     print("{}", std::string_view(head));
@@ -176,7 +178,7 @@ void measure_step(Net& net, const Grads& g) {
 }
 
 void update_step(Net net, const Grads& g, double rate) {
-    print("STEP 7: move every parameter a little against its gradient:  w = w - {:g} · dw\n", rate);
+    print("STEP 7: move every parameter a little against its gradient:  w = w - {} · dw\n", factor(rate));
     const double before = squared_error(forward(net, X).S, Y);
     show({{"W", net.W}, {"dW", g.W, true}, {"new W", net.W - g.W * rate}}, 2);
     net.W -= g.W * rate, net.b -= g.b * rate, net.V -= g.V * rate, net.c -= g.c * rate;
@@ -184,7 +186,8 @@ void update_step(Net net, const Grads& g, double rate) {
     const double after = squared_error(v.S, Y);
     print();
     show({{"new S", v.S}, {"Y", Y}}, 2);
-    print("\n  loss: {} → {}   {}", value(before), value(round_to(after, 3)), after < before ? green("it went down") : red("it went UP: the step was too large"));
+    print("\n  loss: {} → {}   {}", value(before), value(round_to(after, 3)),
+          after < before ? green("it went down") : after == before ? "nothing has moved" : red(rate < 0 ? "it went UP: a negative rate walks WITH the gradient" : "it went UP: the step was too large"));
     if (rate == 0.02) print("  Try --rate 0.1. Why does a larger step make it worse? See the module optimization.");
     print("\nNow read \"Gradient of a matrix product\" in backprop/README.md again, and derive dV on paper.");
 }
@@ -196,6 +199,10 @@ int main(int argc, char** argv) {
     const std::vector<i64> at = args.integers("--weight", {2, 1}, "row and column of the weight to watch in step 4");
     const double rate = args.real("--rate", 0.02, "how far step 7 moves");
     args.done();
+    if (!(std::abs(rate) <= 1000)) {
+        eprint("--rate must lie between -1000 and 1000. Useful values here are 0.01 to 0.1.");
+        return 2;
+    }
     if (at.size() != 2 || at[0] < 1 || at[0] > 2 || at[1] < 1 || at[1] > 2) {
         eprint("--weight needs a row and a column, each 1 or 2, for example: --weight 1 2");
         return 2;

@@ -54,6 +54,8 @@ void tests_and_p_values(Checks& checks, Generator& rng) {
     bool promise = true;
     for (double u = 0.002; u < 1; u += 0.002) promise &= count_results(10, [&](unsigned r) { return coin_test(most_equal(r, 10), 10) <= u; }) <= u * 1024;
     checks.report("no effect: p ≤ u in at most a share u of all 1,024 results, for every u", promise);
+    checks.report("ties: ten tosses have a p-value below 5% in only 2.1% of all cases, because 8 of 10 has 11%",
+                  near(count_results(10, [](unsigned r) { return coin_test(most_equal(r, 10), 10) <= 0.05; }) / 1024.0, 0.021, 5e-4) && near(coin_test(8, 10), 0.11, 2e-3));
     int alarms = 0, high = 0;
     const int tests = 4000;
     for (int t = 0; t < tests; ++t) {
@@ -93,10 +95,11 @@ void two_groups(Checks& checks, Generator& rng) {
     checks.report("7 of 186 against 2 of 623: 3.8%, 0.3%, z = 3.9, p = 0.009%", near(7 / 186.0, 0.038, 5e-4) && near(2 / 623.0, 0.003, 3e-4) && near(canary.z(), 3.9, 0.05) && near(canary.p(), 9e-5, 5e-6));
     const double share = 186 / 809.0, exact = binomial(9, 7, share) + binomial(9, 8, share) + binomial(9, 9, share);
     checks.report("counted exactly: 23%, 7 or more of 9 in 0.08% of all cases, nine times as much", near(share, 0.23, 5e-4) && near(exact, 0.0008, 5e-5) && near(exact / canary.p(), 9, 0.3), f("{:.3%}", exact));
+    checks.report("the other side: even 0 of 9 happens in 10% of all cases", near(binomial(9, 0, share), 0.10, 5e-3), f("{:.1%}", binomial(9, 0, share)));
     checks.report("limits of the t-test: 4.30, 2.78, 2.26 and 2.05 for 3, 5, 10 and 30 pairs", near(t_limit(3), 4.30, 5e-3) && near(t_limit(5), 2.78, 5e-3) && near(t_limit(10), 2.26, 5e-3) && near(t_limit(30), 2.05, 6e-3));
 
     const Comparison seeds = compare_pairs({0.924, 0.878, 0.890}, {0.953, 0.938, 1.006});
-    checks.report("three seeds of llama, 0.029, 0.060 and 0.116 better: 2.7 standard errors, p about 11%", near(seeds.z(), 2.7, 0.03) && near(t_two_sided(seeds.z(), 2), 0.11, 6e-3), f("{:.2f}, {:.3f}", seeds.z(), t_two_sided(seeds.z(), 2)));
+    checks.report("three seeds of llama, 0.029, 0.060 and 0.116 better: 2.7 standard errors, p about 11.5%", near(seeds.z(), 2.7, 0.03) && near(t_two_sided(seeds.z(), 2), 0.115, 5e-4), f("{:.2f}, {:.3f}", seeds.z(), t_two_sided(seeds.z(), 2)));
 
     const Comparison scores = compare_shares(31, 50, 39, 50);
     checks.report("31 against 39 of 50 as two groups: z = 1.75, p = 8%", near(scores.z(), 1.75, 5e-3) && near(scores.p(), 0.08, 1e-3));
@@ -153,7 +156,7 @@ void less_noise(Checks& checks, Generator& rng) {
     checks.report("ρ = 0.7 leaves 51%: 3 million become 1.5 million; ρ = 0.5 leaves 75%; a tenth needs ρ = 0.95", near(1 - 0.49, 0.51) && near(3 * 0.51, 1.5, 0.04) && near(1 - 0.25, 0.75) && near(std::sqrt(0.9), 0.95, 2e-3));
     checks.report("pairs with ρ = 0.74: 26% of the variance, half the error bar", near(1 - 0.74, 0.26) && near(std::sqrt(0.26), 0.5, 0.01));
 
-    Values plain, better;  // the measured effect of 2,000 simulated A/B tests with 50 users per group and a true effect of 0.3
+    Values plain, better, alone;  // the measured effect of 2,000 simulated A/B tests with 50 users per group and a true effect of 0.3
     for (int t = 0; t < 2000; ++t) {
         Values before, after;
         for (int u = 0; u < 100; ++u) {
@@ -163,9 +166,16 @@ void less_noise(Checks& checks, Generator& rng) {
         const Values corrected = adjusted(after, before, best_theta(before, after));
         const auto effect = [](const Values& v) { return average(Values(v.begin(), v.begin() + 50)) - average(Values(v.begin() + 50, v.end())); };
         plain.push_back(effect(after)), better.push_back(effect(corrected));
+        const auto group = [](const Values& v, int g) { return Values(v.begin() + 50 * g, v.begin() + 50 * (g + 1)); };
+        const double theta_of_both = best_theta(before, after);
+        alone.push_back(average(adjusted(group(after, 0), group(before, 0), theta_of_both)) - average(adjusted(group(after, 1), group(before, 1), theta_of_both)));
     }
     checks.report("simulated A/B tests with ρ = 0.7: the effect stays 0.3, about half of the variance is left", near(average(better), 0.3, 0.015) && near(variance(better) / variance(plain), 0.51, 0.06),
                   f("{:.3f}, {:.0%}", average(better), variance(better) / variance(plain)));
+
+    double moved = 0;
+    for (std::size_t i = 0; i < plain.size(); ++i) moved = std::max(moved, std::abs(alone[i] - plain[i]));
+    checks.report("with the average of each group alone nothing changes, but the error bar is √0.51 times as long: 16% false alarms", moved < 1e-12 && near(two_sided(1.96 * std::sqrt(0.51)), 0.16, 5e-3), f("{:.1%}", two_sided(1.96 * std::sqrt(0.51))));
 
     Values two;
     for (const double a : {10.0, 60.0}) for (const double b : {10.0, 60.0}) two.push_back((a + b) / 2);
@@ -242,7 +252,17 @@ void chi_squares(Checks& checks, Generator& rng) {
 
 void many_tests(Checks& checks, Generator& rng) {
     checks.section("6. Many tests at once");
-    checks.report("20 useless prompts: 0.95^20 = 36% stay quiet, 64% do not; 66 pairs of models: 97%", near(std::pow(0.95, 20), 0.36, 2e-3) && near(1 - std::pow(0.95, 20), 0.64, 2e-3) && near(1 - std::pow(0.95, 66), 0.97, 5e-3));
+    checks.report("20 independent tests: 0.95^20 = 36% stay quiet, 64% do not; 66 independent tests: 97%", near(std::pow(0.95, 20), 0.36, 2e-3) && near(1 - std::pow(0.95, 20), 0.64, 2e-3) && near(1 - std::pow(0.95, 66), 0.97, 5e-3));
+    int against_one = 0, all_pairs = 0;
+    for (int t = 0; t < 40000; ++t) {  // the measured scores of equally good models, all with the same noise
+        const Values score = rng.standard_normal(21);
+        const auto significant = [&](std::size_t a, std::size_t b) { return std::abs(score[a] - score[b]) / std::numbers::sqrt2 > 1.96; };
+        bool one = false, pair = false;
+        for (std::size_t i = 1; i <= 20; ++i) one |= significant(0, i);
+        for (std::size_t i = 0; i < 12; ++i) for (std::size_t j = 0; j < i; ++j) pair |= significant(i, j);
+        against_one += one, all_pairs += pair;
+    }
+    checks.report("tests that share data: 42% for 20 prompts against the same old one, 72% for all pairs of 12 models", near(against_one / 40000.0, 0.42, 0.01) && near(all_pairs / 40000.0, 0.72, 0.01), f("{:.1%}, {:.1%}", against_one / 40000.0, all_pairs / 40000.0));
     const auto wins = [](const Values& p, Rule rule) {
         const std::vector<bool> a = accepted(p, rule);
         return static_cast<int>(std::count(a.begin(), a.end(), true));
@@ -328,6 +348,8 @@ void peeking(Checks& checks, Generator& rng) {
     bool falling = near(p[0], 2.41, 5e-3) && near(stopped_by(p).back(), 0.05, 1e-6) && near(stopped_by(o).back(), 0.05, 1e-6);
     for (std::size_t k = 0; k < 5; ++k) falling &= near(o[k], wanted[k], 5e-3);
     checks.report("5 planned looks: Pocock 2.41, O'Brien–Fleming 4.56, 3.23, 2.63, 2.28, 2.04, both 5% false alarms", falling);
+    const double plan = std::sqrt(planning_factor());  // the effect that one look finds in 80% of all tests
+    checks.report("... and their power: 71% and 79% instead of 80%", near(power_of(plan), 0.80, 1e-3) && near(stopped_by(p, plan).back(), 0.71, 5e-3) && near(stopped_by(o, plan).back(), 0.79, 5e-3), f("{:.1%}, {:.1%}", stopped_by(p, plan).back(), stopped_by(o, plan).back()));
 
     checks.report("the bet: 1.5^8 = 25.6, and 9 heads and 1 tail give 19.2 dollars", near(std::pow(1.5, 8), 25.6, 0.05) && near(std::pow(1.5, 9) * 0.5, 19.2, 0.03) && std::pow(1.5, 7) < 20);
     double money = 0;

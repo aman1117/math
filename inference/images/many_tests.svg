@@ -22,7 +22,7 @@
 <text x="363.12" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">80</text>
 <path d="M440.5 287.34L440.5 290.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="440.5" y="301.34" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
-<text x="247.06" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">tests of things that do nothing</text>
+<text x="247.06" y="315.69" font-size="11" fill="#1a1a1a" text-anchor="middle">independent tests of things that do nothing</text>
 <path d="M53.63 287.34L50.13 287.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="47.13" y="290.04" font-size="10" fill="#1a1a1a" text-anchor="end">0%</text>
 <path d="M53.63 236.79L50.13 236.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
@@ -48,7 +48,7 @@
 <g clip-path="url(#c0)">
 <circle cx="308.96" cy="43.15" r="4.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
 </g>
-<text x="318.63" y="59.87" font-size="10.5" fill="#1a1a1a">66 pairs of 12 models: 97%</text>
+<text x="318.63" y="59.87" font-size="10.5" fill="#1a1a1a">66 tests: 97%</text>
 <text x="247.06" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">One false win is almost certain</text>
 <g clip-path="url(#c1)">
 <path d="M526.97 101.17L576.57 101.17 626.17 101.17 675.77 101.17 725.37 101.17 774.96 101.17 824.56 101.17 874.16 101.17" fill="none" stroke="#777777" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="1.6 2.64"/>

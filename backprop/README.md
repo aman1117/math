@@ -94,7 +94,8 @@ derivatives together form a vector, the **gradient**:
 \nabla L = \left( \frac{\partial L}{\partial w_1}, \frac{\partial L}{\partial w_2} \right) = (w_1, 4 w_2) = (3, 4)
 ```
 
-Read "partial d L by d w one" and "the gradient of L" (the triangle is called nabla). For a small step $d = (d_1, d_2)$ the loss changes by
+Read "partial d L by d w one" and "the gradient of L" (the triangle is called nabla). A small step $d = (d_1, d_2)$ changes the loss by $\Delta L$
+("delta L"):
 
 ```math
 \Delta L \approx \frac{\partial L}{\partial w_1} d_1 + \frac{\partial L}{\partial w_2} d_2 = \nabla L \cdot d
@@ -121,6 +122,9 @@ Now the direction. For the angle $\theta$ between two arrows, $\nabla L \cdot d 
 - **Against the gradient** the cosine is −1. This is the fastest way down, and it is where a training step goes
   ([Gradient descent and the step size](../optimization/README.md#gradient-descent-and-the-step-size)).
 - **At a right angle** the cosine is 0. The loss stays the same: you walk along a line of equal height.
+
+If the gradient itself is 0, every direction has the slope 0. Then no direction is the steepest one. This happens at a minimum, for example at
+$(0, 0)$.
 
 ![A map of the loss with the gradient, and the slope in every direction](images/steepest.svg)
 
@@ -304,17 +308,19 @@ carry one row. This is **reverse mode**, another name for backpropagation. If yo
 change when I turn this knob?"), start at the input and carry one column. This is **forward mode**.
 
 **Nobody builds the tables.** ReLU and tanh work on each number alone. So their table is 0 outside the diagonal, and row times table is one
-multiplication per number. For an activation $f$ that is $dZ = dH \odot f'(Z)$, where $\odot$ means "entry by entry". For ReLU the slope is 1 (on) or
-0 (off). And the table of a layer $z = xW$ is its transposed weight matrix $W^\top$, which the program has anyway.
+multiplication per number. For an activation $f$ with the slope $f'$ ("f prime") that is $dZ = dH \odot f'(Z)$, where $\odot$ means "entry by entry".
+For ReLU the slope is 1 (on) or 0 (off). (Exactly at 0 it has a corner and no slope. Programs take 0 there.) And the table of a layer $z = xW$ is its
+transposed weight matrix $W^\top$, which the program has anyway.
 
 **What all slopes cost.** Forwards, a layer needs one matrix product. Backwards, it needs two of the same size: one for the gradient of its weights,
 and one to pass the gradient on ([next lesson](#gradient-of-a-matrix-product)). Three products instead of one: that is the "about three runs". For a
 language model with $N$ weights people write $2N$ operations per token forwards (one multiplication and one addition per weight), $4N$ backwards, $6N$
 together. The other price is memory: the slopes depend on the forward values, so the program must keep them until the walk back.
 
-**Careful.** *"All books write the same table."* Some put the inputs into the rows. Then every formula looks transposed: columns and $J^\top dy$
-instead of rows and $dy \thinspace J$. The `rnn` and `lstm` folders use columns, for example $dh_{t-1} = W_{hh}^\top da_t$. The sums are the same. If
-two sources differ by a transpose, check this first ([rows or columns](../matrices/README.md#transpose-reshape-and-broadcasting)).
+**Careful.** *"All books write the same formula."* Two habits differ. Some write a gradient as a column. Then the same table gives $dx = J^\top dy$
+instead of $dx = dy \thinspace J$. The `rnn` and `lstm` folders do this, for example in $dh_{t-1} = W_{hh}^\top da_t$. And some books put the inputs
+into the rows of the table, so what they call $J$ is our $J^\top$. The sums are always the same. If two sources differ by a transpose, check this
+first ([rows or columns](../matrices/README.md#rows-or-columns)).
 
 **Your turn.** In example 2, ReLU has switched hidden unit 2 off. The row $(-1, 0)$ arrives at the scores. Walk back to the inputs. The two tables are
 the same as above. Between them, multiply by the two slopes of ReLU.
@@ -475,8 +481,9 @@ Together $p_j - y_j$.
 \frac{\partial p_i}{\partial s_i} = \frac{e^{s_i}\, T - e^{s_i} e^{s_i}}{T^2} = p_i (1 - p_i) \qquad\qquad \frac{\partial p_i}{\partial s_j} = \frac{0 - e^{s_i} e^{s_j}}{T^2} = -p_i\, p_j \quad (i \ne j)
 ```
 
-Raising one score raises its own probability and lowers all others. The `ml` repo writes the whole table as $\mathrm{diag}(p) - p p^\top$. If a row
-$g$ arrives, then row times table is
+Raising one score raises its own probability and lowers all others. The `ml` repo writes the whole table as $\mathrm{diag}(p) - p p^\top$. Here
+$\mathrm{diag}(p)$ is a table with the numbers of $p$ on the diagonal and 0 elsewhere, and entry $(i, j)$ of $p p^\top$ is $p_i p_j$. If a row $g$
+arrives, then row times table is
 
 $$ds_j = p_j g_j - \sum_i g_i p_i p_j = p_j \Big( g_j - \sum_i g_i p_i \Big)$$
 
@@ -496,7 +503,7 @@ network as votes for two classes:
 ![Predicted probability and truth for the three examples](images/softmax_push.svg)
 
 **What to look at:** each arrow goes from the prediction to the truth. This is the direction in which the score is pushed. The arrow is long when the
-model is sure and wrong. It is almost gone when the model is sure and right.
+model is sure and wrong. When it is sure and right, almost nothing is left to push, and the gap is too small for an arrow.
 
 In the network only this first message changes. It is now $(P - Y) / 3$ instead of $S - Y$, where the 3 comes from averaging the loss over three
 examples. (If a mask excludes some rows from the loss, they get 0, and you divide by the number of rows that count.) The walk back from there is the
@@ -597,7 +604,8 @@ first a common shift of all numbers, then a common stretch. RMSNorm does not sub
 
 **Careful.** *"A normalisation only rescales, so it only rescales the gradient."* It also mixes the numbers: only output 4 asked for a change, but
 input 3 gets a gradient, too. The scale matters as well. A small $\sigma$ makes the gradient *larger*. In `transformer` the first LayerNorm divides by
-about 0.1 and so multiplies the gradient by about 10.
+about 0.1 and so multiplies the gradient by about 10. And if all numbers of a token are equal, $\sigma$ is 0. So that nobody divides by 0, real code
+adds a tiny number, such as $10^{-5}$, to the variance.
 
 **Your turn.** $z = (6, 8)$ is twice as long as before, and the same $de = (2, 1)$ arrives. What is $dz$? What does that mean for long vectors?
 
@@ -629,7 +637,8 @@ steps. A fresh RNN in the `lstm` folder keeps about 54% of it per step. How much
 | **1** | **1** | **1** | **1** |
 | 1.1 | 2.6 | 117 | 13,781 |
 
-There is no "about 1" here. In the long run, any factor below 1 leads to 0, and with any factor above 1 the product grows without limit.
+There is no "about 1" here. In the long run, any factor below 1 leads to 0, and with any factor above 1 the product grows without limit. (For a
+negative factor only the size counts: −2 grows as fast as 2.)
 
 **In symbols.** On the way back through $n$ layers, the gradient is multiplied by $n$ tables:
 
@@ -644,8 +653,9 @@ a single unit $h_t = \tanh(w h_{t-1})$ each table is one number: the slope of ta
 at most $q$ times as long, so together $q^2$. After $n$ tables it is $q^n$. So if $q$ is below 1, the gradient *must* vanish. If $q$ is above 1, it *can*
 explode, but it need not: that depends on the directions.
 
-Activation functions only make the factors smaller. The slope of tanh is at most 1 and that of a sigmoid at most $\frac{1}{4}$, so ten sigmoids in a
-row multiply the gradient by at most $4^{-10}$, about one millionth. (The largest stretch of a matrix is its
+Tanh, ReLU and sigmoid can only make the factors smaller. The slopes of tanh and ReLU are at most 1 and that of a sigmoid is at most $\frac{1}{4}$, so
+ten sigmoids in a row multiply the gradient by at most $4^{-10}$, about one millionth. GELU and SiLU, the activations of `transformer` and `llama`,
+can also stretch a little: their slopes go up to 1.13 and 1.10. (The largest stretch of a matrix is its
 [largest singular value](../eigen_svd/README.md#the-singular-value-decomposition). For one matrix used again and again, as in an RNN, see
 [Powers of a matrix](../eigen_svd/README.md#powers-of-a-matrix-and-power-iteration).)
 
@@ -662,7 +672,7 @@ through time: $c_t = f_t \odot c_{t-1} + \dots$ multiplies the gradient by $f_t$
 ![The length of a gradient on its way back through 50 layers](images/depth.svg)
 
 **What to look at:** a measurement with random weights, on a log scale. The solid lines have no shortcuts: a constant factor per layer is a straight
-line. The dashed lines have shortcuts, and the length stays between 1 and 2.
+line. The dashed lines have shortcuts, and the length stays between about 1 and 2.
 
 A shortcut does not forbid growth: $1.1^{100}$ is 13,781. So the branches must start small. GPT-2 divides their starting weights by the square root of
 the number of residual layers, and the measurement divides its branches in the same way.
@@ -765,8 +775,10 @@ missing transpose, a forgotten sum) gives between 0.01 and 1. Run `./run backpro
 
 **A quick test for millions of weights.** Don't nudge the weights one by one. Nudge *all* of them, in one random direction $d$. By the
 [first lesson](#partial-derivatives-and-the-gradient), the slope in this direction is $\nabla L \cdot d$. Two runs test the whole gradient. For
-example, add $\pm 0.01$ to all four numbers of $W$. The slope is $5 - 3 + 6 - 6 = 2$, and the measurement gives 2. (If the test fails, it does not
-tell you *where* the mistake is.)
+example, let $d$ have the rows $(1, -1)$ and $(2, 1)$, and move $W$ by $\pm 0.01 \cdot d$. The slope is
+$5 \cdot 1 + (-3) \cdot (-1) + 6 \cdot 2 + (-6) \cdot 1 = 14$, and the measurement gives 14. The numbers of $d$ must be random. If they were all equal,
+you would only test the *sum* of the gradient, and a transposed matrix has the same sum. (If the test fails, it does not tell you *where* the
+mistake is.)
 
 **Careful.** *"The loss goes down, so the gradient is right."* Forget the switch of ReLU in the tiny network, and use $dH$ in place of $dZ$. The
 gradient of $W$ becomes 7, −2, 10, −8 instead of 5, −3, 6, −6. That is wrong, but it still points roughly uphill, so a step of 0.01 against it lowers
@@ -779,6 +791,8 @@ The measurement can be fooled, too:
 - **By a loss that hides mistakes.** The outputs of LayerNorm always add up to 0, and those of softmax to 1. So the right gradient of their plain sum
   is 0, and many wrong formulas give 0, too, for example LayerNorm without its stretch term. Multiply the outputs by random numbers before you add
   them up.
+- **By a right gradient of 0.** The formula says 0, and the measurement says perhaps $10^{-12}$, because of rounding. The relative error is then 1,
+  although nothing is wrong. So look at the two lengths as well: if both are tiny, the check has passed.
 
 **Your turn.** Your formula says that a slope is 4. You measure $L = 3.0405$ at $w + 0.01$ and $L = 3.0005$ at $w - 0.01$. What do you conclude?
 

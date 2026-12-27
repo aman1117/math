@@ -42,7 +42,7 @@ inline Problem runs_needed(Random& rng) {
 
 inline Problem visitors_needed(Random& rng) {
     const int rate = static_cast<int>(rng.randint(2, 30)), lift = static_cast<int>(rng.choice(std::vector<int>{1, 2, 5, 10}));
-    const double p = rate / 100.0, effect = p * lift / 100, variance = p * (1 - p), x = 16 * variance / (effect * effect);
+    const double p = rate / 100.0, effect = p * lift / 100, variance = p * (1 - p), x = std::round(16 * variance / (effect * effect));
     return {f("{}% of the visitors buy something. You want to notice a relative improvement of {}%. How many visitors does each group need? (Use the rule with 16.)", rate, lift), x, "visitors",
             f("Variance of one yes/no answer: {:g} · {:g} = {:g}.\nThe effect in absolute terms: {}% of {:g} = {:g}.\n16 · {:g} / {:g}² = {:,.0f}", p, 1 - p, variance, lift, p, effect, variance, effect, x), 0.03};
 }
@@ -68,7 +68,7 @@ inline Problem two_shares(Random& rng) {
     const int gap = static_cast<int>(rng.randint(1, 5)), a = n * (both - gap) / 100, b = n * (both + gap) / 100;
     const Comparison c = compare_shares(a, n, b, n);
     const double p = both / 100.0;
-    return {f("{} of {:,} visitors buy with page A, and {} of {:,} others buy with page B. What is the z-score of the difference?", a, n, b, n), c.z(), "",
+    return {f("{:,} of {:,} visitors buy with page A, and {:,} of {:,} others buy with page B. What is the z-score of the difference?", a, n, b, n), c.z(), "",
             f("Together {:,} of {:,} buy: {}%. One yes/no answer has the variance {:g} · {:g} = {:.4g}.\nStandard error of the difference: √({:.4g} · 2 / {:,}) = {:.3g} points.\nThe difference is {} points: z = {} / {:.3g} = {:.3g}", a + b, 2 * n, both,
               p, 1 - p, p * (1 - p), p * (1 - p), n, 100 * c.se, 2 * gap, 2 * gap, 100 * c.se, c.z()), 0.03};
 }
@@ -96,7 +96,7 @@ inline Problem few_users(Random& rng) {
 
 inline Problem cuped_users(Random& rng) {
     const int rho = static_cast<int>(rng.randint(6, 19)) * 5, n = static_cast<int>(rng.randint(2, 40)) * 50000;
-    const double r = rho / 100.0, x = n * (1 - r * r);
+    const double r = rho / 100.0, x = std::round(n * (1 - r * r));
     return {f("A test needs {:,} users per group. Last month's value of each user has a correlation of {:g} with this month's. How many users per group do you need if you subtract what last month predicts (CUPED)?", n, r), x, "users",
             f("The variance that is left: 1 − ρ² = 1 − {:g}² = {:.4g}.\nThe number of users is proportional to the variance: {:,} · {:.4g} = {:,.0f}", r, 1 - r * r, n, 1 - r * r, x)};
 }
@@ -104,7 +104,7 @@ inline Problem cuped_users(Random& rng) {
 inline Problem true_weights(Random& rng) {
     const int rare = static_cast<int>(rng.randint(1, 10)), high = static_cast<int>(rng.randint(5, 60)), low = static_cast<int>(rng.randint(1, 9));
     const double x = rare / 100.0 * high + (1 - rare / 100.0) * low / 10.0;
-    return {f("A classifier marks {}% of all posts as suspicious. You check 500 posts of each kind: {}% of the suspicious ones break the rules, and {:g}% of the others. What percentage of all posts breaks the rules?", rare, high, low / 10.0), x, "%",
+    return {f("A classifier marks {}% of all posts as suspicious. You check 1,000 posts of each kind: {}% of the suspicious ones break the rules, and {:g}% of the others. What percentage of all posts breaks the rules?", rare, high, low / 10.0), x, "%",
             f("Give each group its true share, not its share of the sample:\n{:g} · {}% + {:g} · {:g}% = {:.3g}%", rare / 100.0, high, 1 - rare / 100.0, low / 10.0, x)};
 }
 
@@ -149,7 +149,7 @@ inline Problem sorted_list(Random& rng) {
     std::string steps;
     for (int k = 1; k <= 5; ++k) steps += f("{}{:.3f} {} {:.2f}", k > 1 ? ", " : "", p[static_cast<std::size_t>(k - 1)], p[static_cast<std::size_t>(k - 1)] <= 0.01 * k ? "≤" : ">", 0.01 * k);
     return {f("Five tests gave the p-values {:.3f}, {:.3f}, {:.3f}, {:.3f} and {:.3f}. How many results does the Benjamini–Hochberg rule accept at 5%?", p[0], p[1], p[2], p[3], p[4]), x, "",
-            f("Compare place k with k · 5% / 5:\n{}.\nThe LAST place that is below its limit counts, and everything before it is accepted too: {:g}.", steps, x)};
+            f("Compare place k with k · 5% / 5:\n{}.\n{}", steps, x > 0 ? f("The LAST place that is below its limit counts, and everything before it is accepted too: {:g}.", x) : std::string("No place is below its limit, so no result is accepted: 0."))};
 }
 
 // ---------------------------------------------------------------- peeking
@@ -173,8 +173,8 @@ inline Problem another_week(Random& rng) {
 inline Problem who_chose(Random& rng) {
     const int heavy = static_cast<int>(rng.randint(8, 20)), light = static_cast<int>(rng.randint(1, 5)), gain = static_cast<int>(rng.randint(0, 3)), on = static_cast<int>(rng.randint(6, 9));
     const double with = (on * (heavy + gain) + (10 - on) * (light + gain)) / 10.0, without = ((10 - on) * heavy + on * light) / 10.0, x = with - without;
-    return {f("Heavy users order {} times a month, light users {} times. A new feature really {}. {} of 10 heavy users switch it on, but only {} of 10 light users. How large does the effect look if you compare users with and without the feature?", heavy, light,
-              gain ? f("brings everybody {} more", gain) : std::string("changes nothing"), on, 10 - on), x, "orders",
+    return {f("Heavy users order {} times a month, light users {}. A new feature really {}. {} of 10 heavy users switch it on, but only {} of 10 light users. How large does the effect look if you compare users with and without the feature?", heavy,
+              light == 1 ? std::string("once") : f("{} times", light), gain ? f("brings everybody {} more", gain) : std::string("changes nothing"), on, 10 - on), x, "orders",
             f("With: ({} · {} + {} · {}) / 10 = {:g}. Without: ({} · {} + {} · {}) / 10 = {:g}.\nThe comparison says {:g}, the truth is {}. The rest comes from who switched it on.", on, heavy + gain, 10 - on, light + gain, with, 10 - on, heavy, on, light, without, x, gain)};
 }
 
@@ -196,8 +196,11 @@ inline Problem other_ranking(Random& rng) {
 // ---------------------------------------------------------------- updating beliefs
 
 inline Problem few_reviews(Random& rng) {
-    const int n = static_cast<int>(rng.randint(1, 30)), c = static_cast<int>(rng.randint(1, 6)) * 5, usual = static_cast<int>(rng.randint(34, 42));
-    const int stars = rng.below(3) ? static_cast<int>(rng.randint(usual + 4, 50)) : static_cast<int>(rng.randint(22, usual - 4));
+    const int c = static_cast<int>(rng.randint(1, 6)) * 5, usual = static_cast<int>(rng.randint(34, 42));
+    int n, stars;  // tenths of a star
+    do {           // only averages that whole stars can give: one review is never 4.7
+        n = static_cast<int>(rng.randint(1, 30)), stars = static_cast<int>(rng.below(3) ? rng.randint(usual + 4, 50) : rng.randint(22, usual - 4));
+    } while (std::abs(std::round(stars * n / 10.0) / n - stars / 10.0) > 0.049);
     const double x = shrunk(stars / 10.0, n, usual / 10.0, c);
     return {f("A new shop has an average of {:.1f} stars from {} review{}. The average of all shops is {:.1f}. Pull the new shop towards it with {} imaginary reviews. What is the result?", stars / 10.0, n, n == 1 ? "" : "s", usual / 10.0, c), x, "stars",
             f("({} · {:.1f} + {} · {:.1f}) / ({} + {}) = {:.4g} / {} = {:.3g}", c, usual / 10.0, n, stars / 10.0, c, n, c * usual / 10.0 + n * stars / 10.0, c + n, x), 0.005};

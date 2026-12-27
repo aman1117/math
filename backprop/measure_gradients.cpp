@@ -82,6 +82,10 @@ int main(int argc, char** argv) {
     const std::string mistake = args.choice("--break", "none", {"none", "transpose", "bias", "relu", "softmax", "length", "shift"}, "use a wrong formula on purpose");
     const double step = args.real("--step", 1e-5, "the size of the nudge in part 1");
     args.done();
+    if (!(step > 0 && std::isfinite(step))) {
+        eprint("--step must be a number above 0, for example: --step 0.001");
+        return 2;
+    }
 
     std::vector<Row> rows;
     network_rows(rows, mistake, step);
@@ -98,6 +102,6 @@ int main(int argc, char** argv) {
     }
     if (mistake == "none" && wrong == 0) print("\n   All fit. Now break one: --break transpose, bias, relu, softmax, length or shift.\n");
     else if (mistake == "none") print("\n   The formulas are right, but this step is not. It is too large (the curve bends inside such a wide\n   step, or a ReLU switches on the way) or too small (rounding).\n");
-    else print("\n   A wrong formula has a relative error between 0.01 and 1, a right one about 1e-10.\n");
+    else print("\n   A wrong formula has a relative error between 0.01 and 1. A right one has about 1e-10, if the step is good.\n");
     step_sizes();
 }

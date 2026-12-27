@@ -104,7 +104,7 @@ void fig_power() {
     a.text(2.2, 0.585, "it saves 2 ms", ha("center"), fontsize(11), color(GREEN), bold());
     a.text(limit, 0.82, f("limit: {:.1f} ms", limit), ha("center"), fontsize(10.5));
     a.text(2.45, 0.24, "found:\n80%", ha("center"), va("center"), fontsize(11), color(GREEN), bold());
-    a.text(1.02, 0.07, "missed:\n20%", ha("center"), va("center"), fontsize(10), color(ORANGE), bold());
+    a.text(0.98, 0.052, "missed:\n20%", ha("center"), va("center"), fontsize(9.5), color(ORANGE), bold());
     a.annotate("false alarm: 2.5%", {-1.62, 0.02}, {-2.0, 0.17}, ha("center"), fontsize(10), color(RED));
     a.annotate("2.5%", {1.75, 0.02}, {3.6, 0.13}, ha("center"), fontsize(10), color(RED));
     a.arrow({0, 0.70}, {limit, 0.70}, arrowstyle("<->"), color("black"), lw(1.5), shrink(0));
@@ -310,7 +310,7 @@ void fig_chi_square() {
     const auto counts = [&](Axes& a, const Values& seen, const std::string& c, const std::string& title) {
         a.bar(Values{1, 2, 3, 4}, seen, 0.7, color(c));
         a.axhline(10, color("black"), ls("--"), lw(1.4));
-        for (std::size_t i = 0; i < 4; ++i) a.text(static_cast<double>(i + 1), seen[i] + 0.5, f("{:g}", seen[i]), ha("center"), fontsize(10.5), bbox("white", "none", 0.12), zorder(4));
+        for (std::size_t i = 0; i < 4; ++i) a.text(static_cast<double>(i + 1), seen[i] == 9 ? 10.5 : seen[i] + 0.5, f("{:g}", seen[i]), ha("center"), fontsize(10.5));  // not on the dashed line
         for (std::size_t i = 0; i < 4; ++i) a.text(static_cast<double>(i + 1), 1.2, f("{:g}", std::pow(seen[i] - 10, 2) / 10), ha("center"), fontsize(10), color("white"), bold());
         a.set_ylim(0, 29);
         a.set_xticks({1, 2, 3, 4});
@@ -322,7 +322,7 @@ void fig_chi_square() {
     ax[0]->set_ylabel("keys (10 expected, dashed)");
 
     Axes& c = *ax[2];
-    Generator rng(0);
+    Generator rng(5);  // a typical seed: exactly 4.5% of all fair results are above 7.8
     const int throws = 100000;
     Values sums, quiet, loud;
     for (int t = 0; t < throws; ++t) {
@@ -360,7 +360,7 @@ void fig_many_tests() {
     a.plot(m, map(m, [](double v) { return 1 - std::pow(0.95, v); }), color(RED), lw(2.4));
     a.axhline(0.05, color(GREY), ls(":"), lw(1.4));
     a.text(99, 0.07, "the 5% you had in mind", ha("right"), fontsize(10), color(GREY));
-    for (const auto& [tests, text] : {std::pair{1, "1 test: 5%"}, {20, "20 tests: 64%"}, {66, "66 pairs of 12 models: 97%"}}) {
+    for (const auto& [tests, text] : {std::pair{1, "1 test: 5%"}, {20, "20 tests: 64%"}, {66, "66 tests: 97%"}}) {
         const double y = 1 - std::pow(0.95, tests);
         a.plot({static_cast<double>(tests)}, {y}, "o", color(RED), ms(9), zorder(3));
         a.text(tests + (tests == 1 ? 5 : 2.5), tests == 1 ? 0.145 : y - 0.035, text, va("top"), fontsize(10.5));
@@ -368,7 +368,7 @@ void fig_many_tests() {
     a.set_xlim(0, 100);
     a.set_ylim(0, 1.04);
     a.yformat(percent);
-    a.set_xlabel("tests of things that do nothing");
+    a.set_xlabel("independent tests of things that do nothing");
     a.set_ylabel("chance of at least one false alarm");
     a.set_title("One false win is almost certain");
 
@@ -407,7 +407,7 @@ void fig_many_tests() {
 
 void fig_peeking() {
     Figure fig(12.5, 4.7);
-    auto ax = fig.subplots(1, 2, {{1.15, 1}});
+    auto ax = fig.subplots(1, 2, {{1.15, 1}, {}, 0.16});
     Axes& a = *ax[0];
     Generator rng(27);
     const Values days = grid(1, 20, 19), usual = same_limit(20);

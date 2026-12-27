@@ -20,16 +20,22 @@ using namespace inference;
 int main(int argc, char** argv) {
     Args args(argc, argv, "Which of many significant results can you believe?");
     Scorecard world;
-    world.metrics = static_cast<int>(args.integer("--metrics", world.metrics, "tests on one scorecard"));
-    world.moved = static_cast<int>(args.integer("--moved", world.moved, "how many of them have a real effect"));
+    const i64 metrics = args.integer("--metrics", world.metrics, "tests on one scorecard");
+    const i64 moved = args.integer("--moved", world.moved, "how many of them have a real effect");
     world.shift = args.real("--shift", world.shift, "size of the real effects in standard errors");
-    const int cards = static_cast<int>(args.integer("--cards", 20000, "how many scorecards are simulated"));
+    const i64 many = args.integer("--cards", 20000, "how many scorecards are simulated");
     const i64 seed = args.integer("--seed", 193, "another seed gives another example");
     args.done();
-    if (world.metrics < 1 || world.moved < 0 || world.moved > world.metrics || cards < 1) {
-        eprint("--metrics and --cards must be above 0, and --moved between 0 and --metrics");
+    if (metrics < 1 || moved < 0 || moved > metrics || many < 1 || !std::isfinite(world.shift)) {
+        eprint("--metrics and --cards must be above 0, --moved must lie between 0 and --metrics, and --shift must be a number");
         return 2;
     }
+    if (static_cast<double>(metrics) * static_cast<double>(many) > 5e7) {
+        eprint("that would take very long: --metrics times --cards must stay below 50 million");
+        return 2;
+    }
+    world.metrics = static_cast<int>(metrics), world.moved = static_cast<int>(moved);
+    const int cards = static_cast<int>(many);
     const std::vector<std::pair<std::string, Rule>> rules = {
         {"none", Rule::none}, {"Bonferroni", Rule::bonferroni}, {"Holm", Rule::holm}, {"Benjamini-Hochberg", Rule::benjamini_hochberg}};
 
@@ -42,15 +48,16 @@ int main(int argc, char** argv) {
     print("1. One scorecard with {} metrics, sorted by p-value ({} of them really changed).\n", world.metrics, world.moved);
     print("   {:>5s} {:>9s} {:>9s} | {:>22s} {:>22s} {:>22s}", "place", "p", "truth", "Bonferroni", "Holm", "Benjamini-Hochberg");
     const std::size_t shown = std::min<std::size_t>(p.size(), 10);
+    const int digits = std::max(4, static_cast<int>(std::ceil(std::log10(m / 0.05))) + 1);  // the limits of 1,000 metrics start at 0.000050
     for (std::size_t i = 0; i < shown; ++i) {
         const double k = static_cast<double>(i + 1);
         const auto cell = [&](Rule rule, double limit) {
             const bool win = accepted(p, rule)[order[i]];
-            const std::string text = rjust(f("limit {:.4f} {}", limit, win ? "win" : " - "), 23);
+            const std::string text = rjust(f("limit {:.{}f} {}", limit, digits, win ? "win" : " - "), 23);
             return win ? green(text) : dim(text);
         };
         const bool real = order[i] < static_cast<std::size_t>(world.moved);
-        print("   {:>5d} {:>9.4f} {} |{}{}{}", i + 1, p[order[i]], real ? green("  changed") : red("  no change"), cell(Rule::bonferroni, 0.05 / m), cell(Rule::holm, 0.05 / (m - k + 1)),
+        print("   {:>5d} {:>9.{}f} {} |{}{}{}", i + 1, p[order[i]], digits, real ? green("  changed") : red("  no change"), cell(Rule::bonferroni, 0.05 / m), cell(Rule::holm, 0.05 / (m - k + 1)),
               cell(Rule::benjamini_hochberg, 0.05 * k / m));
     }
     if (p.size() > shown) print("   ... and {} more with larger p-values", p.size() - shown);

@@ -106,10 +106,10 @@ The value at which $p$ reaches the level $\alpha$ is called the **critical value
 3. Therefore only results in the first 5% of the list have a p-value of 5% or less.
 4. If nothing happened, every place is equally likely. So you land in the first 5% in at most 5% of all cases.
 
-The same steps work for every limit $u$: without an effect, a p-value of at most $u$ comes with probability $u$ (a little less if there are ties). So
-without an effect, p-values are **spread evenly** from 0 to 1, and 0.03 is as likely as 0.93. The right side of the picture shows it. Use this to test
-your own tools: give both groups the *same* version again and again. About 5% of these **A/A tests** must be "significant". If it is 20%, your
-calculation is wrong.
+The same steps work for every limit $u$: without an effect, a p-value of at most $u$ comes with probability $u$. (It is less if there are ties. With
+ten tosses only 2.1% of all results have a p-value below 5%, because 8 of 10 already has 11%.) So without an effect and without ties, p-values are
+**spread evenly** from 0 to 1, and 0.03 is as likely as 0.93. The right side of the picture shows it. Use this to test your own tools: give both groups
+the *same* version again and again. About 5% of these **A/A tests** must be "significant". If it is 20%, your calculation is wrong.
 
 **Careful.** *"p = 3%, so the probability that the change does nothing is 3%."* No. The p-value is calculated *inside* a world in which the change
 does nothing, so it cannot say how probable this world is. Take a coin from your pocket and toss six heads in a row: p = 3.1%. Are you now 97% sure
@@ -185,12 +185,12 @@ Look at the squares. **Half the effect needs four times the data**, a tenth of t
 standard deviations. It is called the **effect size**. Here it is 2/5 = 0.4. So half the noise helps as much as twice the effect, and
 [less noise](#less-noise-pairs-strata-and-control-variates) is worth a lesson.
 
-**Other questions, the same idea.** If only one side is uncertain, the 2 disappears, and 2.8² = 7.85 is left:
+**Other questions, the same idea.** If only one side is uncertain, the 2 disappears, and half of the factor 15.7 is left, 7.85:
 
 | You want to … | $n$ | Example |
 |---|---|---|
 | know a share to ± m, 95% sure | $1.96^2 \cdot p(1-p)/m^2$ | 70% right answers, ± 2 points: 2,017 questions |
-| compare one group with a known share | $7.85 \cdot p(1-p)/\delta^2$ | a canary with 0.2% errors instead of 0.1%: 15,700 requests |
+| compare one group with a known share ($p$ = its own share) | $7.85 \cdot p(1-p)/\delta^2$ | a canary with $p$ = 0.2% errors instead of 0.1%: 15,700 requests |
 | compare two versions on the *same* questions | $7.85 \cdot \sigma_d^2/\delta^2$ | see below |
 
 In the last row only the spread $\sigma_d$ of the *differences* counts ([next lesson](#comparing-two-groups)). For right and wrong answers,
@@ -212,7 +212,7 @@ improved the metric they were made for.
 | The alarm | False alarm | Miss |
 |---|---|---|
 | Bloom filter says "seen before" | at 1%, one in 100 new URLs is skipped | never happens |
-| database (SSI) aborts a transaction | in 31 of 250 test runs that were fine without it | never happens |
+| database (SSI) aborts a transaction | in 31 of 250 test runs the result was right without the extra abort | never happens |
 | failure detector says "dead" | a live server in a long pause | a crash, until the detector has waited long enough |
 | approximate rate limiter says "too many" | 1.6% of the requests | 2.5% of the requests |
 | classifier says "forbidden post" | at 1%, 10,000 of a million good posts | the forbidden posts it lets through |
@@ -259,17 +259,18 @@ The same four steps for the new model give z = 3.9 and p = 0.009%. Roll back.
 z = \frac{\hat p_B - \hat p_A}{\sqrt{\hat p\,(1 - \hat p)\left(\frac{1}{n_A} + \frac{1}{n_B}\right)}} \qquad\qquad z = \frac{\bar x_B - \bar x_A}{\sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}}
 ```
 
-"The difference divided by its standard error." $\hat p_A$ = 0.15 and $\hat p_B$ = 0.25 ("p hat") are the two measured shares, and $\hat p$ = 0.2 is
-the share of both groups together. For averages, each group keeps its own variance $s^2$ (this is **Welch's** version).
+"The difference divided by its standard error." $\hat p_A$ = 0.15 and $\hat p_B$ = 0.25 ("p hat") are the two measured shares, $\hat p$ = 0.2 is the
+share of both groups together, and $n_A = n_B$ = 200 are the sizes of the groups. For averages, $\bar x$ ("x bar") is the average of a group, and each
+group keeps its own variance $s^2$ (this is **Welch's** version).
 
 - *Few values.* With 10 values the variance itself is only a guess, so the limit must be higher than 1.96. For $n$ pairs it is 4.30 ($n = 3$), 2.78
   (5), 2.26 (10) or 2.05 (30). A test with these limits is called a **t-test**. Example: the three seeds of the first lesson improved the loss by
   0.029, 0.060 and 0.116. The average is 2.7 standard errors away from 0. That is less than 4.30, so this test is not convinced either (p is about
-  11%).
+  11.5%).
 - *Rare events.* If you expect fewer than about 5 events in a group, the bell curve is too rough. The new model is such a case: only 9 answers are
   broken altogether. Then count exactly. 186 of all 809 answers, or 23%, came from the new model. If both models were equally good, each broken answer
-  would come from it with probability 23%, and 7 or more of 9 would happen in 0.08% of all cases. That is nine times as much as 0.009%, but the
-  decision is the same.
+  would come from it with probability 23%, and 7 or more of 9 would happen in 0.08% of all cases. (There is nothing to add for the other side: even 0
+  of 9 is not surprising, it happens in 10% of all cases.) That is nine times as much as 0.009%, but the decision is the same.
 
 **Why it is true.** The groups contain different people, so they are independent, and variances of independent quantities add up. The minus sign
 changes nothing, because it is squared. Any quantity divided by its standard deviation is a [z-score](../expectation/README.md#standardising), and
@@ -290,8 +291,8 @@ of a coin. You did this calculation in the first lesson: 9 of 10, or even more e
 20 such questions there is a short way. A sum of $m$ tosses with +1 or −1 has the standard deviation $\sqrt{m}$, so $z = (b - a)/\sqrt{m}$, where $b$
 and $a$ count the questions that only B or only A got right, and $m = a + b$.
 
-If the scores are not just right or wrong, take one difference $d_i$ per question and test their average: $z = \bar d/(s_d/\sqrt{n})$. Or flip their
-signs, as in the first lesson.
+If the scores are not just right or wrong, take one difference $d_i$ per question and test their average: $z = \bar d/(s_d/\sqrt{n})$, where $s_d$ is
+the standard deviation of the differences. Or flip their signs, as in the first lesson.
 
 **What is one independent value?** All these formulas count independent values. The page views of one user are not independent, because every user has
 habits. Neither are ten questions about the same text, or two neighbouring hours. Example: 4 users, 24 page views, 6 clicks. The click rate is 25%.
@@ -379,8 +380,18 @@ the bottom of the parabola.
 
 **Why it is true.**
 
-*The average stays right.* $X - \bar X$ is 0 on average, so subtracting it does not move the average. In an A/B test, $X$ was measured before anybody
-saw the new version, and chance made the groups. So $X$ is the same in both groups on average, and the correction favours neither of them.
+*The average stays right.* $X - \bar X$ is 0 on average, so subtracting it does not move the average. In an A/B test, $\bar X$ is the average of *all*
+users, of A and B together. So the difference between the two groups changes from $\bar Y_B - \bar Y_A$ to
+
+```math
+(\bar Y_B - \bar Y_A) - \theta\,(\bar X_B - \bar X_A)
+```
+
+If luck put more heavy users into group B, their advantage is subtracted. $X$ was measured before anybody saw the new version, and chance made the
+groups. So $\bar X_B - \bar X_A$ is 0 on average, and the correction favours neither group.
+
+(Do not subtract the average of each group on its own. Then $\bar X_B - \bar X_A$ drops out, and the measured difference is exactly the old one. Only
+the error bar looks shorter, so equal versions are "significant" too often: for $\rho$ = 0.7 in 16% of all tests.)
 
 *The noise shrinks.* Multiply out the square, as in [Adding random quantities](../expectation/README.md#adding-random-quantities):
 
@@ -460,9 +471,9 @@ Which of these numbers is normal? Throw 40 keys at random, again and again, and 
 \chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}
 ```
 
-"Chi-square (say *kai square*) is the sum of the squared distances, each divided by the expected count." $O_i$ is the observed count of group $i$, and
-$E_i$ is the expected one. What is normal depends on the number of groups. It is given by the **degrees of freedom**, $k - 1$: if you know the total,
-the last count is no longer free. A fair system passes these limits in 5%, 1% or 0.1% of all cases:
+"Chi-square (say *kai square*) is the sum of the squared distances, each divided by the expected count." There are $k$ groups. $O_i$ is the observed
+count of group $i$, and $E_i$ is the expected one. What is normal depends on the number of groups. It is given by the **degrees of freedom**, $k - 1$:
+if you know the total, the last count is no longer free. A fair system passes these limits in 5%, 1% or 0.1% of all cases:
 
 | Groups | Degrees of freedom = average of a fair system | 5% | 1% | 0.1% |
 |---|---|---|---|---|
@@ -492,10 +503,11 @@ is why the limit 3.84 is 1.96², and why the split above is √50.3 = 7.1 standa
 
 *More groups: the average is k − 1.* The count of group $i$ has the expected value $E_i = np_i$ and the variance $np_i(1 - p_i)$. So on average its
 part of the sum is the variance divided by $E_i$, that is $1 - p_i$. Add up all $k$ parts: $k$ minus the sum of all $p_i$, and this sum is 1. That
-leaves $k - 1$, for any number of keys. Dividing by $E_i$ is what makes large and small groups count equally.
+leaves $k - 1$, for any number of keys. Dividing by $E_i$ is what makes this work: 10 keys too many are a lot if you expect 20, and nothing if you
+expect 10,000.
 
-*The shape of the curve* is not proved here. It follows from the bell curves of the single counts, so it needs enough data. The usual rule: expect at
-least 5 in every group. The picture shows how well it fits with 10.
+*The shape of the curve* and its standard deviation $\sqrt{2f}$ are not proved here. The shape follows from the bell curves of the single counts, so it
+needs enough data. The usual rule: expect at least 5 in every group. The picture shows how well it fits with 10.
 
 **Careful.** *"50.25% against 49.75% is close enough."* Percentages hide the number of users. With 2 million users, a fair split almost always stays
 within 0.1 points. And the missing users are not random ones. In the observability module, a new version without any effect loses 2% of its users, all
@@ -535,11 +547,15 @@ before you look at anything else.
 
 ## Many tests at once
 
-**The question.** You try 20 new prompts. In truth all of them are exactly as good as the old one, but you don't know that. You test each of them with
-the limit p < 5%. How likely is at least one "significant" result: 5%, 20% or 64%?
+**The question.** You try 20 new prompts. In truth all of them are exactly as good as the old one, but you don't know that. You test each of them on
+its own questions, with the limit p < 5%. How likely is at least one "significant" result: 5%, 20% or 64%?
 
-**Small example.** One useless prompt stays quiet with probability 0.95. All 20 stay quiet with probability $0.95^{20}$ = 0.36
-([At least one](../probability/README.md#at-least-one)). So with 64% you get at least one false alarm. On average you get 20 · 0.05 = 1.
+**Small example.** One useless prompt stays quiet with probability 0.95. Every prompt has its own questions, so the tests are independent, and all 20
+stay quiet with probability $0.95^{20}$ = 0.36 ([At least one](../probability/README.md#at-least-one)). So with 64% you get at least one false alarm.
+On average you get 20 · 0.05 = 1.
+
+(Usually all prompts get the *same* questions. Then one unlucky run of the old prompt makes many new ones look good at once. The false alarms come in
+groups, so the chance of at least one is smaller: 42% in a simulation. The average is still 1.)
 
 What do you do with a list of p-values, then? Here are four, sorted, and three rules for the level 5%:
 
@@ -560,7 +576,8 @@ What do you do with a list of p-values, then? Here are four, sorted, and three r
 | **Benjamini–Hochberg** (BH) | find the last $k$ with $p_{(k)} \le kq/m$ and accept the first $k$ | on average at most the share $q$ of the accepted results is false |
 
 "Any false win" is called the **family-wise error rate**. "The share of the accepted results that is false" is called the **false discovery rate**
-(FDR).
+(FDR). If nothing is accepted, this share counts as 0. Bonferroni and Holm keep their promise for any tests. For Benjamini–Hochberg it is proved below
+for independent tests. It also holds for many kinds of dependent tests, but not for all of them.
 
 ![The chance of a false alarm for many tests, and one list of p-values with the three limits](images/many_tests.svg)
 
@@ -621,7 +638,8 @@ limit would Bonferroni use?
 <details><summary>Answer</summary>
 
 There are 12 · 11/2 = 66 pairs ([Counting links and pairs](../counting/README.md#counting-links-and-pairs)), so 66 · 0.05 = 3.3 false wins. Bonferroni
-uses 0.05/66 = 0.00076. The 66 tests depend on each other, but neither of the two answers needs independence.
+uses 0.05/66 = 0.00076. The 66 tests depend on each other, but neither of the two answers needs independence. (The chance of at least one false win
+does need it. A simulation gives 72%, not $1 - 0.95^{66}$ = 97%.)
 
 </details>
 
@@ -684,7 +702,7 @@ P(\text{false alarm}) = P\big(\,|Z_1| > 1.96 \ \text{ or } \ |Z_2| > 1.96 \ \tex
 | | How | The price |
 |---|---|---|
 | **Fixed plan** | calculate $n$ first, look once | you can't stop early |
-| **Planned looks** (group-sequential test) | a stricter limit at every look. For 5 looks: 2.41 each time (Pocock), or 4.56, 3.23, 2.63, 2.28 and 2.04 (O'Brien–Fleming) | a little power |
+| **Planned looks** (group-sequential test) | a stricter limit at every look. For 5 looks: 2.41 each time (Pocock), or 4.56, 3.23, 2.63, 2.28 and 2.04 (O'Brien–Fleming) | power: a real effect is found in 71% (Pocock) or 79% (O'Brien–Fleming) of all tests instead of 80% |
 | **Look whenever you like** (always-valid test) | bet against "nothing happened", see below | more data for the same power |
 
 Planned looks divide the 5% among the looks, like a budget. This is called **alpha spending**. O'Brien–Fleming spends almost nothing early, so its
@@ -716,7 +734,7 @@ the price for the right to look at any time.
 </details>
 
 **Where it is used.**
-[observability: 20 days of looking, and three better limits](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change) ·
+[observability: 20 days of looking, and three better ways](https://github.com/aman1117/system-design/blob/main/observability/README.md#16-experiments-measuring-the-effect-of-a-change) ·
 [experimentation platform: "day 6 of 14, not yet decidable"](https://github.com/aman1117/system-design/blob/main/interviews/30-experimentation-platform.md#64-the-statistics-service-variance-ratio-metrics-cuped-and-peeking) ·
 [feature flags: checking a rollout every minute](https://github.com/aman1117/system-design/blob/main/interviews/36-feature-flags.md#64-change-safety-validation-approvals-staged-rollouts-and-kill-switches) ·
 [evals: an exercise that peeks after every 20 examples](https://github.com/aman1117/ml/blob/main/evals/README.md#19-exercises)
@@ -754,6 +772,8 @@ them, and that is the whole difficulty. We want the average effect $\tau$ ("tau"
 \tau = \text{average of } \big(Y_i(1) - Y_i(0)\big) \qquad\quad \hat\tau = \bar Y_{\text{with}} - \bar Y_{\text{without}} \qquad\quad \mathbb{E}[\hat\tau] = \tau \ \text{ if chance makes the groups}
 ```
 
+"If chance makes the groups, the comparison is right on average over all random splits." ($\mathbb{E}$, the expected value, is this average.)
+
 **Why it is true.**
 
 1. Chance treats all users in the same way. Every user is in the first group in exactly half of the 70 splits.
@@ -782,9 +802,9 @@ The mistake in the left picture does not shrink. With a million users it is stil
 **What to look at:** the test says "80% against 20%". But the new app does not make more cars. When everybody has it, half of the riders get one, as
 before.
 
-Our proof silently used that $Y_i(1)$ depends only on user $i$, and not on what the others got. (This assumption is called **SUTVA**.) The remedy is a
-unit that does not touch the others. Assign whole cities instead of riders (**cluster randomisation**), or switch a whole city between the two
-versions, hour by hour, at random (**switchback**). The price: you have far fewer units.
+Our proof silently used that $Y_i(1)$ depends only on user $i$, and not on what the others got. (This assumption is called **SUTVA**, *stable unit
+treatment value assumption*.) The remedy is a unit that does not touch the others. Assign whole cities instead of riders (**cluster randomisation**),
+or switch a whole city between the two versions, hour by hour, at random (**switchback**). The price: you have far fewer units.
 
 **If the chances are not equal: weights.** A log system keeps all 10 error lines, but only 10 of 90 normal lines. Half of the kept lines are errors.
 Does that mean 50% errors? No. Let every kept line stand for the lines it was drawn from: an error counts 1, a normal line 9. The sum is 10 · 1 + 10 ·
@@ -858,9 +878,10 @@ $a/(a+b)$. After $s$ successes and $f$ failures, Beta(a, b) becomes Beta(a + s, 
 \frac{a + s}{a + b + s + f} = \frac{C \cdot m + n \cdot \bar r}{C + n} \qquad \text{with } \ C = a + b, \quad m = \frac{a}{a + b}, \quad n = s + f, \quad \bar r = \frac{s}{n}
 ```
 
-"The old belief $m$ counts like $C$ values, and the average $\bar r$ of the data counts like $n$ values." This is a **Bayesian average**, and pulling
-small samples towards the usual value is called **shrinkage**. "Every rate is equally plausible" is Beta(1, 1). After 3 of 4 clicks the estimate is
-4/6 = 67% ± 18 points, and after 30 of 40 it is 31/42 = 74% ± 7.
+"The old belief $m$ counts like $C$ values, and the average $\bar r$ of the data counts like $n$ values." (Without any data, $n = 0$, only $m$ is left.)
+This is a **Bayesian average**, and pulling small samples towards the usual value is called **shrinkage**. "Every rate is equally plausible" is
+Beta(1, 1). After 3 of 4 clicks the estimate is 4/6 = 67% ± 18 points, and after 30 of 40 it is 31/42 = 74% ± 7. (Here ± is the standard deviation of
+the curve.)
 
 **Why it is true.**
 
@@ -872,7 +893,8 @@ single click.
 the left of the first one is a success, and that happens with probability $x$. Say three of the four are successes. Where will the next ball land? The
 five balls cut the line into six gaps. A new random ball is equally likely to land in each of them, because all orders of six random balls are equally
 likely. Three balls to the left of the first one make four gaps there. So the next ball is a success with probability 4/6. In general it is
-$(s + 1)/(n + 2)$.
+$(s + 1)/(n + 2)$. That is the mean $a/(a + b)$ of Beta(s + 1, f + 1). (The formula also holds if $a$ and $b$ are not whole numbers, but the balls do
+not show that.)
 
 *How large should C be?* Averages of restaurants differ for two reasons. The restaurants really differ (variance $\tau^2$), and single reviews scatter
 (variance $\sigma^2/n$ for an average of $n$). We look for the best factor $w$ in "usual value + $w$ · (measured value − usual value)". That is the
@@ -897,8 +919,8 @@ stars and good and bad restaurants differ by ± 0.2 stars, then $C$ = 0.92²/0.2
 
 The third row is for a crawler: pages of this kind change once in 10 days, and this page changed twice in 3 days. So expect (1 + 2)/(10 + 3) = 0.23
 changes per day, not 2/3. For the last row: you predict 100 ms with variance 4 and measure 110 ms with variance 12. Then $K$ = 4/16 = 0.25, and the
-new estimate is 102.5 ms with the variance $(1 - K)P$ = 3. The next prediction starts from there. And if the "usual value" is that of a larger group,
-such as the country for a new city, people speak of **partial pooling**.
+new estimate is 0.75 · 100 + 0.25 · 110 = 102.5 ms. Its variance is 0.75² · 4 + 0.25² · 12 = 3, in general $(1 - K)P$. The next prediction starts from
+there. And if the "usual value" is that of a larger group, such as the country for a new city, people speak of **partial pooling**.
 
 **Careful.** *"Imaginary reviews falsify the data."* For one restaurant they are a bias. Over many restaurants they make the errors much smaller,
 because extreme averages from few reviews are mostly luck. In the town of the picture the typical error falls from 0.29 to 0.13 stars. The 20 best
@@ -948,7 +970,7 @@ What to *do* with such beliefs, for example which headline to show next, is the 
 | "Both models got the same questions, so I compare their two scores." | That throws away the pairs. | Look at the questions on which they disagree. |
 | "24 page views are 24 pieces of data." | They come from 4 users. | Count the units that chance assigned to the groups. |
 | "50.25% against 49.75% is almost equal." | With 2 million users it is 7 standard deviations off. | Check the group sizes first, with chi-square. |
-| "The best of my 20 prompts has p = 4%." | 64% of such searches have a false winner. | Use Holm or Benjamini–Hochberg, and test the winner again. |
+| "The best of my 20 prompts has p = 4%." | Up to 64% of such searches have a false winner. | Use Holm or Benjamini–Hochberg, and test the winner again. |
 | "It is significant today, so we stop." | With 20 looks, 25% of useless changes win. | Fix the plan, or use a rule for many looks. |
 | "Users of the feature order more, so the feature works." | They were different before. | Let chance make the groups. |
 | "The place with 5.0 stars is the best." | Few reviews give extreme averages. | Pull small samples towards the usual value. |
@@ -976,8 +998,8 @@ version. For δ = 2.5 ms you need … .
 
 </details>
 
-**3.** A release changes nothing. An automatic check compares 50 metrics before and after, and each has the limit p < 1%. How often does it raise at
-least one alarm?
+**3.** A release changes nothing. An automatic check compares 50 independent metrics before and after, and each has the limit p < 1%. How often does it
+raise at least one alarm?
 
 <details><summary>Answer</summary>
 
@@ -1155,7 +1177,8 @@ new customer a sensible start.
 - [Understanding p-values through simulations](https://rpsychologist.com/pvalue/) (Kristoffer Magnusson): move the true effect and watch how the
   p-values change.
 - [How Not To Run an A/B Test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) (Evan Miller): the classic short text about peeking. His
-  [sample size calculator](https://www.evanmiller.org/ab-testing/sample-size.html) uses the formula of this page.
+  [sample size calculator](https://www.evanmiller.org/ab-testing/sample-size.html) uses almost the formula of this page. (It also counts the variance
+  of the changed group. For small effects the result is nearly the same.)
 - [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) (Evan Miller, 2024): pairs, groups of questions and sample size for language models.
 - [Always Valid Inference](https://arxiv.org/abs/1512.04922) (Johari, Pekelis and Walsh): the idea of the bet, made ready for real A/B tests.
 - [Causal Inference: What If](https://miguelhernan.org/whatifbook) (Hernán and Robins): a free book. The first chapters explain random groups and

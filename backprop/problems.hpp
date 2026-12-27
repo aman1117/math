@@ -218,7 +218,11 @@ inline Problem clip_the_length(Random& rng) {
 // ---------------------------------------------------------------- checking
 
 inline Problem measured_slope(Random& rng) {
-    const int slope = slope_of(rng, 90), bend = static_cast<int>(rng.randint(1, 9)), start = static_cast<int>(rng.randint(10, 60));
+    int slope, bend;
+    do {  // one side alone must give an answer that is clearly wrong
+        slope = slope_of(rng, 90), bend = static_cast<int>(rng.randint(2, 9));
+    } while (10 * bend < std::abs(slope));
+    const int start = static_cast<int>(rng.randint(10, 60));
     const double e = 0.01, g = slope / 10.0, base = start / 10.0, up = base + g * e + bend * e * e, down = base - g * e + bend * e * e;
     return {f("You nudge a weight by 0.01 in both directions. The loss is {:.4f} at w + 0.01, {:.4f} at w, and {:.4f} at w - 0.01. What is your best estimate of the slope?", up, base, down), g, "",
             f("Use both sides, because the bend of the curve cancels:\n({:.4f} - {:.4f}) / 0.02 = {:.4g}\n(One side gives {:.4g}.)", up, down, g, (up - base) / e), 0.005};

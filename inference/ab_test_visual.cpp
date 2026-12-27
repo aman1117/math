@@ -139,7 +139,8 @@ int main(int argc, char** argv) {
     print("  An effect of 5 points would need 4 times as many. Decide this BEFORE the test.");
     next_step();
 
-    print("STEP 6: the pages are the same again, but now you look every day for 20 days.\n");
+    print("STEP 6: the pages are the same again, but now you look every day for 20 days. Here is one of the");
+    print("  tests that fool you. (I looked for one. How common they are is counted below.)\n");
     int day = 0;
     Values path;
     while (day < 5 || day > 12 || path[static_cast<std::size_t>(day - 1)] < 2.1 || path.back() > 1.2) path = watch(20, 0, fast), day = first_stop(path, same_limit(20));
@@ -150,7 +151,7 @@ int main(int argc, char** argv) {
     }
     int alarms = 0;
     for (int t = 0; t < 1000; ++t) alarms += first_stop(watch(20, 0, fast), same_limit(20)) > 0;
-    print("\n  Whoever stops on day {} announces a success. On day 20 it is gone. Of 1,000 tests of two", day);
+    print("\n  Whoever stops on day {} announces a success. On day 20 it is gone. Of 1,000 new tests of two", day);
     print("  equal pages, {} pass a limit on some day, instead of 50. Look once, at the end, or use a", bold(f("{}", alarms)));
     print("  rule that is made for many looks (./run inference/peeking).");
     next_step();

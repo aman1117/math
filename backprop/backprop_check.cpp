@@ -263,6 +263,12 @@ void long_products(Checks& checks, Generator& rng) {
     double steepest = 0;
     for (double x = -8; x <= 8; x += 0.01) steepest = std::max(steepest, slope([](double q) { return 1 / (1 + std::exp(-q)); }, x));
     checks.report("the slope of a sigmoid is at most 1/4", steepest <= 0.25 + 1e-9 && steepest > 0.2499);
+    double gelu = 0, silu = 0;
+    for (double x = -8; x <= 8; x += 0.01) {
+        gelu = std::max(gelu, slope([](double q) { return q * 0.5 * std::erfc(-q / std::numbers::sqrt2); }, x));
+        silu = std::max(silu, slope([](double q) { return q / (1 + std::exp(-q)); }, x));
+    }
+    checks.report("the slopes of GELU and SiLU go up to 1.13 and 1.10", near(gelu, 1.13, 5e-3) && near(silu, 1.10, 5e-3), f("{:.3f}, {:.3f}", gelu, silu));
 
     // 12 random tables: the length never grows faster than the largest stretch allows.
     bool bounded = true;
@@ -325,12 +331,17 @@ void checking(Checks& checks) {
     checks.report("in float the best step is near 0.005, and only a few digits are right", near(std::cbrt(1e-7), 0.005, 5e-4) && best > 1e-8 && best < 1e-3, f("error {:.0e}", best));
 
     const Grads g = backward(net, X, v, squared_error_grad(v.S, Y));
-    const auto shifted = [&](double k) {
-        Net n;
-        n.W += k;
-        return squared_error(forward(n, X).S, Y);
+    const auto along = [&](const ArrD& d) {  // the measured slope if all of W moves along d
+        const auto at = [&](double k) {
+            Net n;
+            n.W += d * k;
+            return squared_error(forward(n, X).S, Y);
+        };
+        return (at(0.01) - at(-0.01)) / 0.02;
     };
-    checks.report("all of W in one direction: 5 − 3 + 6 − 6 = 2 = measured", near(sum(g.W), 2) && near((shifted(0.01) - shifted(-0.01)) / 0.02, 2));
+    const ArrD d = ArrD::of({{1, -1}, {2, 1}}), equal = ones({2, 2});
+    checks.report("all of W along the rows (1, −1) and (2, 1): 5 + 3 + 12 − 6 = 14 = measured, and a transposed dW gives −13", near(sum(g.W * d), 14) && near(along(d), 14) && near(sum(g.W.t() * d), -13));
+    checks.report("... but a direction with equal numbers cannot see the transpose: 2 = 2 = measured", near(sum(g.W * equal), 2) && near(sum(g.W.t() * equal), 2) && near(along(equal), 2));
     const ArrD wrong = matmul(X.t(), g.H);
     Net stepped;
     stepped.W -= wrong * 0.01;
@@ -339,6 +350,7 @@ void checking(Checks& checks) {
     checks.report("typical mistakes have relative errors between 0.01 and 1", *std::min_element(mistakes.begin(), mistakes.end()) > 0.01 && *std::max_element(mistakes.begin(), mistakes.end()) < 1);
     ArrD x = ArrD::of({0.3, -1.2, 2.0, 0.7});
     checks.report("the plain sum of LayerNorm or softmax outputs has the gradient 0", norm(measured([&] { return sum(layer_norm(x)); }, x)) < 1e-9 && norm(measured([&] { return sum(softmax(x)); }, x)) < 1e-9);
+    checks.report("... and against rounding errors of 10^-12 the relative error of the right formula 0 is 1", near(relative_error(zeros({4}), ones({4}) * 1e-12), 1));
     const auto without_stretch_term = [&](const ArrD& d) { return (d - mean(d)) / stddev(x); };
     const ArrD plain = ones({4}), mix = ArrD::of({0.5, -1, 2, 0.3});
     checks.report("... so LayerNorm without its stretch term passes that test, but not one with a random mix", norm(without_stretch_term(plain)) < 1e-12 && relative_error(without_stretch_term(mix), layer_norm_backward(x, mix)) > 0.05);
