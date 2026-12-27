@@ -110,7 +110,7 @@ class WordMachine {
 
 /// A small regular-expression engine. It knows letters, . (any character), [a-z] (one of these), | (or),
 /// ( ) and the repeats * (any number of times), + (at least once) and ? (at most once). It asks whether the
-/// WHOLE text fits.
+/// WHOLE text fits. Signs with a meaning in larger engines (\d, a{3}, ^, $) are refused, not misread.
 ///
 /// The pattern becomes a graph of places. A search walks over pairs (place in the pattern, place in the
 /// text), and there are only size() × (length + 1) of them.
@@ -130,7 +130,7 @@ class TextPattern {
 
     /// Tries one way after the other and goes back when a way fails. It marks every pair that it enters.
     /// With `remember` the marks stay for ever, so no pair is tried twice. Without it, a mark is wiped out
-    /// when the search goes back: then the marks only stop it from running in circles.
+    /// when the search goes back: then the marks only stop a repeat like (a*)* from running in circles.
     Answer one_way_after_the_other(const std::string& text, bool remember, lab::i64 limit = 1'000'000'000) const {
         struct Task {
             int place;
@@ -138,20 +138,20 @@ class TextPattern {
             bool go_back;
         };
         const std::size_t width = text.size() + 1;
-        std::vector<char> marked(places_.size() * width, 0);
+        std::vector<int> marks(places_.size() * width, 0);
         std::vector<Task> tasks = {{0, 0, false}};
         Answer a;
         while (!tasks.empty()) {
             const Task t = tasks.back();
             tasks.pop_back();
-            char& mark = marked[static_cast<std::size_t>(t.place) * width + t.i];
+            int& mark = marks[static_cast<std::size_t>(t.place) * width + t.i];
             if (t.go_back) {
-                mark = 0;
+                --mark;
                 continue;
             }
-            if (mark) continue;
+            if (mark && remember) continue;
             if (++a.steps > limit) return a.gave_up = true, a;
-            mark = 1;
+            ++mark;
             if (!remember) tasks.push_back({t.place, t.i, true});
             const Place& p = places_[t.place];
             if (p.kind == Place::End) {
@@ -159,8 +159,9 @@ class TextPattern {
             } else if (p.kind == Place::One) {
                 if (t.i < text.size() && p.allowed[byte(text[t.i])]) tasks.push_back({t.place + 1, t.i + 1, false});
             } else {
-                if (p.b >= 0) tasks.push_back({p.b, t.i, false});
-                tasks.push_back({p.a, t.i, false});  // on top of the stack: this way is tried first
+                const bool circle = mark > 1;    // here for the second time, and no character was read since then
+                for (const int to : {p.b, p.a})  // a ends on top of the stack: this way is tried first
+                    if (to >= 0 && !(circle && to <= t.place)) tasks.push_back({to, t.i, false});
             }
         }
         return a;
@@ -213,6 +214,9 @@ class TextPattern {
         return set;
     }
     bool sees(char c) const { return at_ < p_.size() && p_[at_] == c; }
+    void refuse(char c, const std::string& unknown) const {
+        if (unknown.find(c) != std::string::npos) throw std::invalid_argument(std::string("this small engine does not know ") + c + ", only letters . [a-z] | ( ) * + ?");
+    }
     /// Puts a place in front of the part that begins at `where`. The arrows inside this part move with it.
     /// Arrows from earlier places that end at `where` now lead to the new place, and that is right.
     void insert(std::size_t where, const Place& place) {
@@ -261,11 +265,13 @@ class TextPattern {
             return;
         }
         if (c == '*' || c == '+' || c == '?') throw std::invalid_argument("nothing to repeat");
+        refuse(c, "\\{}^$");
         if (c == '.') allowed.set();
         else if (c == '[') {
             const bool others = sees('^');
             at_ += others;
             while (at_ < p_.size() && !sees(']')) {
+                refuse(p_[at_], "\\");
                 const std::size_t from = byte(p_[at_]);
                 const bool range = at_ + 2 < p_.size() && p_[at_ + 1] == '-' && p_[at_ + 2] != ']';
                 const std::size_t to = range ? byte(p_[at_ + 2]) : from;

@@ -97,8 +97,8 @@ inline Problem fewest_hops(Random& rng) {
     int h = 0;
     std::string sum = "1";
     while (reach < n) level *= k, reach += level, ++h, sum += f(" + {:,}", level);
-    return {f("{:,} servers pass news on. Every server is connected with {} others and tells them in one step what it knows. At least how many steps does it take until all servers know something, however clever "
-              "the connections are?", n, k), static_cast<double>(h), "steps",
+    return {f("{:,} servers pass news on. Every server has a list of {} others. In each step, everybody who knows the news tells it to the servers on the list. One server starts. At least how many steps does it "
+              "take until all servers know it, however clever the lists are?", n, k), static_cast<double>(h), "steps",
             f("After h steps at most 1 + {} + {}² + ... + {}^h servers know it.\n{} = {:,} is the first sum that reaches {:,}, so at least {} steps.", k, k, k, sum, reach, n, h), 0.02};
 }
 
@@ -146,7 +146,7 @@ inline Problem free_blocks(Random& rng) {
         for (int v = 0; v < 8; ++v)
             if (w.steps[v] < 0) rest.push_back(v);
         return {f("Eight blocks of memory, A to H, hold pointers to each other: {}. The program itself only uses A. How many blocks can be freed?", practice::arrows(g)), static_cast<double>(x), "blocks",
-                f("Start at A and follow the arrows, always from the node that has waited longest.\nReached, in this order: {}.\nNot reached: {}. It does not matter that some of them have pointers to them.", g.name(w.order), g.name(rest)), 0.02};
+                f("Start at A and follow the arrows, always from the node that has waited longest.\nReached, in this order: {}.\nNot reached: {}. It does not matter whether other blocks point to them.", g.name(w.order), g.name(rest)), 0.02};
     }
 }
 
@@ -240,7 +240,7 @@ inline Problem gain_of_a_faster_job(Random& rng) {
         if (cut < 2 || (x == 0 && rng.below(3))) continue;  // "nothing" is a good answer, but not always
         return {f("Five jobs, and as many machines as you like:{}\nYou make {} faster by {:g} minutes. How many minutes earlier is everything finished?", practice::job_list(g, minutes), g.name(job), cut), x, "min",
                 f("Before: {:g} minutes, critical path {}.\nAfterwards: {:g} minutes, critical path {}.\nGain: {:g}. {}", before.total, g.name(before.critical, " → "), after.total, g.name(after.critical, " → "), x,
-                  practice::has(before.critical, job) ? (x < cut ? "Another path became the longest one." : "The job was on the critical path all the time.") : f("{} is not on the critical path.", g.name(job))),
+                  practice::has(before.critical, job) ? (x < cut ? "Another path is the longest one now." : "The job was on the critical path all the time.") : f("{} is not on this path, so the path is as long as before.", g.name(job))),
                 EXACT};
     }
 }
@@ -303,7 +303,7 @@ inline Problem allowed_guess(Random& rng) {
               "and saves the most work?", km, top, usual), 0, "",
             f("The guess must never be larger than the truth. Nobody can be faster than {} km in a straight line at {} km/h.\nWith the average speed the guess can be too large, and then A* may miss the best route. 0 is allowed, but it is only "
               "Dijkstra.", km, top), 0.02,
-            {f("{} km / {} km/h = {:.3g} min", km, top, 60.0 * km / top), f("{} km / {} km/h = {:.3g} min", km, usual, 60.0 * km / usual), "0 min", f("{} km / 1 km/h", km)}};
+            {f("{} km / {} km/h = {:.3g} min", km, top, 60.0 * km / top), f("{} km / {} km/h = {:.3g} min", km, usual, 60.0 * km / usual), "0 min", f("{} km / 1 km/h = {:,} min", km, 60 * km)}};
 }
 
 // ---------------------------------------------------------------- state machines

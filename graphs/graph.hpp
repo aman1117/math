@@ -85,7 +85,10 @@ inline Graph read_graph(const std::string& text) {
         }
         if (sign == 0 || sign + 1 >= std::min(word.size(), colon)) throw std::invalid_argument("not an edge: " + word);
         const int a = g.node(word.substr(0, sign)), b = g.node(word.substr(sign + 1, colon == std::string::npos ? colon : colon - sign - 1));
-        const double cost = colon == std::string::npos ? 1 : std::stod(word.substr(colon + 1));
+        const std::string number = colon == std::string::npos ? "1" : word.substr(colon + 1);
+        std::size_t used = 0;
+        const double cost = std::stod(number, &used);
+        if (used != number.size()) throw std::invalid_argument("not a number: " + number);
         if (word[sign] == '>') g.arrow(a, b, cost);
         else g.road(a, b, cost);
     }

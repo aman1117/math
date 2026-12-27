@@ -62,7 +62,7 @@ int main(int argc, char** argv) {
             if (!full.gave_up) print("  Twice as many letters ({} instead of {}): {} times the work.", length, length / 2, times(full.steps, half.steps));
         }
         print("\n  With a memory there are at most {} places × (length of the text + 1) pairs to look at, whatever", p.size());
-        print("  the text says. The only difference in the code: is a mark wiped out on the way back?");
+        print("  the text says. The difference in the code: does a mark stay when the search goes back?");
     } catch (const std::invalid_argument& e) {
         eprint("{}", e.what());
         return 2;

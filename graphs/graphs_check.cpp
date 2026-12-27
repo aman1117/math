@@ -145,7 +145,7 @@ void degrees(Checks& checks, Random& rng) {
     checks.report("only A–C and B–D join the left and the right part", between == "AC BD ");
     int sorted_cut = 0, mixed_cut = 0;
     for (int i = 0; i < 128; ++i) sorted_cut += (i < 64) != ((i + 1) % 128 < 64), mixed_cut += (i % 2) != ((i + 1) % 128 % 2);
-    checks.report("a ring of 128 machines in 2 buildings: 2 links cross if sorted, 128 if the buildings alternate", sorted_cut == 2 && mixed_cut == 128);
+    checks.report("a ring of 128 machines in 2 data centres: 2 links cross if sorted, 128 if they alternate", sorted_cut == 2 && mixed_cut == 128);
 
     Graph small(24);
     for (int v = 0; v < 24; ++v) small.road(v, (v + 1) % 24);
@@ -356,7 +356,7 @@ void trees(Checks& checks, Random& rng) {
     const int chain = search_tree_depth(keys);
     double total = 0;
     for (int run = 0; run < 100; ++run) rng.shuffle(keys), total += search_tree_depth(keys);
-    checks.report("a simple search tree: depth 999 for sorted input, about 20 in random order", chain == 999 && near(total / 100, 20, 2), f("{:.1f}", total / 100));
+    checks.report("a simple search tree: depth 999 for sorted input, about 21 in random order", chain == 999 && near(total / 100, 21, 1), f("{:.1f}", total / 100));
 
     const std::vector<std::string> words = {"car", "card", "care", "cat", "data", "date"};
     const PrefixTree t(words);
@@ -970,6 +970,15 @@ void state_machines(Checks& checks, Random& rng) {
         return static_cast<double>(t.one_way_after_the_other(std::string(16, 'k'), false).steps) / static_cast<double>(t.one_way_after_the_other(std::string(15, 'k'), false).steps);
     };
     checks.report("([a-z]+)*@ explodes; [a-z]+@ and ([a-z]|[0-9])+@ do not", near(growth("([a-z]+)*@"), 2, 0.01) && growth("[a-z]+@") < 1.1 && growth("([a-z]|[0-9])+@") < 1.1);
+    checks.report("([a-z]*)*@ and ([a-z]*)+@ explode as well (as in Python and JavaScript), ([a-z]?)*@ does not", near(growth("([a-z]*)*@"), 2, 0.01) && near(growth("([a-z]*)+@"), 2, 0.01) && growth("([a-z]?)*@") < 1.1);
+    const auto refused = [](const std::string& pattern) {
+        try {
+            return TextPattern(pattern), false;
+        } catch (const std::invalid_argument&) {
+            return true;
+        }
+    };
+    checks.report("signs that our small engine does not know are refused, not read as letters", refused("\\d+") && refused("a{3}") && refused("^a") && refused("a$") && refused("[\\w]") && !refused("[^a{}$]"));
     const StepTable key = {{{{"new", "request"}, "running"}, {{"running", "same request"}, "running"}, {{"running", "finished"}, "done"}, {{"done", "same request"}, "done"}, {{"done", "other request"}, "done"}}};
     checks.report("Your turn: new, running, running, done, done, done", key.after("new", std::vector<std::string>{"request", "same request", "finished", "same request", "other request"}) == "done" && key.after("new", std::vector<std::string>{"request", "same request"}) == "running");
 }
@@ -989,9 +998,11 @@ void mixed_practice(Checks& checks) {
     while (std::next_permutation(order.begin(), order.end()));
     const Graph broken = read_graph("app web net log web>app log>app net>web log>web log>net net>log");
     checks.report("3. log, net, web, app is the only order; with log → net back there is none", orders == 1 && only == "log net web app" && topological_order(broken).empty());
-    checks.report("5. 124,750 and 2,000 connections; 73 servers after 2 steps, 585 after 3", 500 * 499 / 2 == 124750 && 500 * 8 / 2 == 2000 && 1 + 8 + 64 == 73 && 73 + 512 == 585);
+    checks.report("5. 79,800 and 1,600 connections; 73 servers after 2 steps, 585 after 3; 457 without the way back", 400 * 399 / 2 == 79800 && 400 * 8 / 2 == 1600 && 1 + 8 + 64 == 73 && 73 + 512 == 585 && 1 + 8 + 8 * 7 + 8 * 7 * 7 == 457);
     checks.report("6. 420 s, then 120 s", std::max(100, 400) + 20 == 420 && 100 + 20 == 120 && 59 * 100 + 400 == 63 * 100);
-    checks.report("7. 4,001 hashes, 128 KB, against 34 MB: 260 times", 1 + 2 * 100 * 20 == 4001 && near(4001 * 32 / 1000.0, 128, 0.1) && near(std::pow(2, 25) / 1e6, 33.6, 0.05) && near(std::pow(2, 25) / (4001 * 32), 262, 0.5));
+    int most_hashes = 1;
+    for (int level = 0; level < 20; ++level) most_hashes += 2 * std::min(1 << level, 100);
+    checks.report("7. 4,001 hashes, 128 KB, against 34 MB: 260 times; never more than 2,855", 1 + 2 * 100 * 20 == 4001 && most_hashes == 2855 && near(4001 * 32 / 1000.0, 128, 0.1) && near(std::pow(2, 25) / 1e6, 33.6, 0.05) && near(std::pow(2, 25) / (4001 * 32), 262, 0.5));
     bool thirds = true;
     for (int n = 0; n < 4096; ++n) {
         int r = 0;

@@ -238,7 +238,7 @@ void ways(const Graph& g, bool own_map) {
     for (std::size_t i = 0; i + 1 < fewest.size(); ++i)
         for (const Arrow& a : g.from(fewest[i]))
             if (a.to == fewest[i + 1]) cost += a.cost;
-    print("    The way with the fewest roads, {}, takes {:g} minutes, not {:g}.", g.name(fewest, " > "), cost, best);
+    print("    A way with the fewest roads, {}, takes {:g} minutes, not {:g}.", g.name(fewest, " > "), cost, best);
     guess("E lies in the wrong direction. How could the search know that?");
     const std::vector<double> h = straight_line_to_t();
     std::string line = "    kilometres to T in a straight line:";
@@ -266,7 +266,9 @@ void words(const std::string& text) {
         s = m.next(s, c);
         std::string found;
         for (const std::string& w : m.found(s)) found += w + " ";
-        print("    {:8s} {:10s} {:10s} {}", std::string(1, c), "\"" + m.text(s) + "\"", tree ? "" : "jumped", green(found));
+        const std::string letter(1, c);
+        const bool plain = static_cast<unsigned char>(c) < 128;  // é is two bytes, and the machine reads bytes
+        print("    {:8s} {:10s} {:10s} {}", plain ? letter : "byte " + hex(letter), "\"" + m.text(s) + "\"", tree ? "" : "jumped", green(found));
     }
     print("\n  \"cab\" + c: no word begins with \"cabc\", but \"abc\" is a word. So the machine jumps to the state \"abc\"");
     print("  and has found it. It never goes back in the text, even with 20,000 words.");
@@ -292,6 +294,12 @@ int main(int argc, char** argv) {
             eprint("can't read the map. Write roads like S-A:4 (both directions) or S>A:4 (one way)");
             return 2;
         }
+        for (int v = 0; v < own.size(); ++v)
+            for (const Arrow& a : own.from(v))
+                if (!(a.cost >= 0)) {
+                    eprint("the minutes of a road must be 0 or more: with a negative cost Dijkstra can be wrong");
+                    return 2;
+                }
         if (fastest(own, 0, own.node("T")).path.empty()) {
             eprint("there is no way from S to T on this map");
             return 2;

@@ -56,21 +56,22 @@ There are two ways to store this map:
 - **A table** with a row and a column for every place. That is $7 \cdot 7 = 49$ cells, and 31 of them are empty.
 - **A list for every place**, for example "S: A, B, E". All lists together have $3 + 3 + 3 + 3 + 3 + 1 + 2 = 18$ entries: twice the number of roads.
 
-Now the world. It has about 1.1 billion one-way roads, so on average only 2.2 of them leave a crossing. Take 12 bytes for each road and 12 bytes for each
-crossing. The lists need $13.2 + 6 = 19.2$ GB, and that fits into one ordinary server. The table would have
+Now the world. It has about 1.1 billion one-way roads (a road for both directions counts as two). So on average only 2.2 of them leave a crossing. Take
+12 bytes for each road and 12 bytes for each crossing. The lists need $13.2 + 6 = 19.2$ GB, and that fits into one ordinary server. The table would have
 $(5 \cdot 10^8)^2 = 2.5 \cdot 10^{17}$ cells. Even with one *bit* per cell that is 31 million GB.
 
 So the number of crossings is not the problem. What counts is how many roads each one has.
 
 **In symbols.** A **graph** $G = (V, E)$ is a set $V$ of **nodes** (other names: *vertices*, *points*) and a set $E$ of **edges** (other names: *links*,
 *arcs*). Every edge connects two nodes. The **degree** of a node $v$, written $\deg(v)$, is the number of edges that end at it. $\lvert E \rvert$ is
-the number of edges.
+the number of edges, $\lvert V \rvert$ the number of nodes.
 
 ```math
 \sum_{v \in V} \deg(v) = 2 \, \lvert E \rvert
 ```
 
-"Add the degrees of all nodes, and you get two times the number of edges." On the map: $18 = 2 \cdot 9$.
+"Add the degrees of all nodes, and you get two times the number of edges." On the map: $18 = 2 \cdot 9$. (This is called the **handshake lemma**:
+every handshake needs two hands.)
 
 If an edge has a direction, draw an arrow and write $u \to v$. Then the graph is **directed**. "Ana follows Ben", "service A calls service B" and "a
 payment can go from *open* to *paid*" are arrows. A node now has arrows that leave it and arrows that arrive.
@@ -86,25 +87,27 @@ More words that you will meet:
 | **complete graph** | every node is linked with every other one | 7 places would need $7 \cdot 6 / 2 = 21$ roads ([why](../counting/README.md#counting-links-and-pairs)) |
 | **cut** | the edges between two parts of the graph | only two roads, A–C and B–D, join the left and the right part |
 
-Two examples. Link two accounts when they share a phone or an address. A connected component is then a group that may work together, even if its first
+Three examples. Link two accounts when they share a phone or an address. A connected component is then a group that may work together, even if its first
 and its last account share nothing
 ([fraud detection](https://github.com/aman1117/system-design/blob/main/interviews/38-fraud-detection.md#7-scaling-and-evolution)). And a small cut is a
 good place to divide work. Route planners cut a road map along rivers and mountains, because only a few roads cross them
 ([maps](https://github.com/aman1117/system-design/blob/main/interviews/41-maps-navigation.md#61-shortest-paths-at-continental-scale)). 128 machines in
-two buildings pass data around in a ring. Sorted by building, only 2 links of the ring go from one building to the other. If the buildings alternate,
+two data centres pass data around in a ring. Sorted by data centre, only 2 links of the ring go from one to the other. If the data centres alternate,
 all 128 do ([training platform](https://github.com/aman1117/system-design/blob/main/interviews/31-ml-training-platform.md#variants-to-practice)).
 
-**Why a few long links are enough.** A vector index links every stored vector with about 32 others. A search starts somewhere and walks along the links,
-each time a bit nearer to its goal. There are 100 million vectors. Why does the walk not take thousands of steps?
+**Why a few long links are enough.** A vector index finds the stored vectors that are nearest to a given one. It links every vector with about 32
+others. A search starts somewhere and walks along the links, each time a bit nearer to its goal. There are 100 million vectors. Why does the walk not
+take thousands of steps?
 
 ![A ring with and without long links, and the number of steps for more and more long links](images/small_world.svg)
 
 **What to look at:** in the first ring everybody knows only the neighbours, and the goal is 12 steps away. Five long links make it 5 steps. On the right, a
-ring of 1,000 nodes: 100 long links are only 5% more links, but the average distance falls from 125 to 11 steps.
+ring of 1,000 nodes, each linked with the two nearest ones on both sides. Without long links the average distance is 125 steps. 100 long links are only
+5% more links, and the average falls to 11.
 
 On a ring, every step reaches the same number of new nodes, so the reach grows like a straight line. With links in random directions, every step
-*multiplies* the reach. A graph in which every node is only a few steps away from every other one is called a **small world**. If the index lies on a
-disk, every step is one read, so fewer steps mean a faster answer
+*multiplies* the reach. A graph in which every node has only a few links, but is only a few steps away from every other one, is called a **small
+world**. If the index lies on a disk, every step is one read, so fewer steps mean a faster answer
 ([vector search](https://github.com/aman1117/system-design/blob/main/interviews/33-vector-search-rag.md#61-the-ann-index-hnsw-vs-ivf-pq-vs-diskann-with-memory-math)).
 
 **Why it is true.**
@@ -150,9 +153,10 @@ which one. How much data must they exchange to find it? Guess: 100 GB, 1 GB, or 
 texts have equal hashes, and nobody can find two different texts with the same hash ([Hash functions](../number_theory/README.md#hash-functions)). Then
 it joins the hashes in pairs and hashes every pair again, until only one hash is left. Copy 2 does the same.
 
-![Two trees of hashes that differ in one value and in the three hashes above it](images/merkle.svg)
+![Two trees of hashes that differ in one value and in the four hashes above it](images/merkle.svg)
 
-**What to look at:** these are the first four digits of the real hashes. One wrong value changes its own hash and the hashes above it, and nothing else.
+**What to look at:** these are the first four digits of the real hashes (with one extra byte in front of each text, explained below). One wrong value
+changes its own hash and the hashes above it, and nothing else.
 
 Copy 1 sends its top hash. It is different, so copy 1 sends the two hashes below. The left one is equal. So all four values below it are equal, and
 nobody has to look at them. Go on where it is red: $1 + 2 + 2 + 2 = 7$ hashes, and the wrong value is found.
@@ -160,9 +164,9 @@ nobody has to look at them. Go on where it is red: $1 + 2 + 2 + 2 = 7$ hashes, a
 With 8 values you save almost nothing. But twice as many values cost only one more round with 2 hashes. A billion is about $2^{30}$, so
 $1 + 2 \cdot 30 = 61$ hashes are enough. With 32 bytes each that is 2 KB. Such a tree of hashes is called a **Merkle tree**.
 
-**In symbols.** A **tree** is a graph with one special node, the **root**, and exactly one path from the root to every other node. The node above is the
-*parent*, the nodes below are the *children*. A node without children is a **leaf**, the others are *inner nodes*. The **depth** of a node is the number of
-steps from the root. The number of children per node is the **branching factor** $b$, also called *fan-out*.
+**In symbols.** A **tree** is a graph with one special node, the **root**, and exactly one path from the root to every other node (without turning
+back). The node above is the *parent*, the nodes directly below are the *children*. A node without children is a **leaf**, the others are *inner nodes*.
+The **depth** of a node is the number of steps from the root. The number of children per node is the **branching factor** $b$, also called *fan-out*.
 
 ```math
 \begin{aligned}
@@ -175,10 +179,12 @@ steps from the root. The number of children per node is the **branching factor**
 ```
 
 "With $b$ children per node, $D$ steps lead to $b$ to the power $D$ leaves. Backwards, $n$ leaves need the logarithm of $n$ to the base $b$, rounded up."
+(*Full* means: every inner node has all its $b$ children, and all leaves have the same depth. The last line is for hashes in pairs, $b = 2$.)
 
 **Why it is true.**
 
-- *Leaves.* The root is 1 node. Every level has $b$ times as many nodes as the level above. After $D$ levels that is $b \cdot b \cdots b = b^D$.
+- *Leaves.* The root is 1 node. Every level has $b$ times as many nodes as the level above. After $D$ levels that is $b \cdot b \cdots b = b^D$. This is
+  enough for $n$ leaves if $b^D \ge n$, so if $D \ge \log_b n$. Rounding up gives the smallest whole number.
 - *Edges.* Every node except the root has exactly one edge that leads up to its parent. So there is one edge less than nodes.
 - *At most* $2n - 1$ *nodes.* Let there be $n$ leaves and $m$ inner nodes. Count the children: every inner node has at least 2, so there are at least $2m$.
   But the children are all nodes except the root, that is $n + m - 1$. So $2m \le n + m - 1$. Take $m$ away on both sides: $m \le n - 1$. Together
@@ -201,37 +207,41 @@ child. If the *root* is split, a new root is put on top. So the tree grows at th
 that never overwrite a page copy the way from the leaf to the root for every change: about as many pages as the tree has levels, not the whole tree
 ([storage engines](https://github.com/aman1117/system-design/blob/main/storage_engines/README.md#9-btrees-pages-fan-out-splits-and-the-buffer-pool)).
 
-**Trees of letters.** A search box suggests words while you type. Its words are stored in a **prefix tree** (or *trie*):
+**Trees of letters.** A search box suggests words while you type. Its words are stored in a **prefix tree** (or *trie*, say "try"):
 
 ![A prefix tree for six words with one letter per step, and the same tree with chains merged](images/prefix_tree.svg)
 
 **What to look at:** green nodes are the ends of words. The red way is what somebody has typed so far: *car*. All words that begin with *car* hang below
 this node. On the right, chains without a fork became one step.
 
-A look-up visits as many nodes as you have typed letters, even if there are millions of words. And how large is the tree on the right? At most $n$ nodes
-are ends of words and at most $n - 1$ are forks, as in the proof above. With the root that is never more than $2n$ nodes
+A look-up visits as many nodes as you have typed letters, even if there are millions of words. And how large is the tree on the right? Every leaf is the
+end of a word. So $n$ words make at most $n$ leaves, and at most $n - 1$ forks. (The proof above still works: a node with only one child adds 1 on both
+sides.) The ends of words, the forks and the root are together at most $n + (n - 1) + 1 = 2n$ nodes
 ([typeahead](https://github.com/aman1117/system-design/blob/main/interviews/08-typeahead.md#2-back-of-the-envelope-estimates)).
 
 **Which nodes first?** Two orders are used everywhere:
 
 - **Children first.** The hash of a node needs the hashes of its children. In the same way, the ten best words below a node are the best ones from the
   lists of its children and its own word. So finish all children before their parent. (This is called *post-order*.)
-- **Parent first.** A key unlocks the keys below it, a folder passes its permissions on. In this order everything below a node comes directly after it,
-  in one block. A shared text editor uses this to skip a letter together with everything that was typed after it
+- **Parent first.** A key unlocks the keys below it, a folder passes its permissions on. (This is called *pre-order*.) In this order everything below a
+  node comes directly after it, in one block. A shared text editor uses this to skip a letter together with everything that was typed after it
   ([replication](https://github.com/aman1117/system-design/blob/main/replication/README.md#12-collaborative-text-rga-vs-operational-transformation)).
 
-**A proof that something is in the list.** You know only the top hash 5881 of copy 1. Somebody claims that "fay has 60" is one of its values. Ask for
+**A proof that something is in the list.** You know only the top hash 5881 of copy 1. Somebody claims that "fay has 60" is its 6th value. Ask for
 three hashes: 2f0c, a1af and 0164. These are the **siblings** on the way up (a sibling is the other child of the same parent). You hash "fay has 60"
-yourself, join it with the first one and hash, join with the second one and hash, then the third. If you get 5881, the claim is true. (Compare all 64
-digits of the real hash. With only four, somebody could try other values until the result fits.) A list with $n$ values needs $\lceil \log_2 n \rceil$
-hashes for this: 20 for a million.
+yourself, join it with the first one and hash, join with the second one and hash, then the third. (The place in the list tells you which one stands on
+the left.) If you get 5881, the claim is true. (Compare all 64 digits of the real hash. With only four, somebody could try other values until the result
+fits.) A list with $n$ values needs at most $\lceil \log_2 n \rceil$ hashes for this: 20 for a million.
+
+If you want to compute these hashes yourself: put a byte 0 in front of a value, and a byte 1 in front of two joined hashes (32 bytes each). Without this
+byte, somebody could show you two joined hashes and claim that they are a value ([Hash functions](../number_theory/README.md#hash-functions)).
 
 **More trees:**
 
 | Tree | A node is … | What you get |
 |---|---|---|
 | request trace | one call. Its parent is the caller | the numbers of the parents turn a list of records into one tree ([observability](https://github.com/aman1117/system-design/blob/main/observability/README.md#9-distributed-tracing)) |
-| call tree | a service. Its children are the services that it needs | the availability, children first: its own value times those of its children ([architecture](https://github.com/aman1117/system-design/blob/main/architecture/README.md#1-monolith-modular-monolith-microservices-what-a-boundary-costs)) |
+| call tree | a service. Its children are the services that it needs | the availability, children first: its own value times those of its children, if they fail independently ([architecture](https://github.com/aman1117/system-design/blob/main/architecture/README.md#1-monolith-modular-monolith-microservices-what-a-boundary-costs)) |
 | filter or formula | "and", "or", "=". Its parts are the children | the filter of a user is joined to "only your own company" as a tree, not as a text. So a bracket in it can't end the other filter ([security](https://github.com/aman1117/system-design/blob/main/security/README.md#10-multi-tenant-isolation-tenant-ids-everywhere-row-level-security)) |
 | keys | a key that unlocks the keys below | destroy the key of one customer, and everything below is unreadable ([security](https://github.com/aman1117/system-design/blob/main/security/README.md#12-encryption-at-rest-kms-envelope-encryption-rotation-and-crypto-shredding)) |
 | folders | a folder | a file at depth $d$ needs $d$ look-ups ([object storage](https://github.com/aman1117/system-design/blob/main/interviews/42-object-storage.md#variants-to-practice)) |
@@ -239,7 +249,7 @@ hashes for this: 20 for a million.
 **Careful.** Two traps:
 
 - *"It is a tree, so it is fast."* Put 1, 2, 3, …, 1000 into a simple search tree (smaller to the left, larger to the right). Every node gets only one
-  child, and the tree is a chain of depth 999. In random order the depth is about 20. A tree is fast only if it is **balanced**. B-trees are, whatever
+  child, and the tree is a chain of depth 999. In random order the depth is about 21. A tree is fast only if it is **balanced**. B-trees are, whatever
   the order.
 - *"A Merkle tree always saves data."* If many values differ, almost every node is red ([Balls into bins](../probability/README.md#balls-into-bins)
   tells you how many). Then you send the whole tree *and* the values.
@@ -286,7 +296,8 @@ This method is called **breadth-first search** (BFS). You also get the distances
 ([why](#shortest-paths)).
 
 *Is there a circle?* Now an arrow means "waits for". Seven transactions want locks in a database, and T1 waits for locks of T2 and T3. Who will wait for
-ever? In this **wait-for graph** go *deep*: follow one arrow, then an arrow from there, and so on. Go back only when nothing new is left.
+ever? In this **wait-for graph** go *deep*: follow one arrow, then an arrow from there, and so on. Go back only when nothing new is left. If some nodes
+are still new at the end, start again at one of them.
 
 ![Six pictures of a depth-first search that finds the circle T3, T5, T6](images/dfs_steps.svg)
 
@@ -308,11 +319,12 @@ R(s) &= \{ v \in V : s \leadsto v \} && R(A) = \{A, B, C, D, E\} \\
 \end{aligned}
 ```
 
-"R of s is everything that can be reached from s. Garbage is all the rest. A **cycle** is a path with at least one arrow that ends where it began."
+"R of s is everything that can be reached from s. The *roots* are the blocks that the program itself uses, here only A. Garbage is all the rest. A
+**cycle** is a path with at least one arrow that ends where it began."
 
-The relation $\leadsto$ is **transitive**: if it contains "a to b" and "b to c", it also contains "a to c". It is the arrows plus everything that
-follows from them by this rule (and "a to a"). That is called the **transitive closure** of $\to$. "Happened before" in a distributed system is another
-example ([Partial orders and happens-before](../sets_orders/README.md#partial-orders-and-happens-before)).
+The relation $\leadsto$ is **transitive**: if it contains "a to b" and "b to c", it also contains "a to c". The arrows plus everything that follows from
+them by this rule are called the **transitive closure** of $\to$. ($\leadsto$ also contains "a to a" for every node.) "Happened before" in a distributed
+system is another example ([Partial orders and happens-before](../sets_orders/README.md#partial-orders-and-happens-before)).
 
 Both searches take every node at most once and follow every arrow at most once. That is $O(\lvert V \rvert + \lvert E \rvert)$ steps
 ([Big-O](../complexity/README.md#big-o)).
@@ -330,8 +342,8 @@ Both searches take every node at most once and follow every arrow at most once. 
 
 1. The path is a chain of arrows. If an arrow from its end leads back to a node of the path, this part of the chain is a cycle.
 2. Now suppose there is a cycle. Let $v$ be the first of its nodes that the search enters, and let $u$ be the node just before $v$ on the cycle, so
-   $u \to v$. When the search enters $v$, all other nodes of the cycle are new. It leaves $v$ only after it has entered everything new that can be
-   reached from there (as in step 2 above). So it enters $u$ while $v$ is still on the path, and then it meets the arrow $u \to v$. ∎
+   $u \to v$. When the search enters $v$, all other nodes of the cycle are new. It leaves $v$ only after it has entered everything that can be reached
+   from there through new nodes (as in step 2 above). So it enters $u$ while $v$ is still on the path, and then it meets the arrow $u \to v$. ∎
 
 *A rule that makes deadlocks impossible.* Number all locks, and let everybody ask for them **in increasing order**. Let $m(X)$ be the largest number
 among the locks that the transaction $X$ holds (0 if it holds none). When $X$ waits for the lock $r$, and $Y$ holds it, then
@@ -372,7 +384,7 @@ Cancelling P would not help: it is not on the cycle.
 [databases: cycles in the wait-for graph](https://github.com/aman1117/system-design/blob/main/databases/README.md#7-two-phase-locking-serializability-by-waiting) ·
 [blob storage: count the references, or search for them](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#9-reference-counting-garbage-collection-and-the-dedup-race) ·
 [ticket booking: lock the seats in the order of their numbers](https://github.com/aman1117/system-design/blob/main/interviews/14-ticket-booking.md#62-seat-holds-with-a-ttl-without-double-sale) ·
-[cluster scheduler: two jobs that each hold half of the machines](https://github.com/aman1117/system-design/blob/main/interviews/43-cluster-scheduler.md#64-scheduler-architecture-throughput-and-gang-scheduling) ·
+[cluster scheduler: two jobs that each hold half of the GPUs](https://github.com/aman1117/system-design/blob/main/interviews/43-cluster-scheduler.md#64-scheduler-architecture-throughput-and-gang-scheduling) ·
 [file sync: blocks that no file needs any more](https://github.com/aman1117/system-design/blob/main/interviews/11-file-sync.md#64-block-storage-dedup-scope-and-garbage-collection)
 
 ---
@@ -427,6 +439,8 @@ is a list of all nodes in which every arrow points forward. With $\mathrm{pos}(v
 u \to v \quad \Longrightarrow \quad \mathrm{pos}(u) < \mathrm{pos}(v)
 ```
 
+"If there is an arrow from u to v, then u stands before v."
+
 Let $t_v$ be the time that job $v$ needs. If it starts as early as possible, it ends at the time
 
 ```math
@@ -434,8 +448,8 @@ T(v) = t_v + \max_{u \to v} T(u)
 ```
 
 "Its own time, plus the end of the slowest job that it waits for." (If it waits for nobody, the maximum is 0.) For *deploy*: $1 + \max(5, 13, 11) = 14$.
-Compute the $T(v)$ in a topological order, and you always have the numbers that you need. The largest $T(v)$ is the length of the longest path. This
-path is called the **critical path**.
+Compute the $T(v)$ in a topological order, and you always have the numbers that you need. The largest $T(v)$ is the length of the longest path (add the
+times of its jobs). This path is called the **critical path**.
 
 **Why it is true.**
 
@@ -443,7 +457,7 @@ path is called the **critical path**.
 
 1. In such an order, the place grows along every arrow. On a cycle it would have to be larger than itself. So there is no cycle. (You know this argument
    from the numbered locks in the [last lesson](#reachability-and-cycles).)
-2. Now let there be no cycle. Then some node has no arriving arrow. For suppose that every node has one. Start anywhere and walk backwards along
+2. Now let there be no cycle. Then some node has no arriving arrow. Why? Suppose that every node has one. Start anywhere and walk backwards along
    arriving arrows. After as many steps as there are nodes you have visited one node more than there are, so one of them twice
    ([The pigeonhole principle](../counting/README.md#the-pigeonhole-principle)). That is a cycle. Contradiction. So put a node without arriving arrows
    first and remove it. All its own arrows point forward, and the rest has no cycle either. Repeat until nothing is left
@@ -471,9 +485,10 @@ flowchart LR
     c --> L
 ```
 
-To learn how $L$ reacts to $w$, gradients travel *against* the arrows. A node may pass its gradient on only when everything that uses the node has
-reported. So walk through a topological order backwards: L, c, a, w. Then $a$ gets 7 directly from $L$ and 6 through $c$, together 13, and $w$ gets
-$13 \cdot 3 = 39$. If $a$ goes before $c$, only the 7 has arrived, and $w$ gets 21. That is wrong, and no error message tells you
+To learn how $L$ reacts to $w$, gradients travel *against* the arrows. In $L = a \cdot c$, one more $a$ gives $c = 7$ more, and one more $c$ gives $a = 6$
+more. In $a = w \cdot x$, one more $w$ gives $x = 3$ more. A node may pass its gradient on only when everything that uses the node has reported. So walk
+through a topological order backwards: L, c, a, w. Then $a$ gets 7 directly from $L$ and 6 through $c$, together 13, and $w$ gets $13 \cdot 3 = 39$. If
+$a$ goes before $c$, only the 7 has arrived, and $w$ gets 21. That is wrong, and no error message tells you
 ([autograd](https://github.com/aman1117/ml/blob/main/autograd/README.md#5-why-the-reverse-order-works)).
 
 **One cell of a spreadsheet changes.** Which cells must be computed again? Only those that can be reached from it along the arrows "is used by". And in
@@ -536,14 +551,17 @@ T? Find one with your eyes. And how could you be sure that no way is faster, wit
 for S and ∞ ("no way known") for all others. Then repeat:
 
 1. Among the places that are not final, take the one with the smallest time. This time is **final** now.
-2. Look at its neighbours. Is the way through this place faster than what they had? Then write down the better time.
+2. Look at its neighbours. Is the way through this place faster than what they had? Then write down the better time, and from where it came.
+
+When T is taken, you are done.
 
 ![Dijkstra's method on the map, one picture per step](images/dijkstra_steps.svg)
 
 **What to look at:** A gets 4 minutes first. In step 2 a better way through B appears: 3. T gets 12 first and then 10. So a number may still change
 until its place is *taken* (green).
 
-The fastest way is S–B–A–C–D–T with 10 minutes. It has 5 roads. The ways with the fewest roads, S–B–D–T and S–A–C–T, take 11 and 13 minutes.
+T got its 10 minutes from D, D its 7 from C, C from A, A from B, and B from S. Read this backwards: the fastest way is S–B–A–C–D–T with 10 minutes. It
+has 5 roads. The ways with the fewest roads, S–B–D–T and S–A–C–T, take 11 and 13 minutes.
 
 **In symbols.** The number on an edge is its **weight** or **cost**, $w(u, v)$. Let $d(v)$ be the best time known for $v$. When $u$ is taken, every
 neighbour $v$ of $u$ gets
@@ -605,12 +623,12 @@ The road S–B costs $1 - (8 - 7) = 0$: it goes straight to the goal. The road S
    than the way to $v$ and then the straight line from $v$ to T. ∎
 
 In general the guess must never be larger than the true rest of the way. Such a guess is called **admissible** ("allowed"). The closer it is to the
-truth, the less work. With $h = 0$ everywhere, A&ast; is Dijkstra.
+truth, the less work there usually is. With $h = 0$ everywhere, A&ast; is Dijkstra.
 
 *Why is that enough?* If point 3 fails for some road, a place may be taken too early. It is taken again when a better time is found. Suppose now that T
 comes next, but its time is not the best one. Walk along a fastest way from S to T, up to the first place $v$ that was not yet taken with its best time.
-The place before it was, so $v$ already has its best time and waits. And $h(v)$ is not too large, so $d(v) + h(v)$ is at most the time of the fastest
-way. The number of T is larger. So $v$ comes next, and not T. Contradiction. ∎
+The place before it was, so $v$ already has its best time and waits. (If there were a faster way to $v$, the whole way would be faster, too.) And $h(v)$
+is not too large, so $d(v) + h(v)$ is at most the time of the fastest way. The number of T is larger. So $v$ comes next, and not T. Contradiction. ∎
 
 **One loop, four searches.** You now know four methods, and they are the same loop. Only one line is different:
 
@@ -621,10 +639,12 @@ way. The number of T is larger. So $v$ comes next, and not T. Contradiction. ∎
 | the one with the smallest $d(v)$ | Dijkstra | the cheapest ways |
 | the one with the smallest $d(v) + h(v)$ | A&ast; | the same, with less work |
 
-(To find cycles, depth-first search must also note when it leaves a node.)
+(To find cycles, depth-first search needs two more things. A node that is found again while it waits becomes the newest one. And the search must note
+when it leaves a node.)
 
-Why does the first one find the fewest edges? Let every edge cost 1. When a node with $d(v) = k$ is taken, its new neighbours get $k + 1$, and nobody in
-the line has more than that. So the end of the line is the right place for them, and the node that has waited longest always has the smallest $d(v)$.
+Why does the first one find the fewest edges? Let every edge cost 1. When a node with $d(v) = k$ is taken, its new neighbours get $k + 1$. Nobody in the
+line has more than that, because all of them were found from nodes with at most $k$. So the end of the line is the right place for the new ones, and the
+node that has waited longest always has the smallest $d(v)$.
 For equal costs, breadth-first search *is* Dijkstra's method.
 
 **The idea in other places:**
@@ -653,7 +673,8 @@ For equal costs, breadth-first search *is* Dijkstra's method.
 
 **Careful.** *"Costs can be negative, too. A car that rolls downhill charges its battery."* Then Dijkstra can be wrong. Take S → A with cost 2, S → B
 with 3 and B → A with −2. Dijkstra takes A with 2 and calls it final. But S → B → A costs only 1. For such graphs use the slower method of Bellman and
-Ford: it goes through all edges again and again until nothing gets better.
+Ford: it goes through all edges again and again until nothing gets better. (If the costs of a cycle add up to less than 0, that never happens: every
+round makes the way cheaper, and there is no cheapest one.)
 
 **Your turn.** The road C–D is closed. (a) Do the steps of Dijkstra again. What is the fastest way now? (b) Is the answer of A&ast; with the old $h$
 still right? (c) Now somebody builds a motorway on which you drive 2 km per minute. Is $h$ still allowed?
@@ -672,16 +693,16 @@ still right? (c) Now somebody builds a motorway on which you drive 2 km per minu
 [maps: routes over a whole continent](https://github.com/aman1117/system-design/blob/main/interviews/41-maps-navigation.md#61-shortest-paths-at-continental-scale) ·
 [ride hailing: 15,000 arrival times per second](https://github.com/aman1117/system-design/blob/main/interviews/12-ride-hailing.md#14-follow-up-questions) ·
 [proximity service: the nearest places without choosing a radius](https://github.com/aman1117/system-design/blob/main/interviews/13-proximity-service.md#62-density-choosing-the-radius) ·
-[networking: the internet brings you to the site with the fewest hops](https://github.com/aman1117/system-design/blob/main/networking/README.md#11-global-traffic-dns-based-gslb-anycast-and-failover) ·
+[networking: the internet brings you to the site with the fewest networks on the way](https://github.com/aman1117/system-design/blob/main/networking/README.md#11-global-traffic-dns-based-gslb-anycast-and-failover) ·
 [attention: beam search](https://github.com/aman1117/ml/blob/main/attention/README.md#1-seq2seq-the-encoder-decoder)
 
 ---
 
 ## State machines
 
-**The question.** On 2 July 2019 the servers of Cloudflare all over the world were almost 100% busy for 27 minutes, and every website behind them showed
-an error page. The reason was one new text pattern in a rule against attacks. How can one line of text do that? We first need a simple idea: a machine
-that remembers only in which *state* it is.
+**The question.** The servers of Cloudflare stand between many websites and their visitors. On 2 July 2019 they were almost 100% busy for 27 minutes, all
+over the world, and every website behind them showed an error page. The reason was one new text pattern in a rule against attacks. How can one line of
+text do that? We first need a simple idea: a machine that remembers only in which *state* it is.
 
 **Small example.** A service calls another service. If the other one is down, more and more calls only make it worse. So put a **circuit breaker** in
 between. After two failures in a row it stops all calls. After 5 seconds it lets one call through as a test.
@@ -699,7 +720,7 @@ stateDiagram-v2
     HalfOpen --> Open: fails
 ```
 
-(*Closed* means that the calls go through, as in an electric circuit.) Follow nine events with your finger:
+(The black dot points to the first state. *Closed* means that the calls go through, as in an electric circuit.) Follow nine events with your finger:
 
 | Event | (start) | works | fails | works | fails | fails | 5 s are over | fails | 5 s are over | works |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -718,8 +739,8 @@ q_{t+1} = \delta(q_t, x_t)
 
 The states are the nodes of a directed graph, and every entry of the table is an arrow with an event on it. So you can use the tools of this module. A
 state that can't be reached from the start is dead code. A state from which no way leads on is a trap. A social network punishes accounts in steps:
-*good*, *warned*, *limited*, *suspended*, *terminated*. Its graph has a way back to *good* from every state, because punishments expire and appeals can
-succeed
+*good*, *warned*, *limited*, *suspended*, *terminated*. Its graph has a way back to *good* from every state, because punishments expire and wrong ones
+can be taken back
 ([content moderation](https://github.com/aman1117/system-design/blob/main/interviews/40-content-moderation.md#64-enforcement-ladders-appeals-and-policy-versioning)).
 
 **A machine that reads a text.** Now let the events be letters. Some states are *accepting*: if the text ends there, it fits the pattern. Such patterns
@@ -748,17 +769,17 @@ stateDiagram-v2
     Word --> [*]: the text ends, it fits
 ```
 
-Every character is one step, so a text with $n$ characters takes $n$ steps. Every pattern can be turned into such a machine. You will see why at the end
-of this lesson.
+If there is no arrow for a character, the text does not fit. Every character is one step, so a text with $n$ characters takes $n$ steps. Every pattern
+that is made of the signs in the table can be turned into such a machine. You will see why at the end of this lesson.
 
 **Many words in one pass.** A filter looks for 20,000 forbidden words. Do not read every text 20,000 times. Put all words into one
 [prefix tree](#trees), and let the machine remember one thing: *the longest end of the text so far that is the beginning of a word*.
 
 ![A machine for the words cab and abc reads c, a, b, c and finds both words](images/two_words.svg)
 
-**What to look at:** after c, a, b the machine has found *cab*. Then it reads another c. No word begins with *cabc*. But the last two letters, *ab*, are
-the beginning of *abc*. So the machine jumps to the other branch and has found *abc*. It never goes back in the text. (Its name is *Aho–Corasick
-automaton*. A
+**What to look at:** in a double circle a word is found. After c, a, b the machine has found *cab*. Then it reads another c. No word begins with *cabc*.
+But the last two letters, *ab*, are the beginning of *abc*. So the machine jumps to the other branch and has found *abc*. It never goes back in the
+text. (Its name is *Aho–Corasick automaton*. A
 [logging platform](https://github.com/aman1117/system-design/blob/main/interviews/35-logging-platform.md#5-high-level-design) checks 20,000 rules per line like this.)
 
 **Why it is true** that the state is all you have to remember. Suppose two different histories lead to the same state $q$. Now the same event $x$
@@ -792,8 +813,9 @@ are $n - 1$ gaps between them, and each one is cut or not: $2^{n-1}$ ways
 **What to look at:** on the left, one more letter means twice the work (the scale is logarithmic). On the right, the core of the real pattern of 2019,
 `.*.*=.*`. Its work grows "only" with the square of the length, but it ran for every request.
 
-The cure is the idea of this whole module. The program walks through a graph. A node is a pair (place in the pattern, place in the text). Here there are
-only $5 \cdot (n + 1)$ such pairs. The slow program comes to the same pairs again and again, because it does not mark what it has seen:
+The cure is the idea of this whole module. The program walks through a graph. A node is a pair (place in the pattern, place in the text). This pattern has
+5 places: *read an a*, *one more a?*, *one more group?*, *read a b* and *the end*. So there are only $5 \cdot (n + 1)$ pairs. The slow program comes to
+the same pairs again and again, because it does not mark what it has seen:
 
 ```cpp
 bool fits(int p, std::size_t i) {      // p: place in the pattern, i: place in the text
@@ -807,8 +829,9 @@ Same state, same future: if it failed from here before, it fails again. Test you
 
 **Every pattern is a machine.** Libraries such as [RE2](https://github.com/google/re2) go one step further. They follow all ways at the same time, a
 breadth-first search, and remember only the *set* of places where they can be now. The next letter turns this set into the next set, and nothing else
-counts. So the set is a state. A pattern with 5 places has at most $2^5 = 32$ sets, and for `(a+)+b` only 4 of them occur. So every pattern of the table
-above can be turned into a finite state machine. That is why these libraries can *guarantee* a time that grows only linearly with the text.
+counts. So the set is a state. A pattern with 5 places has at most $2^5 = 32$ sets, and for `(a+)+b` only 4 of them occur. So every pattern made of the
+signs above can be turned into a finite state machine. That is why these libraries can *guarantee* a time that grows only linearly with the text. (Some
+libraries have more signs, such as `\1` for "the first group once more". A finite machine can't remember a text of any length, so RE2 refuses them.)
 
 **Careful.** *"Three flags are enough: paid, refunded, disputed."* Three yes/no flags make $2^3 = 8$ combinations, and nobody has thought about all of
 them. What is "refunded, but not paid"? Write down the allowed states and the allowed arrows instead. A late message "succeeded" has no arrow in the
@@ -882,8 +905,8 @@ version of *log* needs *net*. What happens?
 
 <details><summary>Answer</summary>
 
-*log* needs nothing: first. Then *net*, *web*, *app*. This is the only order. With the new version there is a cycle, log → net → log. No job has all its
-inputs, so there is no order at all, and the installer must refuse the new version.
+*log* needs nothing: first. Then *net*, *web*, *app*. This is the only order. With the new version there is a cycle, log → net → log. Now every package
+waits for another one, so there is no order at all, and the installer must refuse the new version.
 
 </details>
 
@@ -897,14 +920,15 @@ deadlock.)
 
 </details>
 
-**5.** *(Needs [Counting links and pairs](../counting/README.md#counting-links-and-pairs).)* 500 servers tell each other their news. At first everybody
+**5.** *(Needs [Counting links and pairs](../counting/README.md#counting-links-and-pairs).)* 400 servers tell each other their news. At first everybody
 is connected with everybody. Then every server keeps only 8 connections. How many connections are there before and after? In how many steps can a piece
 of news reach all servers, at best?
 
 <details><summary>Answer</summary>
 
-Before: $500 \cdot 499 / 2 = 124{,}750$. After: $500 \cdot 8 / 2 = 2{,}000$. After 2 steps at most $1 + 8 + 64 = 73$ servers know it, after 3 steps at
-most 585. So it takes at least 3 steps, instead of 1.
+Before: $400 \cdot 399 / 2 = 79{,}800$. After: $400 \cdot 8 / 2 = 1{,}600$. After 2 steps at most $1 + 8 + 64 = 73$ servers know it, after 3 steps at
+most 585. So it takes at least 3 steps, instead of 1. (One of the 8 connections leads back to where the news came from. If you count only the 7 others,
+you get $1 + 8 + 56 + 392 = 457$ servers after 3 steps. That is still enough.)
 
 </details>
 
@@ -920,12 +944,13 @@ path became shorter.
 </details>
 
 **7.** *(Needs [Powers of ten and powers of two](../notation/README.md#powers-of-ten-and-powers-of-two).)* Two copies of $2^{20}$ values differ in 100
-of them. At most how many hashes must be sent to find them all? How many bytes are that, with 32 bytes per hash? Compare it with one hash for every
+of them. How many hashes are certainly enough to find them all? How many bytes are that, with 32 bytes per hash? Compare it with one hash for every
 value.
 
 <details><summary>Answer</summary>
 
-At most $1 + 2 \cdot 100 \cdot 20 = 4{,}001$ hashes, 128 KB. One hash for every value: $2^{20} \cdot 32 = 2^{25}$ bytes, 34 MB. That is 260 times more.
+$1 + 2 \cdot 100 \cdot 20 = 4{,}001$ hashes, 128 KB. (The upper levels do not have 100 nodes, so in truth it is never more than 2,855.) One hash for every
+value: $2^{20} \cdot 32 = 2^{25}$ bytes, 34 MB. That is 260 times as much.
 
 </details>
 
@@ -954,8 +979,9 @@ the machine remember? Test it with 1101, which is 13.
 <details><summary>Answer</summary>
 
 The remainder of the number so far: 0, 1 or 2 ([Remainders](../number_theory/README.md#remainders-and-modular-arithmetic)). A new bit $x$ turns the
-number $a$ into $2a + x$, so the remainder $r$ becomes the remainder of $2r + x$. For 1101, start with 0. Then: 1. $2 \cdot 1 + 1 = 3$, so 0. Then 0.
-Then 1. The remainder is 1, and $13 = 4 \cdot 3 + 1$. The number can have a million bits, and the machine still needs three states.
+number $a$ into $2a + x$, so the remainder $r$ becomes the remainder of $2r + x$. For 1101, start with 0. The first bit gives $2 \cdot 0 + 1 = 1$, the
+second $2 \cdot 1 + 1 = 3$, so 0, the third $2 \cdot 0 + 0 = 0$, the fourth $2 \cdot 0 + 1 = 1$. The remainder is 1, and $13 = 4 \cdot 3 + 1$. The
+number can have a million bits, and the machine still needs three states.
 
 </details>
 

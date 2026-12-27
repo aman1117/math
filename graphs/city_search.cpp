@@ -17,6 +17,13 @@ using namespace graphs;
 
 namespace {
 
+/// The dry crossing that is nearest to (x, y) in this direction. The river is two crossings wide and never
+/// touches the left or the right edge, so there always is one.
+int dry(const City& c, int x, int y, int step) {
+    while (c.water[c.at(x, y)]) x += step;
+    return c.at(x, y);
+}
+
 void draw(const City& c, const Route& r, int from, int to) {
     const auto n = static_cast<std::size_t>(c.roads.size());
     std::vector<bool> seen(n, false), way(n, false);
@@ -48,7 +55,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     const City c = made_up_city(width, height, bridges, slowest, seed);
-    const int from = c.at(width / 3, height / 2), to = c.at(width - 4, height / 2 + 2);
+    const int from = dry(c, width / 3, height / 2, -1), to = dry(c, width - 4, height / 2 + 2, 1);
 
     const Route plain = fastest(c.roads, from, to);
     print("1. No guess (Dijkstra): always take the crossing that is nearest to S.\n");
@@ -65,9 +72,10 @@ int main(int argc, char** argv) {
     print("   {:>8s} {:>12s} {:>10s}", "factor", "crossings", "minutes");
     for (const double k : {0.0, 0.5, 1.0, 1.5, 2.0, 3.0}) {
         const Route r = fastest(c.roads, from, to, c.guess(to, k));
-        print("   {:>8.1f} {:>12,} {:>10.1f}   {}", k, r.taken.size(), r.cost, r.cost > plain.cost + 1e-9 ? red("too slow") : green("right"));
+        print("   {:>8.1f} {:>12,} {:>10.2f}   {}", k, r.taken.size(), r.cost, r.cost > plain.cost + 1e-9 ? red("too slow") : green("right"));
     }
     print("\n   Up to 1 the guess is never too large, so the answer is certainly right, and every bit of");
-    print("   honest knowledge saves work. Above 1 the search is even faster, but nobody guarantees the");
-    print("   answer. It can still be right by luck.");
+    print("   honest knowledge saves work. Above 1 the search is often even faster, but nobody guarantees");
+    print("   the answer. It can still be right by luck. And some crossings are taken again when a better");
+    print("   way to them turns up (they count twice), so it can even cost more work.");
 }
