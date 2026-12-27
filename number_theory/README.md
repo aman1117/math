@@ -236,7 +236,7 @@ $178 = 22 \cdot 8 + 2$, so 2. The time is 22. Check: $(22 \cdot 8 + 2) \cdot 16 
 </details>
 
 **Where it is used.**
-[databases: Instagram's ids that contain the shard](https://github.com/aman1117/system-design/blob/main/databases/README.md#instagram-logical-shards-and-ids-that-encode-the-shard-2012) ·
+[databases: Instagram's ids that contain the shard](https://github.com/aman1117/system-design/blob/main/databases/README.md#instagram-logical-shards-and-ids-that-encode-the-shard-2011) ·
 [id generator: time, region, worker and sequence in one number](https://github.com/aman1117/system-design/blob/main/interviews/04-unique-id-generator.md#64-clocks-that-go-backwards) ·
 [URL shortener: a counter becomes a 7-character code](https://github.com/aman1117/system-design/blob/main/interviews/01-url-shortener.md#61-minting-codes-unique-short-not-sequential-no-bottleneck) ·
 [tokenizer: how UTF-8 spreads a code point over bytes](https://github.com/aman1117/ml/blob/main/tokenizer/README.md#2-unicode-and-utf-8-text-is-bytes) ·

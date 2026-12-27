@@ -115,9 +115,111 @@ sections. These 36 lessons (of 262) cover 43% of them:
 | [Signals, filters and control](signals/README.md) | Convolution, waves, Fourier, feedback control. | 5 |
 | [Decisions](decisions/README.md) | Expected loss, break-even, trade-offs, bandits, auctions. | 6 |
 
+### What needs what
+
+An arrow means "read this first". The colours are the parts from above.
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "19px"}, "flowchart": {"nodeSpacing": 14, "rankSpacing": 34, "padding": 6}}}%%
+flowchart LR
+    notation["Reading maths"]
+    units["Units, rates,<br/>estimates"]
+    functions["Functions"]
+    exponents_logs["Exponents,<br/>logarithms"]
+    sequences_sums["Sequences,<br/>sums"]
+    counting["Counting"]
+    logic_proof["Logic, proof"]
+    sets_orders["Sets, orders"]
+    graphs["Graphs"]
+    complexity["Counting work"]
+    number_theory["Remainders"]
+    vectors["Vectors"]
+    matrices["Matrices"]
+    eigen_svd["Eigenvectors,<br/>SVD"]
+    coding["Error-correcting<br/>codes"]
+    derivatives["Derivatives"]
+    integrals["Integrals"]
+    backprop["Backpropagation"]
+    optimization["Optimization"]
+    probability["Probability"]
+    expectation["Averages,<br/>spread"]
+    distributions["Distributions"]
+    averages_tails["Averages,<br/>tails"]
+    randomness["Random numbers"]
+    stochastic["Processes<br/>in time"]
+    queueing["Queues"]
+    reliability["Reliability"]
+    statistics["Describing data"]
+    inference["Deciding<br/>from data"]
+    metrics["Measuring<br/>predictions"]
+    information["Information"]
+    numerics["Numbers in<br/>a computer"]
+    sketches["Hashing,<br/>sketches"]
+    geometry["Geometry"]
+    signals["Signals"]
+    decisions["Decisions"]
+    notation --> units
+    units --> functions
+    functions --> exponents_logs
+    exponents_logs --> sequences_sums
+    exponents_logs --> counting
+    counting --> logic_proof
+    logic_proof --> sets_orders
+    logic_proof --> graphs
+    sequences_sums --> complexity
+    exponents_logs --> number_theory
+    notation --> vectors
+    functions --> matrices
+    vectors --> matrices
+    matrices --> eigen_svd
+    number_theory --> coding
+    matrices --> coding
+    exponents_logs --> derivatives
+    derivatives --> integrals
+    matrices --> backprop
+    derivatives --> backprop
+    backprop --> optimization
+    expectation --> optimization
+    counting --> probability
+    probability --> expectation
+    expectation --> distributions
+    expectation --> averages_tails
+    number_theory --> randomness
+    distributions --> randomness
+    averages_tails --> randomness
+    distributions --> stochastic
+    sequences_sums --> queueing
+    expectation --> queueing
+    distributions --> reliability
+    averages_tails --> statistics
+    distributions --> inference
+    averages_tails --> inference
+    expectation --> metrics
+    expectation --> information
+    number_theory --> numerics
+    expectation --> sketches
+    number_theory --> geometry
+    vectors --> geometry
+    geometry --> signals
+    statistics --> decisions
+    classDef p0 fill:#dbeafe,stroke:#64748b,color:#111
+    class notation,units,functions,exponents_logs,sequences_sums,counting p0
+    classDef p1 fill:#e0e7ff,stroke:#64748b,color:#111
+    class logic_proof,sets_orders,graphs,complexity,number_theory p1
+    classDef p2 fill:#fef3c7,stroke:#64748b,color:#111
+    class vectors,matrices,eigen_svd,coding p2
+    classDef p3 fill:#fde2e2,stroke:#64748b,color:#111
+    class derivatives,integrals,backprop,optimization p3
+    classDef p4 fill:#dcfce7,stroke:#64748b,color:#111
+    class probability,expectation,distributions,averages_tails,randomness,stochastic,queueing,reliability p4
+    classDef p5 fill:#cffafe,stroke:#64748b,color:#111
+    class statistics,inference,metrics,information p5
+    classDef p6 fill:#f3e8ff,stroke:#64748b,color:#111
+    class numerics,sketches,geometry,signals,decisions p6
 ```
-Language and numbers ──> Discrete structures ──> Linear algebra ──> Change (derivatives) ──> Chance ──> Data ──> Computers, space, decisions
-```
+
+Two roads leave *Exponents, logarithms*: up to machine learning (matrices, derivatives, backpropagation) and down to system design
+(counting, probability, averages, queues).
 
 For machine learning the shortest way is: vectors, matrices, derivatives, backprop, expectation, optimization, information, metrics.
 For system design: units, exponents_logs, counting, probability, expectation, distributions, queueing, reliability.
