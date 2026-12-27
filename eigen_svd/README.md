@@ -147,7 +147,7 @@ left. (More about such steps: [Steady states and balance](../stochastic/README.m
 **Where it is used.**
 [rnn: the largest eigenvalue sets the growth per step](https://github.com/aman1117/ml/blob/main/rnn/README.md#5-vanishing-and-exploding-gradients) ·
 [search: PageRank, the share of time that a random surfer spends on each page](https://github.com/aman1117/system-design/blob/main/search_geo/README.md#161-google-1998-barrels-hit-lists-and-pagerank) ·
-[rag: two directions make a map of 275 texts](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives)
+[rag: two directions make a map of 319 texts](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives)
 
 ---
 
@@ -284,7 +284,7 @@ $(1.2, 1.2)$. So $\rho = 1.2$ and it explodes, although every number in it is be
 
 ## Symmetric matrices and quadratic bowls
 
-**The question.** The `rag` module describes each of 275 texts by 128 numbers. Then it draws every text as one point on flat paper, so only 2 numbers per text can stay. Which two would
+**The question.** The `rag` module describes each of 319 texts by 128 numbers. Then it draws every text as one point on flat paper, so only 2 numbers per text can stay. Which two would
 you keep: the first two of the 128?
 
 **Small example.** Four texts have two numbers each, and only *one* number per text may stay. The mean is already subtracted:
@@ -325,7 +325,7 @@ is no accident.
 mean 0, then $S = X^\top X / N$.
 
 **Principal component analysis** (PCA) is the recipe for many numbers: subtract the mean, build $S$, and take the eigenvectors with the largest eigenvalues as new axes. So the `rag` module does not keep two of
-the 128 numbers. It keeps two mixes of all of them. The share of the spread that stays is the sum of their eigenvalues divided by the sum of all. There it is only 18%.
+the 128 numbers. It keeps two mixes of all of them. The share of the spread that stays is the sum of their eigenvalues divided by the sum of all. There it is only 17%.
 
 **Why it is true.**
 
@@ -357,7 +357,7 @@ explodes. So the rule from [Gradient descent and the step size](../optimization/
 decides how long you wait. Their ratio, here 6, is the **condition number**. If all eigenvalues are positive, the matrix is called **positive definite**, and there is only one lowest point.
 
 **Careful.** *"PCA finds the most important numbers."* It finds the largest spread, and spread depends on the unit. Write a latency in ms and not in s, and its variance becomes a million times as large. Then the first
-direction is usually just "latency". If the columns have different units, [standardise](../expectation/README.md#standardising) them first. And a map that keeps 18% is a shadow: two texts that touch each other
+direction is usually just "latency". If the columns have different units, [standardise](../expectation/README.md#standardising) them first. And a map that keeps 17% is a shadow: two texts that touch each other
 on paper can be far apart in truth.
 
 **Your turn.** (a) The spread of some points has the matrix with the rows $(5, 4)$ and $(4, 5)$. What are the main directions, and how much does the first one keep? (b) $x^2$ and $y^2$ both bend upward. Is
@@ -372,7 +372,7 @@ $f(x, y) = x^2 + 4xy + y^2$ a bowl?
 </details>
 
 **Where it is used.**
-[rag: a map of 275 texts, and how honest it is](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives) ·
+[rag: a map of 319 texts, and how honest it is](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives) ·
 [mlp: the steepest direction limits the learning rate](https://github.com/aman1117/ml/blob/main/mlp/README.md#7-gradient-descent-actually-learning) ·
 [serving: GPTQ rounds weights with the help of the Hessian](https://github.com/aman1117/ml/blob/main/serving/README.md#6-quantization)
 

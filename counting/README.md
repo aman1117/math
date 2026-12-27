@@ -614,9 +614,9 @@ this first in C++, because there `(3 - 5) / 4 + 1` is 1.
 
 - **Padding.** Image layers often add $p$ empty cells at both ends. Then $n$ becomes $n + 2p$. A window of 7 pixels with step 2 on 224 pixels with
   $p = 3$ has $\left\lfloor \frac{224 + 6 - 7}{2} \right\rfloor + 1 = 111 + 1 = 112$ places.
-- **The last window may be shorter.** A text of 3,633 characters is cut into
+- **The last window may be shorter.** A text of 3,641 characters is cut into
   [chunks](https://github.com/aman1117/ml/blob/main/rag/README.md#4-chunking) of 1,000, and each chunk repeats the last 200 characters of the one
-  before. The first chunk brings 200 + 800 characters, every other one 800 new ones. So you need $\left\lceil \frac{3633 - 200}{800} \right\rceil = 5$
+  before. The first chunk brings 200 + 800 characters, every other one 800 new ones. So you need $\left\lceil \frac{3641 - 200}{800} \right\rceil = 5$
   chunks. Round *up*, because the rest needs a chunk too.
 - **How many windows contain one event?** Windows of 10 s start every 5 s. An event is in all windows that started in the last 10 s: $10 / 5 = 2$. In
   general, an interval of length $L$ (with one end included) contains at most $\left\lceil \frac{L}{m} \right\rceil$ multiples of $m$. So an outage of

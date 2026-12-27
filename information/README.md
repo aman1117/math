@@ -611,8 +611,8 @@ nats). The rainy days cost 1 bit more than needed, the dry days save 0.585 bits.
 
 ## Shared information and rare words
 
-**The question.** You search 275 pieces of text for *attention alibi*. The word *attention* is in 91 of them, *alibi* in 3. Some pieces contain only
-one of the two words. How much more should *alibi* count: a little, 4 times or 30 times? (30 is how much rarer it is.)
+**The question.** You search 319 pieces of text for *attention alibi*. The word *attention* is in 103 of them, *alibi* in 3. Some pieces contain only
+one of the two words. How much more should *alibi* count: a little, 4 times or 34 times? (34 is how much rarer it is.)
 
 **Small example.** I think of one of 8 documents, and you get hints:
 
@@ -633,8 +633,8 @@ frequency**:
 
 "The logarithm of one over the share of documents with this word." The version of the search engines only looks different. Write the 1 as
 $\frac{\mathrm{df} + 0.5}{\mathrm{df} + 0.5}$ and add the two fractions: $\mathrm{df}$ cancels, and the last form is left. It is the same idea, with
-small numbers added so that nothing is divided by 0. For the question: *alibi* is worth $\ln (276 / 3.5) = 4.37$ nats, *attention*
-$\ln (276 / 91.5) = 1.10$. That is 4 times as much, not 30 times.
+small numbers added so that nothing is divided by 0. For the question: *alibi* is worth $\ln (320 / 3.5) = 4.52$ nats, *attention*
+$\ln (320 / 103.5) = 1.13$. That is 4 times as much, not 34 times.
 
 **BM25** is the usual score of a document for a query. It adds up the query words: how rare is the word, times how much does this document use it?
 
@@ -650,7 +650,7 @@ surprise.
 
 ![The value of a word against the number of documents that contain it, and how repetitions count](images/rare_words.svg)
 
-**What to look at:** on the left, a word that is 30 times rarer sits only 4 times higher. On the right, repeating a word 20 times brings about twice
+**What to look at:** on the left, a word that is 34 times rarer sits only 4 times higher. On the right, repeating a word 20 times brings about twice
 as much as writing it once.
 
 **Pointwise mutual information (PMI): how much does one thing tell about another?** *new* is 1% of all words in a text, *york* 0.1%. If they had

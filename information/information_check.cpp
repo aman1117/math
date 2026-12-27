@@ -322,7 +322,7 @@ void check_shared(Checks& checks, Generator& rng) {
     bool same = true;
     for (double N = 1; N < 400; N += 7) for (double df = 0; df <= N; df += 3) same &= near(idf(N, df), std::log((N + 1) / (df + 0.5)));
     checks.report("the idf of BM25 is ln((N + 1) / (df + 0.5))", same);
-    checks.report("alibi 4.37, attention 1.10: 4 times, though it is 30 times rarer", near(idf(275, 3), 4.37, 5e-3) && near(idf(275, 91), 1.10, 5e-3) && near(idf(275, 3) / idf(275, 91), 4, 0.05) && near(91 / 3.0, 30, 0.5));
+    checks.report("alibi 4.52, attention 1.13: 4 times, though it is 34 times rarer", near(idf(319, 3), 4.52, 5e-3) && near(idf(319, 103), 1.13, 5e-3) && near(idf(319, 3) / idf(319, 103), 4, 0.05) && near(103 / 3.0, 34, 0.5));
     const auto part = [](double tf, double length) { return tf * 2.2 / (tf + 1.2 * (1 - 0.75 + 0.75 * length)); };
     checks.report("repetitions count 1, 1.38, 2.08 and never more than 2.2", near(part(1, 1), 1) && near(part(2, 1), 1.38, 6e-3) && near(part(20, 1), 2.08, 5e-3) && part(1e6, 1) < 2.2);
     checks.report("PMI of new york: factor 50, 5.6 bits = 9.97 − 4.32", near(0.0005 / (0.01 * 0.001), 50) && near(std::log2(50), 5.64, 5e-3) && near(surprise(0.001), 9.97, 5e-3) && near(surprise(0.0005 / 0.01), 4.32, 5e-3) && near(9.97 - 4.32, 5.64, 0.011));

@@ -114,7 +114,7 @@ void thresholds(Checks& c) {
     c.report("200 copies of each good payment: about 1 fraud in 300, same recall, false alarm rate and AUC", near(many.size() / 4.0, 301) && near(rare.recall(), 0.75) && near(rare.false_alarm_rate(), 1.0 / 3) && near(auc(many, truth), 19.0 / 24));
     c.report("but 3 hits and 400 false alarms: precision 0.7%", near(rare.tp, 3) && near(rare.fp, 400) && near(rare.precision(), 0.007, 5e-4));
     const auto cost = [](double refused, double needless) { return 10 * (1 - refused) * 10 + 90 * needless; };
-    c.report("\"I don't know\": 84.8, 41.1, 33.2 and 36", near(cost(0.17, 0.02), 84.8, 1e-9) && near(cost(0.67, 0.09), 41.1, 1e-9) && near(cost(0.83, 0.18), 33.2, 1e-9) && near(cost(1, 0.4), 36, 1e-9));
+    c.report("\"I don't know\": 87.5, 64.4, 23.4 and 37.8", near(cost(0.17, 0.05), 87.5, 1e-9) && near(cost(0.5, 0.16), 64.4, 1e-9) && near(cost(1, 0.26), 23.4, 1e-9) && near(cost(1, 0.42), 37.8, 1e-9));
 }
 
 void calibration(Checks& c) {
@@ -180,7 +180,7 @@ void calibration(Checks& c) {
     const Values same_for_all(10, 0.4);
     c.report("0.4 for everybody: ECE 0, AUC 0.5, Brier 0.24", near(calibration_error(same_for_all, FRAUD, 10), 0) && near(auc(same_for_all, FRAUD), 0.5) && near(brier(same_for_all, FRAUD), 0.24));
     c.report("10% for ads with 5% and 15%: right on average, 5 points wrong for each kind", near((0.05 + 0.15) / 2, 0.10) && near(std::abs(0.05 - 0.1), std::abs(0.15 - 0.1)));
-    c.report("71 and 105 texts: ECE 0.022", near((71 * 0.01 + 105 * 0.03) / 176, 0.022, 5e-4) && near(71 * 0.01 + 105 * 0.03, 3.86));
+    c.report("67 and 102 texts: ECE 0.056", near((67 * 0.02 + 102 * 0.08) / 169, 0.056, 5e-4) && near(67 * 0.02 + 102 * 0.08, 9.5));
 }
 
 void ranking(Checks& c) {

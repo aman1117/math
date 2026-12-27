@@ -429,9 +429,9 @@ void fenceposts(Checks& checks, Generator& rng) {
         for (int start = 0; start + 1000 < length_of_text; start += 800) ++count;
         return count;
     };
-    bool chunking = chunks(3633) == 5;
+    bool chunking = chunks(3641) == 5;
     for (int n = 201; n <= 12000; ++n) chunking &= chunks(n) == round_up(n - 200, 800);
-    checks.report("chunks of 1,000 with 200 repeated: ⌈(length − 200)/800⌉; 3,633 characters: 5", chunking);
+    checks.report("chunks of 1,000 with 200 repeated: ⌈(length − 200)/800⌉; 3,641 characters: 5", chunking);
     bool twice = true;
     for (int t = 10; t < 200; ++t) {
         int in = 0;

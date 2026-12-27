@@ -260,10 +260,10 @@ calculated threshold (green) sits on the lowest step. The "natural" 0.5 does not
 
 | Threshold | Unanswerable questions refused | Answerable questions refused |
 |---|---|---|
-| 0.15 | 17% | 2% |
-| 0.20 | 67% | 9% |
-| 0.25 | 83% | 18% |
-| 0.30 | 100% | 40% |
+| 0.15 | 17% | 5% |
+| 0.20 | 50% | 16% |
+| 0.25 | 100% | 26% |
+| 0.30 | 100% | 42% |
 
 (a) Which column is the recall, and which one is the false alarm rate? (b) 10 of 100 questions are unanswerable. A made-up answer is ten times as bad
 as a needless refusal. Which threshold do you choose?
@@ -271,8 +271,8 @@ as a needless refusal. Which threshold do you choose?
 <details><summary>Answer</summary>
 
 (a) The assistant should flag the unanswerable ones, so the first column is the recall and the second the false alarm rate. (b) Count 1 for a needless
-refusal and 10 for a made-up answer, for 100 questions. At 0.25: 17% of the 10 unanswerable ones get a made-up answer, $1.7 \cdot 10 = 17$, and 18% of
-the 90 others are refused, 16.2. Together 33.2. The others cost 84.8 (0.15), 41.1 (0.20) and 36 (0.30). So 0.25.
+refusal and 10 for a made-up answer, for 100 questions. At 0.20: half of the 10 unanswerable ones get a made-up answer, $5 \cdot 10 = 50$, and 16% of
+the 90 others are refused, 14.4. Together 64.4. The others cost 87.5 (0.15), 23.4 (0.25) and 37.8 (0.30). So 0.25.
 
 </details>
 
@@ -379,14 +379,14 @@ low scores too little. One temperature brings all ten groups back to the dashed 
 else. Large networks are often too sure of themselves. And a new version of a model has a new scale: a threshold that was right for the old one must
 be chosen again.
 
-**Your turn.** A model predicts whether a text is relevant. 71 texts got a score between 0.2 and 0.4, on average 0.29, and 28% of them were relevant.
-105 texts got a score between 0.1 and 0.2, on average 0.14, and 17% were relevant. What is the ECE of these two groups? Does the model promise too
+**Your turn.** A model predicts whether a text is relevant. 67 texts got a score between 0.2 and 0.4, on average 0.28, and 30% of them were relevant.
+102 texts got a score between 0.1 and 0.2, on average 0.14, and 22% were relevant. What is the ECE of these two groups? Does the model promise too
 much or too little?
 
 <details><summary>Answer</summary>
 
-The gaps are 0.01 and 0.03. Weighted: $(71 \cdot 0.01 + 105 \cdot 0.03) / 176 = 3.86 / 176 = 0.022$. That is small: 2 percentage points. The first
-group promises a little too much, the second a little too little.
+The gaps are 0.02 and 0.08. Weighted: $(67 \cdot 0.02 + 102 \cdot 0.08) / 169 = 9.5 / 169 = 0.056$, almost 6 percentage points. In both groups
+more texts are relevant than the scores say: the model promises too little, most of all in the second group.
 
 </details>
 

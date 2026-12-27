@@ -215,7 +215,7 @@ to $n^2$. (The "=" is only a habit. Read it as "is".)
 
 **When the constant wins.** Read point 3 the other way round: *below* $b / a$ the "bad" plan is the better one. This is not rare.
 
-- **Little data.** A search over 275 texts compares the question with all 275 of them in 5 µs. No index can save much there.
+- **Little data.** A search over 319 texts compares the question with all 319 of them in 5 µs. No index can save much there.
 - **A jump against a scan.** A hard disk needs about 10 ms to jump to another place. In the same time it reads 2 MB that lie side by side. So an
   index that needs 3 jumps is as slow as reading 6 MB.
 - **Databases know this.** PostgreSQL counts 1 for the next page of a table (a block of 8 KB) and 4 for a page somewhere else. An index finds $m$
@@ -251,7 +251,7 @@ added, and that pushed *every* server over its limit of threads.
 **Where it is used.**
 [databases: four joins, and how their work grows](https://github.com/aman1117/system-design/blob/main/databases/README.md#3-query-execution-plans-statistics-and-joins) ·
 [partitioning: find a server in O(1), O(log N) or O(N)](https://github.com/aman1117/system-design/blob/main/partitioning/README.md#54-choosing) ·
-[rag: 275 texts need no index](https://github.com/aman1117/ml/blob/main/rag/README.md#8-vector-indexes-exact-ivf-pq-hnsw) ·
+[rag: 319 texts need no index](https://github.com/aman1117/ml/blob/main/rag/README.md#8-vector-indexes-exact-ivf-pq-hnsw) ·
 [transformer: when the square of the length takes over](https://github.com/aman1117/ml/blob/main/transformer/README.md#11-cost-why-long-context-is-expensive) ·
 [estimation: threads that grow with the fleet](https://github.com/aman1117/system-design/blob/main/estimation/README.md#136-aws-kinesis-november-2020-a-resource-that-grew-with-the-fleet-postmortem)
 

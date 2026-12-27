@@ -355,19 +355,19 @@ void fig_rare_words() {
     Figure fig(12, 4.4);
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
-    const double N = 275;
+    const double N = 319;
     std::vector<double> df, plain, smooth;
     for (double d = 1; d <= N; d += 0.5) df.push_back(d), plain.push_back(std::log(N / d)), smooth.push_back(std::log((N + 1) / (d + 0.5)));
     a.plot(df, plain, color(GREY), ls("--"), lw(1.6), label("ln(N / df)"));
     a.plot(df, smooth, color(BLUE), lw(2.4), label("BM25: ln((N + 1) / (df + 0.5))"));
-    for (const auto& [name, d] : std::vector<std::pair<std::string, double>>{{"alibi", 3}, {"im2col", 11}, {"attention", 91}}) {
+    for (const auto& [name, d] : std::vector<std::pair<std::string, double>>{{"alibi", 3}, {"im2col", 12}, {"attention", 103}}) {
         const double v = std::log((N + 1) / (d + 0.5));
         a.plot({d}, {v}, "o", color(ORANGE), ms(8), zorder(3));
         a.text(d, v, f("{}: in {:g}, worth {:.2f}", name, d, v), offset(9, 3), fontsize(10.5));
     }
-    a.set_xlim(-4, 280);
+    a.set_xlim(-4, 325);
     a.set_ylim(0, 5.9);
-    a.set_xlabel("df: how many of the 275 texts contain the word");
+    a.set_xlabel("df: how many of the 319 texts contain the word");
     a.set_ylabel("idf: the surprise (nats)");
     a.set_title("A rare word tells more");
     a.legend(loc("upper right"));
