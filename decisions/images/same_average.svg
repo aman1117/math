@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 773.29 333.2" width="1031.05" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="57.64" y="23.48" width="693.36" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="773.29" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M58.64 294.54L81.45 286.77 98.05 280.67 134.69 268.31 156.81 260.32 184.47 250.76 224.57 236.34 251.53 227.06 257.06 224.96 274.34 219.14 286.79 214.65 302.69 209.51 331.04 199.24 365.6 187.37 371.13 185.22 380.12 182.25 387.73 179.44 397.41 176.26 415.38 169.71 425.75 166.33 445.11 159.11 451.33 157.05 458.25 154.41 477.6 147.92 492.12 142.46 500.42 139.63 512.86 134.99 518.39 133.23 544.67 124.04 562.64 118.11 570.25 115.36 577.16 113.21 591.68 108.2 597.9 105.79 619.33 98.44 622.79 97.08 649.06 87.85 667.73 80.95 689.85 73.35 697.46 70.48 708.52 66.7 722.35 61.67 727.19 60.13 750 51.9" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M58.64 294.54L321.36 294.54 321.36 193.17 585.46 193.17 585.46 91.79 750 91.79" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M58.64 24.48L58.64 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M58.64 294.54L750 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M58.64 294.54L58.64 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="58.64" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M196.91 294.54L196.91 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="196.91" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2,000</text>
+<path d="M335.18 294.54L335.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="335.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4,000</text>
+<path d="M473.46 294.54L473.46 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="473.46" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">6,000</text>
+<path d="M611.73 294.54L611.73 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="611.73" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">8,000</text>
+<path d="M750 294.54L750 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="750" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10,000</text>
+<text x="404.32" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">number of power failures that kill 10 of 1,000 machines</text>
+<path d="M58.64 294.54L55.14 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M58.64 260.78L55.14 260.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="263.48" font-size="10" fill="#1a1a1a" text-anchor="end">10,000</text>
+<path d="M58.64 227.03L55.14 227.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="229.73" font-size="10" fill="#1a1a1a" text-anchor="end">20,000</text>
+<path d="M58.64 193.27L55.14 193.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="195.97" font-size="10" fill="#1a1a1a" text-anchor="end">30,000</text>
+<path d="M58.64 159.51L55.14 159.51" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="162.21" font-size="10" fill="#1a1a1a" text-anchor="end">40,000</text>
+<path d="M58.64 125.75L55.14 125.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="128.45" font-size="10" fill="#1a1a1a" text-anchor="end">50,000</text>
+<path d="M58.64 92L55.14 92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="94.7" font-size="10" fill="#1a1a1a" text-anchor="end">60,000</text>
+<path d="M58.64 58.24L55.14 58.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="60.94" font-size="10" fill="#1a1a1a" text-anchor="end">70,000</text>
+<path d="M58.64 24.48L55.14 24.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="52.14" y="27.18" font-size="10" fill="#1a1a1a" text-anchor="end">80,000</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">blocks lost so far</text>
+<text x="494.2" y="101.8" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">copies on random machines:</text>
+<text x="494.2" y="115" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">about 7 blocks in almost every failure</text>
+<text x="338.64" y="245.34" font-size="11" fill="#d9730d" font-weight="bold">fixed groups of three machines: nothing for</text>
+<text x="338.64" y="258.54" font-size="11" fill="#d9730d" font-weight="bold">thousands of failures, then 30,030 blocks at once</text>
+<text x="404.32" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The same average loss. Which line would you rather live with?</text>
+</svg>

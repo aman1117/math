@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 871.56 340.4" width="1162.08" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23.48" width="382.04" height="279.26"/></clipPath>
+<clipPath id="c1"><rect x="476.96" y="23.48" width="382.04" height="279.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="871.56" height="340.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M39.18 301.74L419.22 35.14" fill="none" stroke="#d9730d" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M39.18 136.45L419.22 136.45" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M39.18 195.1L419.22 195.1" fill="none" stroke="#1f5fbf" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M39.18 301.74L191.2 195.1" fill="none" stroke="#d9730d" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M191.2 195.1L419.22 195.1" fill="none" stroke="#1f5fbf" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M191.2 301.74L191.2 195.1" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+</g>
+<path d="M39.18 24.48L39.18 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 301.74L419.22 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 301.74L39.18 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="39.18" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0%</text>
+<path d="M115.19 301.74L115.19 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="115.19" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">20%</text>
+<path d="M191.2 301.74L191.2 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="191.2" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">40%</text>
+<path d="M267.2 301.74L267.2 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="267.2" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">60%</text>
+<path d="M343.21 301.74L343.21 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="343.21" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">80%</text>
+<path d="M419.22 301.74L419.22 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="419.22" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">100%</text>
+<text x="229.2" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">share of the time in which you use the server</text>
+<path d="M39.18 301.74L35.68 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="304.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 248.42L35.68 248.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="251.12" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M39.18 195.1L35.68 195.1" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="197.8" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M39.18 141.78L35.68 141.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="144.48" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 88.46L35.68 88.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="91.16" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M39.18 35.14L35.68 35.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="37.84" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<text x="11.28" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 163.11)">cents per hour of the contract</text>
+<text x="196.9" y="292.41" font-size="10.5" fill="#1a1a1a" font-weight="bold">40% of the time</text>
+<text x="140.89" y="216.7" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">office hours: 30%</text>
+<text x="339.41" y="69" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">by the hour:</text>
+<text x="339.41" y="81.6" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">10 cents</text>
+<text x="415.42" y="131.12" font-size="10.5" fill="#777777" text-anchor="end" font-weight="bold">one-year contract: 6.2</text>
+<text x="415.42" y="215.1" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold">three-year contract: 4</text>
+<g clip-path="url(#c0)">
+<circle cx="191.2" cy="195.1" r="4" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="274.8" cy="136.45" r="4" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="148.29" y="218.4" width="8" height="8" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<text x="229.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Rent or reserve? Follow the lowest line</text>
+<g clip-path="url(#c1)">
+<path d="M477.96 163.11L858 163.11" fill="none" stroke="#222222" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M477.96 163.11L541.3 107.12 858 32.47" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M477.96 163.11L541.3 107.12 858 199.1" fill="none" stroke="#1f5fbf" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M477.96 163.11L541.3 164.71 858 544.61" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<path d="M477.96 24.48L477.96 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M477.96 301.74L858 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M477.96 301.74L477.96 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.96" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M541.3 301.74L541.3 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="541.3" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
+<path d="M604.64 301.74L604.64 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="604.64" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">24</text>
+<path d="M667.98 301.74L667.98 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="667.98" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">36</text>
+<path d="M731.32 301.74L731.32 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="731.32" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">48</text>
+<path d="M794.66 301.74L794.66 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="794.66" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">60</text>
+<path d="M858 301.74L858 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">72</text>
+<text x="667.98" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">months</text>
+<path d="M477.96 269.75L474.46 269.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="471.46" y="272.45" font-size="10" fill="#1a1a1a" text-anchor="end">−400</text>
+<path d="M477.96 216.43L474.46 216.43" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="471.46" y="219.13" font-size="10" fill="#1a1a1a" text-anchor="end">−200</text>
+<path d="M477.96 163.11L474.46 163.11" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="471.46" y="165.81" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M477.96 109.79L474.46 109.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="471.46" y="112.49" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M477.96 56.47L474.46 56.47" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="471.46" y="59.17" font-size="10" fill="#1a1a1a" text-anchor="end">400</text>
+<text x="438.5" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 438.5 163.11)">building has cost more by (1,000 dollars)</text>
+<text x="726.16" y="176.08" font-size="10.5" fill="#1a1a1a" text-anchor="end" font-weight="bold">paid back after 48.5 months</text>
+<text x="726.04" y="47.67" font-size="10.5" fill="#c62828" text-anchor="end" font-weight="bold">2 people keep it running:</text>
+<text x="726.04" y="60.27" font-size="10.5" fill="#c62828" text-anchor="end" font-weight="bold">it never pays off</text>
+<text x="620.48" y="122.76" font-size="10.5" fill="#1f5fbf" font-weight="bold">1.5 people keep it running</text>
+<text x="652.14" y="241.32" font-size="10.5" fill="#2e7d32" font-weight="bold">1.5 people, and the vendor</text>
+<text x="652.14" y="253.92" font-size="10.5" fill="#2e7d32" font-weight="bold">takes 40% more: building</text>
+<text x="652.14" y="266.52" font-size="10.5" fill="#2e7d32" font-weight="bold">is cheaper from the start</text>
+<g clip-path="url(#c1)">
+<circle cx="734.07" cy="163.11" r="4.5" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+<text x="667.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Build or buy? The debt of building</text>
+</svg>

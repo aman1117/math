@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 908.95 340.4" width="1211.93" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="46.96" y="23.48" width="397.04" height="279.26"/></clipPath>
+<clipPath id="c1"><rect x="497.96" y="23.48" width="397.04" height="279.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="908.95" height="340.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M146.72 200.92L146.72 116.9 245.48 200.92Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M245.48 200.92L344.24 200.92 344.24 284.94Z" fill="#f7c1c1" stroke="#c62828" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M47.96 200.92L443 200.92" fill="none" stroke="#222222" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<path d="M47.96 24.48L47.96 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M47.96 301.74L443 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M47.96 301.74L47.96 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="47.96" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M97.34 301.74L97.34 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="97.34" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M146.72 301.74L146.72 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="146.72" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1.0</text>
+<path d="M196.1 301.74L196.1 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="196.1" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1.5</text>
+<path d="M245.48 301.74L245.48 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="245.48" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2.0</text>
+<path d="M294.86 301.74L294.86 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="294.86" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2.5</text>
+<path d="M344.24 301.74L344.24 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="344.24" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3.0</text>
+<path d="M393.62 301.74L393.62 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="393.62" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3.5</text>
+<path d="M443 301.74L443 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="443" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">4.0</text>
+<text x="245.48" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">highest bid of the others (dollars)</text>
+<path d="M47.96 284.94L44.46 284.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="287.64" font-size="10" fill="#1a1a1a" text-anchor="end">−1.0</text>
+<path d="M47.96 242.93L44.46 242.93" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="245.63" font-size="10" fill="#1a1a1a" text-anchor="end">−0.5</text>
+<path d="M47.96 200.92L44.46 200.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="203.62" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M47.96 158.91L44.46 158.91" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="161.61" font-size="10" fill="#1a1a1a" text-anchor="end">0.5</text>
+<path d="M47.96 116.9L44.46 116.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="119.6" font-size="10" fill="#1a1a1a" text-anchor="end">1.0</text>
+<path d="M47.96 74.89L44.46 74.89" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="77.59" font-size="10" fill="#1a1a1a" text-anchor="end">1.5</text>
+<path d="M47.96 32.88L44.46 32.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="41.46" y="35.58" font-size="10" fill="#1a1a1a" text-anchor="end">2.0</text>
+<text x="11.28" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 163.11)">your gain (dollars)</text>
+<g clip-path="url(#c0)">
+<path d="M47.96 32.88L245.48 200.92 443 200.92" fill="none" stroke="#2e7d32" stroke-width="3.4" stroke-linejoin="round"/>
+</g>
+<text x="109.19" y="64.81" font-size="11" fill="#2e7d32" font-weight="bold">you bid 2, your true value</text>
+<path d="M277.39 138.07L183.69 170.19" fill="none" stroke="#d9730d" stroke-width="1.1"/>
+<path d="M188.08 165.72L183.69 170.19 189.9 171.02" fill="none" stroke="#d9730d" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="319.55" y="120.16" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">you bid only 1:</text>
+<text x="319.55" y="132.76" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">these gains are missed</text>
+<path d="M218.77 249.62L303.26 234.78" fill="none" stroke="#c62828" stroke-width="1.1"/>
+<path d="M298.23 238.51L303.26 234.78 297.26 233" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="151.66" y="257.95" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">you bid 3: you win things</text>
+<text x="151.66" y="270.55" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">that cost more than 2</text>
+<text x="245.48" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Second price: no other bid is ever better</text>
+<g clip-path="url(#c1)">
+<path d="M498.96 232.43L894 232.43" fill="none" stroke="#222222" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M498.96 232.43L512.13 218.91 523.98 207.34 535.83 196.33 549 184.75 560.85 174.92 572.7 165.66 585.87 156.03 597.72 147.95 609.57 140.43 622.74 132.74 634.59 126.4 647.76 120.03 659.61 114.88 671.46 110.3 684.63 105.86 696.48 102.46 708.33 99.62 720.18 97.34 732.03 95.63 745.2 94.38 757.05 93.85 770.22 93.92 783.39 94.68 795.24 95.96 807.09 97.8 820.26 100.5 832.11 103.53 845.28 107.55 857.13 111.76 868.98 116.53 882.15 122.49 894 128.45" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<path d="M498.96 232.43L509.49 211.13 514.76 201.15 521.35 189.3 527.93 178.14 533.2 169.71 538.46 161.72 543.73 154.18 549 147.08 554.27 140.43 559.53 134.22 564.8 128.45 570.07 123.13 575.33 118.25 581.92 112.77 587.19 108.89 593.77 104.66 599.04 101.78 604.3 99.34 609.57 97.34 614.84 95.79 620.11 94.68 625.37 94.02 630.64 93.8 635.91 94.02 641.17 94.68 646.44 95.79 651.71 97.34 656.98 99.34 662.24 101.78 667.51 104.66 674.09 108.89 679.36 112.77 683.31 115.98 691.21 123.13 700.43 132.74 709.65 143.7 717.55 154.18 726.77 167.67 735.98 182.52 745.2 198.72 753.1 213.7 761 229.67 894 509.69" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M762.32 301.74L762.32 93.8" fill="none" stroke="#2e7d32" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+<path d="M630.64 301.74L630.64 93.8" fill="none" stroke="#1f5fbf" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4.44 1.92"/>
+</g>
+<path d="M498.96 24.48L498.96 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M498.96 301.74L894 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M498.96 301.74L498.96 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="498.96" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M564.8 301.74L564.8 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="564.8" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<path d="M630.64 301.74L630.64 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="630.64" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1.0</text>
+<path d="M696.48 301.74L696.48 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="696.48" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1.5</text>
+<path d="M762.32 301.74L762.32 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="762.32" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2.0</text>
+<path d="M828.16 301.74L828.16 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="828.16" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2.5</text>
+<path d="M894 301.74L894 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="894" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3.0</text>
+<text x="696.48" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">your bid (dollars). Your value is 2</text>
+<path d="M498.96 287.88L495.46 287.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.46" y="290.58" font-size="10" fill="#1a1a1a" text-anchor="end">−0.2</text>
+<path d="M498.96 232.43L495.46 232.43" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.46" y="235.13" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M498.96 176.97L495.46 176.97" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.46" y="179.67" font-size="10" fill="#1a1a1a" text-anchor="end">0.2</text>
+<path d="M498.96 121.52L495.46 121.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.46" y="124.22" font-size="10" fill="#1a1a1a" text-anchor="end">0.4</text>
+<path d="M498.96 66.07L495.46 66.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.46" y="68.77" font-size="10" fill="#1a1a1a" text-anchor="end">0.6</text>
+<text x="462.28" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 462.28 163.11)">your average gain (dollars)</text>
+<text x="768.9" y="65.81" font-size="11" fill="#2e7d32" font-weight="bold">second price:</text>
+<text x="768.9" y="79.01" font-size="11" fill="#2e7d32" font-weight="bold">best at your value</text>
+<text x="624.06" y="65.81" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">first price:</text>
+<text x="624.06" y="79.01" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">best at half of it</text>
+<g clip-path="url(#c1)">
+<circle cx="762.32" cy="93.8" r="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="630.64" cy="93.8" r="5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="696.48" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">One rival, whose value is between 0 and 4</text>
+</svg>
