@@ -99,7 +99,7 @@ int main() {
         checks.report("that is 8 days a year", near(at_least(60, 3, 0.01) * 365, 8, 0.3));
         checks.report("300 servers: 3 ± 1.7 down, two spares fail 58% of the time, eight 0.4%", near(binomial_stats(300, 0.01), {3, 1.7}, 0.03) && near(at_least(300, 3, 0.01), 0.58, 5e-3) && near(at_least(300, 9, 0.01), 0.004, 5e-4));
         checks.report("1,000,000 users: ± 500; 3 standard deviations off is 1 in 370", near(binomial_stats(1e6, 0.5).sd, 500) && near(1 / (2 * (1 - normal_cdf(3))), 370, 1));
-        checks.report("7 or fewer wins of 21 fair coins: 9.5%, so 7 against 14 can be luck", near(1 - at_least(21, 8, 0.5), 0.095, 5e-4));
+        checks.report("8 or fewer wins of 23 fair coins: 10.5%, so 8 against 15 can be luck", near(1 - at_least(23, 9, 0.5), 0.105, 5e-4));
     }
 
     checks.section("3. Geometric");
@@ -254,7 +254,7 @@ int main() {
         checks.report("wrong in 0.51% of the gaps is once in 200", near(1 / 0.0051, 200, 5));
         checks.report("backup: 246.6 GB cover 99%, 13 of 10,000 nights above 260", near(200 + 2.33 * 20, 246.6) && near(200 + normal_quantile(0.99) * 20, 246.6, 0.1) && near(1e4 * (1 - normal_cdf(3)), 13, 0.6));
         const double cube = 99 * std::pow(1 - 2 / (9 * 99.0) + normal_quantile(0.999) * std::sqrt(2 / (9 * 99.0)), 3);
-        checks.report("the cube root trick for chi-square: 148.3 for 99 degrees of freedom", near(cube, 148.3, 0.05) && near(chi2_sf(cube, 99), 0.001, 2e-5), f("{:.2f}", cube));
+        checks.report("the cube root trick for chi-square: 148 for 99 degrees of freedom, like the exact limit 148.23", near(cube, 148, 0.5) && near(chi2_sf(148.23, 99), 0.001, 1e-6) && near(cube, 148.23, 0.1), f("{:.2f}", cube));
     }
 
     checks.section("8. Lognormal");
@@ -348,7 +348,7 @@ int main() {
         checks.report("two draws have the covariance −v/(N − 1)", covariance);
         checks.report("the example has the mean 0.8", near(hypergeometric_stats(5, 2, 2).mean, 0.8));
         checks.report("100 workers: 77.0% share none, 21% one, 23% at least one, 1 in 75 million all five", near(hypergeometric(100, 5, 5, 0), 0.770, 5e-4) && near(hypergeometric(100, 5, 5, 1), 0.21, 5e-3) && near(1 - hypergeometric(100, 5, 5, 0), 0.23, 5e-3) && near(1 / hypergeometric(100, 5, 5, 5), 75287520, 1));
-        checks.report("with putting back: 0.774", near(std::pow(0.95, 5), 0.774, 5e-4));
+        checks.report("with putting back: 0.774, close; but all five 1 in 3.2 million instead of 1 in 75 million", near(std::pow(0.95, 5), 0.774, 5e-4) && near(1 / std::pow(0.05, 5), 3.2e6, 1));
         checks.report("7 good runs of 10, pick 3: 0.292 and not 34%", near(7 / 10.0 * 6 / 9 * 5 / 8, 0.292, 5e-4) && near(choose(7, 3) / choose(10, 3), 7 / 10.0 * 6 / 9 * 5 / 8, 1e-12) && near(std::pow(0.7, 3), 0.34, 5e-3));
         checks.report("pass@3 with 4 correct of 10: 1 − 20/120 = 5/6", near(choose(6, 3), 20) && near(choose(10, 3), 120) && near(1 - 20 / 120.0, 0.83, 5e-3));
     }

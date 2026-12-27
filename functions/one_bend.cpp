@@ -99,7 +99,10 @@ void loop(double gain) {
         free *= gain, squashed = std::tanh(gain * squashed);
         if (i == 1 || i == 5 || i == 10 || i == 20 || i == 50 || i == 100) print("   {:>6d} {:>18s} {:>20.6f}", i, f("{:,.4g}", free), squashed);
     }
-    print("   {}\n", gain > 1 ? "Without tanh it explodes. With tanh it can't get past 1." : "With a gain of 1 or less both stay small, and the first number dies out.");
+    const double size = std::abs(gain);  // a negative gain only makes the sign jump
+    print("   {}\n", size > 1    ? "Without tanh it explodes. With tanh its size can't get past 1."
+                     : size == 1 ? "Exactly 1 is the border: without tanh the size stays the same, with tanh it shrinks very slowly."
+                                 : "Below 1 each step takes away a part of what is left: both numbers die out.");
 }
 
 void copy_a_wave(int most) {
@@ -131,13 +134,17 @@ void copy_a_wave(int most) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "What one bend between two layers adds.");
-    const int layers = static_cast<int>(args.integer("--layers", 100, "straight layers in experiment 1"));
+    const i64 layers = args.integer("--layers", 100, "straight layers in experiment 1");
     const std::string name = args.choice("--bend", "relu", {"relu", "tanh", "sigmoid", "gelu", "silu", "square"}, "the curve between the layers in experiment 2");
-    const int tries = static_cast<int>(args.integer("--tries", 200000, "random networks in experiment 2"));
+    const i64 tries = args.integer("--tries", 200000, "random networks in experiment 2");
     const double gain = args.real("--gain", 1.5, "the factor of each step in experiment 3");
-    const int pieces = static_cast<int>(args.integer("--pieces", 64, "most ReLUs in experiment 4"));
+    const i64 pieces = args.integer("--pieces", 64, "most ReLUs in experiment 4");
     const i64 seed = args.integer("--seed", 1, "another seed gives other random networks");
     args.done();
+    if (layers < 2 || layers > 1000000 || tries < 1 || tries > 100000000 || !std::isfinite(gain) || pieces < 4 || pieces > 4096) {
+        eprint("allowed: --layers 2 to 1,000,000, --tries 1 to 100,000,000, --pieces 4 to 4,096, --gain any finite number");
+        return 2;
+    }
     Random rng(seed);
     const Bend bend = name == "relu"      ? relu
                       : name == "tanh"    ? Bend([](double x) { return std::tanh(x); })
@@ -145,8 +152,8 @@ int main(int argc, char** argv) {
                       : name == "gelu"    ? gelu
                       : name == "silu"    ? silu
                                           : Bend([](double x) { return x * x; });
-    collapse(layers, rng);
-    alarm(name, bend, tries, rng);
+    collapse(static_cast<int>(layers), rng);
+    alarm(name, bend, static_cast<int>(tries), rng);
     loop(gain);
-    copy_a_wave(pieces);
+    copy_a_wave(static_cast<int>(pieces));
 }

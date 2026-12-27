@@ -105,10 +105,11 @@ void almost_full() {
 }
 
 void tenth_one() {
-    ask(7, "A page is a better match if it contains the search word more often.", "how much more should the 10th occurrence count than the 1st?");
+    ask(7, "A page is a better match if it contains the search word more often.", "should the 10th occurrence count as much as the 1st?");
     table("times on the page", "credit", {1, 2, 4, 8, 16, 32, 64}, [](double x) { return saturating(1.2, x); }, "{:.3f}");
     answer("saturation, x / (x + 1.2)", "almost a line: the first ones count a lot.", "a ceiling at 1. The step from 32 to 64 adds almost nothing.");
-    print("  Half of the ceiling is reached at x = 1.2, the number below the fraction line.");
+    print("  The 1st occurrence earns {:.3f}, the 10th only {:.3f}.", saturating(1.2, 1), saturating(1.2, 10) - saturating(1.2, 9));
+    print("  Half of the ceiling is reached at x = 1.2, the number k in x / (x + k).");
 }
 
 void bend() {
@@ -141,12 +142,12 @@ void loop() {
 }
 
 void mixture() {
-    ask(10, "The model gets 25.5% of 192 new questions right, and 66.7% of 24 questions that it has seen before.", "is the overall score 46%, the middle?");
-    print("  right answers: 49 of 192 and 16 of 24, together 65 of 216 = {}", green(f("{:.1f}%", 6500 / 216.0)));
-    print("  or: {:.3f} × 25.5% + {:.3f} × 66.7% = {:.1f}%\n", 192 / 216.0, 24 / 216.0, 100 * mix(0.255, 0.667, 24 / 216.0));
+    ask(10, "The model gets 24.0% of 192 new questions right, and 66.7% of 24 questions that it has seen before.", "is the overall score 45%, the middle?");
+    print("  right answers: 46 of 192 and 16 of 24, together 62 of 216 = {}", green(f("{:.1f}%", 6200 / 216.0)));
+    print("  or: {:.3f} × 24.0% + {:.3f} × 66.7% = {:.1f}%\n", 192 / 216.0, 24 / 216.0, 100 * mix(0.240, 0.667, 24 / 216.0));
     for (const double t : {0.0, 24 / 216.0, 0.5, 1.0}) {
-        const double m = mix(25.5, 66.7, t);
-        print("  weight of the second group {:>4.0f}%   {}●  {:.1f}%", 100 * t, repeat("─", static_cast<int>((m - 25.5) / 41.2 * 40)), m);
+        const double m = mix(24.0, 66.7, t);
+        print("  weight of the second group {:>4.0f}%   {}●  {:.1f}%", 100 * t, repeat("─", static_cast<int>((m - 24.0) / 42.7 * 40)), m);
     }
     answer("a weighted average, a + t·(b − a)", "t = 0: all a.", "t = 1: all b. It never leaves the range between the two.");
 }
@@ -157,8 +158,12 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "Nine shapes: guess from the sentence, then look at the numbers.");
     const i64 from = args.integer("--from", 1, "start at this step (1 to 10)");
     args.done();
+    if (from < 1 || from > 10) {
+        eprint("--from must be between 1 and 10");
+        return 2;
+    }
     const std::vector<void (*)()> steps = {straight_line, inverse_proportion, everybody_with_everybody, whole_ones, slowest_part, almost_full, tenth_one, bend, loop, mixture};
-    for (i64 i = std::max<i64>(from, 1); i <= static_cast<i64>(steps.size()); ++i) {
+    for (i64 i = from; i <= static_cast<i64>(steps.size()); ++i) {
         steps[static_cast<std::size_t>(i - 1)]();
         if (i < static_cast<i64>(steps.size())) next_step();
     }

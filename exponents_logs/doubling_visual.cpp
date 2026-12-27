@@ -54,8 +54,8 @@ int main(int argc, char** argv) {
     const double number = args.real("--number", 1000000, "the number to reach by doubling (10 to 1e12)");
     const i64 seed = args.integer("--seed", 2, "another seed gives other searches in step 6");
     args.done();
-    if (!(number >= 10 && number <= 1e12)) {
-        eprint("--number must be between 10 and 1e12");
+    if (!(number >= 10 && number <= 1e12) || number != std::floor(number)) {
+        eprint("--number must be a whole number between 10 and 1e12");
         return 2;
     }
 
@@ -73,11 +73,15 @@ int main(int argc, char** argv) {
     next_step();
 
     print("STEP 2: ask the question backwards. How many doublings are {:,.0f} exactly?\n", number);
-    print("  {} doublings give {:,.0f}. A factor of {:.4f} is still missing.", whole, std::exp2(whole), number / std::exp2(whole));
-    print("  So use smaller steps. Half a doubling is √2 = 1.4142: twice that is one doubling.\n");
-    print("  {:>16s} {:>12s} {:>8s} {:>12s} {:>16s}", "step", "its factor", "fits?", "so far", "still missing");
     double missing = number / std::exp2(whole), so_far = whole;
-    for (int part = 2; part <= 1024; part *= 2) {
+    if (missing == 1) {
+        print("  {} doublings give {:,.0f}. Nothing is missing: this number is a power of two.", whole, number);
+    } else {
+        print("  {} doublings give {:,.0f}. A factor of {:.4f} is still missing.", whole, std::exp2(whole), missing);
+        print("  So use smaller steps. Half a doubling is √2 = 1.4142: twice that is one doubling.\n");
+        print("  {:>16s} {:>12s} {:>8s} {:>12s} {:>16s}", "step", "its factor", "fits?", "so far", "still missing");
+    }
+    for (int part = 2; part <= 1024 && missing > 1; part *= 2) {
         const double factor = std::exp2(1.0 / part);
         const bool fits = factor <= missing;
         if (fits) missing /= factor, so_far += 1.0 / part;
@@ -103,7 +107,7 @@ int main(int argc, char** argv) {
     double product = 1;
     for (int i = 1; i <= 1000; ++i) {
         product *= 0.25;
-        if (i == 1 || i == 2 || i == 10 || i == 100 || i == 500 || i == 1000) print("  {:>12,} {:>16s} {:>16,}", i, product == 0 ? red("               0") : f("{:.2g}", product), 2 * i);
+        if (i == 1 || i == 2 || i == 10 || i == 100 || i == 500 || i == 1000) print("  {:>12,} {:>16s} {:>16,}", i, product == 0 ? red("               0") : f("{:.3g}", product), 2 * i);
     }
     print("\n  The product becomes smaller than the smallest number a computer can store. The sum");
     print("  stays an ordinary number. {}, so training code adds logarithms.", bold("A product becomes a sum"));

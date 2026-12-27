@@ -5,16 +5,16 @@
 </defs>
 <rect x="0.55" y="-1" width="864.9" height="318.8" fill="#ffffff"/>
 <g clip-path="url(#c0)">
-<rect x="40.85" y="66.46" width="67.11" height="103.55" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="29.13" y="66.46" width="67.11" height="103.55" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
 <rect x="384.4" y="133.4" width="23.73" height="36.61" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
-<path d="M31.44 173.94L437.67 173.94" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+<path d="M19.72 173.94L437.67 173.94" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
 </g>
-<path d="M74.4 189.68L103.92 189.68" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
-<path d="M97.52 192.88L103.92 189.68 97.52 186.48" fill="none" stroke="#1f5fbf" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M80.8 186.48L74.4 189.68 80.8 192.88" fill="none" stroke="#1f5fbf" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M116.42 189.68L396.27 189.68" fill="none" stroke="#d9730d" stroke-width="1.4"/>
+<path d="M62.69 189.68L93.5 189.68" fill="none" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M87.1 192.88L93.5 189.68 87.1 186.48" fill="none" stroke="#1f5fbf" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M69.09 186.48L62.69 189.68 69.09 192.88" fill="none" stroke="#1f5fbf" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M106 189.68L396.27 189.68" fill="none" stroke="#d9730d" stroke-width="1.4"/>
 <path d="M389.87 192.88L396.27 189.68 389.87 186.48" fill="none" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M122.82 186.48L116.42 189.68 122.82 192.88" fill="none" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M112.4 186.48L106 189.68 112.4 192.88" fill="none" stroke="#d9730d" stroke-width="1.4" stroke-linejoin="round"/>
 <path d="M8 280.14L461.11 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="M31.44 280.14L31.44 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="31.44" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">20%</text>
@@ -29,13 +29,13 @@
 <path d="M422.05 280.14L422.05 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="422.05" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">70%</text>
 <text x="234.56" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">score</text>
-<text x="74.4" y="57.96" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">192 questions: 25.5%</text>
+<text x="62.69" y="57.96" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">192 questions: 24.0%</text>
 <text x="396.27" y="124.9" font-size="10.5" fill="#d9730d" text-anchor="middle" font-weight="bold">24 questions: 66.7%</text>
 <g clip-path="url(#c0)">
-<path d="M110.17 177.88L96.1 209.34 124.23 209.34Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<path d="M99.75 177.88L85.69 209.34 113.81 209.34Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
 </g>
-<text x="110.17" y="226.21" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">30.1%</text>
-<text x="253.22" y="205.42" font-size="10.5" fill="#d9730d" text-anchor="middle">8 times as far away, 1/8 of the weight</text>
+<text x="99.75" y="226.21" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">28.7%</text>
+<text x="248.01" y="205.42" font-size="10.5" fill="#d9730d" text-anchor="middle">8 times as far away, 1/8 of the weight</text>
 <text x="234.56" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The average is where a seesaw is in balance</text>
 <g clip-path="url(#c1)">
 <path d="M495.51 233.66L581.82 210.41 668.12 163.93 754.43 70.96 840.74 47.72" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>

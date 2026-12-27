@@ -41,8 +41,11 @@ inline Problem part_of_an_hour(Random& rng) {
 inline Problem negative_power(Random& rng) {
     const int root = static_cast<int>(rng.randint(2, 10)), rank = root * root, first = static_cast<int>(rng.randint(2, 30)) * 1000;
     const double alpha = rng.choice(std::vector<double>{0.5, 1.0, 1.5}), power = std::pow(rank, alpha), x = first / power;
+    const std::string by_hand = alpha == 0.5   ? f("{}^0.5 is the root of {}, that is {}.", rank, rank, root)
+                                : alpha == 1.0 ? f("{}^1 = {}.", rank, rank)
+                                               : f("{}^1.5 = {}^1 × {}^0.5 = {} × {} = {:g}.", rank, rank, rank, rank, root, power);
     return {f("Requests fall with the popularity rank r of a key like r^−{:g}. The key with rank 1 gets {:,} requests per second. How many does the key with rank {} get?", alpha, first, rank), x, "per second",
-            f("The minus sign means \"divide\": {}^−{:g} = 1 / {}^{:g}.\n{}^{:g} = {:g} (the root of {} is {}).\n{:,} / {:g} = {:.4g}", rank, alpha, rank, alpha, rank, alpha, power, rank, root, first, power, x)};
+            f("The minus sign means \"divide\": {}^−{:g} = 1 / {}^{:g}.\n{}\n{:,} / {:g} = {:.4g}", rank, alpha, rank, alpha, by_hand, first, power, x)};
 }
 
 // ---------------------------------------------------------------- exponential growth
@@ -74,7 +77,7 @@ inline Problem backoff_wait(Random& rng) {
     const double base = rng.choice(std::vector<double>{0.1, 0.5, 1, 2, 5});
     const int cap = rng.choice(std::vector<int>{30, 60, 120, 300}), n = static_cast<int>(rng.randint(4, 11));
     const double raw = base * std::exp2(n - 1), x = std::min<double>(cap, raw);
-    return {f("A client waits {:g} s before its first retry and doubles the wait before every further retry, but it never waits longer than {} s. How long does it wait before retry number {}?", base, cap, n), x, "s",
+    return {f("A client waits {:g} s before its first retry and doubles the wait before every further retry, but it never waits longer than {} s. How long does it wait before its {}th retry?", base, cap, n), x, "s",
             f("The first wait is doubled {} times: {:g} × 2^{} = {:,g} s.\n{}", n - 1, base, n - 1, raw, raw > cap ? f("That is above the cap, so it waits {} s.", cap) : f("That is below the cap of {} s.", cap)), EXACT};
 }
 
@@ -106,16 +109,23 @@ inline Problem how_long_until(Random& rng) {
 inline Problem nats_to_bits(Random& rng) {
     const double nats = static_cast<double>(rng.randint(20, 600)) / 100, x = nats / std::log(2);
     return {f("A program computes its loss with std::log and prints {:.2f} per token. How many bits per token is that?", nats), x, "bits",
-            f("std::log has the base e. To change to base 2, divide by ln 2:\n{:.2f} / 0.693 = {:.4g}", nats, x), 0.01};
+            f("std::log has the base e. To change to base 2, divide by ln 2:\n{:.2f} / 0.6931 = {:.4g}", nats, x), 0.01};
 }
 
 // ---------------------------------------------------------------- rules of logarithms
 
 inline Problem log_by_hand(Random& rng) {
-    const int twos = static_cast<int>(rng.randint(0, 4)), threes = static_cast<int>(rng.randint(twos == 0 ? 1 : 0, 3)), tens = static_cast<int>(rng.randint(0, 7));
-    const double n = std::pow(2, twos) * std::pow(3, threes) * std::pow(10, tens), x = std::log10(n);
+    const int twos = static_cast<int>(rng.randint(0, 4)), threes = static_cast<int>(rng.randint(twos == 0 ? 1 : 0, 3)), tens = static_cast<int>(rng.randint(twos + threes == 1 ? 1 : 0, 7));
+    const double n = std::pow(2, twos) * std::pow(3, threes) * std::pow(10, tens), x = twos * 0.301 + threes * 0.477 + tens;
+    std::vector<std::string> factors, terms;
+    const auto add = [&](int k, const std::string& base, const std::string& log) {  // base^k; a power 0 is left out
+        if (k == 0) return;
+        factors.push_back(k == 1 ? base : f("{}^{}", base, k));
+        terms.push_back(base == "10" ? f("{}", k) : k == 1 ? log : f("{} × {}", k, log));
+    };
+    add(twos, "2", "0.301"), add(threes, "3", "0.477"), add(tens, "10", "1");
     return {f("Without a calculator: what is log10 of {:,.0f}? You know log10 2 = 0.301 and log10 3 = 0.477.", n), x, "",
-            f("{:,.0f} = 2^{} × 3^{} × 10^{}. Products become sums and powers become factors:\n{} × 0.301 + {} × 0.477 + {} = {:.4g}", n, twos, threes, tens, twos, threes, tens, x), 0.004};
+            f("{:,.0f} = {}. Products become sums and powers become factors:\n{} = {:.4g}", n, join(factors, " × "), join(terms, " + "), x), 0.004};
 }
 
 inline Problem password_bits(Random& rng) {
@@ -185,7 +195,8 @@ inline Problem slope_is_the_exponent(Random& rng) {
     const double k = rng.choice(std::vector<double>{-3, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 3}), x1 = rng.choice(std::vector<double>{1, 2, 5, 10, 50}), y1 = static_cast<double>(rng.randint(2, 9)) * (k < 0 ? 1e6 : 1);
     const double x2 = x1 * 100, y2 = y1 * std::pow(100, k);
     return {f("Both axes of a chart are logarithmic. A straight line goes through the points ({:,g} | {:,.10g}) and ({:,g} | {:,.10g}). So y is proportional to x to the power of … ?", x1, y1, x2, y2), k, "",
-            f("Count factors of ten. To the right: {:,g} / {:,g} = 100, that is 2 of them.\n{}: {:g} of them.\nThe slope is the exponent: {:g} / 2 = {:g}", x2, x1, k > 0 ? "Up" : "Down, so negative", 2 * k, 2 * k, k)};
+            f("Count factors of ten. To the right: {:,g} / {:,g} = 100, that is 2 of them.\n{}\nThe slope is the exponent: {:g} / 2 = {:g}", x2, x1,
+              k > 0 ? f("Up: {:g} of them.", 2 * k) : f("Down: {:g} of them, so count them as {:g}.", -2 * k, 2 * k), 2 * k, k)};
 }
 
 inline Problem middle_of_a_log_axis(Random& rng) {

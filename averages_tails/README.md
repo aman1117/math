@@ -80,7 +80,8 @@ P\big(\lvert \bar X_n - \mu \rvert \ge \varepsilon\big) \;\to\; 0 \qquad \text{a
 **Why it is true.** The module on averages and spread has proved everything we need.
 
 1. The average of $n$ independent results has the expected value $\mu$ and the standard deviation $\sigma / \sqrt{n}$, where $\sigma$ is the
-   standard deviation of one result ([Adding random quantities](../expectation/README.md#adding-random-quantities)).
+   standard deviation of one result ([Adding random quantities](../expectation/README.md#adding-random-quantities)). (If $\sigma = 0$, every
+   result is $\mu$, and there is nothing to prove.)
 2. Measure the margin in these standard deviations: $\varepsilon$ is $k = \varepsilon \sqrt{n} / \sigma$ of them.
 3. At most $1/k^2$ of all cases are $k$ or more standard deviations away from the mean, whatever the shape. That is Chebyshev's inequality
    ([Standard deviation](../expectation/README.md#standard-deviation)). So:
@@ -94,11 +95,12 @@ limit is $0.25 / (100 \cdot 0.01) = 0.25$, that is 25%. After 1,000 questions it
 much smaller (5.7% for 100 questions), but a limit that goes to 0 is all we need. (This proof needs a finite $\sigma$. The law also holds
 without it, as long as $\mu$ exists. That proof is longer, and we leave it out.)
 
-**"With probability 1".** Servers in a Raft cluster wait for a random time before they ask for votes, so that two of them rarely ask at the
-same moment. Sometimes they still do. Then nobody wins, and a new round starts. Say that a round fails with probability 0.38, independently
-of the others. Then the first $k$ rounds all fail with probability $0.38^k$: 38%, 14%, 5.5%, … This goes to 0. People say that the election
-ends **with probability 1**, or **almost surely**. It does not mean that some round is guaranteed to be the last one. (There is also a
-*strong* law of large numbers: with probability 1, the running average of one endless run settles at the expected value.)
+**"With probability 1".** In Raft, a method to elect a leader, every server waits for a random time before it asks for votes, so that two of
+them rarely ask at the same moment. Sometimes they still do. Then nobody wins, and a new round starts. Say that a round fails with
+probability 0.38, independently of the others. Then the first $k$ rounds all fail with probability $0.38^k$: 38%, 14%, 5.5%, … This goes
+to 0. People say that the election ends **with probability 1**, or **almost surely**. It does not mean that some round is guaranteed to be
+the last one. (There is also a *strong* law of large numbers: with probability 1, the running average of one endless run settles at the
+expected value.)
 
 **Careful.** *"With enough data the average is right."* It settles at the expected value of *what you sample*. Two things can go wrong:
 
@@ -122,14 +124,14 @@ is 0.2%. The load is balanced although nobody corrected the start.
 [caching: 40,000 simulated requests land about 1% from the formula](https://github.com/aman1117/system-design/blob/main/caching/README.md#4-the-hit-ratio-math-latency-backend-load-and-the-value-of-one-point) ·
 [search: word statistics of one shard agree with all shards, if shards are large and random](https://github.com/aman1117/system-design/blob/main/search_geo/README.md#7-distributed-search-sharding-scatter-gather-global-idf-and-the-tail) ·
 [S3: the bursts of many customers cancel](https://github.com/aman1117/system-design/blob/main/case_studies/architectures.md#6-amazon-s3-durability-as-a-process-strong-consistency-as-an-upgrade) ·
-[mlp: more data against overfitting](https://github.com/aman1117/ml/blob/main/mlp/README.md#9-overfitting-and-underfitting) ·
+[serving: 200,000 draws come close to the exact probabilities](https://github.com/aman1117/ml/blob/main/serving/README.md#7-speculative-decoding) ·
 [consensus: why Raft picks random timeouts](https://github.com/aman1117/system-design/blob/main/consensus/README.md#5-raft-i-terms-and-leader-election)
 
 ---
 
 ## The standard error
 
-**The question.** A language model answers 65 of 216 test questions right: 30.1%. With 216 other questions of the same kind, the score would
+**The question.** A language model answers 62 of 216 test questions right: 28.7%. With 216 other questions of the same kind, the score would
 be different. By how much, usually: 0.3 points, 3 points or 10 points? And how many questions do you need for half of that error?
 
 **Small example.** Make it so small that we can list everything. A model is right half of the time.
@@ -164,10 +166,10 @@ You never know $p$ exactly. Put the measured share in its place. It is written $
 other values use the standard deviation $s$ of your sample ([dividing by N − 1](../expectation/README.md#n-or-n-minus-1)). So for the
 question:
 
-$$\hat p = \frac{65}{216} = 0.301 \qquad \text{SE} = \sqrt{\frac{0.301 \cdot 0.699}{216}} = 0.031$$
+$$\hat p = \frac{62}{216} = 0.287 \qquad \text{SE} = \sqrt{\frac{0.287 \cdot 0.713}{216}} = 0.031$$
 
 The score is usually about 3 points off. About 95 of 100 averages lie within *two* standard errors of the truth (the
-[next lesson](#the-central-limit-theorem) says why), so people write 30 ± 6 points. What exactly the 95% mean is a lesson of its own:
+[next lesson](#the-central-limit-theorem) says why), so people write 29 ± 6 points. What exactly the 95% mean is a lesson of its own:
 [Confidence intervals](../statistics/README.md#confidence-intervals).
 
 **Why it is true.** For the average of $n$ independent values:
@@ -196,16 +198,16 @@ The last step uses $p(1-p) \le 1/4$. So "one over the margin squared" is enough 
 
 | Margin (two SE) | ± 10 points | ± 5 | ± 3 | ± 1 | ± 0.1 |
 |---|---|---|---|---|---|
-| Samples | 100 | 400 | 1,111 | 10,000 | 1,000,000 |
+| Samples (rounded up) | 100 | 400 | 1,112 | 10,000 | 1,000,000 |
 
-With 1.96 instead of 2, ± 3 points take 1,067 answers. This is why an opinion poll of about 1,000 people reports ± 3 points. For the average
+With 1.96 instead of 2, ± 3 points take 1,068 answers. This is why an opinion poll of about 1,000 people reports ± 3 points. For the average
 of other values the same steps give $n = 4 \sigma^2 / m^2$. (To see a *difference* between two groups you need more:
 [Errors, power and sample size](../inference/README.md#errors-power-and-sample-size).)
 
 ![Two standard errors against the number of samples on log scales](images/how_many.svg)
 
-**What to look at:** every line falls by one step while it moves two steps to the right. One more correct digit costs 100 times the samples,
-for every share. The dots are simulated.
+**What to look at:** one step to the right is 10 times the samples, and every line falls by one step. That is a factor of about 3, exactly
+$\sqrt{10}$. So one more correct digit, a factor of 10, costs 100 times the samples, for every share. The dots are simulated.
 
 **Small samples** show very little. With 40 questions the score can only move in steps of $1/40$, that is 2.5 points. With 6 questions the
 standard error is up to 20 points: a story, not a measurement.
@@ -235,7 +237,7 @@ The same idea tells you how tolerant an automatic test must be. A test that allo
 | *number* of yes among $n$ | $\sqrt{np(1-p)}$ | 20,000 keys on 10 nodes: 2,000 ± 42 keys per node |
 | rare events, relative | $1 / \sqrt{\text{events seen}}$ | 400 events: 5% |
 | standard deviation, relative (bell-shaped data) | $1 / \sqrt{2(n-1)}$ | 30 runs: 13% |
-| HyperLogLog with $m$ registers, relative | $1.04 / \sqrt{m}$ | $m = 16{,}384$: 0.8% |
+| [HyperLogLog](../sketches/README.md#counting-distinct-things-hyperloglog) with $m$ registers, relative | $1.04 / \sqrt{m}$ | $m = 16{,}384$: 0.8% |
 
 The first four rows follow from this lesson. The last two are not proved here; the check program measures them.
 
@@ -244,7 +246,7 @@ The first four rows follow from this lesson. The last two are not proved here; t
 - *"More data makes the standard deviation smaller."* No. The standard deviation describes single values, and they stay as spread out as
   they are. The standard *error* describes the average, and that one shrinks.
 - *"216 questions are 216 pieces of evidence."* Only if they are independent. In the example the questions belong to 7 paragraphs, and
-  questions on the same paragraph succeed or fail together. The honest standard error is 8.1 points, not 3.1.
+  questions on the same paragraph succeed or fail together. The honest standard error is 7.6 points, not 3.1.
 - *"0 failures in 200 runs, so the failure rate is 0."* The formula gives $\sqrt{0 \cdot 1 / 200} = 0$, and that is nonsense. Code that
   fails in 1.5% of all runs still survives 200 runs with probability $0.985^{200} \approx 5$%. After $n$ runs without a failure, a rate of
   up to about $3/n$ is possible. This is the rule of three ([Confidence intervals](../statistics/README.md#confidence-intervals)).
@@ -338,23 +340,25 @@ bell curve were exact, 2.5% of them would be more than 1.96 SE too high, and 2.5
 | more than 1.96 SE too high | 5.2% | 3.7% | 3.0% | 2.7% | 2.5% |
 | more than 1.96 SE too low | 0.0% | 1.0% | 1.9% | 2.2% | 2.5% |
 
-A rule from online experiments asks for $355 \cdot \gamma^2$ values per group. Then both sides stay between 2% and 3%. The purchases of the
-question have a skewness of 7.3, so this means about 19,000 visitors per group. At Bing the revenue per user had a skewness of about 18, and
-the rule asks for 114,000 users (rule 7 in
-[Kohavi et al., 2014](https://www.exp-platform.com/Documents/2014%20experimentersRulesOfThumb.pdf)).
+A rule from online experiments asks for $355 \cdot \gamma^2$ values per average. Then both sides stay between 2% and 3%. The purchases of
+the question have a skewness of 7.3, so this means about 19,000 visitors. At Bing the revenue per user had a skewness of about 18, and the
+rule asks for 114,000 users (rule 7 in [Kohavi et al., 2014](https://www.exp-platform.com/Documents/2014%20experimentersRulesOfThumb.pdf)).
+A *difference* between two groups of the same size needs far fewer: both averages are lopsided in the same way, and this cancels. In a
+simulation of the shop, 1,000 visitors per group already give 2.5% on each side. With 9,000 and 1,000 visitors it does not cancel: 4.6% on
+one side and 1.2% on the other.
 
 **Careful.** *"With enough data, response times follow a bell curve."* No. Their *averages* do. Single response times keep their long tail,
 however many you collect. So never use the bell curve to guess a p99: in an example of the estimation module, "mean plus 2.33 standard
 deviations" gives 368 ms, and the real p99 is 952 ms.
 
-**Your turn.** Requests take 100 ms on average with a standard deviation of 300 ms, a very lopsided shape. You average 900 independent
-requests. How often is that average above 120 ms? And how often is a *single* request above 120 ms?
+**Your turn.** Requests take 100 ms on average with a standard deviation of 100 ms and a skewness of 2. You average 2,500 independent
+requests. Are these enough for a bell curve? How often is that average above 104 ms? And how often is a *single* request above 104 ms?
 
 <details><summary>Answer</summary>
 
-The standard error is $300 / \sqrt{900} = 10$ ms, so 120 ms is two standard errors above the mean. A bell curve is that high in about 2.3%
-of all cases. For a single request we can't say: it does not follow a bell curve, and the mean and the standard deviation alone don't tell
-us.
+The rule asks for $355 \cdot 2^2 = 1420$ values, so 2,500 are enough. The standard error is $100 / \sqrt{2500} = 2$ ms, so 104 ms is two
+standard errors above the mean. A bell curve is that high in about 2.3% of all cases. For a single request we can't say: it does not follow
+a bell curve, and the mean and the standard deviation alone don't tell us.
 
 </details>
 
@@ -383,7 +387,8 @@ distances had a fixed budget. Here the errors themselves have one.
 **What to look at:** on the left, the red blocks of 300: a fourth one does not fit into the budget. On the right, how a sketch turns a weak
 guarantee into a strong one (explained below).
 
-**In symbols.** Let $X$ be a quantity that is **never negative**, and $a$ any number above 0. **Markov's inequality** says:
+**In symbols.** Let $X$ be a quantity that is **never negative** and has an average above 0. Let $a$ be any number above 0. **Markov's
+inequality** says:
 
 ```math
 P\big(X \ge a \cdot \mathbb{E}[X]\big) \;\le\; \frac{1}{a}
@@ -453,8 +458,8 @@ The standard error is $0.5 / \sqrt{1{,}000{,}000} = 0.05$ points, and group A ha
 Chebyshev's inequality only promises that this happens in at most 1 of 100 tests. Is it luck?
 
 **Small example.** Toss a coin 10 times. How rare are 9 or 10 heads? By counting: $10 + 1 = 11$ of the 1,024 lists, 1.1%. Chebyshev's limit
-is $2.5 / 4^2 = 16$%. Here is a trick that gives a better limit. Play a game: you start with 1 dollar, every head triples your money, every
-tail changes nothing.
+is $2.5 / 4^2 = 16$%: the variance of ten tosses is $10 \cdot \frac{1}{4} = 2.5$, and 9 heads are 4 above the average of 5. Here is a trick
+that gives a better limit. Play a game: you start with 1 dollar, every head triples your money, every tail changes nothing.
 
 - One toss multiplies your money by 3 or by 1, so by 2 on average. The tosses are independent, so after ten tosses you have $2^{10} = 1024$
   dollars on average.
@@ -471,7 +476,7 @@ limit by the same factor below 1.
 
 **What to look at:** the vertical axes are log scales, so every tick is 100 or 1,000 times rarer than the one above. On the left Chebyshev's
 limit becomes almost flat, but Hoeffding's limit (the formula below) and the true chance keep falling in a straight line: every 100
-questions make them 7 to 9 times smaller. On the right, the same for larger and larger errors.
+questions make them 7 to 10 times smaller. On the right, the same for larger and larger errors.
 
 **In symbols.** Let $\bar X$ be the average of $n$ **independent** values that all lie **between 0 and 1**, and $\mu$ its expected value.
 **Hoeffding's inequality** says:
@@ -503,8 +508,9 @@ $1 + \frac{x^2}{2} + \frac{x^4}{24} + \frac{x^6}{720} + \dots$ remains. The othe
 $e^{x^2/2} = 1 + \frac{x^2}{2} + \frac{x^4}{8} + \frac{x^6}{48} + \dots$. Term by term the second line is at least as large: 24 is more than
 8, 720 is more than 48, and so on, because $(2k)! \ge 2^k \cdot k!$. With $x = s/2$ this is step 2.
 
-For other values between 0 and 1 only step 2 changes. The limit $e^{s^2/8}$ still holds, because no such value has a larger variance than
-the fair coin (1/4). This is called Hoeffding's lemma. We don't prove it here, but the check program tests it.
+For other values between 0 and 1 only step 2 changes. The limit $e^{s^2/8}$ still holds. This is called Hoeffding's lemma. The idea behind
+it: no quantity between 0 and 1 has a larger variance than the fair coin (1/4). That is only a hint and not a proof. We leave the proof out,
+and the check program tests the lemma with many numbers.
 
 **For counts: Chernoff's inequality.** Let a count be the sum of independent yes/no results, and $m$ its expected value. Then for
 $0 < r \le 1$:
@@ -513,7 +519,7 @@ $$P(\text{count} \ge (1 + r) m) \le e^{-r^2 m / 3}$$
 
 The proof is the same game with other numbers; we leave it out. The point is that only the *expected count* $m$ matters. Spread 1,000,000
 keys over 100 servers with a hash function: $m = 10{,}000$ keys each. The chance that one server gets 10% more is at most
-$e^{-33} = 3 \cdot 10^{-15}$, and for any of the 100 servers at most 100 times that ([union bound](../probability/README.md#not-or-and)).
+$e^{-33.3} = 3 \cdot 10^{-15}$, and for any of the 100 servers at most 100 times that ([union bound](../probability/README.md#not-or-and)).
 With only 100 keys per server the limit is $e^{-0.33} = 72$% and promises nothing; the true chance is 17%. Hashing balances the load only
 when every server gets many keys.
 
@@ -534,8 +540,8 @@ for far too many samples; then count events, as in the lesson on the standard er
 range**. A single response time can have a long tail that falls much more slowly. And if all clients retry at the same second, they are not
 independent, and no formula of this lesson holds.
 
-**Your turn.** An eval has 2,000 independent questions, each scored between 0 and 1. What does Hoeffding's inequality guarantee for an error
-of 5 points or more?
+**Your turn.** An eval (a test for a model) has 2,000 independent questions, each scored between 0 and 1. What does Hoeffding's inequality
+guarantee for an error of 5 points or more?
 
 <details><summary>Answer</summary>
 
@@ -731,13 +737,14 @@ errors one check fails with probability 0.00006, and at least one of 50 with pro
 
 </details>
 
-**7.** A batch job runs 10,000 independent tasks, one after the other. A task takes 2 s on average with a standard deviation of 6 s, a very
-lopsided shape. How long does the batch take, and how often does it take longer than 21,200 s?
+**7.** A batch job runs 10,000 independent tasks, one after the other. A task takes 2 s on average with a standard deviation of 6 s, a
+lopsided shape with a skewness of 5. How long does the batch take, and how often does it take longer than 21,200 s?
 
 <details><summary>Answer</summary>
 
-Mean: 20,000 s. Standard deviation of the sum: $\sqrt{10{,}000} \cdot 6 = 600$ s. 21,200 s is two standard deviations above the mean. A sum
-of 10,000 values is close to a bell curve, so this happens in about 2.3% of the runs.
+Mean: 20,000 s. Standard deviation of the sum: $\sqrt{10{,}000} \cdot 6 = 600$ s. 21,200 s is two standard deviations above the mean. The
+rule for a skewness of 5 asks for $355 \cdot 25 = 8875$ values. So a sum of 10,000 is close to a bell curve, and this happens in about 2.3%
+of the runs.
 
 </details>
 

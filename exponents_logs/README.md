@@ -64,16 +64,16 @@ Nothing forces you to stop at $2^1$. A negative exponent means "divide that ofte
 And *between* the steps? Half a step must be a factor that, used twice, makes one full factor of 2. That is $\sqrt{2} \approx 1.41$,
 because $1.41 \cdot 1.41 \approx 2$. So $2^{1/2} = \sqrt{2}$.
 
-Back to the question. $100^{0.8} = (10^2)^{0.8} = 10^{1.6}$: one full factor of 10 and 0.6 of the next one, $10 \cdot 3.98 = 39.8$. The
-minus sign turns it over: $100^{-0.8} = 1 / 39.8 \approx 0.025$. The key with rank 100 gets 2.5% of the requests of the most popular
-key.
+Back to the question. $100^{0.8} = (10^2)^{0.8} = 10^{1.6}$: one full factor of 10 and 0.6 of the next one. A calculator says
+$10^{0.6} = 3.98$, so this is $10 \cdot 3.98 = 39.8$. The minus sign turns it over: $100^{-0.8} = 1 / 39.8 \approx 0.025$. The key
+with rank 100 gets 2.5% of the requests of the most popular key.
 
 ![The curve of powers of two, and requests falling with the popularity rank](images/powers.svg)
 
 **What to look at:** on the left, one step to the right always doubles the value, also where the exponent is negative. Half a step
 always multiplies by 1.41. On the right, the question: the second key gets 57% of the requests of the first, the tenth 16%.
 
-**In symbols.** For a positive base $a$ and any exponents $m$ and $n$:
+**In symbols.** For positive bases $a$ and $b$ and any exponents $m$ and $n$ (in the two rules with a root, $n$ is 1, 2, 3, …):
 
 ```math
 \begin{aligned}
@@ -85,18 +85,22 @@ a^0 &= 1 & a^{-n} &= \frac{1}{a^n} & a^{1/n} &= \sqrt[n]{a} & a^{m/n} &= \big(\s
 "Multiplying powers of the same base adds the exponents, dividing subtracts them, a power of a power multiplies them." The sign
 $\sqrt[n]{a}$ (say "the n-th root of a") is the positive number that gives $a$ when you multiply $n$ copies of it: $\sqrt[3]{8} = 2$.
 
-**Why it is true.** For whole exponents we counted the factors, and that is the whole proof. For 0, $-3$ or $\frac{1}{3}$ nobody can
+**Why it is true.** For the exponents 1, 2, 3, … we counted the factors, and that is the whole proof. For 0, $-3$ or $\frac{1}{3}$ nobody can
 count factors. Here people *chose* a meaning. But if we want to keep the first rule, only one choice is possible:
 
 1. **Zero.** $2^0 \cdot 2^3$ must be $2^{0+3} = 2^3$. Only the number 1 does that. So $2^0 = 1$.
 2. **Negative.** $2^{-3} \cdot 2^3$ must be $2^0 = 1$. So $2^{-3} = 1/8$.
-3. **Fractions.** $2^{1/3} \cdot 2^{1/3} \cdot 2^{1/3}$ must be $2^1$. So $2^{1/3}$ is the third root of 2.
+3. **Fractions.** $2^{1/3} \cdot 2^{1/3} \cdot 2^{1/3}$ must be $2^1$. So $2^{1/3}$ is the third root of 2. For $2^{1/2}$ there seem
+   to be two choices, because $-\sqrt{2}$ times itself is 2 as well. But $2^{1/2} = 2^{1/4} \cdot 2^{1/4}$ is a number times itself,
+   and that is never negative.
 
 Does the rule then hold for *every* pair of fractions? Try $2^{1/2} \cdot 2^{1/3}$. Cut both into sixths, with the small factor
-$b = 2^{1/6}$. Three of them make $2^{1/2}$ and two make $2^{1/3}$. Together that is five: $b^5 = 2^{5/6}$, and indeed
-$\frac{1}{2} + \frac{1}{3} = \frac{5}{6}$. With a common denominator you are back to counting factors. That works for all fractions, and
-for the other rules too. (An exponent that is not a fraction, such as $\sqrt{2}$, can be squeezed between fractions as tightly as
-you like.)
+$b = 2^{1/6}$. Six of them make 2. So three of them make $2^{1/2}$, because $b^3 \cdot b^3 = b^6 = 2$. And two of them make
+$2^{1/3}$, because $b^2 \cdot b^2 \cdot b^2 = b^6 = 2$. Together that is five: $b^5 = 2^{5/6}$, and indeed
+$\frac{1}{2} + \frac{1}{3} = \frac{5}{6}$. With a common denominator you are back to counting factors. That works for all fractions,
+and for the other rules too. (An exponent that is not a fraction, such as $\sqrt{2}$, can be squeezed between fractions as tightly as
+you like.) Why must the base be positive? Because $0^{-1}$ would be $\frac{1}{0}$, and $(-4)^{1/2}$ would be a number that gives $-4$
+when you multiply it by itself. Neither exists.
 
 **Powers of two.** With $n$ bits you can write $2^n$ different values, because every extra bit doubles the number of patterns
 ([Multiply choices, add cases](../counting/README.md#multiply-choices-add-cases)). The largest value is $2^n - 1$, because counting
@@ -200,13 +204,13 @@ $3 \cdot 3 \cdot 3 \cdot 3 \cdot 3 = 3^5 = 243$ calls for one click, exactly whe
 that points to 200 pages reaches $200^3 = 8$ million pages in three steps. And every random bit in a password doubles the work of an
 attacker.
 
-**Backoff** uses doubling to be patient. Before retry number $n = 0, 1, 2, \dots$ wait
+**Backoff** uses doubling to be patient. Before retry number $n = 0, 1, 2, \dots$ (the first retry is number 0) wait
 
 ```math
 \text{wait}_n = \min(\text{cap},\ \text{base} \cdot 2^n)
 ```
 
-With a base of 1 s, ten retries wait $1 + 2 + 4 + \dots + 512 = 1023$ s. So ten retries cover an outage of 17 minutes
+With a base of 1 s and no cap, ten retries wait $1 + 2 + 4 + \dots + 512 = 1023$ s. So ten retries cover an outage of 17 minutes
 ([Geometric sums](../sequences_sums/README.md#geometric-sums)). The cap is a maximum. Without it the 20th wait would last $2^{19}$ s, six
 days. If many clients fail together, add [jitter](../randomness/README.md#jitter), or they all come back together.
 
@@ -258,8 +262,9 @@ only two more reads.
 \log_b x = y \quad\text{means}\quad b^y = x
 ```
 
-The two undo each other: $\log_b(b^y) = y$ and $b^{\log_b x} = x$. Say "log base two of eight is three". Whenever you see a logarithm,
-read it as this question:
+Here $x$ must be positive, and the base $b$ must be positive and not 1 (the proof below shows why). The two undo each other:
+$\log_b(b^y) = y$ and $b^{\log_b x} = x$. Say "log base two of eight is three". Whenever you see a logarithm, read it as this
+question:
 
 | The question | Written | Answer |
 |---|---|---|
@@ -275,8 +280,8 @@ read it as this question:
 
 - **Levels of a tree.** Pages read: $1 + \lceil \log_{200} 5{,}000{,}000 \rceil = 1 + \lceil 2.91 \rceil = 4$.
 - **Bits to name $n$ things:** $\lceil \log_2 n \rceil$. For 4,998 brands, $2^{12} = 4096$ patterns are too few and $2^{13} = 8192$ are enough. So 13 bits.
-- **Halvings.** A Merkle tree proves that an entry is in a log of 1,000 entries with $\lceil \log_2 1000 \rceil = 10$ hashes. For 10 billion
-  entries it needs 34.
+- **Halvings.** A [Merkle tree](../graphs/README.md#trees) (a tree of hashes) proves that an entry is in a log of 1,000 entries with at most
+  $\lceil \log_2 1000 \rceil = 10$ hashes. For 10 billion entries it needs at most 34.
 
 **Which base is meant?** That depends on the subject:
 
@@ -304,15 +309,16 @@ becomes bits when you divide it by $\ln 2 = 0.693$.
 **Why it is true.**
 
 1. **There is exactly one answer.** For $b > 1$, $b^y$ goes up when $y$ goes up, from almost 0 to as large as you like, without a gap. So
-   every positive $x$ is reached, and only once. Zero and negative numbers are never reached: they have no logarithm.
+   every positive $x$ is reached, and only once. Zero and negative numbers are never reached: they have no logarithm. (For a base between 0
+   and 1, $b^y$ goes *down* when $y$ goes up, and the rest is the same. The base 1 is useless, because $1^y$ is always 1.)
 2. **You may switch the base,** because it is a change of units, like metres and feet. From 1 to 5,000,000 is 22.25 doublings. One factor
    of 200 is 7.64 doublings. So $22.25 / 7.64 = 2.91$ factors of 200 fit in. The same with letters: let $y = \log_b x$, so $b^y = x$. Write
    both numbers as powers of 2, $b = 2^{\log_2 b}$ and $x = 2^{\log_2 x}$. Then
 
    $$2^{y \cdot \log_2 b} = b^y = x = 2^{\log_2 x}$$
 
-   The base is the same and the value is the same, so the exponents are the same: $y \cdot \log_2 b = \log_2 x$. Divide by $\log_2 b$. With $e$
-   or 10 instead of 2 the proof is the same.
+   The base is the same and the value is the same, so by point 1 the exponents are the same: $y \cdot \log_2 b = \log_2 x$. Divide by
+   $\log_2 b$ (it is not 0, because $b$ is not 1). With $e$ or 10 instead of 2 the proof is the same.
 3. **It grows slowly.** If $b^y = x$, then $b^{y+1} = b \cdot x$. So the number must become $b$ times as large to add 1 to the logarithm.
 
 **Solve for an exponent.** When does traffic that grows by 4% a month double? $1.04^t = 2$ asks: how many times must I multiply by 1.04 to
@@ -343,7 +349,7 @@ enough: 7 round trips. As a formula: $\lceil \log_2 69.5 \rceil = \lceil 6.12 \r
 
 **Where it is used.**
 [databases: the height of an index](https://github.com/aman1117/system-design/blob/main/databases/README.md#2-indexes-from-read-every-page-to-read-four-pages) ·
-[security: ten hashes prove one entry of a thousand](https://github.com/aman1117/system-design/blob/main/security/README.md#16-audit-logs-and-transparency-hash-chains-and-merkle-trees) ·
+[security: at most ten hashes prove one entry of a thousand](https://github.com/aman1117/system-design/blob/main/security/README.md#16-audit-logs-and-transparency-hash-chains-and-merkle-trees) ·
 [replication: a suspicion level that counts zeros](https://github.com/aman1117/system-design/blob/main/replication/README.md#phi-accrual-an-adaptive-timeout-with-a-meaning) ·
 [observability: which growing bucket holds a latency](https://github.com/aman1117/system-design/blob/main/observability/README.md#5-histograms-and-quantile-sketches) ·
 [tokenizer: from nats to bits](https://github.com/aman1117/ml/blob/main/tokenizer/README.md#8-bits-per-byte-comparing-models-across-tokenizers)
@@ -435,8 +441,8 @@ doubles the work, so they are $2^{14.1} \approx 17{,}500$ times harder.
 times. What share of the bits is still 0 at the end: almost none, a third, or half?
 
 **Small example.** Follow one bit. Each time, it is missed with probability $1 - \frac{1}{1000} = 0.999$. It is missed all 1,000 times with
-probability $0.999^{1000} = 0.368$. So more than a third of the bits are still 0. Is that special for 1,000? Try other sizes, always with
-as many picks as bits. The second row does the opposite: it *grows* by $\frac{1}{n}$ in each of $n$ steps.
+probability $0.999^{1000} = 0.368$. So on average more than a third of the bits are still 0. Is that special for 1,000? Try other sizes,
+always with as many picks as bits. The second row does the opposite: it *grows* by $\frac{1}{n}$ in each of $n$ steps.
 
 | $n$ | 1 | 2 | 4 | 10 | 100 | 1,000 | 1,000,000 |
 |---|---|---|---|---|---|---|---|
@@ -471,10 +477,12 @@ leads from 1 to $x$? For example $\ln 2 = 0.693$: a growth of 69% in tiny steps 
 1. **The numbers settle.** They only go up, and they never pass 4 (proof below). A list that only goes up under a ceiling must settle
    somewhere ([Monotone sequences and limits](../sequences_sums/README.md#monotone-sequences-and-limits)).
 2. **The same $e$ works for every $x$.** Take $x = 2$ and $n = 2000$: $(1 + \frac{2}{2000})^{2000} = 1.001^{2000} = (1.001^{1000})^2$, almost
-   $e^2$. In general, $n = x \cdot m$ steps give $\big((1 + \frac{1}{m})^m\big)^x$. Shrinking works too: 0.999 is almost exactly
-   $1 / 1.001$, so $0.999^{1000}$ is almost $1 / e$.
+   $e^2$. For any $x > 0$, $n = x \cdot m$ steps give $\big((1 + \frac{1}{m})^m\big)^x$. (If $m$ is not a whole number, one more small argument is
+   needed. We leave it out.) Shrinking works too, because $0.999 \cdot 1.001 = 0.999999$. One step is only a millionth away from $1 / 1.001$, and
+   1,000 steps together are at most a thousandth away: $0.999999^{1000} \ge 1 - \frac{1000}{1{,}000{,}000}$, by Bernoulli's inequality. So
+   $0.999^{1000}$ is almost $1 / e$. With more steps the distance goes to 0.
 3. **For a small $x$, $e^x$ is almost $1 + x$.** Cutting growth into steps never makes it smaller, so $e^x \ge 1 + x$ (Bernoulli's inequality
-   again). The same with $-x$ says $e^{-x} \ge 1 - x$. Turn this over, and for $x < 1$ you have $e^x$ between two fences:
+   again). The same with $-x$ says $e^{-x} \ge 1 - x$. For $x < 1$ both sides are positive. Turn them over, and you have $e^x$ between two fences:
 
    $$1 + x \le e^x \le \frac{1}{1 - x}$$
 
@@ -489,8 +497,10 @@ Let $a_n = (1 + \frac{1}{n})^n$.
 
 $$\frac{a_{n+1}}{a_n} = \Big(1 + \frac{1}{n}\Big) \cdot \left(\frac{1 + \frac{1}{n+1}}{1 + \frac{1}{n}}\right)^{n+1} = \frac{n+1}{n} \cdot \Big(1 - \frac{1}{(n+1)^2}\Big)^{n+1}$$
 
-By Bernoulli's inequality the last power is at least $1 - \frac{n+1}{(n+1)^2} = 1 - \frac{1}{n+1} = \frac{n}{n+1}$. So the product is at
-least $\frac{n+1}{n} \cdot \frac{n}{n+1} = 1$, which means $a_{n+1} \ge a_n$.
+The large fraction is $\frac{n+2}{n+1} \cdot \frac{n}{n+1} = \frac{n^2 + 2n}{(n+1)^2} = \frac{(n+1)^2 - 1}{(n+1)^2}$. That is where the
+$1 - \frac{1}{(n+1)^2}$ comes from. By Bernoulli's inequality the last power is at least
+$1 - \frac{n+1}{(n+1)^2} = 1 - \frac{1}{n+1} = \frac{n}{n+1}$. So the product is at least $\frac{n+1}{n} \cdot \frac{n}{n+1} = 1$, which means
+$a_{n+1} \ge a_n$.
 
 **They stay below 4.** Turn $a_n$ over: $\frac{1}{a_n} = \big(\frac{n}{n+1}\big)^n = \big(1 - \frac{1}{n+1}\big)^n$. For an even $n = 2m$ this is the
 square of $\big(1 - \frac{1}{2m+1}\big)^m$. By Bernoulli's inequality that is at least $1 - \frac{m}{2m+1}$, which is more than $\frac{1}{2}$. So
@@ -566,7 +576,7 @@ w(t) = 2^{-t/H} = e^{-t/\tau} \qquad\text{with}\qquad H = \tau \cdot \ln 2 \appr
 ```
 
 $H$ is the half-life: after it, 50% is left. $\tau$ ("tau") is the **time constant**: after it, $1/e$ is left, 37%. Both describe the same
-curve. For $H = 7$ days, $\tau$ is 10.1 days. The one-number update is
+curve, because $2 = e^{\ln 2}$, and so $2^{-t/H} = e^{-t \cdot \ln 2 / H}$. For $H = 7$ days, $\tau$ is 10.1 days. The one-number update is
 
 ```math
 s \leftarrow s \cdot 2^{-\Delta t / H} + c
@@ -642,7 +652,7 @@ its $\log_{10}$:
 - 2 sits at $\log_{10} 2 = 0.30$, almost a third of the way from 1 to 10.
 - 5 sits at 0.70.
 - The middle between 1 and 10 is not 5.5. It is $10^{0.5} = \sqrt{10} \approx 3.2$. In general, the middle between $a$ and $b$ is $\sqrt{a b}$, their
-  geometric mean.
+  geometric mean, because half of $\log a + \log b$ is $\log \sqrt{a b}$.
 
 From 1 to 2 is as far as from 500 to 1,000, because both are "times 2". On such a **log axis**, *equal distances mean equal factors*.
 
@@ -686,13 +696,14 @@ log-log axes *is* a power law.
 |---|---|---|
 | straight, log-log, slope 1 | $y$ is proportional to $x$ | twice as many events take twice as long to replay |
 | straight, log-log, slope $-1$ | ten times more $x$, a tenth of $y$ | with ten times more errors, an alert fires in a tenth of the time |
-| straight, log-log, slope $-0.96$ | ten times more $x$, $10^{0.96} = 9.1$ times less $y$ | how often a token occurs against its rank |
+| straight, log-log, slope $-0.95$ | ten times more $x$, $10^{0.95} = 8.9$ times less $y$ | how often a token occurs against its rank |
 | straight, only y logarithmic | every step multiplies by the same factor | a gradient against the distance |
+| straight, only x logarithmic | ten times more $x$ always *adds* the same to $y$ | hits against the size of a cache, if popularity falls like 1/rank |
 | the same curve, moved sideways | $x$ was multiplied by a constant | lost writes for different gaps between writes |
 | flat first, then straight | a sum: $20 + d$ is about 20 first and about $d$ later | rows read when you skip $d$ rows and read 20 |
 
-**Buckets of equal width on a log axis** have edges such as 1, 1.02, 1.04, … Each edge is 2% above the one before. So every bucket is equally
-precise in percent, for microseconds and for hours. That is why latency histograms use them
+**Buckets of equal width on a log axis** have edges such as 1, 1.02, 1.0404, 1.0612, … Each edge is 2% above the one before. So every bucket is
+equally precise in percent, for microseconds and for hours. That is why latency histograms use them
 ([Quantile sketches](../sketches/README.md#quantile-sketches)).
 
 **Careful.** *"The two lines are close together, so the values are almost equal."* On a log axis, a third of the way to the next factor of ten
@@ -759,10 +770,12 @@ p_k = \mathrm{softmax}(z)_k = \frac{e^{z_k}}{\sum_{j=1}^{n} e^{z_j}}
    $$\frac{e^{z_k + c}}{\sum_j e^{z_j + c}} = \frac{e^c \cdot e^{z_k}}{e^c \cdot \sum_j e^{z_j}} = \frac{e^{z_k}}{\sum_j e^{z_j}}$$
 
    So only the *differences* between scores matter. That is what we want, because a network has no natural zero for its scores.
-2. **Only an exponential can do that.** If one point more must always mean the same factor $g$, then the number for the score $z$ is $g^z$ (times a
-   constant that cancels). The base $g$ is a free choice. $e$ gives the simplest gradient, $p - y$
-   ([Gradient of softmax with cross-entropy](../backprop/README.md#gradient-of-softmax-with-cross-entropy)). Another base is only another
-   temperature (see below): $2^z = e^{z / 1.44}$.
+2. **Only an exponential can do that.** If only differences count, then equal differences must always mean equal factors, also for half a point or a
+   tenth of a point. Call the factor for one point $g$. Then two points are $g^2$, and half a point is $\sqrt{g}$, as in the lesson on
+   [exponents](#exponents). So the number for the score $z$ is $g^z$ (times a constant that cancels). The base $g$ is a free choice. $e$ gives the
+   simplest gradient, $p - y$, where $y$ is 1 for the correct class and 0 for the others
+   ([Gradient of softmax with cross-entropy](../backprop/README.md#gradient-of-softmax-with-cross-entropy)). Another base is only another temperature
+   (see below): $2^z = e^{z / 1.44}$.
 3. **This is why code subtracts the maximum.** Take the scores 1002, 1001, 1000. $e^{1002}$ is larger than the largest `double`, which is about
    $e^{709.8}$. The computer gets infinity divided by infinity, and that is "not a number" (NaN). By point 1 you may subtract 1002 from every
    score first. The scores are then 0, $-1$, $-2$, the exponentials 1, 0.368, 0.135, and the shares again 0.665, 0.245, 0.090. This is not an
@@ -782,12 +795,12 @@ and therefore the best class stays the best. That is how one temperature can mak
 its answers.
 
 You can also start from the probabilities. Because $e^{z/T} = (e^z)^{1/T}$, **raise every share to the power $1/T$ and divide by the new sum**.
-$T = 0.5$ squares the shares: 0.442, 0.060, 0.008. Their sum is 0.511, and the result is again 0.867, 0.117, 0.016.
+$T = 0.5$ squares the shares: 0.443, 0.060, 0.008. Their sum is 0.511, and the result is again 0.867, 0.117, 0.016.
 
 ![Three shares against the temperature](images/temperature.svg)
 
-**What to look at:** on the left (cold) the best score gets everything: that is [argmax](../notation/README.md#max-min-and-argmax). On the right
-(hot) all three go to 1/3: a blind guess.
+**What to look at:** on the left (cold) the best score gets everything: that is [argmax](../notation/README.md#max-min-and-argmax). (Two equal
+best scores would get one half each.) On the right (hot) all three go to 1/3: a blind guess.
 
 **Log-sum-exp.** The logarithm of the sum in the denominator has its own name:
 
@@ -795,8 +808,9 @@ $T = 0.5$ squares the shares: 0.442, 0.060, 0.008. Their sum is 0.511, and the r
 \mathrm{logsumexp}(z) = \ln \sum_j e^{z_j} = m + \ln \sum_j e^{z_j - m} \qquad\text{with } m = \max_j z_j
 ```
 
-For 2, 1, 0 it is $\ln 11.11 = 2.41$, a little more than the largest score. It always lies between $m$ and $m + \ln n$, because the sum contains
-$e^m$ and has $n$ terms that are not larger than $e^m$. So it is a *soft maximum*. You meet it in three places:
+The second form takes the factor $e^m$ out of the sum, and the logarithm turns that product into $m + \dots$. For 2, 1, 0 it is $\ln 11.11 = 2.41$, a
+little more than the largest score. It always lies between $m$ and $m + \ln n$, because the sum contains $e^m$ and has $n$ terms that are not larger
+than $e^m$. So it is a *soft maximum*. You meet it in three places:
 
 - **In the loss.** If A is correct, the loss is $-\ln p_A = \mathrm{logsumexp}(z) - z_A = 2.41 - 2 = 0.41$ (the logarithm of a ratio is a
   difference).
@@ -810,11 +824,11 @@ $e^m$ and has $n$ terms that are not larger than $e^m$. So it is a *soft maximum
 p = \frac{e^z}{e^z + 1} = \frac{1}{1 + e^{-z}} = \sigma(z) \qquad\text{and backwards}\qquad z = \ln\frac{p}{1 - p}
 ```
 
-The function $\sigma$ ("sigma") is the **sigmoid** ([S-curves and non-linearity](../functions/README.md#s-curves-and-non-linearity)). So a
-sigmoid is a softmax with two classes, and $z$ is the *difference* of their scores. The way back is the **logit** or **log-odds**: $p = 0.9$
-means odds of 9 to 1, and $\ln 9 = 2.2$. Independent pieces of evidence multiply the odds
-([Bayes' rule with counts](../probability/README.md#bayes-rule-with-counts)), so in log-odds they simply add up. Search ranking and
-explanations of fraud scores use this.
+The function $\sigma$ ("sigma") is the **sigmoid** ([S-curves and non-linearity](../functions/README.md#s-curves-and-non-linearity)). So a sigmoid is
+a softmax with two classes, and $z$ is the *difference* of their scores. The way back is the **logit** or **log-odds**. The two shares $p$ and $1 - p$
+are in the ratio $e^z$ to 1, so the **odds** $\frac{p}{1 - p}$ are $e^z$, and the logarithm gives $z$: $p = 0.9$ means odds of 9 to 1, and
+$\ln 9 = 2.2$. Independent pieces of evidence multiply the odds ([Bayes' rule with counts](../probability/README.md#bayes-rule-with-counts)), so in
+log-odds they simply add up. Search ranking and explanations of fraud scores use this.
 
 **What does the result ignore?** Two similar ideas are easy to mix up:
 
@@ -984,7 +998,7 @@ $\ln 2 = 0.693$. The growth per year is 60%, not 12 times 4%.
 
 </details>
 
-<details><summary>3. Five layers retry three times each. What happens when the database at the bottom fails?</summary>
+<details><summary>3. Each of five layers tries a call up to three times. What happens when the database at the bottom fails?</summary>
 
 It gets $3^5 = 243$ calls for each user request, because the tries of every layer multiply. Retry in one layer only, back off with doubling waits, a
 cap and jitter, and limit all retries with a budget.
@@ -1023,7 +1037,8 @@ very old events never disappear completely.
 <details><summary>8. A chart shows a straight line. What do you ask first?</summary>
 
 Which axes are logarithmic. With ordinary axes it is linear growth. If only the y axis is logarithmic, it is exponential: every step multiplies by the
-same factor. If both are logarithmic, it is a power law, and the slope is the exponent.
+same factor. If both are logarithmic, it is a power law, and the slope is the exponent. If only the x axis is logarithmic, it is a logarithm: ten
+times more x always adds the same.
 
 </details>
 

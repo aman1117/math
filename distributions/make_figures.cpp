@@ -202,7 +202,7 @@ void fig_poisson() {
     b.yformat([](double v) { return f("{:.0f}%", 100 * v); });
     b.set_xlabel("crashes in 15 minutes, when 50 are expected");
     b.set_ylabel("probability");
-    b.set_title("A count wobbles by its square root");
+    b.set_title("A count varies by its square root");
     save(fig, "poisson");
 }
 

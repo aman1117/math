@@ -50,21 +50,41 @@ double hyperloglog(Generator& rng, int bits, int items) {
     return 0.7213 / (1 + 1.079 / m) * m * m / s;
 }
 
-/// Average the purchases of many visitors as an A/B test does, with the standard error taken from the same
-/// data. How often is the average more than 1.96 standard errors too high, and how often too low?
+/// The average purchases of many visitors of the shop, and the square of its standard error, both from the same data.
+struct ShopAverage {
+    double mean = 0, squared_error = 0;
+};
+ShopAverage shop_average(Generator& rng, i64 visitors) {
+    const double n = real(visitors);
+    double sum = 0, squares = 0;
+    for (i64 v = 0; v < visitors; ++v) {
+        const double u = rng.random();
+        if (u < 0.80) continue;  // buys nothing
+        const double things = u < 0.90 ? 1 : u < 0.96 ? 2 : u < 0.99 ? 5 : 20;
+        sum += things, squares += things * things;
+    }
+    return {sum / n, (squares / n - sum / n * sum / n) / n};
+}
+
+/// How often is the average more than 1.96 standard errors too high, and how often too low?
 std::pair<double, double> shop_averages_too_far(Generator& rng, i64 visitors, int experiments) {
-    const double truth = moments_of(purchases()).mean, n = real(visitors);
+    const double truth = moments_of(purchases()).mean;
     double high = 0, low = 0;
     for (int e = 0; e < experiments; ++e) {
-        double sum = 0, squares = 0;
-        for (i64 v = 0; v < visitors; ++v) {
-            const double u = rng.random();
-            if (u < 0.80) continue;  // buys nothing
-            const double things = u < 0.90 ? 1 : u < 0.96 ? 2 : u < 0.99 ? 5 : 20;
-            sum += things, squares += things * things;
-        }
-        const double se = std::sqrt((squares / n - sum / n * sum / n) / n);
-        high += sum / n > truth + 1.96 * se, low += sum / n < truth - 1.96 * se;
+        const ShopAverage a = shop_average(rng, visitors);
+        const double z = (a.mean - truth) / std::sqrt(a.squared_error);
+        high += z > 1.96, low += z < -1.96;
+    }
+    return {high / experiments, low / experiments};
+}
+
+/// The same for the difference between two groups that see the same shop: every "win" is false.
+std::pair<double, double> shop_differences_too_far(Generator& rng, i64 first, i64 second, int experiments) {
+    double high = 0, low = 0;
+    for (int e = 0; e < experiments; ++e) {
+        const ShopAverage a = shop_average(rng, first), b = shop_average(rng, second);
+        const double z = (a.mean - b.mean) / std::sqrt(a.squared_error + b.squared_error);
+        high += z > 1.96, low += z < -1.96;
     }
     return {high / experiments, low / experiments};
 }
@@ -122,9 +142,9 @@ void the_standard_error(Checks& checks, Generator& rng) {
     checks.report("the 16 lists of four answers: 1, 4, 6, 4, 1", counted == lists);
     checks.report("average squared distance 1/16, root 0.25 = 0.5/√4",
                   near(squares, 1.0 / 16) && near(std::sqrt(squares), standard_error(0.5, 4)));
-    const double score = 65 / 216.0;
-    checks.report("65 of 216: 0.301, standard error 0.031, two of them 6 points",
-                  near(score, 0.301, 5e-4) && near(standard_error(score, 216), 0.031, 5e-4) &&
+    const double score = 62 / 216.0;
+    checks.report("62 of 216: 0.287, standard error 0.031, two of them 6 points",
+                  near(score, 0.287, 5e-4) && near(standard_error(score, 216), 0.031, 5e-4) &&
                       near(2 * standard_error(score, 216), 0.06, 5e-3));
     checks.report("picture: 6.2, 3.1 and 1.6 points for 54, 216 and 864 questions",
                   near(standard_error(0.3, 54), 0.062, 5e-4) && near(standard_error(0.3, 216), 0.031, 5e-4) &&
@@ -146,12 +166,11 @@ void the_standard_error(Checks& checks, Generator& rng) {
     checks.report("p(1−p): at most 0.25; 0.21 at 0.3 and 0.0099 at 0.01",
                   largest && near(0.3 * 0.7, 0.21) && near(0.01 * 0.99, 0.0099));
 
-    const auto samples = [](double margin) { return std::llround(1 / (margin * margin)); };
-    checks.report("1/m²: 100, 400, 1,111, 10,000, 1,000,000", samples(0.1) == 100 && samples(0.05) == 400 &&
-                                                                  samples(0.03) == 1111 && samples(0.01) == 10000 &&
-                                                                  samples(0.001) == 1000000);
-    checks.report("with 1.96 instead of 2: 1,067 answers for ± 3 points",
-                  std::llround(0.25 * 1.96 * 1.96 / 0.0009) == 1067);
+    const auto samples = [](double margin) { return whole(1 / (margin * margin)); };
+    checks.report("1/m², rounded up: 100, 400, 1,112, 10,000, 1,000,000",
+                  samples(0.1) == 100 && samples(0.05) == 400 && samples(0.03) == 1112 && samples(0.01) == 10000 &&
+                      samples(0.001) == 1000000);
+    checks.report("with 1.96 instead of 2: 1,068 answers for ± 3 points", whole(0.25 * 1.96 * 1.96 / 0.0009) == 1068);
     checks.report("six questions: up to 20 points; 40 questions: steps of 2.5 points",
                   near(0.5 / std::sqrt(6), 0.2, 5e-3) && near(1 / 40.0, 0.025));
     checks.report("rare events: 100 → 10%, 400 → 5%, and 400 events at 5 in 10,000 are 800,000 views",
@@ -266,8 +285,16 @@ void the_central_limit_theorem(Checks& checks, Generator& rng) {
     checks.report("with 19,000 visitors both sides stay between 2% and 3%, with 1,000 they don't",
                   high19 > 0.016 && low19 < 0.034 && low1 > 0.045,
                   f("{:.2%} and {:.2%}, against {:.2%} and {:.2%}", high19, low19, high1, low1));
-    checks.report("900 requests: standard error 10 ms, 120 ms is two of them: 2.3%",
-                  near(300 / std::sqrt(900), 10) && near(1 - normal_cdf(2), 0.023, 5e-4));
+    const auto [high2, low2] = shop_differences_too_far(rng, 1000, 1000, 10000);
+    const auto [high91, low91] = shop_differences_too_far(rng, 9000, 1000, 4000);
+    checks.report("the difference of two groups of 1,000: 2.5% on each side; of 9,000 and 1,000: 4.6% and 1.2%",
+                  near(high2, 0.025, 0.005) && near(low2, 0.025, 0.005) && near(high91, 0.046, 0.01) &&
+                      near(low91, 0.012, 0.005),
+                  f("{:.2%} and {:.2%}, against {:.2%} and {:.2%}", high2, low2, high91, low91));
+    checks.report("2,500 requests with skewness 2: 1,420 are enough, standard error 2 ms, 104 ms in 2.3%",
+                  near(355 * 2 * 2, 1420) && near(100 / std::sqrt(2500), 2) && near(1 - normal_cdf(2), 0.023, 5e-4) &&
+                      near(average_wait_above(2500, 1.04), 0.023, 1.5e-3),
+                  f("exactly {:.2%} for exponential times", average_wait_above(2500, 1.04)));
 }
 
 void guarantees(Checks& checks, Generator& rng) {
@@ -363,9 +390,9 @@ void exponential_tails(Checks& checks) {
         return near(at, 4 * t, 1e-3) && near(best, -2 * t * t, 1e-6);
     }());
     bool steps = near(hoeffding(400, 0.1) / hoeffding(500, 0.1), 7.4, 0.02);
-    for (i64 n = 200; n < 1000; n += 100)
-        steps &= miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) > 7.4 && miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) < 9.3;
-    checks.report("every 100 questions divide the 10-point limit by 7.4, and the true chance by 8 to 9", steps);
+    for (i64 n = 100; n < 1000; n += 100)
+        steps &= miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) > 7.4 && miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) < 10.1;
+    checks.report("every 100 questions divide the 10-point limit by 7.4, and the true chance by 8 to 10", steps);
 
     bool counts = true;
     for (const double p : {0.5, 0.1, 0.01})
@@ -374,7 +401,7 @@ void exponential_tails(Checks& checks) {
                 counts &= at_least(n, p, whole(real(n) * p * (1 + r))) <= chernoff(real(n) * p, r) + 1e-12;
     checks.report("Chernoff's limit for counts holds (3 shares, 3 sizes, 10 sizes of the excess)", counts);
     checks.report("10,000 keys per server, 10% more: 3·10^−15; for 100 servers 3·10^−13",
-                  near(chernoff(10000, 0.1) / 3e-15, 1, 0.12) && near(100 * chernoff(10000, 0.1) / 3e-13, 1, 0.12));
+                  near(chernoff(10000, 0.1) / 3e-15, 1, 0.12) && near(std::exp(-33.3) / 3e-15, 1, 0.16) && near(100 * chernoff(10000, 0.1) / 3e-13, 1, 0.12));
     checks.report("100 keys per server: the limit is 72%, the true chance 17%",
                   near(chernoff(100, 0.1), 0.72, 5e-3) && near(at_least(10000, 0.01, 110), 0.17, 6e-3),
                   f("{:.3f}", at_least(10000, 0.01, 110)));
@@ -479,8 +506,8 @@ void practice(Checks& checks) {
     checks.report("6: 0.954^50 = 0.1, and 0.3% with four standard errors",
                   near(pass, 0.954, 6e-4) && near(std::pow(0.954, 50), 0.1, 6e-3) && near(fail4, 0.00006, 5e-6) &&
                       near(1 - std::pow(1 - fail4, 50), 0.003, 3e-4));
-    checks.report("7: 20,000 ± 600 s, 21,200 s in 2.3% of the runs",
-                  near(std::sqrt(10000) * 6, 600) && near((21200 - 20000) / 600.0, 2));
+    checks.report("7: 20,000 ± 600 s, 21,200 s in 2.3% of the runs; 8,875 values are enough for a skewness of 5",
+                  near(std::sqrt(10000) * 6, 600) && near((21200 - 20000) / 600.0, 2) && near(355 * 5 * 5, 8875));
     checks.report("8: √(1.5² + 2²) = 2.5, 4 ms is 1.6 of them",
                   near(std::sqrt(1.5 * 1.5 + 4), 2.5) && near(4 / 2.5, 1.6));
     checks.report("9: 6,623 samples", needed_by_hoeffding(0.02, 0.01) == 6623 && near(std::log(200), 5.3, 5e-3));

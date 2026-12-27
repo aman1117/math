@@ -62,8 +62,9 @@ int main(int argc, char** argv) {
     const double T = args.real("--temperature", 1, "divide the scores by this number first");
     const double shift = args.real("--shift", 1000, "add this number to every score in part 2");
     args.done();
-    if (scores.size() < 2 || scores.size() > 10 || !(T > 0) || std::any_of(scores.begin(), scores.end(), [](double v) { return !std::isfinite(v); })) {
-        eprint("give 2 to 10 scores and a temperature above 0");
+    const auto too_large = [](double v) { return !(std::abs(v) <= 1e9); };  // a double has 16 digits: beyond that, differences like 0.1 get lost
+    if (scores.size() < 2 || scores.size() > 10 || std::any_of(scores.begin(), scores.end(), too_large) || !(T >= 1e-9 && T <= 1e9) || too_large(shift)) {
+        eprint("give 2 to 10 scores and a temperature above 0 (scores and shift at most 1e9 in size, temperature from 1e-9 to 1e9)");
         return 2;
     }
 

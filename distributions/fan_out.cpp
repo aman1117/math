@@ -27,8 +27,8 @@ int main(int argc, char** argv) {
     const int pages = static_cast<int>(args.integer("--pages", 20000, "how many pages are simulated"));
     const i64 seed = args.integer("--seed", 1, "another seed gives other calls");
     args.done();
-    if (calls < 1 || slow < 0 || slow > 1 || pages < 100) {
-        eprint("need --calls >= 1, --slow between 0 and 1, --pages >= 100");
+    if (calls < 1 || calls > 10000 || !(slow >= 0 && slow <= 1) || !(hedge >= 0) || pages < 100) {
+        eprint("need --calls between 1 and 10,000, --slow between 0 and 1, --hedge-ms >= 0, --pages >= 100");
         return 2;
     }
     Generator rng(static_cast<u64>(seed));
@@ -59,7 +59,7 @@ int main(int argc, char** argv) {
     }
     print("\n  For a page p99 without a pause, each call must be fast in {:.4f}% of all cases (0.99^(1/{})).\n", 100 * std::pow(0.99, 1.0 / calls), calls);
 
-    print("2. The same {} calls, but a call that has no answer after {:g} ms is sent a second time.\n", calls, hedge);
+    print("2. The same {}, but a call that has no answer after {:g} ms is sent a second time.\n", calls == 1 ? "single call" : f("{} calls", calls), hedge);
     title("", "extra calls");
     for (const int kind : {0, 1, 2, 3}) {  // no hedge, hedge, one common cause, common cause with hedge
         const bool hedged = kind % 2 == 1, together = kind >= 2;
@@ -84,8 +84,11 @@ int main(int argc, char** argv) {
     }
     print("\n  A hedged call is slow only if BOTH copies are: {:g} × {:g}. That works if the copies are slow for", slow, slow);
     print("  different reasons. With one common cause fewer pages are slow, but a second copy waits too.");
-    print("  (Where about 1% of the pages are slow, the p99 can fall on either side of the gap: another");
-    print("  --seed may turn 1015 ms into 24 ms. The lesson \"Mixtures\" explains this.)\n");
+    if (slow > 0.007 && slow < 0.013) {
+        print("  (Where about 1% of the pages are slow, the p99 can fall on either side of the gap: another");
+        print("  --seed may turn 1015 ms into 24 ms. The lesson \"Mixtures\" explains this.)");
+    }
+    print();
 
     print("3. A write waits for k of 4 replicas. It is slow only if more than 4 − k of them are slow.\n");
     title("k", "");

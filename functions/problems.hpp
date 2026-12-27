@@ -203,7 +203,8 @@ inline Problem less_load_behind_the_cache(Random& rng) {
 }
 
 inline Problem batch_size(Random& rng) {
-    const int fixed = static_cast<int>(rng.randint(1, 20)), micro = static_cast<int>(rng.randint(1, 10)) * 10, share = rng.choice(std::vector<int>{50, 80, 90});
+    // These times divide 1,000 µs, so the answer is a whole number of messages.
+    const int fixed = static_cast<int>(rng.randint(1, 20)), micro = rng.choice(std::vector<int>{10, 20, 25, 40, 50, 100}), share = rng.choice(std::vector<int>{50, 80, 90});
     const double half = fixed * 1000.0 / micro, x = half * share / (100.0 - share);
     return {f("Sending a batch costs {} ms plus {} µs for each message in it. Large batches come close to a highest possible speed of 1 message per {} µs. Which batch size "
               "reaches {}% of that speed?",

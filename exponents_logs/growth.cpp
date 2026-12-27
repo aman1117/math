@@ -26,8 +26,10 @@ int main(int argc, char** argv) {
     const double base = args.real("--base", 1, "first wait of the backoff in seconds");
     const double cap = args.real("--cap", 60, "longest wait of the backoff in seconds");
     args.done();
-    if (!(percent > -100 && percent <= 100) || percent == 0 || steps < 1 || steps > 1000 || layers < 1 || layers > 12 || tries < 1 || tries > 9 || !(base > 0) || !(cap > 0)) {
-        eprint("allowed: --percent above -100, up to 100 and not 0, --steps 1 to 1000, --layers 1 to 12, --tries 1 to 9, --base and --cap above 0");
+    // Below 0.0001% the counting in part 1 would take too long.
+    if (!(percent > -100 && percent <= 100) || std::abs(percent) < 0.0001 || steps < 1 || steps > 1000 || layers < 1 || layers > 12 || tries < 1 || tries > 9 || !(base > 0 && base < 1e9) ||
+        !(cap > 0 && cap < 1e9)) {
+        eprint("allowed: --percent above -100, up to 100 and at least 0.0001 away from 0, --steps 1 to 1000, --layers 1 to 12, --tries 1 to 9, --base and --cap above 0 and below 1e9");
         return 2;
     }
     const double r = percent / 100, factor = 1 + r;
@@ -51,17 +53,17 @@ int main(int argc, char** argv) {
     for (double v = 1; r > 0 ? v < goal : v > goal; v *= factor) ++counted;
     print("\n  When has it {}?", word);
     print("    {:<22s} {:>9,}   (the first step that is there)", "counting steps", counted);
-    print("    {:<22s} {:>9.2f}   (how many times must I multiply by {:g}?)", f("ln {:g} / ln {:g}", goal, factor), std::log(goal) / std::log(factor), factor);
+    print("    {:<22s} {:>9.2f}   (how many times must I multiply by {:.7g}?)", f("ln {:g} / ln {:.7g}", goal, factor), std::log(goal) / std::log(factor), factor);
     print("    {:<22s} {:>9.2f}   ({})", f("rule of 70: 70 / {:g}", std::abs(percent)), 70 / std::abs(percent), std::abs(percent) <= 10 ? "good for small percentages" : "too rough for such a large percentage");
     print("  Every further {} takes just as long, wherever you start.\n", r > 0 ? "doubling" : "halving");
 
-    print("2. {} layers of services, a database that is down, and {} {} in every layer.\n", layers, tries, tries == 1 ? "try" : "tries");
+    print("2. {} layer{} of services, a database that is down, and {} {} in every layer.\n", layers, layers == 1 ? "" : "s", tries, tries == 1 ? "try" : "tries");
     double calls = 1;
     for (int layer = 1; layer <= layers; ++layer) {
         calls *= tries;
-        print("  after layer {:>2d}: {:>14,.0f} calls  {}", layer, calls, bar(calls, std::pow(tries, layers), 34));
+        print("  after layer {:>2d}: {:>15,.0f} calls  {}", layer, calls, bar(calls, std::pow(tries, layers), 34));
     }
-    print("\n  {}^{} = {:,.0f} calls for one click. If only the first layer tried again, it would be {}.\n", tries, layers, calls, tries);
+    print("\n  {}^{} = {:,.0f} call{} for one click. If only the first layer tried again, it would be {}.\n", tries, layers, calls, calls == 1 ? "" : "s", tries);
 
     print("3. A patient client: the wait doubles, starting at {:g} s, but never above {:g} s.\n", base, cap);
     std::vector<std::string> waits;

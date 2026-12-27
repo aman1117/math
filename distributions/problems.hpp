@@ -3,6 +3,7 @@
 /// Practice problems for this module. Each function fills in fresh numbers and writes the worked
 /// solution; ./run review/today mixes them with problems from other modules.
 
+#include <algorithm>
 #include <cmath>
 
 #include "distributions/formulas.hpp"
@@ -127,7 +128,7 @@ inline Problem timeouts_collide(Random& rng) {
     const int width = static_cast<int>(rng.randint(4, 40)) * 25, near = static_cast<int>(rng.randint(1, 5)) * 5;
     const double r = 1 - static_cast<double>(near) / width, x = 100 * (1 - r * r);
     return {f("Two servers each draw a random timeout from a range that is {} ms wide. If the two are less than {} ms apart, both start an election. How often does that happen, in percent?", width, near), x, "%",
-            f("Draw all pairs as a square with side {}. The pairs that are far enough apart form two triangles.\nTogether they are a square with side {} − {} = {}: share ({}/{})² = {:.4g}\n1 − {:.4g} = {:.4g}%", width, width, near, width - near,
+            f("Draw all pairs as a square with side {}. The pairs that are far enough apart form two triangles.\nTogether they are a square with side {} − {} = {}: share ({}/{})² = {:.6g}\n1 − {:.6g} = {:.4g}%", width, width, near, width - near,
               width - near, width, r * r, r * r, x)};
 }
 
@@ -141,7 +142,7 @@ inline Problem first_of_many(Random& rng) {
 }
 
 inline Problem still_unnoticed(Random& rng) {
-    const int mean = static_cast<int>(rng.randint(1, 12)) * 5, t = static_cast<int>(rng.randint(1, 18)) * 5;
+    const int fives = static_cast<int>(rng.randint(1, 12)), mean = 5 * fives, t = 5 * static_cast<int>(rng.randint(1, std::min(18, 4 * fives)));
     const double x = 100 * std::exp(-static_cast<double>(t) / mean);
     return {f("A bad deploy is noticed at a random moment, after {} minutes on average (exponential). The next wave starts after {} minutes. In what percentage of the cases does the bad version reach it?", mean, t), x, "%",
             f("Still unnoticed after t: e^(−t/mean) = e^(−{}/{}) = {:.4g} = {:.4g}%", t, mean, x / 100, x)};
@@ -157,7 +158,7 @@ inline Problem buffer_for_late_packets(Random& rng) {
 // ---------------------------------------------------------------- normal
 
 inline Problem bell_limit(Random& rng) {
-    const int mean = static_cast<int>(rng.randint(5, 60)) * 10, sd = static_cast<int>(rng.randint(3, 40)), i = static_cast<int>(rng.below(4));
+    const int mean = static_cast<int>(rng.randint(5, 60)) * 10, sd = static_cast<int>(rng.randint(3, std::min(40, mean / 5))), i = static_cast<int>(rng.below(4));  // no negative sizes
     const char* q[] = {"90", "95", "99", "99.9"};
     const double z[] = {1.28, 1.64, 2.33, 3.09}, x = mean + z[i] * sd;
     return {f("The size of a nightly backup follows a bell curve: {} ± {} GB (mean ± standard deviation). How much space covers {}% of all nights?\n(Below z standard deviations lie 90%: z = 1.28, 95%: 1.64, 99%: 2.33, 99.9%: 3.09.)", mean, sd, q[i]), x,
@@ -166,9 +167,9 @@ inline Problem bell_limit(Random& rng) {
 
 inline Problem beyond_k(Random& rng) {
     const int k = static_cast<int>(rng.randint(1, 3)), mean = static_cast<int>(rng.randint(10, 60)) * 10, sd = static_cast<int>(rng.randint(5, 30)), n = static_cast<int>(rng.randint(1, 12)) * 5000;
-    const double x = n * (1 - normal_cdf(k)), inside = k == 1 ? 68.3 : k == 2 ? 95.4 : 99.7;
-    return {f("{:,} measurements follow a bell curve with mean {} and standard deviation {}. About how many of them are LARGER than {}?", n, mean, sd, mean + k * sd), x, "",
-            f("{} is {} standard deviation{} above the mean. Within ±{} lie {}%, so {:.3g}% are outside.\nHalf of those are on the upper side: {:.3g}% of {:,} ≈ {:.4g}", mean + k * sd, k, k == 1 ? "" : "s", k, inside, 100 - inside, (100 - inside) / 2, n, x),
+    const double x = n * (1 - normal_cdf(k)), inside = k == 1 ? 68.27 : k == 2 ? 95.45 : 99.73;
+    return {f("{:,} measurements follow a bell curve with mean {} and standard deviation {}. About how many of them are LARGER than {}?", n, mean, sd, mean + k * sd), x, "measurements",
+            f("{} is {} standard deviation{} above the mean. Within this distance to both sides lie {}%, so {:.3g}% are outside.\nHalf of those are on the upper side: {:.4g}% of {:,} ≈ {:.4g}\n(With the rounded rule 68-95-99.7 you get about the same.)", mean + k * sd, k, k == 1 ? "" : "s", inside, 100 - inside, (100 - inside) / 2, n, x),
             0.13};
 }
 
@@ -183,7 +184,7 @@ inline Problem mean_above_median(Random& rng) {
 
 inline Problem sigma_from_percentiles(Random& rng) {
     const int p50 = static_cast<int>(rng.randint(1, 40)) * 5, times = static_cast<int>(rng.randint(3, 20));
-    const double x = std::log(static_cast<double>(times)) / 2.326;
+    const double x = std::log(static_cast<double>(times)) / 2.33;
     return {f("Your latencies have p50 = {} ms and p99 = {} ms. Suppose they are lognormal. What is σ, the standard deviation of ln(latency)? (99% of a bell curve lie below 2.33 standard deviations.)", p50, p50 * times), x, "",
             f("On the log scale the p99 lies 2.33σ above the median:\nσ = ln({} / {}) / 2.33 = ln({}) / 2.33 = {:.4g}", p50 * times, p50, times, x)};
 }
@@ -209,8 +210,8 @@ inline Problem eighty_twenty_again(Random& rng) {
 inline Problem read_misses_the_write(Random& rng) {
     const int n = static_cast<int>(rng.randint(4, 9)), w = static_cast<int>(rng.randint(1, n / 2)), r = static_cast<int>(rng.randint(1, n - w));
     const double x = 100 * choose(n - w, r) / choose(n, r);
-    return {f("{} servers hold copies. A write has reached {} of them. A read asks {} different servers, chosen at random. In what percentage of the cases does the read miss the write?", n, w, r), x, "%",
-            f("Count the groups: all choices of {} out of {}: {:g}.\nThose that avoid the write take all {} from the other {}: {:g}.\n{:g} / {:g} = {:.4g}%", r, n, choose(n, r), r, n - w, choose(n - w, r), choose(n - w, r), choose(n, r), x)};
+    return {f("{} servers hold copies. A write has reached {} of them. A read asks {}, chosen at random. In what percentage of the cases does the read miss the write?", n, w, r == 1 ? "one server" : f("{} different servers", r)), x, "%",
+            f("Count the groups: all choices of {} out of {}: {:g}.\nThose that avoid the write take {} from the other {}: {:g}.\n{:g} / {:g} = {:.4g}%", r, n, choose(n, r), r == 1 ? "the one" : f("all {}", r), n - w, choose(n - w, r), choose(n - w, r), choose(n, r), x)};
 }
 
 inline Problem all_picked_succeed(Random& rng) {
@@ -218,7 +219,7 @@ inline Problem all_picked_succeed(Random& rng) {
     const double x = 100 * choose(good, k) / choose(n, k);
     std::string steps;
     for (int i = 0; i < k; ++i) steps += f("{}{}/{}", i ? " × " : "", good - i, n - i);
-    return {f("You ran an agent {} times and it succeeded {} times. You pick {} different runs at random. What is the probability, in percent, that all {} were successes?", n, good, k, k), x, "%",
+    return {f("You ran an agent {} times and it succeeded {} times. You pick {} different runs at random. What is the probability, in percent, that {} were successes?", n, good, k, k == 2 ? "both" : f("all {}", k)), x, "%",
             f("No run is picked twice, so both numbers go down by one each time:\n{} = {:.4g} = {:.4g}%\n(With putting back it would be ({}/{})^{} = {:.4g}%.)", steps, x / 100, x, good, n, k, 100 * std::pow(static_cast<double>(good) / n, k))};
 }
 
@@ -252,7 +253,7 @@ inline Problem average_slowest(Random& rng) {
     std::string sum = "1";
     for (int i = 2; i <= n; ++i) sum += f(" + 1/{}", i);
     return {f("A write goes to {} followers at the same time. Each answers after a random time (exponential, {} ms on average). How long does it take on average until ALL of them have answered?", n, mean), x, "ms",
-            f("With {} waiting, the first answer comes after {}/{} ms. Then {} are left, and so on. The last one takes the full {} ms.\n{} × ({}) = {} × {:.4g} = {:.4g} ms", n, mean, n, n - 1, mean, mean, sum, mean, harmonic(n), x)};
+            f("With {} waiting, the first answer comes after {}/{} ms on average. Then {}. The last one takes the full {} ms.\n{} × ({}) = {} × {:.4g} = {:.4g} ms", n, mean, n, n == 2 ? "1 is left" : f("{} are left, and so on", n - 1), mean, mean, sum, mean, harmonic(n), x)};
 }
 
 // ---------------------------------------------------------------- mixtures

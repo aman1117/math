@@ -156,7 +156,8 @@ int main() {
         change &= near(y, std::log2(x) / std::log2(b), 1e-9 * std::max(1.0, std::abs(y))) && near(y, std::log10(x) / std::log10(b), 1e-9 * std::max(1.0, std::abs(y)));
         undo &= close(std::pow(b, y), x);
     }
-    checks.report("change of base through ln, log₂ and log₁₀ agrees, and b^(log_b x) = x (20,000 random pairs)", change && undo);
+    for (const double b : {0.2, 0.5, 0.99}) undo &= close(std::pow(b, std::log(0.03) / std::log(b)), 0.03) && std::pow(b, 2.5) < std::pow(b, 2.4);
+    checks.report("change of base through ln, log₂ and log₁₀ agrees, and b^(log_b x) = x (20,000 random pairs, and bases below 1)", change && undo);
     checks.report("three rulers for a million: 19.93, 13.82, 6; ten is 3.32 doublings", near(std::log2(1e6), 19.93, 5e-3) && near(std::log(1e6), 13.82, 5e-3) && near(std::log10(1e6), 6));
     checks.report("8 binary digits are 2.4 decimal digits", near(8 / std::log2(10), 2.4, 0.05));
     checks.report("1.04^t = 2: 0.693 / 0.0392 = 17.7; 0.99^n = 0.5: n = 69", near(std::log(2), 0.693, 5e-4) && near(std::log(1.04), 0.0392, 5e-5) && near(std::log(0.5) / std::log(0.99), 69, 0.5) && near(1 - std::pow(0.99, 69), 0.5, 2e-3));
@@ -229,7 +230,9 @@ int main() {
         half &= std::pow(1 - 1 / (2.0 * k + 1), k) >= 1 - k / (2.0 * k + 1) - 1e-12 && 1 - k / (2.0 * k + 1) > 0.5;
     }
     checks.report("the proof: the numbers only go up and stay below 4, and each step of it holds (n up to 3,000)", up && below && identity && half);
-    checks.report("1.001^2000 is almost e², and 0.999 is almost 1/1.001", close(std::pow(1.001, 2000), E * E, 2e-3) && near(0.999, 1 / 1.001, 2e-6));
+    bool distance = true;  // 1/n steps up and down together: (1 − 1/n²)^n is at most 1/n away from 1
+    for (const double k : {1.0, 2.0, 10.0, 1000.0, 1e6}) distance &= std::pow(1 - 1 / (k * k), k) >= 1 - 1 / k - 1e-12;
+    checks.report("1.001^2000 is almost e²; 0.999 · 1.001 = 0.999999, and to the power 1,000 that is at least 0.999", close(std::pow(1.001, 2000), E * E, 2e-3) && near(0.999 * 1.001, 0.999999) && distance);
     bool fences = true;
     for (double x = -5; x < 0.995; x += 0.005) fences &= 1 + x <= std::exp(x) + 1e-12 && std::exp(x) <= 1 / (1 - x) + 1e-12;
     checks.report("1 + x ≤ e^x ≤ 1/(1 − x) for x < 1; at 0.01 the fences are 1.0100 and 1.0101", fences && near(1 / 0.99, 1.0101, 5e-5));
@@ -282,12 +285,13 @@ int main() {
         straight &= near((std::log(c * std::pow(b, y)) - std::log(c * std::pow(b, x))) / (y - x), std::log(b), 1e-9);
     }
     checks.report("the slope is k on log-log axes and log b on semi-log axes, between any two points", straight);
-    checks.report("slope −0.96: ten times the rank, 9.1 times fewer", near(std::pow(10, 0.96), 9.1, 0.05));
+    checks.report("slope −0.95: ten times the rank, 8.9 times fewer", near(std::pow(10, 0.95), 8.9, 0.05));
     const auto rows_read = [](double d) { return 20 + d; };
     checks.report("20 + d: slope 0.07 between d = 1 and 2, slope 1.00 between 10⁵ and 10⁶", near(log_slope(1, rows_read(1), 2, rows_read(2)), 0.07, 5e-3) && near(log_slope(1e5, rows_read(1e5), 1e6, rows_read(1e6)), 1, 1e-3));
     bool buckets = true;
     for (double edge = 1; edge < 3.6e9; edge *= 1.02) buckets &= close((edge * 1.02 - edge) / edge, 0.02, 1e-9);
-    checks.report("buckets of 2% are 2% wide from 1 µs to 1 hour; the edges start 1, 1.02, 1.04", buckets && near(1.02 * 1.02, 1.04, 5e-4));
+    checks.report("buckets of 2% are 2% wide from 1 µs to 1 hour; the edges start 1, 1.02, 1.0404, 1.0612", buckets && near(1.02 * 1.02, 1.0404) && near(std::pow(1.02, 3), 1.0612, 5e-5));
+    checks.report("only the x axis logarithmic: ten times more x always adds the same to 7 + 3 · log₁₀ x", near((7 + 3 * std::log10(50)) - (7 + 3 * std::log10(5)), 3) && near((7 + 3 * std::log10(9000)) - (7 + 3 * std::log10(900)), 3));
     checks.report("a third of the way to the next ten is a factor of 2", near(std::pow(10, 1.0 / 3), 2, 0.2));
     checks.report("repair time: slope 2, so 10⁻⁸ at 100 hours", near(log_slope(1, 1e-12, 10, 1e-10), 2) && close(1e-10 * std::pow(10, 2), 1e-8));
 
@@ -304,7 +308,7 @@ int main() {
     checks.report("T = 0.5: 0.867, 0.117, 0.016; T = 2: 0.506, 0.307, 0.186", same(softmax(z, 0.5), {0.867, 0.117, 0.016}, 5e-4) && same(softmax(z, 2), {0.506, 0.307, 0.186}, 5.1e-4) && near(std::exp(4), 54.6, 0.05) && near(std::exp(0.5), 1.65, 5e-3));
     double squares = 0;
     for (const double v : p) squares += v * v;
-    checks.report("T = 0.5 from the shares: squares 0.442, 0.060, 0.008, sum 0.511", near(p[0] * p[0], 0.442, 6e-4) && near(p[1] * p[1], 0.060, 5e-4) && near(p[2] * p[2], 0.008, 5e-4) && near(squares, 0.511, 6e-4) && same(softmax(z, 0.5), {p[0] * p[0] / squares, p[1] * p[1] / squares, p[2] * p[2] / squares}));
+    checks.report("T = 0.5 from the shares: squares 0.443, 0.060, 0.008, sum 0.511", near(p[0] * p[0], 0.443, 5e-4) && near(p[1] * p[1], 0.060, 5e-4) && near(p[2] * p[2], 0.008, 5e-4) && near(squares, 0.511, 5e-4) && same(softmax(z, 0.5), {p[0] * p[0] / squares, p[1] * p[1] / squares, p[2] * p[2] / squares}));
     bool shift = true, order = true, power = true, bounds = true, pieces = true, loss = true;
     for (int i = 0; i < 5000; ++i) {
         Vec s(6), moved;

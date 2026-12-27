@@ -55,7 +55,7 @@ inline Problem score_error(Random& rng) {
     return {f("A model answers {}% of {:,} independent questions right. How large is the standard error of this score, "
               "in percentage points?",
               pct, n),
-            x, "",
+            x, "points",
             f("√(p(1 − p)/n) = √({:.2f} × {:.2f} / {:,}) = √{:.4g} = {:.4g}\nThat is {:.3g} percentage points. The "
               "true score is very probably within {} ± {:.2g} points.",
               p, 1 - p, n, p * (1 - p) / n, x / 100, x, pct, 2 * x)};
@@ -76,14 +76,14 @@ inline Problem mean_error(Random& rng) {
 
 inline Problem how_many_samples(Random& rng) {
     const int pct = static_cast<int>(rng.randint(1, 10)) * 5, tenths = static_cast<int>(rng.randint(5, 50));
-    const double p = pct / 100.0, m = tenths / 1000.0, x = 4 * p * (1 - p) / (m * m);
+    const double p = pct / 100.0, m = tenths / 1000.0, exact = 4 * p * (1 - p) / (m * m), x = std::ceil(exact - 1e-6);
     return {f("You want to measure a share of about {}%. Two standard errors should be {:.1f} percentage points. How "
               "many independent samples do you need?",
               pct, tenths / 10.0),
             x, "samples",
             f("One standard error is {:.4g}. Solve √(p(1 − p)/n) = {:.4g} for n:\nn = {:.2f} × {:.2f} / {:.4g}² = "
-              "{:,.0f}\n(Without knowing the share, 1/margin² = {:,.0f} is always enough.)",
-              m / 2, m / 2, p, 1 - p, m / 2, x, 1 / (m * m))};
+              "{:,.1f}, so {:,.0f}\n(Without knowing the share, 1/margin² = {:,.0f} is always enough.)",
+              m / 2, m / 2, p, 1 - p, m / 2, exact, x, std::ceil(1 / (m * m) - 1e-6))};
 }
 
 inline Problem noise_or_bug(Random& rng) {
@@ -106,7 +106,7 @@ inline Problem noise_or_bug(Random& rng) {
 
 inline Problem rare_events(Random& rng) {
     const int per = static_cast<int>(rng.randint(2, 50)) * 100, error = static_cast<int>(rng.randint(2, 20));
-    const double events = 10000.0 / (error * error), x = events * per;
+    const double events = 10000.0 / (error * error), x = std::ceil(events * per - 1e-6);
     return {f("About 1 of {:,} requests fails. You want to know this rate with a standard error of {}% OF THE RATE (a "
               "relative error). How many requests must you look at?",
               per, error),
@@ -117,18 +117,19 @@ inline Problem rare_events(Random& rng) {
 }
 
 inline Problem average_too_high(Random& rng) {
-    const int root = static_cast<int>(rng.randint(20, 60)), mean = static_cast<int>(rng.randint(5, 50)) * 10,
-              se = static_cast<int>(rng.randint(1, 12)), z = static_cast<int>(rng.randint(1, 3));
-    const double x = z == 1 ? 15.87 : z == 2 ? 2.275 : 0.135;
+    // The bell curve must fit: at least 355 · skewness² = 1,420 values, and not 3 standard errors out, where it fails first.
+    const int root = static_cast<int>(rng.randint(40, 80)), se = static_cast<int>(rng.randint(1, 6)), sd = se * root,
+              mean = (sd / 10 + static_cast<int>(rng.randint(0, sd / 20))) * 10, z = static_cast<int>(rng.randint(1, 2));
+    const double x = z == 1 ? 15.87 : 2.275;
     return {
-        f("Response times are very lopsided, with mean {} ms and standard deviation {} ms. You average {:,} "
-          "independent requests. How often is the average above {} ms? (A bell curve is more than 1, 2 or 3 standard "
-          "deviations above its mean in 16%, 2.3% or 0.135% of all cases.)",
-          mean, se * root, root * root, mean + z * se),
+        f("Response times are lopsided (skewness 2), with mean {} ms and standard deviation {} ms. You average {:,} "
+          "independent requests, enough for a bell curve. About how often is the average above {} ms? (A bell curve is "
+          "more than 1 or 2 standard deviations above its mean in 16% or 2.3% of all cases.)",
+          mean, sd, root * root, mean + z * se),
         x, "%",
         f("The standard error is {} / √{:,} = {} ms.\n{} ms is {} / {} = {} standard error{} above the mean.\nAverages "
-          "of many independent values follow a bell curve, although single response times don't: {:.3g}%.",
-          se * root, root * root, se, mean + z * se, z * se, se, z, z == 1 ? "" : "s", x),
+          "of many independent values follow a bell curve, although single response times don't: {}%.",
+          sd, root * root, se, mean + z * se, z * se, se, z, z == 1 ? "" : "s", z == 1 ? "16" : "2.3"),
         0.05};
 }
 
@@ -185,14 +186,14 @@ inline Problem hoeffding_guarantee(Random& rng) {
 inline Problem samples_for_a_guarantee(Random& rng) {
     const int points = static_cast<int>(rng.randint(1, 8)),
               one_in = static_cast<int>(std::pow(10, rng.randint(1, 6))) * static_cast<int>(rng.randint(1, 5));
-    const double t = points / 100.0, x = std::log(2.0 * one_in) / (2 * t * t);
+    const double t = points / 100.0, exact = std::log(2.0 * one_in) / (2 * t * t), x = std::ceil(exact - 1e-6);
     return {f("A share should be off by {} percentage point{} or more in at most 1 of {:,} cases. How many samples "
               "does Hoeffding's inequality ask for? (Solve 2·e^(−2·n·t²) = 1/{:,}.)",
               points, points == 1 ? "" : "s", one_in, one_in),
             x, "samples",
-            f("2·n·t² = ln(2 × {:,}) = {:.4g}\nn = {:.4g} / (2 × {:.2f}²) = {:,.0f}\n(Being more certain is cheap: ten "
-              "times fewer misses cost only ln(10)/(2t²) = {:,.0f} more samples.)",
-              one_in, std::log(2.0 * one_in), std::log(2.0 * one_in), t, x, std::log(10.0) / (2 * t * t))};
+            f("2·n·t² = ln(2 × {:,}) = {:.4g}\nn = {:.4g} / (2 × {:.2f}²) = {:,.1f}, so {:,.0f}\n(Being more certain is "
+              "cheap: ten times fewer misses cost only ln(10)/(2t²) = {:,.0f} more samples.)",
+              one_in, std::log(2.0 * one_in), std::log(2.0 * one_in), t, exact, x, std::log(10.0) / (2 * t * t))};
 }
 
 inline Problem add_the_buckets(Random& rng) {

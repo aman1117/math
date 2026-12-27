@@ -131,7 +131,7 @@ void fig_how_many() {
         std::string text;
     };
     for (const auto& [n, margin, text] : std::vector<Mark>{{100, 10, "100 samples: ± 10 points"},
-                                                           {1111, 3, "1,111: ± 3"},
+                                                           {1112, 3, "1,112: ± 3"},
                                                            {10000, 1, "10,000: ± 1"},
                                                            {1000000, 0.1, "1 million: ± 0.1"}}) {
         a.plot({n}, {margin}, "s", color("black"), ms(8), zorder(4));
@@ -216,7 +216,7 @@ void fig_budget() {
     a.set_yticks({});
     a.set_xticks({0, 200, 400, 600, 800, 1000});
     a.xformat([](double v) { return f("{:,.0f}", v); });
-    a.set_xlabel("sum of the errors (foreign clicks)");
+    a.set_xlabel("sum of the errors (clicks of other ads)");
     a.set_title("Markov: an average is a fixed budget", bold());
 
     Axes& b = *ax[1];

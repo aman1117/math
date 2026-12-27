@@ -122,7 +122,7 @@ keeps exactly this).
 | **bijection** | one-to-one and onto: a perfect pairing | token ↔ token id |
 | **inverse** $f^{-1}$ ("f inverse") | the function that undoes $f$ | token id → token |
 | **identity** | gives back its input | a hash that returns the number itself: a bad hash |
-| **increasing** (monotone) | a larger input never gives a smaller output, so the order is kept | cache size → hits of an LRU cache |
+| **increasing** | a larger input never gives a smaller output, so the order is kept (**monotone** means: only up, or only down) | cache size → hits of an LRU cache |
 | **deterministic** | the output depends on the inputs and on nothing else | not `rand()`, not `now()` |
 | **interleaving** | two lists merged into one, each in its own order | a, b and x, y → a, x, y, b ([how many are there?](../counting/README.md#orders-permutations-and-factorials)) |
 
@@ -133,10 +133,11 @@ works in both directions. On the right one call has two results, so `now()` is n
 
 **Why it is true** that a function can be undone exactly when it is one-to-one. To undo means to read the table from the output back to the input. If
 the users 1 and 7 share partition 1, then "which user is in partition 1?" has two answers, and a function may give only one. If no two inputs share an
-output, every output points back to exactly one input, and the table read backwards is a function again.
+output, every output points back to exactly one input, and the table read backwards is a function again. (It has an answer only for outputs that
+occur: there is no token for an id that nobody gave away.)
 
 For a chain, undo the *last* step first. You put on socks and then shoes; you take off the shoes first. Let $f(x) = x + 3$ and $g(x) = 2x$. Then 5
-becomes 8 and then 16. The way back: $16 / 2 = 8$, then $8 - 3 = 5$. In letters:
+becomes 8 and then 16. The way back: $16 / 2 = 8$, then $8 - 3 = 5$. In letters, if both steps can be undone:
 
 $$(g \circ f)^{-1} = f^{-1} \circ g^{-1} \quad \text{because} \quad f^{-1}(g^{-1}(g(f(x)))) = f^{-1}(f(x)) = x$$
 
@@ -202,10 +203,11 @@ server moves the whole line down by 10 ms. One round trip less makes the line fl
 
 $$y_2 - y_1 = (a + b x_2) - (a + b x_1) = b \cdot (x_2 - x_1)$$
 
-Divide by $x_2 - x_1$, and $b$ is left, whichever points you took. So on a line, equal steps in $x$ give equal steps in $y$, everywhere. That is how
-you recognise a line in a table of measurements: take equal steps in $x$ and look at the *differences* of $y$.
+Divide by $x_2 - x_1$ (not 0: the points are different), and $b$ is left, whichever points you took. So on a line, equal steps in $x$ give equal steps
+in $y$, everywhere. That is how you recognise a line in a table of measurements: take equal steps in $x$ and look at the *differences* of $y$.
 
-**Solving for x.** For which users is the page ready within 250 ms? You may do the same thing to both sides:
+**Solving for x.** For which users is the page ready within 250 ms? You may do the same thing to both sides (read $\Rightarrow$ as "so"; each step also
+works backwards):
 
 ```math
 20 + 5x \le 250 \;\Rightarrow\; 5x \le 230 \;\Rightarrow\; x \le 46\ \text{ms}
@@ -277,8 +279,8 @@ $$\frac{k}{2x} = \frac{1}{2} \cdot \frac{k}{x}$$
 
 So the first doubling saves half of everything. *All* later improvements together can only save the other half.
 
-**Both ends.** For $x$ close to 0, $y$ explodes: with one connection per server you need 150 million servers. For very large $x$, $y$ gets as small as
-you like but never 0, because a fraction whose top is not 0 is never 0.
+**Both ends.** For $x$ close to 0, $y$ explodes: with one connection per server you need 150 million servers. (At $x = 0$ there is no answer, because
+nobody can divide by 0.) For very large $x$, $y$ gets as small as you like but never 0, because a fraction whose top is not 0 is never 0.
 
 **Reciprocals.** $1/x$ is called the **reciprocal** of $x$. "Time per item" and "items per time" are reciprocals: 7 ms per token means
 $1 / 0.007 \approx 143$ tokens per second. That is why 50% more speed does not mean 50% less time. It means $1 / 1.5 = 0.67$ of the time, 33% less.
@@ -291,20 +293,22 @@ $1 / 0.007 \approx 143$ tokens per second. That is why 50% more speed does not m
 | $k / x^2$ (inverse square) | 1/4 | 1.41 times | data loss with 3 copies: repair 24 times faster, and losses become $24^2 = 576$ times rarer |
 | $k / \sqrt{x}$ (inverse square root) | 0.71 | 4 times | uneven load on a hash ring; the error of an average |
 
-**A trade-off.** Often one cost falls like $1/x$ while another one grows with $x$. Login tokens that live for $x$ seconds are renewed $1/x$ times per
-second and user, but a token that you have cancelled still works for up to $x$ seconds. For 10 million users a lifetime of one minute means 166,667
-renewals per second, a day means 116. How to find the best place in the middle: [Finding a minimum](../optimization/README.md#finding-a-minimum).
+**A trade-off.** Often one cost falls like $1/x$ while another one grows with $x$. A login token that lives for $x$ seconds is renewed every $x$
+seconds, so each user causes $1/x$ renewals per second. But a token that you have cancelled still works for up to $x$ seconds. For 10 million users a
+lifetime of one minute means 166,667 renewals per second, a day means 116. How to find the best place in the middle:
+[Finding a minimum](../optimization/README.md#finding-a-minimum).
 
 **Careful.** *"It falls, so it is inverse proportion."* The line $10 - x$ falls too, but it reaches 0 at $x = 10$, and $k/x$ never does. Test the
 product: only if $x \cdot y$ stays the same is it inverse proportion.
 
-**Your turn.** A consumer was down for 60 seconds. It can process 10% more messages than arrive, so it needs $60 / 0.1 = 600$ s to catch up. (a) How
-long with 20% and with 40% spare capacity? (b) How much spare capacity catches up in 60 s?
+**Your turn.** A consumer was down for 60 seconds. It can process 10% more messages than arrive. So in every second it catches up on 0.1 s of the
+messages that wait, and it needs $60 / 0.1 = 600$ s. (a) How long with 20% and with 40% spare capacity? (b) How much spare capacity catches up in 60
+s?
 
 <details><summary>Answer</summary>
 
-(a) 300 s and 150 s: twice the spare capacity, half the time. (b) $60 / h = 60$ gives $h = 1$, that is 100%: twice the capacity that you normally
-need.
+(a) 300 s and 150 s: twice the spare capacity, half the time. (b) Call the spare capacity $h$. Then $60 / h = 60$ gives $h = 1$, that is 100%: twice
+the capacity that you normally need.
 
 </details>
 
@@ -331,8 +335,8 @@ need.
 
 Twice the people, about *four* times the streams. The factor comes closer and closer to 4.
 
-**In symbols.** $n (n - 1) = n^2 - n$. A sum of whole powers of $n$, each multiplied by a fixed number, is called a **polynomial**. If the highest
-power is $n^2$ it is **quadratic**, if it is $n^3$ it is **cubic**. A single power is a **power law**:
+**In symbols.** $n (n - 1) = n^2 - n$. A sum of the powers $1, n, n^2, n^3, \dots$ (a few of them, each multiplied by a fixed number) is called a
+**polynomial**. If the highest power is $n^2$ it is **quadratic**, if it is $n^3$ it is **cubic**. A single power is a **power law**:
 
 ```math
 y = c \cdot x^{p}
@@ -345,13 +349,14 @@ inverse proportion, $p = 1/2$ is the square root.
 
 $$c \cdot (2x)^p = c \cdot 2^p \cdot x^p = 2^p \cdot y$$
 
-The factor $2^p$ contains no $x$, so doubling has the same effect at every size. For $p = 2$ it is 4, for $p = 3$ it is 8. Read it backwards and you
-can *measure* the exponent. A job takes 3 s for 1 GB and 24 s for 2 GB. That is 8 times as long, and $8 = 2^3$, so $p = 3$. (In a plot with two
-logarithmic axes $p$ is the slope: [Log scales and log-log plots](../exponents_logs/README.md#log-scales-and-log-log-plots).)
+The first step is a [rule for powers](../exponents_logs/README.md#exponents), for example $(2x)^2 = 2x \cdot 2x = 2^2 \cdot x^2$. The factor $2^p$
+contains no $x$, so doubling has the same effect at every size. For $p = 2$ it is 4, for $p = 3$ it is 8. If you believe in a power law, you can read
+this backwards and *measure* the exponent. A job takes 3 s for 1 GB and 24 s for 2 GB. That is 8 times as long, and $8 = 2^3$, so $p = 3$. (In a plot
+with two logarithmic axes $p$ is the slope: [Log scales and log-log plots](../exponents_logs/README.md#log-scales-and-log-log-plots).)
 
-**The highest power wins.** In 2019 one search pattern took Cloudflare's service down for 27 minutes. For a text with $n$ letters after the "=", the
-critical part of the pattern needs 23 steps for $n = 1$, 33 for $n = 2$, 45 for $n = 3$ and 555 for $n = 20$. These four numbers from
-[Cloudflare's report](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) fit $n^2 + 7n + 15$:
+**The highest power wins.** In 2019 one search pattern (a regular expression) took Cloudflare's service down for 27 minutes. For a text with $n$
+letters after the "=", the critical part of the pattern needs 23 steps for $n = 1$, 33 for $n = 2$, 45 for $n = 3$ and 555 for $n = 20$. These four
+numbers from [Cloudflare's report](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) fit $n^2 + 7n + 15$:
 
 | $n$ | $n^2$ | $7n$ | constant | together | share of $n^2$ |
 |---|---|---|---|---|---|
@@ -369,15 +374,16 @@ inverse square. The part that is left is called the **dominant term**. That is w
 [Big-O](../complexity/README.md#big-o) keeps only the highest power, and why the factor in the video call goes to 4. For small $n$ it is the other way
 round: there the constant decides.
 
-**Solving for x.** In the ml repo an RNN for 44 different characters, with $H$ hidden units, has $H^2 + 89H + 44$ parameters. Which $H$ gives 62,444
-parameters? Take away 44: $H^2 + 89H = 62{,}400$. Now **complete the square**: $(H + 44.5)^2$ is $H^2 + 89H + 44.5^2$, so add $44.5^2 = 1980.25$ to
-both sides:
+**Solving for x.** In the [ml repo](https://github.com/aman1117/ml/blob/main/lstm/README.md#5-training-on-the-same-text-as-the-rnn) an RNN for 44
+different characters, with $H$ hidden units, has $H^2 + 89H + 44$ parameters. Which $H$ gives 62,444 parameters? Take away 44: $H^2 + 89H = 62{,}400$.
+Now **complete the square**: $(H + 44.5)^2$ is $H^2 + 89H + 44.5^2$, so add $44.5^2 = 1980.25$ to both sides:
 
 $$(H + 44.5)^2 = 64{,}380.25 \quad \Rightarrow \quad H + 44.5 = 253.7 \quad \Rightarrow \quad H \approx 209$$
 
-The same steps with letters give the formula from school: $ax^2 + bx + c = 0$ has the solutions $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, if the
-number under the root is not negative. The same trick finds the top of a hill: $a (1 - a) = \frac{1}{4} - (a - \frac{1}{2})^2$. That is a quarter
-minus something that is never negative, so $a(1 - a)$ is at most 1/4, at $a = 1/2$. You will meet it again in
+(The number $-253.7$ has the same square, but then $H$ would be negative.) The same steps with letters give the formula from school: for $a \ne 0$,
+$ax^2 + bx + c = 0$ has the solutions $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, one with plus and one with minus, if the number under the root is not
+negative. The same trick finds the top of a hill: $a (1 - a) = \frac{1}{4} - (a - \frac{1}{2})^2$. That is a quarter minus something that is never
+negative, so $a(1 - a)$ is at most 1/4, at $a = 1/2$. You will meet it again in
 [Slopes of sigmoid, tanh, exp and log](../derivatives/README.md#slopes-of-sigmoid-tanh-exp-and-log).
 
 **Careful.** *"Quadratic is always worse."* Compare $n^2$ with $100n$. For $n = 10$ the square is ten times *smaller* (100 against 1,000), and only
@@ -432,13 +438,14 @@ $\lfloor -1.5 \rfloor = -2$.
 ![Minutes as a staircase over the number of workers, and floor and ceiling as steps](images/staircase.svg)
 
 **What to look at:** on the left the grey curve is what you hope for, the blue stairs are what you get. They meet only where 1,000 can be divided
-without a remainder. On the right a filled dot belongs to the step, an empty dot does not.
+without a remainder. (At 334 workers they almost touch: 2.99 and 3.) On the right a filled dot belongs to the step, an empty dot does not.
 
 **Both ends.** Rounding up adds less than 1. For small numbers that is a lot: 0.2 servers of work become 1, five times as many. For large numbers you
 hardly see it: 83.3 become 84, less than 1% more.
 
 **Why it is true** that whole numbers are enough to round up. In C++, where `/` cuts off the remainder, $\lceil a/b \rceil$ is `(a + b - 1) / b`, for
-whole numbers $a \ge 0$ and $b \ge 1$. Divide $a$ by $b$ and write $a = q \cdot b + r$, with a remainder $r$ from 0 to $b - 1$:
+whole numbers $a \ge 0$ and $b \ge 1$ (and as long as the sum still fits into the type). Divide $a$ by $b$ and write $a = q \cdot b + r$, with a
+remainder $r$ from 0 to $b - 1$:
 
 - $r = 0$: then $a/b = q$, and the ceiling is $q$. On the other side $a + b - 1 = q \cdot b + (b - 1)$. The extra $b - 1$ is not enough for another
   whole $b$, so the result is $q$ too.
@@ -453,7 +460,7 @@ In words: adding $b - 1$ lifts every number over the next step, except the numbe
 |---|---|---|
 | Share $N$ things evenly among $m$ owners | each gets $\lfloor N/m \rfloor$ or $\lceil N/m \rceil$ | 24 partitions, 5 consumers: four get 5, one gets 4 |
 | Round up to a multiple of $c$ | $c \cdot \lceil x/c \rceil$ | 10,922 to a multiple of 256: $256 \cdot 43 = 11{,}008$ |
-| Number of a time window | $\lfloor t / 60 \rfloor$ | second 754 lies in minute 12 |
+| Number of a time window | $\lfloor t / 60 \rfloor$ | second 754 lies in minute 12 (the first one is minute 0) |
 | Smallest majority of $n$ | $\lfloor n/2 \rfloor + 1$ | 3 of 4, and 3 of 5 |
 | Newest version that a reader may see | the largest version not above $s$ | versions 3, 7, 12: a reader at $s = 10$ sees 7 |
 | What is left over (a **sawtooth**) | $x - \lfloor x \rfloor$ | 2.75 → 0.75: it climbs towards 1, falls to 0, and starts again |
@@ -515,7 +522,7 @@ The same function has a second name in neural networks: **ReLU** ("rectified lin
 |---|---|---|
 | Positive part, ReLU | $\max(0, x)$ | 3 → 3, but $-3$ → 0 |
 | Cap | $\min(x, c)$ | keep at most 2,500 characters: 9,000 → 2,500 |
-| **Clamp** to a range from $l$ to $h$ | $\min(h, \max(l, x))$, in C++ `std::clamp(x, l, h)` | from 0 to 1: 1.7 → 1, $-0.2$ → 0, 0.4 → 0.4 |
+| **Clamp** to a range from $l$ to $h$, with $l \le h$ | $\min(h, \max(l, x))$, in C++ `std::clamp(x, l, h)` | from 0 to 1: 1.7 → 1, $-0.2$ → 0, 0.4 → 0.4 |
 | **Absolute value**: the size without the sign | $\lvert x \rvert = \max(x, -x)$ | $\lvert -3 \rvert = 3$; the distance between $a$ and $b$ is $\lvert a - b \rvert$ |
 | Running maximum | $m \leftarrow \max(m, x)$ ("m becomes") | arrivals 10, 50, 20, 30 → 10, 50, 50, 50 |
 | Best of several overestimates | $\min(c_1, c_2, c_3)$ | 9, 7 and 12 are all at least the true count, so 7 is the closest ([Count-Min](../sketches/README.md#counting-frequencies-count-min-and-heavy-hitters)) |
@@ -533,8 +540,11 @@ corner larger batches help, right of it they don't. On the right ReLU has one co
 ```
 
 The right side is at least 0, because neither part is negative. It is also at least $x + y$, because $\max(0, x) \ge x$ and $\max(0, y) \ge y$. So it
-is at least the larger of these two, and that is the left side. The two sides differ exactly when one number is positive and the other negative, like
-$+1{,}500$ and $-1{,}500$: 0 on the left, 1,500 on the right. A dashboard with totals shows you the left side. The users feel the right side.
+is at least the larger of these two, and that is the left side.
+
+When are both sides equal? If no number is negative, both sides are $x + y$. If no number is positive, both are 0. But if one is positive and the
+other negative, the left side is smaller, because the negative number takes something away there, and on the right it counts as 0. For $+1{,}500$ and
+$-1{,}500$ that is 0 on the left and 1,500 on the right. A dashboard with totals shows you the left side. The users feel the right side.
 
 **When min and when max?** Ask whether the numbers are *limits* or *needs*.
 
@@ -546,9 +556,9 @@ $+1{,}500$ and $-1{,}500$: 0 on the left, 1,500 on the right. A dashboard with t
 **Both ends.** $\min(bx, c)$ is a line at the small end and flat at the large end. ReLU is flat on the left and a line on the right. Clamp is flat at
 both ends: remember it when you see the S-curves.
 
-**Careful.** *"The peaks are 80 and 90, so the peak of both together is 170."* Only if they come at the same time. The maximum of a sum is never
-larger than the sum of the maxima, and often much smaller. A running maximum has its own trap: it never goes down again. One event with a date in the
-year 2099 makes a stream processor believe that everything else is late.
+**Careful.** *"The peaks are 80 and 90, so the peak of both together is 170."* Only if they come at the same time. At every moment each part is at
+most its own maximum. So the maximum of a sum is never larger than the sum of the maxima, and often it is much smaller. A running maximum has its own
+trap: it never goes down again. One event with a date in the year 2099 makes a stream processor believe that everything else is late.
 
 **Your turn.** Service A needs 80 servers in the morning and 20 in the evening. Service B needs 30 in the morning and 90 in the evening. How many
 servers do you buy if each service has its own, and how many if they share?
@@ -596,7 +606,7 @@ The first occurrence earns 0.45. The *ten* occurrences from 10 to 20 earn 0.05 t
 **In symbols.**
 
 ```math
-B(x) = \frac{1}{1 - x} \quad (0 \le x < 1) \qquad\qquad S(x) = \frac{x}{x + k} \quad (x \ge 0)
+B(x) = \frac{1}{1 - x} \quad (0 \le x < 1) \qquad\qquad S(x) = \frac{x}{x + k} \quad (x \ge 0,\ k > 0)
 ```
 
 $B$ **blows up**: at $x = 1$ stands a wall, and the curve climbs along it without end. $S$ **saturates**: it has a ceiling at 1 and never gets there.
@@ -612,31 +622,35 @@ one occurrence at the beginning, ten at the end.
 
 - *Blow-up.* The gap to the wall is $g = 1 - x$, and $B = 1/g$. Half the gap, twice the result. From 95% to 99% the gap shrinks from 5% to 1%, so the
   result grows 5 times. And there is no largest value: to get above any number $M$, make the gap smaller than $1/M$.
-- *Saturation.* The gap to the ceiling is $1 - \frac{x}{x + k} = \frac{k}{x + k}$. It is never 0, so the ceiling is never reached. But for large $x$
-  it falls like $k/x$, so you get as close as you like.
+- *Saturation.* The gap to the ceiling is $1 - \frac{x}{x + k} = \frac{(x + k) - x}{x + k} = \frac{k}{x + k}$. It is never 0, so the ceiling is never
+  reached. But for large $x$ it falls like $k/x$, so you get as close as you like.
 
-**Both ends.** The other end is quiet for both. For $x$ close to 0, $B(x) \approx 1 + x$ (at 10% it is 1.11). For $x$ much smaller than $k$,
-$S(x) \approx x/k$: almost a straight line.
+**Both ends.** The other end is quiet for both. For $x$ close to 0, $B(x) \approx 1 + x$, because $(1 + x)(1 - x) = 1 - x^2$ is almost 1. At 10% it is
+1.11. For $x$ much smaller than $k$, the bottom $x + k$ is almost $k$, so $S(x) \approx x/k$: almost a straight line.
 
-**Diminishing returns.** One more unit brings
+**Diminishing returns.** What does one more unit bring? To subtract two fractions, give them the same bottom:
 
-$$S(x + 1) - S(x) = \frac{k}{(x + k)(x + k + 1)}$$
+$$S(x + 1) - S(x) = \frac{x + 1}{x + 1 + k} - \frac{x}{x + k} = \frac{(x + 1)(x + k) - x(x + 1 + k)}{(x + 1 + k)(x + k)} = \frac{k}{(x + 1 + k)(x + k)}$$
 
-(bring both fractions to the same bottom, and almost everything on top cancels). When $x$ grows, the bottom grows, so each unit brings less than the
-one before. Such a curve is called **concave**: it bends downward. How far should you go? 50% of the ceiling needs $x = k$, 80% needs $4k$, 90% needs
-$9k$ and 99% needs $99k$. The last 9 points cost ten times as much as everything before. Splitting is also different on such a curve:
-$S(5) + S(5) = 1.61$, but $S(10) = 0.89$. That is why two caches with half of the traffic each let more reads through than one cache with all of it.
+On top, $x^2 + kx + x + k$ minus $x^2 + x + kx$ leaves only $k$. When $x$ grows, the bottom grows, so each unit brings less than the one before. Such
+a curve is called **concave**: it bends downward. How far should you go? 50% of the ceiling needs $x = k$, 80% needs $4k$, 90% needs $9k$ and 99%
+needs $99k$. The last 9 points cost ten times as much as everything before.
+
+Splitting is also different on such a curve: $S(5) + S(5) = 2 \cdot 0.806 = 1.61$, but $S(10) = 0.89$. The
+[reads that a cache with an expiry time lets through](https://github.com/aman1117/system-design/blob/main/networking/README.md#12-cdns-edge-caching-cache-keys-ttls-invalidation-and-the-origin-shield)
+saturate, too, when its traffic grows. That is why two caches with half of the traffic each let more reads through than one cache that gets
+everything.
 
 **Three uses worth knowing.**
 
 - *Batching.* A batch costs 1 ms, plus 0.01 ms for each message in it. The speed $b / (1 + 0.01b)$ saturates when the batch size $b$ grows (see *Your
   turn*).
-- *A part that never shrinks.* The curve $a + b/x$ falls to $a$, not to 0. If each of $N$ GPUs holds $4 + 12/N$ bytes per parameter, that is 16 for
+- *A part that never shrinks.* The curve $a + k/x$ falls to $a$, not to 0. If each of $N$ GPUs holds $4 + 12/N$ bytes per parameter, that is 16 for
   one GPU, 7 for four, and never less than 4, however many you buy.
 - *Reserving.* If 46% of the machines that you reserve stay unused, you must reserve $1 / (1 - 0.46) = 1.85$ times what you use.
 
 **Careful.** *"From 80% to 90% load is a small step: 10 points."* If time grows like $1 / (1 - \text{load})$, it doubles, from 5 to 10. Near a wall
-count the gap, not the points. This is what happens in every queue:
+count the gap, not the points. This is what happens in a queue with random arrivals:
 [Why waiting explodes near full load](../queueing/README.md#why-waiting-explodes-near-full-load).
 
 **Your turn.** A batch costs 1 ms plus 0.01 ms per message. (a) How many messages per ms do you send with batches of 1, 100 and 1,000 messages? (b)
@@ -645,8 +659,8 @@ What is the ceiling, and which batch size reaches half of it?
 <details><summary>Answer</summary>
 
 (a) $1 / 1.01 = 0.99$, then $100 / 2 = 50$, then $1000 / 11 = 90.9$. (b) A message always costs at least 0.01 ms, so the ceiling is 100 per ms.
-$\frac{b}{1 + 0.01b} = 100 \cdot \frac{b}{b + 100}$, so $k = 100$: a batch of 100 messages reaches half. There the fixed cost (1 ms) and the cost of
-the messages (1 ms) are equal.
+Multiply the top and the bottom by 100: $\frac{b}{1 + 0.01b} = \frac{100b}{100 + b} = 100 \cdot \frac{b}{b + 100}$. So $k = 100$: a batch of 100
+messages reaches half. There the fixed cost (1 ms) and the cost of the messages (1 ms) are equal.
 
 </details>
 
@@ -700,9 +714,9 @@ have the same bend, because $s$ is never negative, and then $\max(0, s) = s$.)
 
 ![Four points that no straight cut separates, a line with one bend, and the strip it makes](images/one_bend.svg)
 
-**What to look at:** on the left every straight cut leaves at least one point on the wrong side. In the middle the best that a straight line can do is
-to answer "0.5" every time; the bent line goes up and down again. On the right the bend has turned one cut into a *strip* between two cuts, and the
-two alarms lie inside.
+**What to look at:** on the left every straight cut leaves at least one point on the wrong side. In the middle the straight line with the smallest
+squared errors answers "0.5" every time; the bent line goes up and down again. On the right the bend has turned one cut into a *strip* between two
+cuts, and the two alarms lie inside.
 
 **What "non-linear" means.** On a straight line one more unit of input has the same effect everywhere: in part 1, +1 in $x$ always gives +6 in $y$. A
 function is **non-linear** if the effect depends on where you are: in part 3, the step from 0 to 1 raises $y$ and the step from 1 to 2 lowers it. That
@@ -744,7 +758,7 @@ two of 100 layers, then the result with the third, and so on, until one is left.
 
 *2. No straight layer solves the alarm.* One straight layer computes $w_1 x_1 + w_2 x_2 + b$. Where this is 0 lies a straight line, the *cut*: on one
 side the value is positive, on the other side negative. Suppose there were weights that give a positive number for an alarm, and 0 or less otherwise.
-The four votes then say:
+(Another limit than 0 changes nothing: subtract it from $b$.) The four votes then say:
 
 | Votes | Condition |
 |---|---|
@@ -756,8 +770,9 @@ The four votes then say:
 Add the first two lines: $w_1 + w_2 + 2b \le 0$. Add the last two: $w_1 + w_2 + 2b > 0$. The same number can't be both. So such weights don't exist,
 and no training can find them. By proof 1 a hundred straight layers can't do it either.
 
-*3. A bend stops the collapse.* With $\max(0, ax + b)$ between the layers the result keeps a corner, and a straight line has none. Take
-$y = 3 \max(0, 2x + 1) - 4$ at $x = -2, -1, 0, 1$: the results are $-4, -4, -1, 5$. The steps are 0, 3 and 6. On a straight line they would be equal.
+*3. A bend stops the collapse.* With $\max(0, ax + b)$ between the layers the result keeps a corner (if no weight is 0), and a straight line has none.
+Take $y = 3 \max(0, 2x + 1) - 4$ at $x = -2, -1, 0, 1$: the results are $-4, -4, -1, 5$. The steps are 0, 3 and 6. On a straight line they would be
+equal.
 
 *4. With enough bends you can copy any curve.* Say the curve goes through the points (0, 0), (1, 2), (2, 1) and (3, 1). Its straight pieces have the
 slopes 2, $-1$ and 0. Give each piece one ReLU that switches on where the piece begins. Its weight is the *change* of the slope there:
@@ -765,19 +780,21 @@ slopes 2, $-1$ and 0. Give each piece one ReLU that switches on where the piece 
 $$y = 2 \max(0, x) - 3 \max(0, x - 1) + 1 \max(0, x - 2)$$
 
 First the slope is 2, then $2 - 3 = -1$, then $-1 + 1 = 0$. Check it at $x = 3$: $6 - 6 + 1 = 1$. In this way a sum of ReLUs draws every line with
-corners. (If the curve does not start at 0, add its first value as a bias.) And with enough short pieces such a line follows a smooth curve as closely
-as you like:
+corners. (If the curve does not start at 0, add its first value as a constant, the *bias*.) And with enough short pieces such a line follows a smooth
+curve as closely as you like:
 
 ![A wave copied with 4, 8 and 16 straight pieces](images/pieces.svg)
 
 **What to look at:** each blue dot, except the last one, is made by one neuron. Twice as many of them make the largest error 3 to 4 times smaller:
 0.21, 0.070, 0.019. `./run functions/one_bend` goes on to 64 pieces.
 
-This is the idea behind the **universal approximation theorem**: one hidden layer with enough neurons can copy every continuous curve (one without
-jumps) on a bounded range as closely as you like. For one input we have proved almost all of it. The missing piece is a fact about continuous curves:
-on a bounded range you can make the steps so small that the curve hardly changes within any of them. For many inputs the theorem was proved by Cybenko
-in 1989 for S-curves, and by Leshno, Lin, Pinkus and Schocken in 1993 for every continuous bend that is not a polynomial. We do not prove that here.
-Note what it does *not* say: not how many neurons you need, and not that training will find them.
+This is the idea behind the **universal approximation theorem**. Take a continuous curve (one without jumps) between two points of the x axis, both
+points included. One hidden layer (a layer between input and output) with enough neurons can copy it as closely as you like. For one input we have
+proved almost all of it. The missing piece is a fact about such curves: you can make the steps so small that the curve hardly changes within any of
+them. The ends matter. The curve $1/x$ has no jump between 0 and 1, but there is no value at 0, and close to 0 it is higher than any sum of ReLUs.
+
+For many inputs the theorem was proved by Cybenko in 1989 for S-curves, and by Leshno, Lin, Pinkus and Schocken in 1993 for every continuous bend that
+is not a polynomial. We do not prove that here. Note what it does *not* say: not how many neurons you need, and not that training will find them.
 
 **Why tanh?** Any bend stops the collapse. Five properties make `tanh` a good one for some jobs:
 
@@ -833,15 +850,15 @@ the ReLU changed the answer for $x = 0$ from 2 to 3.
 
 ## Weighted averages and interpolation
 
-**The question.** A language model is tested with 216 questions. It gets 25.5% of 192 new questions right. The other 24 questions were, by accident,
-in its training text, and there it gets 66.7%. What is the score over all questions: about 46%, the middle?
+**The question.** A language model is tested with 216 questions. It gets 24.0% of 192 new questions right. The other 24 questions were, by accident,
+in its training text, and there it gets 66.7%. What is the score over all questions: about 45%, the middle?
 
-**Small example.** Count the right answers: 49 of 192 and 16 of 24. Together 65 of 216, that is **30.1%**. It is much closer to 25.5%, because eight
+**Small example.** Count the right answers: 46 of 192 and 16 of 24. Together 62 of 216, that is **28.7%**. It is much closer to 24.0%, because eight
 times as many questions were new.
 
 Now divide first and add later:
 
-$$\frac{192}{216} \cdot 0.255 + \frac{24}{216} \cdot 0.667 = 0.889 \cdot 0.255 + 0.111 \cdot 0.667 = 0.227 + 0.074 = 0.301$$
+$$\frac{192}{216} \cdot 0.240 + \frac{24}{216} \cdot 0.667 = 0.889 \cdot 0.240 + 0.111 \cdot 0.667 = 0.213 + 0.074 = 0.287$$
 
 The shares 0.889 and 0.111 are the **weights**. They add up to 1.
 
@@ -857,7 +874,7 @@ called **normalising**: $w_i = n_i / \sum_j n_j$. For two values one number $t$ 
 $$(1 - t) \cdot a + t \cdot b = a + t \cdot (b - a)$$
 
 "Start at a and go the share t of the way to b." This is **linear interpolation**, in C++20 `std::lerp(a, b, t)`. In the example $t = 0.111$, so
-$0.255 + 0.111 \cdot 0.412 = 0.301$.
+$0.240 + 0.111 \cdot 0.427 = 0.287$.
 
 ![A seesaw with a heavy and a light weight, and a value read between two entries of a table](images/weighted.svg)
 
@@ -866,10 +883,10 @@ On the right the same formula reads a value between two known points.
 
 **Both ends.** $t = 0$ gives $a$ and $t = 1$ gives $b$. In between you never leave the range.
 
-**Why it is true** that a weighted average never leaves the range of its values. Replace every $x_i$ by the largest one, $M$. The sum can only grow,
-because no weight is negative. And the new sum is $\sum_i w_i M = M \cdot \sum_i w_i = M$, because the weights add up to 1. So $\bar{x} \le M$. In the
-same way $\bar{x}$ is at least the smallest value. We used both conditions, and without them it fails: with $t = 1.5$ you land beyond $b$. That is no
-longer interpolation but **extrapolation**, a guess outside of what you know.
+**Why it is true** that a weighted average never leaves the range of its values. Replace every $x_i$ by the largest one, $M$. The sum can't get
+smaller, because no weight is negative. And the new sum is $\sum_i w_i M = M \cdot \sum_i w_i = M$, because the weights add up to 1. So
+$\bar{x} \le M$. In the same way $\bar{x}$ is at least the smallest value. We used both conditions, and without them it fails: with $t = 1.5$ you land
+beyond $b$. That is no longer interpolation but **extrapolation**, a guess outside of what you know.
 
 **The same formula everywhere:**
 
@@ -878,10 +895,12 @@ longer interpolation but **extrapolation**, a guess outside of what you know.
 | Attention | made by a softmax, so they add up to 1 | $0.67 h_1 + 0.24 h_2 + 0.09 h_3$ |
 | Memory of a GRU | keep $z$, renew $1 - z$ | $z = 0.9$: 0.9 · old + 0.1 · new |
 | Reading a table between entries | how far you are between them | 10 → 3 and 20 → 5, so 14 → $3 + 0.4 \cdot 2 = 3.8$ |
-| Sliding-window rate limit | how much of the last minute still counts | 84 requests last minute, 36 in the first 15 s of this one: $0.75 \cdot 84 + 36 = 99$ |
 | Scaling to the range 0 to 1 | interpolation backwards: $t = (x - a) / (b - a)$ | 14 between 10 and 20 is 0.4 |
 
-If the weights are *prices* and do not add up to 1, the result is a cost, not an average: "1 for a sequential page, 4 for a random page".
+**Weights that do not add up to 1** give a weighted *sum*. It is not an average, and it can leave the range. The weights can be prices: "1 for a
+sequential page, 4 for a random page" gives a cost. Or they say how much still counts. A rate limiter asks how many requests came in the last 60
+seconds. The last minute had 84, and the first 15 s of this minute had 36. Three quarters of the last minute lie within the 60 seconds. If its requests
+were spread evenly, that makes $0.75 \cdot 84 + 1 \cdot 36 = 99$.
 
 **Careful.** *"The average got better, so the system got better."* In an outage 30% of the requests fail after 2 ms. The others still take 100 ms. The
 average latency falls from 100 ms to $0.7 \cdot 100 + 0.3 \cdot 2 = 70.6$ ms. Nothing became faster: only the *weights* changed. Always look at the
@@ -917,7 +936,7 @@ only tell you that the answer lies between 20 and 40.
 | "The total capacity is enough, so no queue grows." | 4,000 and 1,000 for two consumers with 2,500 each. | Look at each part alone. Spare time can't be sent to another machine. |
 | "90% instead of 80% load is only 10 points more." | $1 / (1 - x)$ goes from 5 to 10. | Near a wall look at the gap: it halved. |
 | "More layers always make a network stronger." | $3 (2x + 1) - 4 = 6x - 1$. | Without a bend between them, all layers together are one layer. |
-| "The average of 25.5% and 66.7% is 46%." | The groups have 192 and 24 questions. | Weight each value by the size of its group. |
+| "The average of 24.0% and 66.7% is 45%." | The groups have 192 and 24 questions. | Weight each value by the size of its group. |
 
 ## Mixed practice
 
@@ -1029,7 +1048,7 @@ sentences.
 
 Without them each layer only multiplies and adds, and two such layers can always be written as one, so his deep network is now a single layer. A
 single layer can only make one straight cut, and there are simple problems, such as "exactly one of two", that no straight cut solves. One bend
-between the layers is enough to change that, and with many bends a network can follow any curve.
+between the layers is enough to change that, and with many bends a network can follow any curve without jumps.
 
 </details>
 
@@ -1061,9 +1080,9 @@ first one: 1,500 → 750 → 375. The work for the engineers is probably not sma
 
 <details><summary>4. Every server of a fleet talks to every other one. What happens at ten times the size, and what do you do about it?</summary>
 
-There are $n (n - 1)$ connections, so about 100 times as many. Each server alone has 10 times as many threads or sockets, which can cross a fixed
-limit on all servers at the same moment. Limit $n$: split the fleet into independent cells, or put a broker in the middle, so that each server has
-only a few connections.
+There are $n (n - 1)$ connections, or half of that if one connection serves both directions. In both cases that becomes about 100 times as many. Each
+server alone has 10 times as many threads or sockets, which can cross a fixed limit on all servers at the same moment. Limit $n$: split the fleet into
+independent cells, or put a broker in the middle, so that each server has only a few connections.
 
 </details>
 
@@ -1078,7 +1097,7 @@ depends on the gap, for example the load behind a cache or the number of failure
 
 Two straight layers $c(ax + b) + d$ are again a straight layer, so 100 of them are worth one. One straight layer makes one straight cut, and it can't
 solve "exactly one of two": the conditions for the four cases contradict each other. With one bend, $s - 2 \max(0, s - 1)$ solves it. With enough
-bends a network can copy any continuous curve on a bounded range.
+bends a network can copy any continuous curve between two points, ends included, as closely as you like.
 
 </details>
 

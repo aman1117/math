@@ -290,7 +290,7 @@ void fig_staircase() {
     a.annotate("500: 2", {500, 2}, {560, 2.45}, fontsize(10.5), color(GREEN), bold());
     a.set_xlim(230, 1150);
     a.set_ylim(0, 5.3);
-    a.set_xticks({250, 334, 500, 750, 1000});
+    a.set_xticks({250, 334, 500, 750, 1000}, {"250", "334", "500", "750", "1,000"});
     a.set_xlabel("workers");
     a.set_ylabel("minutes");
     a.set_title("1,000 tasks of one minute each");
@@ -596,18 +596,18 @@ void fig_weighted() {
     Figure fig(12, 4.4);
     auto ax = fig.subplots(1, 2, {.width_ratios = {1.25, 1}});
     Axes& a = *ax[0];
-    const double clean = 0.255, copied = 0.667, n1 = 192, n2 = 24, t = n2 / (n1 + n2), m = mix(clean, copied, t);
+    const double clean = 0.240, copied = 0.667, n1 = 192, n2 = 24, t = n2 / (n1 + n2), m = mix(clean, copied, t);
     a.set_xlim(0.17, 0.75);
     a.set_ylim(-1.35, 1.9);
     a.set_yticks({});
-    a.plot({0.2, 0.72}, {0, 0}, color("black"), lw(4));
+    a.plot({0.185, 0.72}, {0, 0}, color("black"), lw(4));
     const double side = 0.0062;  // width of a square that stands for one question, in score units
     const auto weight = [&](double x, double n, const std::string& c, const std::string& edge, const std::string& note) {
         const double w = side * std::sqrt(n), h = 0.095 * std::sqrt(n);  // the area is proportional to n
         a.rect(x - w / 2, 0.05, w, h, fc(c), ec(edge), lw(1.6));
         a.text(x, 0.05 + h + 0.08, note, ha("center"), va("bottom"), fontsize(10.5), color(edge), bold());
     };
-    weight(clean, n1, PALE, BLUE, "192 questions: 25.5%");
+    weight(clean, n1, PALE, BLUE, "192 questions: 24.0%");
     weight(copied, n2, PALE_ORANGE, ORANGE, "24 questions: 66.7%");
     a.polygon({{m, -0.05}, {m - 0.018, -0.45}, {m + 0.018, -0.45}}, fc(GREEN), ec(GREEN), zorder(3));
     a.text(m, -0.55, f("{:.1f}%", 100 * m), ha("center"), va("top"), fontsize(12), color(GREEN), bold());

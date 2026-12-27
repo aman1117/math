@@ -57,9 +57,14 @@ std::string silhouette(const std::vector<double>& chance, i64 n) {
     const std::vector<double> total = total_of(chance, n);
     const Moments s = moments_of(total);
     std::vector<double> slot(48, 0.0);
+    const double wide = 6 / s.sd;  // slots per whole number
     for (std::size_t x = 0; x < total.size(); ++x) {
-        const double at = ((static_cast<double>(x) - s.mean) / s.sd + 3) * 6;
-        if (at >= 0 && at < 48) slot[static_cast<std::size_t>(at)] += total[x];
+        // A total is a bar that is one whole number wide. Share it between the slots that it covers. Without
+        // this, a slot with two totals looks twice as tall as its neighbour with one.
+        const double from = ((static_cast<double>(x) - s.mean) / s.sd + 3) * 6 - wide / 2, to = from + wide;
+        for (int c = std::max(0, static_cast<int>(std::floor(from))); c < 48 && c < to; ++c)
+            slot[static_cast<std::size_t>(c)] +=
+                total[x] * std::max(0.0, std::min(to, c + 1.0) - std::max(from, static_cast<double>(c))) / wide;
     }
     return sparkline(slot, 0, *std::max_element(slot.begin(), slot.end()));
 }
@@ -78,6 +83,10 @@ int main(int argc, char** argv) {
     const i64 questions = args.integer("--questions", 100000, "how many questions are asked in step 1");
     const i64 seed = args.integer("--seed", 1, "another seed gives other luck");
     args.done();
+    if (questions < 10 || questions > 1'000'000'000) {
+        eprint("--questions must be between 10 and 1,000,000,000");
+        return 2;
+    }
     Random rng(seed);
 
     print("STEP 1: ask a model one question after the other. It is right half of the time.\n");

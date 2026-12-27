@@ -19,14 +19,17 @@ using namespace averages_tails;
 int main(int argc, char** argv) {
     Args args(argc, argv, "How many samples does a share need, and how often is it wrong then?");
     const double margin = args.real("--margin", 3, "how far off the share may be, in percentage points") / 100;
-    const double wrong = (100 - args.real("--sure", 95, "how often it has to be that close, in percent")) / 100;
+    const double sure = args.real("--sure", 95, "how often it has to be that close, in percent");
+    const double wrong = std::round((100 - sure) * 1e10) / 1e12;  // 100 − 99.9999 is not exactly 0.0001 in a double
     const double p = args.real("--share", 50, "the true share, in percent (50 is the hardest case)") / 100;
     const int surveys = static_cast<int>(args.integer("--surveys", 4000, "how many surveys are simulated"));
     args.done();
-    if (margin < 0.0001 || wrong < 1e-6 * (1 - 1e-9) || wrong >= 1 || p <= 0 || p >= 1 || surveys < 1) {
+    const bool possible = margin >= 0.0001 * (1 - 1e-9) && margin <= 1 && wrong >= 1e-6 * (1 - 1e-9) && wrong <= 0.5 &&
+                          p > 0 && p < 1 && surveys >= 1;
+    if (!possible) {
         eprint(
-            "--margin must be at least 0.01 points, --sure at most 99.9999, --share between 0 and 100, --surveys at "
-            "least 1");
+            "--margin must be between 0.01 and 100 points, --sure between 50 and 99.9999, --share between 0 and 100, "
+            "--surveys at least 1");
         return 2;
     }
 
@@ -57,7 +60,7 @@ int main(int argc, char** argv) {
     print("\nWhat costs more: being more precise, or being more certain?\n");
     print("  {:>16s} {:>12s} {:>14s} {:>14s} {:>18s}", "margin", "sure", "bell curve", "Hoeffding", "Chebyshev");
     const auto row = [&](double m, double w) {
-        print("  {:>16s} {:>12s} {:>14,} {:>14,} {:>18,}", points(m), f("{:.6g}%", 100 * (1 - w)),
+        print("  {:>16s} {:>12s} {:>14,} {:>14,} {:>18,}", points(m), f("{:.9g}%", 100 * (1 - w)),
               needed_by_bell(p, m, w), needed_by_hoeffding(m, w), needed_by_chebyshev(p, m, w));
     };
     row(margin, wrong);

@@ -45,11 +45,11 @@ double share(const std::vector<double>& v, const std::function<bool(double)>& wa
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Eight distributions that grow out of one unfair coin.");
-    const double p = args.real("--p", 0.2, "chance that one call fails, between 0 and 1");
+    const double p = args.real("--p", 0.2, "chance that one call fails, between 0.01 and 0.99");
     const i64 seed = args.integer("--seed", 1, "another seed gives other tosses");
     args.done();
-    if (p <= 0 || p >= 1) {
-        eprint("--p must be between 0 and 1");
+    if (!(p >= 0.01 && p <= 0.99)) {  // a rarer failure would take minutes to wait for in steps 3 and 5
+        eprint("--p must be between 0.01 and 0.99");
         return 2;
     }
     Generator rng(static_cast<u64>(seed));
@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
     header("calls");
     for (int k = 1; k <= 8; ++k) row(f("{}", k), share(tries, [&](double x) { return x == k; }), geometric(k, p), p);
     row("more", share(tries, [](double x) { return x > 8; }), std::pow(1 - p, 8), p);
-    print("\n  {}: every row is {:g} times the row above, because one more success had to come first.", bold("Geometric"), 1 - p);
+    print("\n  {}: every count is {:g} times as likely as the one before, because one more success comes first.", bold("Geometric"), 1 - p);
     print("  The most likely answer is always 1. The mean is 1/{:g} = {} (these {:,} waits: {:.2f}).", p, green(f("{:.3g}", 1 / p)), 20000, average(tries));
     next_step();
 
@@ -152,8 +152,10 @@ int main(int argc, char** argv) {
     header("failures");
     for (int i = -6; i <= 6; ++i) {
         const double from = std::ceil(s.mean + (i - 0.5) * width), to = from + width - 1;  // the curve covers half a step more on each side
+        if (to < 0 || from > 1000) continue;  // no such count
         const double lo = (from - 0.5 - s.mean) / s.sd, hi = (to + 0.5 - s.mean) / s.sd;
-        row(f("{:g}-{:g}", from, to), share(z, [&](double x) { return x > lo && x < hi; }), normal_cdf(hi) - normal_cdf(lo), 0.2);
+        const double first = std::max(from, 0.0), last = std::min(to, 1000.0);
+        row(first == last ? f("{:g}", first) : f("{:g}-{:g}", first, last), share(z, [&](double x) { return x > lo && x < hi; }), normal_cdf(hi) - normal_cdf(lo), 0.2);
     }
     print("\n  {}: a sum of many small independent parts. Within 1, 2 and 3 standard deviations:", bold("Normal"));
     for (const double k : {1.0, 2.0, 3.0}) out("  {:.1%} (bell curve {:.1%}) ", share(z, [&](double x) { return std::abs(x) <= k; }), normal_cdf(k) - normal_cdf(-k));
@@ -188,7 +190,7 @@ int main(int argc, char** argv) {
     print("  right side pulls the mean above the median. Many latencies and sizes look like this.");
     next_step();
 
-    print("STEP 8: start 100 waits of step 5 at the same moment, each 10 ms on average. Which one do you need?\n");
+    print("STEP 8: 100 waits like those of step 5 start together, now with 10 ms on average. Which one do you need?\n");
     std::vector<double> one, first, last;
     for (int g = 0; g < 20000; ++g) {
         double lo = 1e300, hi = 0;
@@ -203,7 +205,7 @@ int main(int argc, char** argv) {
     for (const auto& [name, v] : {std::pair<const char*, const std::vector<double>*>{"one call", &one}, {"the fastest of 100", &first}, {"the slowest of 100", &last}})
         print("  {:>22s} {:>7.1f} ms {:>7.1f} ms {:>7.1f} ms   {}", name, average(*v), median(*v), percentile(*v, 99), bar(average(*v), 60, 36));
     print("\n  Formulas: the fastest takes 10/100 = 0.1 ms on average, the slowest 10·(1 + 1/2 + ... + 1/100) = {:.1f} ms.", 10 * harmonic(100));
-    print("  Half of the pages that wait for 100 calls are slower than {:.0f}% of the single calls.", 100 * std::pow(0.5, 0.01));
+    print("  Half of the pages that wait for 100 calls are slower than {:.1f}% of the single calls.", 100 * std::pow(0.5, 0.01));
     print("\n  To find the distribution, find the story: count, wait, add, multiply, or take the slowest.");
     print("Now read the table at the end of distributions/README.md and tell the story of each row.");
 }

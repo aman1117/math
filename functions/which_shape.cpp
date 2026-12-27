@@ -11,6 +11,7 @@
 #include <cmath>
 #include <functional>
 #include <map>
+#include <set>
 
 #include "common/args.hpp"
 #include "common/random.hpp"
@@ -54,6 +55,13 @@ Values map_all(const Values& v, double (*fn)(double)) {
 }
 double one_over(double x) { return 1 / x; }
 double ln(double x) { return std::log(x); }
+/// The powers that have a name of their own.
+std::string name_of(double p) {
+    static const std::vector<std::pair<double, std::string>> names = {{-2, "an inverse square"}, {-1, "inverse proportion"}, {0.5, "a square root"}, {1, "a line through 0"}, {2, "a square"}, {3, "a cube"}};
+    for (const auto& [exact, name] : names)
+        if (std::abs(p - exact) < 0.005) return ": " + name;
+    return "";
+}
 /// "20 + 5·x" or "20 − 5·x".
 std::string a_plus_b(const Line& l, const std::string& x) { return f("{:.4g} {} {:.4g}·{}", l.a, l.b < 0 ? "−" : "+", std::abs(l.b), x); }
 
@@ -70,7 +78,7 @@ std::vector<Candidate> candidates(const Values& x, const Values& y) {
     if (*std::min_element(x.begin(), x.end()) > 0 && *std::min_element(y.begin(), y.end()) > 0) {  // 1/x and ln x need positive numbers
         const Values lx = map_all(x, ln), ly = map_all(y, ln), ix = map_all(x, one_over), iy = map_all(y, one_over);
         const Line power_line = fit(lx, ly), exp_line = fit(x, ly), log_line = fit(lx, y), sat = fit(ix, iy), wall = fit(x, iy);
-        all.push_back({"power", f("{:.4g}·x^{:.3g}", std::exp(power_line.a), power_line.b), f("twice the input, {:.3g} times the output", std::pow(2, power_line.b)),
+        all.push_back({"power", f("{:.4g}·x^{:.3g}", std::exp(power_line.a), power_line.b), f("twice the input, {:.3g} times the output{}", std::pow(2, power_line.b), name_of(power_line.b)),
                        [=](double t) { return power(std::exp(power_line.a), power_line.b, t); }});
         if (sat.a > 0 && sat.b > 0)  // 1/y = 1/top + (k/top)·(1/x)
             all.push_back({"saturation", f("{:.4g}·x/(x + {:.4g})", 1 / sat.a, sat.b / sat.a), f("a ceiling at {:.4g}, half of it at x = {:.4g}", 1 / sat.a, sat.b / sat.a),
@@ -103,8 +111,17 @@ int main(int argc, char** argv) {
     Values y = args.reals("--y", {}, "your outputs, as many as inputs");
     const i64 seed = args.integer("--seed", 1, "another seed gives other measurement errors");
     args.done();
-    if (x.size() != y.size() || (args.given("--x") && (x.size() < 3 || variance(x) == 0 || variance(y) == 0))) {
+    const auto finite = [](const Values& v) { return std::all_of(v.begin(), v.end(), [](double a) { return std::isfinite(a); }); };
+    if (x.size() != y.size() || !finite(x) || !finite(y) || (args.given("--x") && std::set<double>(x.begin(), x.end()).size() < 3)) {
         eprint("give at least three different numbers after --x and as many after --y");
+        return 2;
+    }
+    if (!y.empty() && variance(y) == 0) {
+        eprint("all outputs are the same, so the output does not depend on the input here: there is no shape to find");
+        return 2;
+    }
+    if (!(noise >= 0 && noise <= 1000)) {
+        eprint("--noise must be between 0 and 1000 percent");
         return 2;
     }
     if (x.empty()) {
@@ -119,7 +136,7 @@ int main(int argc, char** argv) {
     for (std::size_t i = 0; i < x.size(); ++i)
         print("  {:>10.4g} {:>12.4g} {:>12s} {:>10s}", x[i], y[i], i ? f("{:+.4g}", y[i] - y[i - 1]) : "", i && y[i - 1] != 0 ? f("× {:.3g}", y[i] / y[i - 1]) : "");
 
-    const double far = 10 * x.back();
+    const double largest = *std::max_element(x.begin(), x.end()), far = 10 * (largest > 0 ? largest : *std::min_element(x.begin(), x.end()));
     const std::vector<Candidate> all = candidates(x, y);
     print("\n  {:14s} {:30s} {:>14s}   {:>16s}", "shape", "best curve", "largest error", f("at x = {:g}", far));
     for (const Candidate& c : all) {

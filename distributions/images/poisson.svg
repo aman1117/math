@@ -191,5 +191,5 @@
 <path d="M829.18 258.86L834.38 262.34 834.05 256.09" fill="none" stroke="#c62828" stroke-width="1.1" stroke-linejoin="round"/>
 <text x="798.53" y="195.84" font-size="10.5" fill="#c62828" text-anchor="middle">100: 7 standard</text>
 <text x="798.53" y="208.44" font-size="10.5" fill="#c62828" text-anchor="middle">deviations, not luck</text>
-<text x="668.14" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A count wobbles by its square root</text>
+<text x="668.14" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A count varies by its square root</text>
 </svg>

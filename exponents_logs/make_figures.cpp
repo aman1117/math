@@ -265,7 +265,7 @@ void fig_decay() {
     a.plot(t, at_each(t, [&](double d) { return 1000 * std::exp2(-d / H); }), color(BLUE), lw(2.6));
     for (int k = 0; k <= 4; ++k) {
         const double left = 1000 * std::exp2(-k);
-        a.plot({k * H}, {left}, "o", color(BLUE), ms(8), zorder(3));
+        a.plot({k * H}, {left}, "o", color(BLUE), ms(8), zorder(3), no_clip());
         a.text(k * H + 0.6, left + 22, f("{:,.4g}", left), fontsize(11), color(BLUE), bold());
     }
     a.text(1.0, 170, "wrong: a straight\nline to zero", fontsize(10.5), color(RED), va("center"));
@@ -274,6 +274,7 @@ void fig_decay() {
     a.set_ylim(0, 1100);
     a.set_xlabel("age in days");
     a.set_ylabel("what 1,000 searches still count");
+    a.yformat([](double v) { return f("{:,.0f}", v); });
     a.set_title("Half-life 7 days: every week halves what is left");
     Axes& b = *ax[1];
     const std::vector<std::pair<double, double>> events = {{0, 1000}, {7, 300}, {14, 100}};
@@ -294,7 +295,7 @@ void fig_decay() {
     double score = 0, last = 0;
     for (const auto& [when, count] : events) {
         score = score * std::exp2(-(when - last) / H) + count, last = when;
-        b.plot({when}, {score}, "o", color("black"), ms(7), zorder(4));
+        b.plot({when}, {score}, "o", color("black"), ms(7), zorder(4), no_clip());
         b.text(when + 0.5, score + 18, f("{:,.0f}", score), fontsize(11.5), bold());
     }
     b.text(4.2, 270, "1,000 searches\nof day 0", ha("center"), va("center"), fontsize(10), color(BLUE));
@@ -304,7 +305,8 @@ void fig_decay() {
     b.set_ylim(0, 1100);
     b.set_xticks({0, 7, 14, 21});
     b.set_xlabel("day");
-    b.set_ylabel("score of the query");
+    b.set_ylabel("score of the search text");
+    b.yformat([](double v) { return f("{:,.0f}", v); });
     b.set_title("One number is enough: all layers shrink together");
     save(fig, "decay");
 }

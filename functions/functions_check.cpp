@@ -437,12 +437,13 @@ int main() {
                                                                     all_near(at({0, 1, 2}, [](double x) { return 0.5 * relu(4 * x - 2) + 3; }), {3, 4, 6}));
 
     checks.section("9. Weighted averages and interpolation");
-    checks.report("49 of 192, 16 of 24, together 65 of 216: 25.5%, 66.7%, 30.1%",
-                  near(49 / 192.0, 0.255, 5e-4) && near(16 / 24.0, 0.667, 5e-4) && near(65 / 216.0, 0.301, 5e-4) && 49 + 16 == 65);
-    checks.report("weights 0.889 and 0.111: 0.227 + 0.074 = 0.301", near(192 / 216.0, 0.889, 5e-4) && near(24 / 216.0, 0.111, 5e-4) && near(0.889 * 0.255, 0.227, 5e-4) &&
-                                                                        near(0.111 * 0.667, 0.074, 5e-4) && near(mix(0.255, 0.667, 24 / 216.0), 0.301, 5e-4));
-    const double middle = mix(0.255, 0.667, 24 / 216.0);
-    checks.report("the light group is 8 times as far from the average", near((0.667 - middle) / (middle - 0.255), 8, 1e-6) && 192 / 24 == 8);
+    checks.report("46 of 192, 16 of 24, together 62 of 216: 24.0%, 66.7%, 28.7%; the middle is 45%",
+                  near(46 / 192.0, 0.240, 5e-4) && near(16 / 24.0, 0.667, 5e-4) && near(62 / 216.0, 0.287, 5e-4) && 46 + 16 == 62 && near(mix(24.0, 66.7, 0.5), 45, 0.5));
+    checks.report("weights 0.889 and 0.111: 0.213 + 0.074 = 0.287, and 0.240 + 0.111 · 0.427 = 0.287",
+                  near(192 / 216.0, 0.889, 5e-4) && near(24 / 216.0, 0.111, 5e-4) && near(0.889 * 0.240, 0.213, 5e-4) && near(0.111 * 0.667, 0.074, 5e-4) &&
+                      near(mix(0.240, 0.667, 24 / 216.0), 0.287, 5e-4) && near(0.240 + 0.111 * 0.427, 0.287, 5e-4));
+    const double middle = mix(0.240, 0.667, 24 / 216.0);
+    checks.report("the light group is 8 times as far from the average", near((0.667 - middle) / (middle - 0.240), 8, 1e-6) && 192 / 24 == 8);
     bool inside = true, lerp = true;
     for (int run = 0; run < 2000; ++run) {
         std::vector<double> x, w;

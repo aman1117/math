@@ -54,14 +54,19 @@ int main(int argc, char** argv) {
     const double stall = args.real("--stall", 0.8, "how often a service stalls for 300 ms, in percent") / 100;
     const i64 requests = args.integer("--requests", 200000, "simulated requests per row");
     args.done();
-    if (servers < 2 || steps < 1 || q <= 0 || q >= 1 || stall < 0 || stall > 1 || requests < 1000) {
+    if (servers < 2 || steps < 1 || !(q > 0 && q < 1) || !(stall >= 0 && stall <= 1) || requests < 1000) {
         eprint("at least 2 servers, 1 step and 1000 requests, please, and percentages between 0 and 100");
+        return 2;
+    }
+    if (requests < 100 * static_cast<i64>(servers)) {  // a server without requests has no percentile
+        eprint("at least 100 requests per server, please: --requests {}", 100 * static_cast<i64>(servers));
         return 2;
     }
     const std::string name = f("p{:g}", 100 * q);
     Generator rng(0);
 
-    print("1. {} servers. {} answer in about 40 ms, one is slow: about 300 ms.\n", servers, servers - 1);
+    print("1. {} servers. {} in about 40 ms, one is slow: about 300 ms.\n", servers,
+          servers == 2 ? "One answers" : f("{} answer", servers - 1));
     print("  {:>18s} | {:>14s} {:>16s} | {:>14s} {:>18s}", "traffic of the", "average of the", "average weighted",
           f("true {} of", name), "histograms added,");
     print("  {:>18s} | {:>14s} {:>16s} | {:>14s} {:>18s}", "slow server", f("{} {}s", servers, name), "by traffic",
@@ -87,7 +92,8 @@ int main(int argc, char** argv) {
     print("\n   The average of the {}s hardly moves, because it does not know who gets the traffic. The", name);
     print("   weighted average is wrong too. Only the counts can be added: {} numbers per server.\n", Buckets::SIZE);
 
-    print("2. A request visits {} services one after the other. Each takes 5 to 15 ms and stalls for 300 ms", steps);
+    print("2. A request visits {} takes 5 to 15 ms and stalls for 300 ms",
+          steps == 1 ? "1 service. It" : f("{} services one after the other. Each", steps));
     print("   in {:g}% of its calls.\n", 100 * stall);
     print("  {:<44s} {:>12s} {:>16s}", "", f("sum of {}s", name), f("true {}", name));
     for (const bool same_time : {false, true}) {

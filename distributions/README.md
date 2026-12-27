@@ -210,7 +210,7 @@ that far off only in 1 of 370 experiments ([The normal distribution](#the-normal
 **Where it is used.**
 [principal: why two spares are not enough for a large fleet](https://github.com/aman1117/system-design/blob/main/principal/README.md#11-capacity-planning-and-forecasting) ·
 [replication: how often can you still write?](https://github.com/aman1117/system-design/blob/main/replication/README.md#sloppy-quorum-and-hinted-handoff-seconds-to-hours) ·
-[evals: are 7 wins against 14 losses more than bad luck?](https://github.com/aman1117/ml/blob/main/evals/README.md#7-comparing-two-models-paired-tests-and-how-many-examples-you-need) ·
+[evals: are 8 wins against 15 losses more than bad luck?](https://github.com/aman1117/ml/blob/main/evals/README.md#7-comparing-two-models-paired-tests-and-how-many-examples-you-need) ·
 [interviews: how many guests may a hotel overbook?](https://github.com/aman1117/system-design/blob/main/interviews/26-hotel-reservation.md#62-concurrency-and-overbooking-one-transaction-one-invariant)
 
 ---
@@ -262,7 +262,8 @@ after each byte with probability 1/8192, so a chunk has 8 KiB on average. But 63
    $$M = p + q \cdot \mathbb{E}[(1 + N)^2] = p + q \cdot \left(1 + \frac{2}{p} + M\right) = 1 + \frac{2q}{p} + q M$$
 
    Bring $qM$ to the left: $p M = 1 + \frac{2q}{p}$, so $M = \frac{p + 2q}{p^2} = \frac{1 + q}{p^2}$. Subtract the square of the mean,
-   $\frac{1}{p^2}$. The variance is $\frac{q}{p^2}$.
+   $\frac{1}{p^2}$. The variance is $\frac{q}{p^2}$. (The trick needs an $M$ that is not infinite. That is so, because $q^k$ shrinks much faster than
+   $k^2$ grows.)
 
 For the payments that is $\sqrt{0.2} / 0.8 = 0.56$. For a tiny $p$ the standard deviation is almost as large as the mean: very long waits are normal.
 
@@ -302,9 +303,9 @@ A draw succeeds with $p = 0.25$, so $1 / 0.25 = 4$ draws. More than 10 draws: th
 **The question.** Your app crashes 50 times per 15 minutes, somewhere in the world. That is normal. After a deploy you count 60 crashes. In the next
 15 minutes you count 100. Which of these two numbers is an alarm? You don't know how many people use the app. You only know the average.
 
-**Small example.** Take a smaller average first. When a region fails, it loses **one** write on average, one that was still on its way. How often does
-it lose none? With 10 writes on their way, each lost with probability 1/10, that is $0.9^{10} = 0.349$. With 100 writes and 1/100 it is
-$0.99^{100} = 0.366$. The average is 1 in every row:
+**Small example.** Take a smaller average first. When a region fails and another one takes over (a **failover**), **one** write is lost on average,
+one that was still on its way. How often is none lost? With 10 writes on their way, each lost with probability 1/10, that is $0.9^{10} = 0.349$. With
+100 writes and 1/100 it is $0.99^{100} = 0.366$. The average is 1 in every row:
 
 | Writes on their way | Each is lost with | none lost | exactly 1 | exactly 2 | exactly 3 |
 |---|---|---|---|---|---|
@@ -344,7 +345,8 @@ $e^{-1} \cdot \frac{1}{2} = 0.184$.
 Mean and standard deviation follow from step 2, written as $k \cdot P(k) = \lambda \cdot P(k-1)$:
 
 - *The mean.* Add this up over all $k$. The left side becomes the mean. The right side becomes $\lambda$ times the sum of all probabilities, that is
-  $\lambda \cdot 1$.
+  $\lambda \cdot 1$. (They do add up to 1, because $1 + \lambda + \frac{\lambda^2}{2!} + \frac{\lambda^3}{3!} + \dots = e^{\lambda}$. This is the
+  [series](../derivatives/README.md#small-changes-linear-approximation) of $e^{\lambda}$.)
 - *The variance.* Multiply both sides by $k - 1$ and add up again: the average of $K(K-1)$ is $\lambda$ times the average of $K$, that is $\lambda^2$.
   So $\mathbb{E}[K^2] = \lambda^2 + \lambda$. Subtract the square of the mean: the variance is $\lambda$.
 
@@ -421,8 +423,9 @@ middle.
 So $V = \frac{V}{4} + \frac{1}{16}$. Then $\frac{3}{4} V = \frac{1}{16}$ and $V = \frac{1}{12}$. In an interval of width $w$ all distances are $w$
 times as long: $w / \sqrt{12}$.
 
-*Whole numbers.* A random point between 0 and $n$ is a random whole number plus a random fraction. Their variances add up to $\frac{n^2}{12}$, and the
-fraction has $\frac{1}{12}$. So the whole number has $\frac{n^2 - 1}{12}$. For $n = 4$: $15/12 = 1.25$.
+*Whole numbers.* A random point between 0 and $n$ is a random whole number from 0 to $n - 1$ plus a random fraction. The two are independent, so their
+variances add up to $\frac{n^2}{12}$. The fraction has $\frac{1}{12}$, so the whole number has $\frac{n^2 - 1}{12}$. The numbers from 1 to $n$ have
+the same variance, because a shift changes no distance. For $n = 4$: $15/12 = 1.25$.
 
 **Two uniform numbers.** In Raft, a method to elect a leader, every server waits a random time between 150 and 300 ms before it starts an election. If
 two servers start within 10 ms, they may split the votes. How often does that happen? Not in 10/150 = 7% of the cases:
@@ -492,13 +495,13 @@ number of steps is geometric, and you know everything about it:
 $e^{-\lambda (s + t)} / e^{-\lambda s} = e^{-\lambda t}$. The $s$ is gone: the rest of the wait is as long as a new wait, 10 minutes on average.
 
 **The first of many: rates add.** Start $n$ independent waits together. *All* of them last longer than $t$ with probability
-$(e^{-\lambda t})^n = e^{-n \lambda t}$. So the first event is exponential again, with $n$ times the rate. For the GPUs: 5.8 years are 50,700 hours.
-Divide by 16,384: **3.1 hours**.
+$(e^{-\lambda t})^n = e^{-n \lambda t}$. So the first event is exponential again, with $n$ times the rate. For the GPUs: 5.8 years are about 50,700
+hours. Divide by 16,384: **3.1 hours**.
 
 ![The curve of an exponential wait, and the time to the first of n failures](images/exponential.svg)
 
 **What to look at:** left, cut off the first 10 minutes and count what is left as 100%: you get the same curve again. Right, 10 times the GPUs, a
-tenth of the time. The dots come from real data: Llama 3 had 419 unexpected interruptions in 54 days.
+tenth of the time. The lower dot is real data: Llama 3 had 419 unexpected interruptions in 54 days. The upper dot is calculated from it.
 
 **Who is first?** If the rates differ, A comes before B with probability $\frac{\lambda_A}{\lambda_A + \lambda_B}$. In the tiny step in which the
 first event comes, A has the chance $\lambda_A \Delta$ and B has $\lambda_B \Delta$. Weighted hashing uses this race to give a machine with twice the
@@ -629,10 +632,10 @@ backup larger than 260 GB?
 **Where it is used.**
 [replication: how late is too late for a heartbeat?](https://github.com/aman1117/system-design/blob/main/replication/README.md#phi-accrual-an-adaptive-timeout-with-a-meaning) ·
 [evals: 1.96 in the error bar of a score](https://github.com/aman1117/ml/blob/main/evals/README.md#6-error-bars-how-sure-is-one-number) ·
-[transformer: the first weights are drawn from N(0, 0.02)](https://github.com/aman1117/ml/blob/main/transformer/README.md#8-training) ·
+[transformer: the first weights are drawn from N(0, 0.02²)](https://github.com/aman1117/ml/blob/main/transformer/README.md#8-training) ·
 [finetuning: 4 bits for weights that follow a bell curve](https://github.com/aman1117/ml/blob/main/finetuning/README.md#qlora-and-nf4-conceptually) ·
-[architecture: the limit 148.3 of a chi-square test, computed from a bell curve](https://github.com/aman1117/system-design/blob/main/architecture/README.md#13-feature-flags-and-dynamic-configuration-release-without-a-deploy)
-(the cube root of a chi-square number is almost normal: the Wilson-Hilferty approximation)
+[architecture: the limit 148 of a chi-square test](https://github.com/aman1117/system-design/blob/main/architecture/README.md#13-feature-flags-and-dynamic-configuration-release-without-a-deploy)
+(the program there computes it from a bell curve, because the cube root of a chi-square number is almost normal: the Wilson-Hilferty approximation)
 
 ---
 
@@ -731,8 +734,8 @@ or 68%?
 A cache for 2 of the 5 items answers $1.5 / 2.283 = 0.66$, or 66% of the reads.
 
 **When may I use it?** There is no typical size: a few items are huge, most are small, and ten times larger is always the same factor rarer, whether
-you go from 10 to 100 or from a million to ten million. That is called a **power law**. Examples: popularity of pages and words, followers, customers,
-file sizes. A distribution with so many giants is **heavy-tailed**: extreme values are far more frequent than in a
+you go from 10 to 100 or from a million to ten million. That is called a **power law**. Examples: popularity of pages and words, followers, sizes of
+customers. A distribution with so many giants is **heavy-tailed**: extreme values are far more frequent than in a
 [bell curve](#the-normal-distribution).
 
 **In symbols.** There are two views of the same law. **Zipf's law** gives the popularity of the item with rank $r$ among $N$ items. The exponent $s$
@@ -766,10 +769,12 @@ that the largest items hold, is a **Lorenz curve**.
    ([Infinite tails](../integrals/README.md#infinite-tails-and-numerical-areas)). From 0 to $m$ this curve is 1: area $m$. After that, the area under
    $(m/x)^\alpha$ is $\frac{m}{\alpha - 1}$ if $\alpha > 1$, and infinite otherwise. Together:
    $m + \frac{m}{\alpha - 1} = \frac{\alpha m}{\alpha - 1}$.
-2. *The standard deviation.* The average of $X^2$ is the area under $2x \cdot P(X > x)$:
-   $m^2 + \frac{2 m^2}{\alpha - 2} = \frac{\alpha m^2}{\alpha - 2}$ if $\alpha > 2$. Subtract the square of the mean and simplify: the variance is
+2. *The standard deviation.* The average of $X^2$ is the area under $2x \cdot P(X > x)$. (This is the rule of step 1 for the quantity $X^2$: when $x$
+   grows by a tiny $h$, its square grows by about $2xh$.) The area is $m^2 + \frac{2 m^2}{\alpha - 2} = \frac{\alpha m^2}{\alpha - 2}$ if
+   $\alpha > 2$, and infinite otherwise. Subtract the square of the mean and simplify: the variance is
    $\frac{\alpha m^2}{(\alpha - 1)^2 (\alpha - 2)}$.
-3. *The 80/20 rule,* also called the **Pareto principle**. Look only at the items larger than some size $c$. Among them, the share larger than $x$ is
+3. *The 80/20 rule,* also called the **Pareto principle** (for $\alpha > 1$, so that there is a mean). Look only at the items larger than some size
+   $c$. Among them, the share larger than $x$ is
    $\left(\frac{m}{x}\right)^\alpha / \left(\frac{m}{c}\right)^\alpha = \left(\frac{c}{x}\right)^\alpha$. This is the same law again, starting at $c$
    (that is what "no typical size" means). So their mean is $c/m$ times the mean of all items. If they are the top share $q$, then $(m/c)^\alpha = q$,
    so $c/m = q^{-1/\alpha}$. They hold $q \cdot q^{-1/\alpha} = q^{1 - 1/\alpha}$ of the total.
@@ -843,15 +848,16 @@ worker. All five: $1 / \binom{100}{5}$, **1 in 75 million**.
    first one. Averages add even if the draws depend on each other: $n \frac{K}{N}$. In the example: 0.8.
 3. *The standard deviation.* A marked thing that is gone leaves fewer for the next draw, so the draws are not independent. Each draw alone has the
    variance $v = \frac{K}{N}(1 - \frac{K}{N})$, and each pair of draws has the same [covariance](../expectation/README.md#covariance-and-correlation)
-   $c$: $\mathrm{Var}(X) = n v + n (n-1) c$. To find $c$, use a trick: take *everything*, $n = N$. Then $X = K$ for sure and the variance is 0. So
-   $0 = N v + N (N-1) c$, which gives $c = -\frac{v}{N - 1}$. Put it in:
+   $c$: $\mathrm{Var}(X) = n v + n (n-1) c$. This $c$ belongs to two draws, so it does not depend on $n$. To find it, use a trick: take *everything*,
+   $n = N$. Then $X = K$ for sure and the variance is 0. So $0 = N v + N (N-1) c$, which gives $c = -\frac{v}{N - 1}$. Put it in:
    $\mathrm{Var}(X) = n v \left(1 - \frac{n-1}{N-1}\right) = n v \cdot \frac{N - n}{N - 1}$.
 
 The last factor is the only difference to the [binomial](#bernoulli-and-binomial). It is 1 if you take one thing and 0 if you take everything.
 
 **Careful.** *"An agent solved a task in 7 of 10 runs. If I pick 3 of these runs, all three are good in 0.7 · 0.7 · 0.7 = 34% of the cases."* That
 would be right if you put each run back. But they are different runs: $\frac{7}{10} \cdot \frac{6}{9} \cdot \frac{5}{8} = 0.292$. For large groups the
-difference disappears: $0.95^5 = 0.774$ is close to the 0.770 above. If you take less than a twentieth of the group, both are fine.
+difference disappears: $0.95^5 = 0.774$ is close to the 0.770 above. If you take at most a twentieth of the group, both are fine for the usual counts.
+But not for very rare ones: all five workers shared is 1 in 75 million, and with putting back it would be $0.05^5$, 1 in 3.2 million.
 
 **Your turn.** A model writes 10 programs for one task, and 4 of them are correct. You show the user 3 of the 10, chosen at random. How likely is it
 that at least one of them is correct? (This number is called pass@3.)
@@ -953,8 +959,8 @@ Try both with `./run distributions/fan_out`. Send the second copy too early or t
   with the same average length. (Put $n + 1$ random points on a circle. No arc is special, so all have the same average. Now cut the circle open at
   one of the points.) So two random points are 1/3 apart, and from the smallest to the largest of $n$ points it is $\frac{n-1}{n+1}$. And in a lottery
   for places in a queue, 10,000 accounts together get the best place at $\frac{1}{10{,}001}$: almost the front.
-- *Bell curves.* The best of 12 random scores is 1.63 standard deviations above the mean. If you try 12 equally good prompts and report the best
-  score, you report luck. This is the **winner's curse**.
+- *Bell curves.* The best of 12 random scores is 1.63 standard deviations above the mean on average. (There is no simple formula for it. The check
+  program adds up small areas.) If you try 12 equally good prompts and report the best score, you report luck. This is the **winner's curse**.
 
 **Careful.** Two different traps:
 
@@ -1036,9 +1042,9 @@ above the p99. All of these are slow values. The slow values are the share $w$ o
 
 So a p99 that jumps from 0.2 s to 11 s can have a tiny cause: 0.2 percentage points more lost connections.
 
-**Careful.** *"I take the average of the p99s of my 20 hosts."* 19 hosts always need 10 ms and one always needs 1,000 ms. The average of the 20
-numbers is 59.5 ms. But 5% of all requests need 1,000 ms, so the real p99 is 1,000 ms. Percentiles of a mixture have to be read from the *mixed*
-curve. Add up the histograms first ([Percentiles and tail latency](../averages_tails/README.md#percentiles-and-tail-latency)).
+**Careful.** *"I take the average of the p99s of my 20 hosts."* All hosts get the same traffic. 19 always need 10 ms and one always needs 1,000 ms.
+The average of the 20 numbers is 59.5 ms. But 5% of all requests need 1,000 ms, so the real p99 is 1,000 ms. Percentiles of a mixture have to be read
+from the *mixed* curve. Add up the histograms first ([Percentiles and tail latency](../averages_tails/README.md#percentiles-and-tail-latency)).
 
 **Other names you will meet.** Here only their stories. The links lead to the formulas:
 
@@ -1123,8 +1129,9 @@ $\sqrt{1.8} = 1.34$. So $2 \pm 1.3$ failures.
 
 </details>
 
-**2.** *(Finish the last two steps.)* A query waits for 3 shards. Each one answers within 50 ms with probability 0.9, independently. All three answer
-in time with probability $0.9 \cdot 0.9 \cdot 0.9$, which is … . So the share of the queries that need more than 50 ms is … .
+**2.** *(Finish the last two steps.)* A query waits for 3 shards (servers that each hold one part of the data). Each one answers within 50 ms with
+probability 0.9, independently. All three answer in time with probability $0.9 \cdot 0.9 \cdot 0.9$, which is … . So the share of the queries that
+need more than 50 ms is … .
 
 <details><summary>Answer</summary>
 
@@ -1234,7 +1241,7 @@ second copy of late calls.
 
 Answer out loud before you open the answer.
 
-<details><summary>1. A request fans out to 100 leaves and waits for all of them. Each leaf has a p99 of 100 ms. What is the p99 of the request?</summary>
+<details><summary>1. A request goes to 100 servers ("leaves") at the same time and waits for all of them. Each leaf has a p99 of 100 ms. What is the p99 of the request?</summary>
 
 Much more than 100 ms. All 100 leaves are below 100 ms with probability $0.99^{100} = 0.37$, so 63% of the requests are above. The p99 of the request
 is the $0.99^{1/100} = 0.9999$ quantile of a leaf, its p99.99. This assumes independent leaves.
