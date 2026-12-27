@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 290" width="1251.27" height="386.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="22.56" y="23.48" width="293.48" height="228.86"/></clipPath>
+<clipPath id="c1"><rect x="330.04" y="23.48" width="293.48" height="228.86"/></clipPath>
+<clipPath id="c2"><rect x="637.52" y="23.48" width="293.48" height="228.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="290" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="35.91" y="251.33" width="6.14" height="0.01" fill="#c62828" opacity="0.55"/>
+<rect x="42.05" y="251.25" width="6.14" height="0.09" fill="#c62828" opacity="0.55"/>
+<rect x="48.18" y="251.11" width="6.14" height="0.23" fill="#c62828" opacity="0.55"/>
+<rect x="54.32" y="250.75" width="6.14" height="0.59" fill="#c62828" opacity="0.55"/>
+<rect x="60.46" y="250.35" width="6.14" height="0.99" fill="#c62828" opacity="0.55"/>
+<rect x="66.59" y="249.46" width="6.14" height="1.88" fill="#c62828" opacity="0.55"/>
+<rect x="72.73" y="248.14" width="6.14" height="3.2" fill="#c62828" opacity="0.55"/>
+<rect x="78.86" y="247.22" width="6.14" height="4.12" fill="#c62828" opacity="0.55"/>
+<rect x="85" y="244.83" width="6.14" height="6.51" fill="#c62828" opacity="0.55"/>
+<rect x="91.14" y="241.31" width="6.14" height="10.03" fill="#c62828" opacity="0.55"/>
+<rect x="97.27" y="237.99" width="6.14" height="13.35" fill="#c62828" opacity="0.55"/>
+<rect x="103.41" y="232.92" width="6.14" height="18.42" fill="#c62828" opacity="0.55"/>
+<rect x="109.55" y="226.19" width="6.14" height="25.15" fill="#c62828" opacity="0.55"/>
+<rect x="115.68" y="220.16" width="6.14" height="31.18" fill="#c62828" opacity="0.55"/>
+<rect x="121.82" y="210.21" width="6.14" height="41.13" fill="#c62828" opacity="0.55"/>
+<rect x="127.96" y="199.41" width="6.14" height="51.93" fill="#c62828" opacity="0.55"/>
+<rect x="134.09" y="185.05" width="6.14" height="66.29" fill="#c62828" opacity="0.55"/>
+<rect x="140.23" y="172.3" width="6.14" height="79.04" fill="#c62828" opacity="0.55"/>
+<rect x="146.37" y="155.05" width="6.14" height="96.29" fill="#c62828" opacity="0.55"/>
+<rect x="152.5" y="133.9" width="6.14" height="117.44" fill="#c62828" opacity="0.55"/>
+<rect x="158.64" y="109.55" width="6.14" height="141.79" fill="#c62828" opacity="0.55"/>
+<rect x="164.77" y="80.91" width="6.14" height="170.43" fill="#c62828" opacity="0.55"/>
+<rect x="170.91" y="51.12" width="6.14" height="200.22" fill="#c62828" opacity="0.55"/>
+<path d="M176.97 24.48L176.97 251.34" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M151.5 24.48L151.5 251.34" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M23.56 24.48L23.56 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M23.56 251.34L315.04 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M23.56 251.34L23.56 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="23.56" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M100.27 251.34L100.27 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="100.27" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">500</text>
+<path d="M176.97 251.34L176.97 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="176.97" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<path d="M253.68 251.34L253.68 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="253.68" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,500</text>
+<text x="169.3" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">estimate of N</text>
+<text x="11.28" y="140.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 137.91)">how often</text>
+<text x="32.76" y="41" font-size="10.5" fill="#c62828" font-weight="bold">average 834</text>
+<text x="32.76" y="53.6" font-size="10.5" fill="#c62828" font-weight="bold">spread ± 141</text>
+<text x="32.76" y="66.2" font-size="10.5" fill="#c62828" font-weight="bold">typical miss 218</text>
+<text x="181.57" y="41" font-size="10.5" fill="#1a1a1a">truth: 1,000</text>
+<text x="169.3" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">the largest number m</text>
+<g clip-path="url(#c1)">
+<rect x="349.53" y="251.33" width="6.14" height="0.01" fill="#2e7d32" opacity="0.55"/>
+<rect x="355.66" y="251.23" width="6.14" height="0.11" fill="#2e7d32" opacity="0.55"/>
+<rect x="361.8" y="251.13" width="6.14" height="0.21" fill="#2e7d32" opacity="0.55"/>
+<rect x="367.94" y="250.83" width="6.14" height="0.51" fill="#2e7d32" opacity="0.55"/>
+<rect x="374.07" y="250.59" width="6.14" height="0.75" fill="#2e7d32" opacity="0.55"/>
+<rect x="380.21" y="250.07" width="6.14" height="1.27" fill="#2e7d32" opacity="0.55"/>
+<rect x="386.34" y="249.45" width="6.14" height="1.89" fill="#2e7d32" opacity="0.55"/>
+<rect x="392.48" y="248.49" width="6.14" height="2.85" fill="#2e7d32" opacity="0.55"/>
+<rect x="398.62" y="247.7" width="6.14" height="3.64" fill="#2e7d32" opacity="0.55"/>
+<rect x="404.75" y="246.14" width="6.14" height="5.2" fill="#2e7d32" opacity="0.55"/>
+<rect x="410.89" y="243.68" width="6.14" height="7.66" fill="#2e7d32" opacity="0.55"/>
+<rect x="417.03" y="241.44" width="6.14" height="9.9" fill="#2e7d32" opacity="0.55"/>
+<rect x="423.16" y="238.45" width="6.14" height="12.89" fill="#2e7d32" opacity="0.55"/>
+<rect x="429.3" y="235.18" width="6.14" height="16.16" fill="#2e7d32" opacity="0.55"/>
+<rect x="435.44" y="229.03" width="6.14" height="22.31" fill="#2e7d32" opacity="0.55"/>
+<rect x="441.57" y="226.12" width="6.14" height="25.22" fill="#2e7d32" opacity="0.55"/>
+<rect x="447.71" y="219.62" width="6.14" height="31.72" fill="#2e7d32" opacity="0.55"/>
+<rect x="453.85" y="210.17" width="6.14" height="41.17" fill="#2e7d32" opacity="0.55"/>
+<rect x="459.98" y="204" width="6.14" height="47.34" fill="#2e7d32" opacity="0.55"/>
+<rect x="466.12" y="194.42" width="6.14" height="56.92" fill="#2e7d32" opacity="0.55"/>
+<rect x="472.25" y="182.82" width="6.14" height="68.52" fill="#2e7d32" opacity="0.55"/>
+<rect x="478.39" y="172.46" width="6.14" height="78.88" fill="#2e7d32" opacity="0.55"/>
+<rect x="484.53" y="158.89" width="6.14" height="92.45" fill="#2e7d32" opacity="0.55"/>
+<rect x="490.66" y="138.74" width="6.14" height="112.6" fill="#2e7d32" opacity="0.55"/>
+<rect x="496.8" y="124.9" width="6.14" height="126.44" fill="#2e7d32" opacity="0.55"/>
+<rect x="502.94" y="105.8" width="6.14" height="145.54" fill="#2e7d32" opacity="0.55"/>
+<rect x="509.07" y="83.19" width="6.14" height="168.15" fill="#2e7d32" opacity="0.55"/>
+<path d="M484.45 24.48L484.45 251.34" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M484.42 24.48L484.42 251.34" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M331.04 24.48L331.04 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M331.04 251.34L622.52 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M331.04 251.34L331.04 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="331.04" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M407.75 251.34L407.75 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="407.75" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">500</text>
+<path d="M484.45 251.34L484.45 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="484.45" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<path d="M561.16 251.34L561.16 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="561.16" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,500</text>
+<text x="476.78" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">estimate of N</text>
+<text x="340.24" y="41" font-size="10.5" fill="#2e7d32" font-weight="bold">average 1,000</text>
+<text x="340.24" y="53.6" font-size="10.5" fill="#2e7d32" font-weight="bold">spread ± 169</text>
+<text x="340.24" y="66.2" font-size="10.5" fill="#2e7d32" font-weight="bold">typical miss 169</text>
+<text x="489.05" y="41" font-size="10.5" fill="#1a1a1a">truth: 1,000</text>
+<text x="476.78" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">m · (1 + 1/k) − 1</text>
+<g clip-path="url(#c2)">
+<rect x="657.01" y="251.28" width="6.14" height="0.06" fill="#1f5fbf" opacity="0.55"/>
+<rect x="663.14" y="251.12" width="6.14" height="0.22" fill="#1f5fbf" opacity="0.55"/>
+<rect x="669.28" y="250.83" width="6.14" height="0.51" fill="#1f5fbf" opacity="0.55"/>
+<rect x="675.42" y="250.45" width="6.14" height="0.89" fill="#1f5fbf" opacity="0.55"/>
+<rect x="681.55" y="249.94" width="6.14" height="1.4" fill="#1f5fbf" opacity="0.55"/>
+<rect x="687.69" y="248.97" width="6.14" height="2.37" fill="#1f5fbf" opacity="0.55"/>
+<rect x="693.82" y="247.73" width="6.14" height="3.61" fill="#1f5fbf" opacity="0.55"/>
+<rect x="699.96" y="245.71" width="6.14" height="5.63" fill="#1f5fbf" opacity="0.55"/>
+<rect x="706.1" y="243.28" width="6.14" height="8.06" fill="#1f5fbf" opacity="0.55"/>
+<rect x="712.23" y="240.18" width="6.14" height="11.16" fill="#1f5fbf" opacity="0.55"/>
+<rect x="718.37" y="236.89" width="6.14" height="14.45" fill="#1f5fbf" opacity="0.55"/>
+<rect x="724.51" y="232.63" width="6.14" height="18.71" fill="#1f5fbf" opacity="0.55"/>
+<rect x="730.64" y="227.33" width="6.14" height="24.01" fill="#1f5fbf" opacity="0.55"/>
+<rect x="736.78" y="221.53" width="6.14" height="29.81" fill="#1f5fbf" opacity="0.55"/>
+<rect x="742.92" y="216.07" width="6.14" height="35.27" fill="#1f5fbf" opacity="0.55"/>
+<rect x="749.05" y="210.59" width="6.14" height="40.75" fill="#1f5fbf" opacity="0.55"/>
+<rect x="755.19" y="204.98" width="6.14" height="46.36" fill="#1f5fbf" opacity="0.55"/>
+<rect x="761.33" y="198.6" width="6.14" height="52.74" fill="#1f5fbf" opacity="0.55"/>
+<rect x="767.46" y="194.28" width="6.14" height="57.06" fill="#1f5fbf" opacity="0.55"/>
+<rect x="773.6" y="190.61" width="6.14" height="60.73" fill="#1f5fbf" opacity="0.55"/>
+<rect x="779.73" y="188.29" width="6.14" height="63.05" fill="#1f5fbf" opacity="0.55"/>
+<rect x="785.87" y="186.98" width="6.14" height="64.36" fill="#1f5fbf" opacity="0.55"/>
+<rect x="792.01" y="187.33" width="6.14" height="64.01" fill="#1f5fbf" opacity="0.55"/>
+<rect x="798.14" y="188.45" width="6.14" height="62.89" fill="#1f5fbf" opacity="0.55"/>
+<rect x="804.28" y="192.14" width="6.14" height="59.2" fill="#1f5fbf" opacity="0.55"/>
+<rect x="810.42" y="194.41" width="6.14" height="56.93" fill="#1f5fbf" opacity="0.55"/>
+<rect x="816.55" y="198.09" width="6.14" height="53.25" fill="#1f5fbf" opacity="0.55"/>
+<rect x="822.69" y="204.47" width="6.14" height="46.87" fill="#1f5fbf" opacity="0.55"/>
+<rect x="828.83" y="209.78" width="6.14" height="41.56" fill="#1f5fbf" opacity="0.55"/>
+<rect x="834.96" y="215.79" width="6.14" height="35.55" fill="#1f5fbf" opacity="0.55"/>
+<rect x="841.1" y="222.17" width="6.14" height="29.17" fill="#1f5fbf" opacity="0.55"/>
+<rect x="847.24" y="227.5" width="6.14" height="23.84" fill="#1f5fbf" opacity="0.55"/>
+<rect x="853.37" y="232.41" width="6.14" height="18.93" fill="#1f5fbf" opacity="0.55"/>
+<rect x="859.51" y="236.89" width="6.14" height="14.45" fill="#1f5fbf" opacity="0.55"/>
+<rect x="865.64" y="241.08" width="6.14" height="10.26" fill="#1f5fbf" opacity="0.55"/>
+<rect x="871.78" y="243.53" width="6.14" height="7.81" fill="#1f5fbf" opacity="0.55"/>
+<rect x="877.92" y="245.73" width="6.14" height="5.61" fill="#1f5fbf" opacity="0.55"/>
+<rect x="884.05" y="247.85" width="6.14" height="3.49" fill="#1f5fbf" opacity="0.55"/>
+<rect x="890.19" y="248.87" width="6.14" height="2.47" fill="#1f5fbf" opacity="0.55"/>
+<rect x="896.33" y="249.98" width="6.14" height="1.36" fill="#1f5fbf" opacity="0.55"/>
+<rect x="902.46" y="250.51" width="6.14" height="0.83" fill="#1f5fbf" opacity="0.55"/>
+<rect x="908.6" y="250.96" width="6.14" height="0.38" fill="#1f5fbf" opacity="0.55"/>
+<rect x="914.74" y="251.18" width="6.14" height="0.16" fill="#1f5fbf" opacity="0.55"/>
+<rect x="920.87" y="251.3" width="6.14" height="0.04" fill="#1f5fbf" opacity="0.55"/>
+<rect x="927.01" y="251.33" width="6.14" height="0.01" fill="#1f5fbf" opacity="0.55"/>
+<path d="M791.93 24.48L791.93 251.34" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M791.89 24.48L791.89 251.34" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M638.52 24.48L638.52 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M638.52 251.34L930 251.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M638.52 251.34L638.52 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="638.52" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M715.23 251.34L715.23 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="715.23" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">500</text>
+<path d="M791.93 251.34L791.93 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="791.93" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<path d="M868.64 251.34L868.64 254.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="868.64" y="265.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1,500</text>
+<text x="784.26" y="279.69" font-size="11" fill="#1a1a1a" text-anchor="middle">estimate of N</text>
+<text x="647.72" y="41" font-size="10.5" fill="#1f5fbf" font-weight="bold">average 1,000</text>
+<text x="647.72" y="53.6" font-size="10.5" fill="#1f5fbf" font-weight="bold">spread ± 258</text>
+<text x="647.72" y="66.2" font-size="10.5" fill="#1f5fbf" font-weight="bold">typical miss 258</text>
+<text x="796.53" y="41" font-size="10.5" fill="#1a1a1a">truth: 1,000</text>
+<text x="784.26" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">twice the mean, minus 1</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 868.78 304.4" width="1158.37" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23.48" width="401.16" height="243.26"/></clipPath>
+<clipPath id="c1"><rect x="457.84" y="23.48" width="401.16" height="243.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="868.78" height="304.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M33.62 265.74L33.62 176.38 133.41 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M133.41 265.74L133.41 176.38 233.2 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M233.2 265.74L233.2 176.38 332.99 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M332.99 265.74L332.99 176.38 432.78 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M33.62 221.06L432.78 221.06" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M33.62 24.48L33.62 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 265.74L432.78 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 265.74L33.62 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="33.62" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M83.52 265.74L83.52 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="83.52" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M133.41 265.74L133.41 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="133.41" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M183.31 265.74L183.31 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="183.31" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M233.2 265.74L233.2 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="233.2" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M283.1 265.74L283.1 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="283.1" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M332.99 265.74L332.99 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="332.99" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M382.88 265.74L382.88 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="382.88" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M432.78 265.74L432.78 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="432.78" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="233.2" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">the moment at which you arrive (ms)</text>
+<path d="M33.62 265.74L30.12 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M33.62 221.06L30.12 221.06" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="223.76" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 176.38L30.12 176.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="179.08" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 131.71L30.12 131.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="134.41" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 87.03L30.12 87.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="89.73" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M33.62 42.35L30.12 42.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="45.05" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<text x="11.28" y="148.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 145.11)">time left of the current job (ms)</text>
+<text x="66.88" y="239.94" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area</text>
+<text x="66.88" y="252.54" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="166.67" y="239.94" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area</text>
+<text x="166.67" y="252.54" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="266.46" y="239.94" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area</text>
+<text x="266.46" y="252.54" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="366.25" y="239.94" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area</text>
+<text x="366.25" y="252.54" font-size="10.5" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="430.29" y="154.25" font-size="11" fill="#2e7d32" text-anchor="end" font-weight="bold">average height:</text>
+<text x="430.29" y="167.45" font-size="11" fill="#2e7d32" text-anchor="end" font-weight="bold">8 / 8 = 1 ms</text>
+<text x="233.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Jobs of 2, 2, 2 and 2 ms</text>
+<g clip-path="url(#c1)">
+<path d="M458.84 265.74L458.84 221.06 508.74 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M508.74 265.74L508.74 221.06 558.63 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M558.63 265.74L558.63 221.06 608.52 265.74Z" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M608.52 265.74L608.52 42.35 858 265.74Z" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M458.84 187.55L858 187.55" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7.4 3.2"/>
+</g>
+<path d="M458.84 24.48L458.84 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M458.84 265.74L858 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M458.84 265.74L458.84 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="458.84" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M508.74 265.74L508.74 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="508.74" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M558.63 265.74L558.63 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="558.63" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M608.52 265.74L608.52 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="608.52" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M658.42 265.74L658.42 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="658.42" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M708.32 265.74L708.32 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="708.32" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M758.21 265.74L758.21 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="758.21" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M808.11 265.74L808.11 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="808.11" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M858 265.74L858 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="658.42" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">the moment at which you arrive (ms)</text>
+<path d="M458.84 265.74L455.34 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M458.84 221.06L455.34 221.06" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="223.76" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M458.84 176.38L455.34 176.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="179.08" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M458.84 131.71L455.34 131.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="134.41" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M458.84 87.03L455.34 87.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="89.73" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M458.84 42.35L455.34 42.35" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="452.34" y="45.05" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<text x="489.77" y="224.79" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="539.67" y="224.79" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="589.56" y="224.79" font-size="10.5" fill="#1a1a1a" text-anchor="middle">0.5</text>
+<text x="691.68" y="224.3" font-size="10.5" fill="#1a1a1a" text-anchor="middle">area</text>
+<text x="691.68" y="236.9" font-size="10.5" fill="#1a1a1a" text-anchor="middle">12.5</text>
+<text x="855.51" y="160.95" font-size="11" fill="#2e7d32" text-anchor="end" font-weight="bold">average height:</text>
+<text x="855.51" y="174.15" font-size="11" fill="#2e7d32" text-anchor="end" font-weight="bold">14 / 8 = 1.75 ms</text>
+<text x="658.42" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Jobs of 1, 1, 1 and 5 ms: the same average</text>
+</svg>

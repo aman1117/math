@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 868.78 318.8" width="1158.37" height="425.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23.48" width="390.6" height="257.66"/></clipPath>
+<clipPath id="c1"><rect x="468.4" y="23.48" width="390.6" height="257.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="868.78" height="318.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M43.1 59.79L43.1 271.67 137.88 165.73 137.88 236.35 295.85 59.79 295.85 130.42 359.03 59.79 422.22 59.79" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M33.62 59.79L422.22 59.79" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<path d="M33.62 24.48L33.62 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 280.14L422.22 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M43.1 280.14L43.1 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="43.1" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M106.29 280.14L106.29 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="106.29" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M169.47 280.14L169.47 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="169.47" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M232.66 280.14L232.66 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="232.66" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M295.85 280.14L295.85 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="295.85" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M359.03 280.14L359.03 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="359.03" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M422.22 280.14L422.22 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="422.22" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="227.92" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">seconds</text>
+<path d="M33.62 271.67L30.12 271.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="274.37" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M33.62 201.04L30.12 201.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="203.74" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 130.42L30.12 130.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="133.12" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 59.79L30.12 59.79" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="62.49" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<text x="11.28" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 152.31)">tokens in the bucket</text>
+<text x="207.38" y="54.14" font-size="10.5" fill="#777777" text-anchor="middle">the bucket is full: 3 tokens</text>
+<text x="51.31" y="133.25" font-size="10.5" fill="#2e7d32">accepted</text>
+<text x="51.31" y="203.88" font-size="10.5" fill="#2e7d32">accepted</text>
+<text x="74.69" y="270.26" font-size="10.5" fill="#c62828">3rd accepted, 4th refused</text>
+<text x="166.31" y="239.19" font-size="10.5" fill="#c62828">one accepted, one refused</text>
+<text x="305.32" y="137.49" font-size="10.5" fill="#2e7d32">accepted</text>
+<text x="204.22" y="136.84" font-size="10.5" fill="#1f5fbf" text-anchor="end">+ 1 token</text>
+<text x="204.22" y="149.44" font-size="10.5" fill="#1f5fbf" text-anchor="end">per second</text>
+<circle cx="43.1" cy="130.42" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="43.1" cy="201.04" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="43.1" cy="271.67" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="137.88" cy="236.35" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="295.85" cy="130.42" r="4.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<path d="M58.82 267.17L67.82 276.17" fill="none" stroke="#c62828" stroke-width="3.12" stroke-linejoin="round"/>
+<path d="M58.82 276.17L67.82 267.17" fill="none" stroke="#c62828" stroke-width="3.12" stroke-linejoin="round"/>
+<path d="M151.07 231.85L160.07 240.85" fill="none" stroke="#c62828" stroke-width="3.12" stroke-linejoin="round"/>
+<path d="M151.07 240.85L160.07 231.85" fill="none" stroke="#c62828" stroke-width="3.12" stroke-linejoin="round"/>
+<text x="227.92" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Every accepted request takes one token</text>
+<g clip-path="url(#c1)">
+<path d="M469.4 245.59L858 38.3" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M469.4 280.14L858 72.85" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5.55 2.4"/>
+<path d="M469.4 280.14L469.4 280.14 469.4 273.23 469.72 273.23 469.72 266.32 470.05 266.32 470.05 259.41 470.37 259.41 470.37 252.5 470.7 252.5 470.7 245.59 482.35 245.59 482.35 238.68 495.31 238.68 495.31 231.77 508.26 231.77 508.26 224.86 521.21 224.86 521.21 217.95 534.17 217.95 534.17 211.04 547.44 211.04 547.44 204.13 560.4 204.13 560.4 197.22 573.35 197.22 573.35 190.31 586.3 190.31 586.3 183.4 599.26 183.4 599.26 176.49 612.21 176.49 612.21 169.58 625.16 169.58 625.16 162.67 638.12 162.67 638.12 155.76 651.07 155.76 651.07 148.86 664.02 148.86 664.02 141.95 676.98 141.95 676.98 135.04 689.93 135.04 689.93 128.13 702.88 128.13 702.88 121.22 715.84 121.22 715.84 114.31 728.79 114.31 728.79 107.4 741.74 107.4 741.74 100.49 754.7 100.49 754.7 93.58 767.65 93.58 767.65 86.67 780.6 86.67 780.6 79.76 793.56 79.76 793.56 72.85 806.51 72.85 806.51 65.94 819.46 65.94 819.46 59.03 832.42 59.03 832.42 52.12 845.37 52.12 845.37 45.21 858 45.21 858 45.21" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M469.4 280.14L469.4 280.14 469.4 273.23 475.27 273.23 475.27 266.32 492.23 266.32 492.23 259.41 502.2 259.41 502.2 252.5 522.2 252.5 522.2 245.59 543.41 245.59 543.41 238.68 544.88 238.68 544.88 231.77 545.16 231.77 545.16 224.86 584.39 224.86 584.39 217.95 590.87 217.95 590.87 211.04 596.63 211.04 596.63 204.13 714 204.13 714 197.22 727.72 197.22 727.72 190.31 766.81 190.31 766.81 183.4 780.78 183.4 780.78 176.49 802.78 176.49 802.78 169.58 806.3 169.58 806.3 162.67 828.05 162.67 828.05 155.76 858 155.76 858 155.76" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+<path d="M469.4 24.48L469.4 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M469.4 280.14L858 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M469.4 280.14L469.4 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="469.4" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M598.93 280.14L598.93 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="598.93" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M728.47 280.14L728.47 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="728.47" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M858 280.14L858 283.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="294.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="663.7" y="308.49" font-size="11" fill="#1a1a1a" text-anchor="middle">seconds t</text>
+<path d="M469.4 280.14L465.9 280.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="282.84" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M469.4 245.59L465.9 245.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="248.29" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M469.4 211.04L465.9 211.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="213.74" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M469.4 176.49L465.9 176.49" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="179.19" font-size="10" fill="#1a1a1a" text-anchor="end">15</text>
+<path d="M469.4 141.95L465.9 141.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="144.65" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M469.4 107.4L465.9 107.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="110.1" font-size="10" fill="#1a1a1a" text-anchor="end">25</text>
+<path d="M469.4 72.85L465.9 72.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="75.55" font-size="10" fill="#1a1a1a" text-anchor="end">30</text>
+<path d="M469.4 38.3L465.9 38.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="462.9" y="41" font-size="10" fill="#1a1a1a" text-anchor="end">35</text>
+<text x="441.5" y="155.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 441.5 152.31)">accepted so far</text>
+<text x="653.34" y="117.76" font-size="11" fill="#c62828" text-anchor="end" font-weight="bold">limit: 5 + 10 · t</text>
+<text x="633.91" y="97.03" font-size="11" fill="#d9730d" text-anchor="end" font-weight="bold">a client that sends all it can</text>
+<text x="696.08" y="235.16" font-size="11" fill="#1f5fbf" font-weight="bold">a client that sends</text>
+<text x="696.08" y="248.36" font-size="11" fill="#1f5fbf" font-weight="bold">6 per second</text>
+<text x="782.87" y="130.89" font-size="10.5" fill="#777777">10 · t</text>
+<text x="663.7" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">10 per second with a burst of 5</text>
+</svg>

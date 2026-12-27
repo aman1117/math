@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 693.65 304.4" width="924.87" height="405.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23.48" width="648.02" height="243.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="693.65" height="304.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="39.18" y="46.41" width="157.57" height="219.33" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="196.75" y="192.63" width="472.7" height="73.11" fill="#fde5cc" stroke="#d9730d" stroke-width="1.6"/>
+<path d="M39.18 156.08L669.44 156.08" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8.14 3.52"/>
+<path d="M202 119.52L669.44 119.52" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="1.8 2.97"/>
+</g>
+<path d="M39.18 24.48L39.18 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 265.74L685.2 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 265.74L39.18 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="39.18" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M196.75 265.74L196.75 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="196.75" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">60</text>
+<path d="M354.31 265.74L354.31 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="354.31" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">120</text>
+<path d="M511.88 265.74L511.88 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="511.88" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">180</text>
+<path d="M669.44 265.74L669.44 269.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="669.44" y="279.74" font-size="10" fill="#1a1a1a" text-anchor="middle">240</text>
+<text x="362.19" y="294.09" font-size="11" fill="#1a1a1a" text-anchor="middle">time on the road (s)</text>
+<path d="M39.18 265.74L35.68 265.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="268.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 192.63L35.68 192.63" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="195.33" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M39.18 119.52L35.68 119.52" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="122.22" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M39.18 46.41L35.68 46.41" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="49.11" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<text x="11.28" y="148.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 145.11)">speed (km/h)</text>
+<text x="117.96" y="86.81" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1 km at 60 km/h</text>
+<text x="117.96" y="99.41" font-size="10.5" fill="#1a1a1a" text-anchor="middle">takes 60 s</text>
+<text x="433.09" y="232.02" font-size="10.5" fill="#1a1a1a" text-anchor="middle">1 km at 20 km/h takes 180 s</text>
+<text x="658.94" y="150.59" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="bold">2 km in 240 s: 30 km/h</text>
+<text x="658.94" y="114.04" font-size="11" fill="#c62828" text-anchor="end">plain average of the speeds: 40 km/h</text>
+<text x="362.19" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Equal distances, unequal times: the slow car counts for longer</text>
+</svg>

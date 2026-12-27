@@ -139,18 +139,21 @@ int main(int argc, char** argv) {
         mark(strip(line));
     }
 
+    Random rng(seed >= 0 ? static_cast<std::uint64_t>(seed) : static_cast<std::uint64_t>(std::random_device{}()));
     std::vector<std::string> todo;
-    if (!only.empty()) {
+    if (!only.empty()) {  // the kinds you have practised least, in a random order
         for (const std::string& id : ids)
             if (module_of(id) == only) todo.push_back(id);
         if (todo.empty()) print("There is no module '{}'. The modules are: {}", only, join(modules, ", "));
+        const auto seen = [&](const std::string& id) { const auto c = progress.cards.find(id); return c == progress.cards.end() ? 0 : c->second.right + c->second.wrong; };
+        rng.shuffle(todo);
+        std::stable_sort(todo.begin(), todo.end(), [&](const std::string& a, const std::string& b) { return seen(a) < seen(b); });
         if (static_cast<int>(todo.size()) > count) todo.resize(static_cast<std::size_t>(count));
     } else {
         todo = interleave(pick(progress, ids, day, count, fresh));
         if (todo.empty()) print("Nothing is due today. Read a new module, then add it: ./run review/today --read <module>");
     }
 
-    Random rng(seed >= 0 ? static_cast<std::uint64_t>(seed) : static_cast<std::uint64_t>(std::random_device{}()));
     std::map<std::string, int> tries;
     std::size_t solved = 0, first_try = 0;
     for (std::size_t i = 0; i < todo.size(); ++i) {
