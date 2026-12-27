@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.55 -1 864.9 268.4" width="1153.2" height="357.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23" width="852" height="207.74"/></clipPath>
+</defs>
+<rect x="0.55" y="-1" width="864.9" height="268.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M16.67 122.91L849.33 122.91" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<path d="M363.61 166.44L363.61 137.53" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M363.61 132.41L366.81 138.81 360.41 138.81Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M435.83 166.44L435.83 137.53" fill="none" stroke="#d9730d" stroke-width="1.6"/>
+<path d="M435.83 132.41L439.03 138.81 432.63 138.81Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M437.83 113.42L544.75 113.42" fill="none" stroke="#d9730d" stroke-width="1.8"/>
+<path d="M549.87 113.42L543.47 116.62 543.47 110.22Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M361.61 113.42L326.92 113.42" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M321.8 113.42L328.2 110.22 328.2 116.62Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M8 229.74L858 229.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M146.78 229.74L146.78 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="146.78" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">−5</text>
+<path d="M363.61 229.74L363.61 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="363.61" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M580.45 229.74L580.45 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="580.45" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">+5</text>
+<path d="M797.29 229.74L797.29 233.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="797.29" y="243.74" font-size="10" fill="#1a1a1a" text-anchor="middle">+10</text>
+<text x="433" y="258.09" font-size="11" fill="#1a1a1a" text-anchor="middle">distance from the true 0.3, in units of 0.00000000000000001</text>
+<g clip-path="url(#c0)">
+<circle cx="74.73" cy="122.91" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="315.46" cy="122.91" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="556.2" cy="122.91" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="796.94" cy="122.91" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="74.73" y="103.4" font-size="10" fill="#1f5fbf" text-anchor="middle">a double</text>
+<text x="796.94" y="103.4" font-size="10" fill="#1f5fbf" text-anchor="middle">a double</text>
+<text x="311.13" y="90.7" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0.3 is stored here:</text>
+<text x="311.13" y="103.3" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0.29999999999999998890</text>
+<text x="560.54" y="90.7" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0.1 + 0.2 is stored here:</text>
+<text x="560.54" y="103.3" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">0.30000000000000004441</text>
+<text x="363.61" y="179.85" font-size="10.5" fill="#2e7d32" text-anchor="middle">the true 0.3</text>
+<text x="440.17" y="179.85" font-size="10.5" fill="#d9730d">the stored 0.1 plus the stored 0.2, exactly:</text>
+<text x="440.17" y="192.45" font-size="10.5" fill="#d9730d">in the middle, so the last bit decides</text>
+<g clip-path="url(#c0)">
+<path d="M363.61 118.11L368.41 122.91 363.61 127.71 358.81 122.91Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<path d="M435.83 118.11L440.63 122.91 435.83 127.71 431.03 122.91Z" fill="#d9730d" stroke="#d9730d" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="433" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Around 0.3 the doubles are 5.55 · 10⁻¹⁷ apart</text>
+</svg>
