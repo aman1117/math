@@ -156,13 +156,13 @@ void old_number() {
     print("  100 servers are needed, 50 are there. Every minute the autoscaler orders what is missing.");
     print("  But its dashboard is one minute old.");
     think("where is the number of servers after 6 minutes?");
-    print("  {:>6s} | {:>16s} {:>10s} | {:>12s} {:>12s}", "minute", "corrects all", "it sees", "a half", "a quarter");
+    print("  {:>6s} | {:>16s} {:>10s} | {:>12s} {:>12s}   {}", "minute", "corrects all", "it sees", "a half", "a quarter", "corrects all, as a bar");
     const List full = delayed_loop(50, 100, 1, 1, 12), half = delayed_loop(50, 100, 0.5, 1, 12), quarter = delayed_loop(50, 100, 0.25, 1, 12);
     for (std::size_t t = 0; t <= 12; ++t)
-        print("  {:>6d} | {:>16s} {:>10.0f} | {:>12.1f} {:>12.1f}   {}", static_cast<int>(t), full[t] == 100 ? green("100") : red(f("{:.0f}", full[t])), full[t ? t - 1 : 0], half[t], quarter[t], bar(full[t], 150, 24));
+        print("  {:>6d} | {} {:>10.0f} | {:>12.1f} {:>12.1f}   {}", static_cast<int>(t), full[t] == 100 ? green(f("{:>16.0f}", full[t])) : red(f("{:>16.0f}", full[t])), full[t ? t - 1 : 0], half[t], quarter[t], bar(full[t], 150, 24));
     print("\n  Back at 50 after 6 minutes, and so on for ever. Every order was right for the number on the");
-    print("  dashboard, but the same gap was filled twice. With a half it overshoots once and settles, with");
-    print("  a quarter it never overshoots. Try ./run signals/control_loop --gain 0.5 --delay 6");
+    print("  dashboard, but the same gap was filled twice. With a half it overshoots, swings a little and");
+    print("  settles, with a quarter it never overshoots. Try ./run signals/control_loop --gain 0.5 --delay 6");
 }
 
 void share_the_line() {
@@ -176,7 +176,7 @@ void share_the_line() {
         print("  step {:>2d}  {:>5.1f} {:<20s} {:>5.1f} {:<20s} difference {:>4.1f}  {}", static_cast<int>(t), h[t][0], bar(h[t][0], 100, 20), h[t][1], bar(h[t][1], 100, 20), h[t][0] - h[t][1], sum > 100 ? red("too much") : "");
     }
     print("\n  Adding 10 to both keeps the difference. Halving both halves it: 60, 30, 15, 7.5, ...");
-    print("  This is how TCP connections share a line fairly.");
+    print("  This is how TCP connections share a line fairly, if their round trips take equally long.");
     print("\nNow read \"Feedback control\" in signals/README.md again and explain it to someone.");
 }
 

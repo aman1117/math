@@ -35,10 +35,14 @@ std::string on_a_line(double value, double target, double lo, double hi) {
     return s;
 }
 
-std::string verdict(double gain, int delay) {
+/// 112.5, or 1.2e+15 when an exploding loop makes the numbers too long for the table.
+std::string shown(double v, const std::string& sign = "") { return f(std::abs(v) < 1e6 ? "{:" + sign + ".1f}" : "{:" + sign + ".2g}", v); }
+
+/// `every`: the loop acts only once in so many steps, and it sees the result of its last action.
+std::string verdict(double gain, int delay, int every) {
     const double calm = calm_limit(delay), settle = settle_limit(delay);
     if (gain <= calm) return green("calm: it comes closer in every step and never overshoots");
-    if (std::abs(gain - settle) < 1e-9) return red(f("exactly at the limit: it swings for ever, once every {} steps", 4 * delay + 2));
+    if (std::abs(gain - settle) < 1e-9) return red(f("exactly at the limit: it swings for ever, once every {} steps", (4 * delay + 2) * every));
     if (gain < settle) return yellow("it overshoots, swings, and settles");
     return red("it explodes: every swing is larger than the one before");
 }
@@ -59,31 +63,33 @@ int main(int argc, char** argv) {
     const double plus = args.real("--plus", 10, "what each sender adds per step");
     const double keep = args.real("--keep", 0.5, "share of its speed that a sender keeps when the line is too full");
     args.done();
-    if (!(gain > 0) || delay < 0 || delay > 1000 || steps < 1 || rates.size() < 2 || keep <= 0 || keep >= 1 || plus <= 0) {
-        print("Please use --gain above 0, --delay from 0 to 1000, --steps 1 or more, at least two --rates, --plus above 0, and --keep between 0 and 1.");
+    const bool speeds = rates.size() >= 2 && *std::min_element(rates.begin(), rates.end()) >= 0 && capacity > 0 && plus > 0 && keep > 0 && keep < 1;
+    if (!(gain > 0) || delay < 0 || delay > 1000 || steps < 1 || !speeds) {
+        print("Please use --gain above 0, --delay from 0 to 1000, --steps 1 or more, at least two --rates (none below 0), --capacity and --plus above 0, and --keep between 0 and 1.");
         return 1;
     }
 
     const int seen_delay = count ? 0 : delay, every = wait ? delay + 1 : 1;
     const List x = delayed_loop(start, target, gain, seen_delay, steps, every);
-    int shown = 0;  // an exploding loop soon leaves every sensible range
-    while (shown < steps && std::abs(x[static_cast<std::size_t>(shown)] - target) < 1e9 * (1 + std::abs(target - start))) ++shown;
-    const List visible(x.begin(), x.begin() + shown);
+    int lines = 0;  // an exploding loop soon leaves every sensible range
+    while (lines < steps && std::abs(x[static_cast<std::size_t>(lines)] - target) < 1e9 * (1 + std::abs(target - start))) ++lines;
+    const List visible(x.begin(), x.begin() + lines);
     print("1. {:g} servers are needed, {:g} are there. The numbers are {} step{} old; the autoscaler corrects {:g}% of the gap.\n", target, start, delay, delay == 1 ? "" : "s", 100 * gain);
     print("{:>6s} {:>9s} {:>9s} {:>11s}", "step", "servers", count ? "ordered" : "it sees", "correction");
     double span = std::max(1e-6, 0.1 * std::abs(target));
     for (const double v : visible) span = std::max(span, 1.1 * std::abs(v - target));
-    for (int t = 0; t < shown; ++t) {
+    for (int t = 0; t < lines; ++t) {
         const auto now = static_cast<std::size_t>(t);
         const double seen = x[static_cast<std::size_t>(std::max(0, t - seen_delay))];
-        print("{:>6d} {:>9.1f} {:>9.1f} {:>+11.1f}   {}", t, x[now], seen, x[now + 1] - x[now], on_a_line(x[now], target, target - span, target + span));
+        print("{:>6d} {:>9s} {:>9s} {:>11s}   {}", t, shown(x[now]), shown(seen), shown(x[now + 1] - x[now], "+"), on_a_line(x[now], target, target - span, target + span));
     }
-    if (shown < steps) print("   ... and so on. The numbers no longer make sense.");
+    if (lines < steps) print("   ... and so on. The numbers no longer make sense.");
     if (wait) print("\n   It acts once in {} steps, so it always sees the result of its last order.", every);
     else if (count) print("\n   It counts what it has already ordered, so there is no delay in its loop.");
-    print("{}   Verdict: {}.", wait || count ? "" : "\n", verdict(gain, wait || count ? 0 : delay));
+    print("{}   Verdict: {}.", wait || count ? "" : "\n", start == target ? "it starts at the target, so there is nothing to correct" : verdict(gain, wait || count ? 0 : delay, every));
     if (*std::min_element(visible.begin(), visible.end()) < 0) print("   (The plain rule does not know that there can't be fewer than 0 servers. A real fleet would swing between 0 and its maximum.)");
-    print("   With numbers that are {} step{} old, a gain up to {:.3f} never overshoots, and a gain below {:.3f} settles.", delay, delay == 1 ? "" : "s", calm_limit(delay), settle_limit(delay));
+    const std::string when = wait || count ? "Without this cure" : f("With numbers that are {} step{} old", delay, delay == 1 ? "" : "s");
+    print("   {}, a gain up to {:.3g} never overshoots, and a gain below {:.3g} settles.", when, calm_limit(delay), settle_limit(delay));
 
     print("\n2. {} senders on a line of {:g}. Each one adds {:g} per step and keeps {:g}% when the line is too full.\n", rates.size(), capacity, plus, 100 * keep);
     const auto h = share_a_line(rates, capacity, plus, keep, 40);
@@ -91,15 +97,18 @@ int main(int argc, char** argv) {
     for (std::size_t i = 0; i < rates.size(); ++i) head += f(" {:>9s}", f("sender {}", i + 1));
     print("{} {:>9s} {:>12s}", head, "total", "largest gap");
     bool cut = false;
+    int cuts = 0;
     for (std::size_t t = 0; t < h.size(); ++t) {
         const double sum = total(h[t]);
         if (t == 0 || cut) {  // the start, and the state after every cut
             std::string line = f("{:>6d}", static_cast<int>(t));
             for (const double r : h[t]) line += f(" {:>9.2f}", r);
             print("{} {:>9.1f} {:>12.2f}   {}", line, sum, largest(h[t]) - *std::min_element(h[t].begin(), h[t].end()), t == 0 ? "start" : "after a cut");
+            cuts += cut;
         }
         cut = sum > capacity;
     }
     print("\n   Adding the same to everybody does not change the gap. Every cut multiplies it by {:g}.", keep);
-    print("   So the speeds become equal, although no sender knows the others or the line.");
+    if (cuts) print("   So the speeds come closer and closer, although no sender knows the others or the line.");
+    else print("   But in these {} steps the line was never too full, so there was no cut. Try a smaller --capacity or a larger --plus.", h.size() - 1);
 }

@@ -154,8 +154,8 @@
 <text x="529" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 529 148.71)">height of the wave</text>
 <text x="717.76" y="85.08" font-size="11" fill="#d9730d" font-weight="bold">28 turns in 28 days:</text>
 <text x="717.76" y="98.28" font-size="11" fill="#d9730d" font-weight="bold">one day</text>
-<text x="610.6" y="184.22" font-size="10" fill="#d9730d" font-weight="bold">4 turns: one week</text>
-<text x="610.6" y="196.22" font-size="10" fill="#d9730d" font-weight="bold">8 turns: half a week</text>
+<text x="591.45" y="184.22" font-size="10" fill="#d9730d" font-weight="bold">4 turns: one week</text>
+<text x="591.45" y="196.22" font-size="10" fill="#d9730d" font-weight="bold">8 turns: half a week</text>
 <text x="821.29" y="242.72" font-size="11" fill="#777777" text-anchor="middle">noise: a little of every wave</text>
 <text x="746.23" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">How much of each wave is in it</text>
 </svg>

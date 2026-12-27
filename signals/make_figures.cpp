@@ -290,12 +290,12 @@ void fig_arrows() {
     for (int i = 0; i <= 20; ++i) px.push_back(0.45 * std::cos(half * i / 20)), py.push_back(0.45 * std::sin(half * i / 20));
     b.plot(px, py, color("black"), lw(1.3));
     b.text(0.62, 0.2, "δ/2", fontsize(12), ha("center"), va("center"));
-    b.text(up.first / 2 - 0.16, up.second / 2 + 0.16, "A", fontsize(12.5), color(BLUE), bold(), ha("center"), va("center"));
-    b.text(down.first / 2 - 0.16, down.second / 2 - 0.16, "A", fontsize(12.5), color(ORANGE), bold(), ha("center"), va("center"));
+    b.text(up.first / 2 - 0.16, up.second / 2 + 0.16, "a", fontsize(13.5), color(BLUE), bold(), ha("center"), va("center"));
+    b.text(down.first / 2 - 0.16, down.second / 2 - 0.16, "a", fontsize(13.5), color(ORANGE), bold(), ha("center"), va("center"));
     b.arrow({0, -1.18}, {up.first, -1.18}, color("black"), arrowstyle("<->"), lw(1.2), shrink(0));
-    b.text(up.first / 2, -1.4, "A cos(δ/2)", ha("center"), va("center"), fontsize(11));
+    b.text(up.first / 2, -1.4, "a cos(δ/2)", ha("center"), va("center"), fontsize(11));
     b.arrow({up.first, -1.18}, {2 * up.first, -1.18}, color("black"), arrowstyle("<->"), lw(1.2), shrink(0));
-    b.text(1.5 * up.first, -1.4, "A cos(δ/2)", ha("center"), va("center"), fontsize(11));
+    b.text(1.5 * up.first, -1.4, "a cos(δ/2)", ha("center"), va("center"), fontsize(11));
     b.set_title("The sum points into the middle", fontsize(12.5));
 
     Axes& c = *ax[2];
@@ -318,7 +318,7 @@ void fig_wavelengths() {
     Figure fig(12, 5);
     auto ax = fig.subplots(3, 1);
     const std::vector<std::tuple<double, std::string, std::string>> speeds = {{1, "1 radian per position", "10 and 11 differ, 10 and 73 look alike"},
-                                                                              {0.1, "0.1 radians per position", "63 positions per turn: 10 and 73 are the same"},
+                                                                              {0.1, "0.1 radians per position", "63 positions per turn: 10 and 73 look alike"},
                                                                               {0.01, "0.01 radians per position", "10 and 11 look alike, 73 differs"}};
     const List marked = {10, 11, 73};
     for (std::size_t k = 0; k < speeds.size(); ++k) {
@@ -436,7 +436,7 @@ void fig_rhythm() {
     for (std::size_t k = 1; k <= 70; ++k) ink.push_back(std::find(keep.begin(), keep.end(), k) != keep.end() ? ORANGE : "#b9bfc9");
     b.bar(turns, height, 0.8, colors(ink));
     b.text(30, r.height(28) - 4, "28 turns in 28 days:\none day", ha("left"), va("top"), fontsize(11), color(ORANGE), bold());
-    b.text(9.3, r.height(4) + 6, "4 turns: one week\n8 turns: half a week", ha("left"), va("center"), fontsize(10), color(ORANGE), bold());
+    b.text(5.6, r.height(4) + 6, "4 turns: one week\n8 turns: half a week", ha("left"), va("center"), fontsize(10), color(ORANGE), bold());
     b.text(50, 45, "noise: a little of every wave", ha("center"), fontsize(11), color(GREY));
     b.set_xlim(0, 71);
     b.set_ylim(0, 370);
@@ -539,7 +539,7 @@ void fig_share() {
     a.plot(places(h.size()), two, "o-", color(ORANGE), lw(2), ms(4.5));
     a.text(1.35, 90, "sender 1", fontsize(11.5), color(BLUE), bold());
     a.text(0.15, 4, "sender 2", fontsize(11.5), color(ORANGE), bold());
-    a.text(20, 70, "now both have\nthe same share", ha("center"), va("center"), fontsize(11), color(GREY));
+    a.text(20, 70, "now both have almost\nthe same share", ha("center"), va("center"), fontsize(11), color(GREY));
     a.set_ylim(0, 100);
     a.set_xlim(-0.4, 24.4);
     a.set_xlabel("step");

@@ -29,6 +29,7 @@ inline Problem slide_by_hand(Random& rng) {
     for (int i = 0; i < 6; ++i) x.push_back(static_cast<double>(rng.randint(0, 9)));
     for (int i = 0; i < 3; ++i) w.push_back(static_cast<double>(rng.randint(-3, 3)));
     if (w[0] == 0) w[0] = 1;
+    if (w[2] == 0) w[2] = -1;
     const auto at = static_cast<std::size_t>(rng.randint(0, 3));
     const List y = slide(x, w);
     std::string sum;
@@ -64,7 +65,7 @@ inline Problem two_filters_in_one(Random& rng) {
 }
 
 inline Problem smaller_history(Random& rng) {
-    const int seconds = static_cast<int>(pick(rng, {5, 10, 15, 20, 30})), minutes = static_cast<int>(pick(rng, {5, 10, 15, 30, 60})), kept = static_cast<int>(rng.randint(3, 6));
+    const int seconds = static_cast<int>(pick(rng, {5, 10, 15, 20, 30})), minutes = static_cast<int>(pick(rng, {5, 10, 15, 30, 60})), kept = static_cast<int>(rng.randint(4, 6));
     const double raw = minutes * 60.0 / seconds, x = raw / kept;
     return {f("A metrics system measures one number every {} seconds. For old data it keeps only {} numbers for every {} minutes. How many times fewer numbers does it store then?", seconds, kept, minutes), x, "",
             f("{} minutes have {} · 60 / {} = {:g} numbers.\n{:g} / {} = {:.4g} times fewer. Keep at least the minimum, the maximum, the sum and the count of each block: an average alone hides every peak.", minutes, minutes, seconds, raw, raw, kept, x)};
@@ -87,8 +88,8 @@ inline Problem moves_or_stays(Random& rng) {
         case 4: return {"A filter slides over a list, but only every third result is kept. For which moves of the input do the kept results simply move along?", 0, "",
                         "After a move by 3, 6, 9 the kept results are the old ones, one, two or three places later. After a move by 1 other results are kept.", 0.02,
                         {"Only for moves by 3, 6, 9, ... places.", "For all moves.", "For no move at all.", "Only for moves by 1 place."}};
-        default: return {"One letter is inserted near the start of a long file. Which way to cut the file into blocks keeps most of the old blocks?", 0, "",
-                         "A cut that depends only on the letters near it moves along with them. A cut that counts from the start hits every later block.", 0.02,
+        default: return {"One line is inserted near the start of a long text file. Which way to cut the file into blocks keeps most of the old blocks?", 0, "",
+                         "A cut that depends only on the letters near it moves along with them. A cut that counts bytes or lines from the start changes every later block.", 0.02,
                          {"Cut where the last few bytes have a certain pattern.", "Cut after every 4 MB.", "Cut the file into 100 equal parts.", "Cut after every 1,000 lines."}};
     }
 }
@@ -130,7 +131,8 @@ inline Problem positions_per_turn(Random& rng) {
 }
 
 inline Problem weekend_in_the_test(Random& rng) {
-    const int weekday = static_cast<int>(rng.randint(5, 30)) * 10, weekend = weekday + static_cast<int>(rng.randint(3, 30)) * 10, days = static_cast<int>(rng.randint(8, 13));
+    // at the weekend 1.5 to 3 times as many, so that the answer is clearly not the average over whole weeks
+    const int weekday = static_cast<int>(rng.randint(5, 30)) * 10, weekend = weekday * static_cast<int>(rng.randint(3, 6)) / 2, days = static_cast<int>(rng.randint(8, 13));
     int free_days = 0;
     for (int d = 0; d < days; ++d) free_days += (d + 5) % 7 >= 5;  // day 0 is a Saturday
     const double x = (free_days * weekend + (days - free_days) * weekday) / static_cast<double>(days);
@@ -182,7 +184,7 @@ inline Problem old_numbers(Random& rng) {
                         "The delay is now 6 steps instead of 1. The same gap is corrected several times before the first effect is visible.", 0.02,
                         {"The swings get larger.", "It settles faster.", "Nothing changes.", "It becomes exact."}};
         case 1: return {"The number of servers goes up and down with a period of 20 minutes, although the traffic is constant. Where do you look first?", 0, "",
-                        "A loop near its limit swings once in about four times its delay. A quarter of 20 minutes are 5 minutes.", 0.02,
+                        "A loop near its limit swings once in about four times its delay. A quarter of 20 minutes is 5 minutes.", 0.02,
                         {"A delay of about 5 minutes, such as the start time of a server.", "A delay of about 80 minutes.", "The clock of the servers.", "A wave of 20 minutes in the traffic."}};
         case 2: return {"Which change does NOT calm an autoscaler that swings because its data are old?", 0, "", "A larger correction with old data makes every swing larger. The other three are the usual cures.", 0.02,
                         {"Correct a larger part of the gap in each step.", "Correct a smaller part of the gap in each step.", "Wait longer between two decisions.", "Also count the servers that are still starting."}};
@@ -200,9 +202,9 @@ inline Problem fair_after_cuts(Random& rng) {
 }
 
 inline Problem lower_limit(Random& rng) {
-    const int n = static_cast<int>(rng.randint(2, 20)), up = static_cast<int>(rng.randint(12, 18)) * 5;
+    const int n = static_cast<int>(rng.randint(2, 10)), up = static_cast<int>(rng.randint(12, 18)) * 5;
     const double x = up * static_cast<double>(n) / (n + 1);
-    return {f("An autoscaler adds one server when the average load is above {}%. It removes one when the load is below a lower limit. {} servers are running at {}%. Below which value must the lower limit be, so that the new server is not removed again at once?", up, n, up), x, "%",
+    return {f("An autoscaler adds one server when the average load is above {}%. It removes one when the load is below a lower limit. The load of {} servers has just passed {}%. Below which value must the lower limit be, so that the new server is not removed again at once?", up, n, up), x, "%",
             f("The work is {} · {} = {} points. On {} servers that is {} / {} = {:.4g}% each.\nThe lower limit must be below this, or the autoscaler switches back and forth for ever.", n, up, n * up, n + 1, n * up, n + 1, x), 0.005};
 }
 

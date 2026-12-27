@@ -42,10 +42,10 @@
 <path d="M517.46 263.22L523.86 260.02 517.46 256.82" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M449.96 256.82L443.56 260.02 449.96 263.22" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="410.02" y="159.15" font-size="12" fill="#1a1a1a" text-anchor="middle">δ/2</text>
-<text x="391.33" y="128.01" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
-<text x="391.33" y="220.74" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">A</text>
-<text x="403.4" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">A cos(δ/2)</text>
-<text x="483.71" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">A cos(δ/2)</text>
+<text x="391.33" y="128.28" font-size="13.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">a</text>
+<text x="391.33" y="221.01" font-size="13.5" fill="#d9730d" text-anchor="middle" font-weight="bold">a</text>
+<text x="403.4" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">a cos(δ/2)</text>
+<text x="483.71" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">a cos(δ/2)</text>
 <text x="450" y="41.67" font-size="12.5" fill="#1a1a1a" text-anchor="middle">The sum points into the middle</text>
 <path d="M750.67 174.77L750.67 100.68" fill="none" stroke="#1f5fbf" stroke-width="2.8"/>
 <path d="M750.67 95.56L753.87 101.96 747.47 101.96Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>

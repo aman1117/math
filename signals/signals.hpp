@@ -48,7 +48,7 @@ inline List padded(const List& x, std::size_t p) {
     return y;
 }
 
-/// The true convolution of a and b: entry s adds up a[u] * b[v] over all pairs of places with u + v = s.
+/// The true convolution of a and b: entry r adds up a[u] * b[v] over all pairs of places with u + v = r.
 /// Sliding a and then b gives the same result as sliding combine(a, b) once.
 inline List combine(const List& a, const List& b) {
     List c(a.size() + b.size() - 1, 0.0);
@@ -105,7 +105,8 @@ struct Wave {
     double at(double t) const { return mean + height * std::cos(TURN * (t - peak) / period); }
 };
 
-/// The height of the sum of two waves of height 1 with the same period, one of them `angle` radians later.
+/// The height of the sum of two waves of height 1 with the same period, one of them `angle` radians later. (After more
+/// than half a turn the cosine is negative, but a height is not.)
 inline double height_of_sum(double angle) { return 2 * std::abs(std::cos(angle / 2)); }
 
 // ---------------------------------------------------------------- a signal as a sum of waves
@@ -164,7 +165,7 @@ inline Recipe recipe(const List& x) {
 
 using Complex = std::complex<double>;
 
-/// What libraries call the FFT: X[k] is the sum of x[t] * e^(-i * TURN * k * t / n). The length must be a power of
+/// What libraries call the FFT: X[k] is the sum of x[t] * e^(-j * TURN * k * t / n). The length must be a power of
 /// two. Solve the even places and the odd places apart, then combine the two halves with n additions. With
 /// direction = +1 it undoes itself, up to the factor n.
 inline std::vector<Complex> fourier(const std::vector<Complex>& x, int direction = -1) {
@@ -230,8 +231,9 @@ inline List delayed_loop(double start, double target, double gain, int delay, in
     }
     return x;
 }
-/// The largest gain with which such a loop never overshoots, and the gain at which it stops settling
-/// (S. A. Levin and R. M. May, "A note on difference-delay equations", 1976).
+/// The largest gain with which such a loop never overshoots (G. Ladas, Ch. G. Philos and Y. G. Sficas, "Sharp conditions
+/// for the oscillation of delay difference equations", 1989), and the gain at which it stops settling (S. A. Levin and
+/// R. M. May, "A note on difference-delay equations", 1976).
 inline double calm_limit(int delay) { return std::pow(delay / (delay + 1.0), delay) / (delay + 1); }  // d^d / (d+1)^(d+1), without huge numbers
 inline double settle_limit(int delay) { return 2 * std::cos(TURN / 2 * delay / (2 * delay + 1)); }
 

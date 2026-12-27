@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1.45 1088.1 362.45" width="1450.8" height="483.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1.45 1070.58 362.45" width="1427.45" height="483.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
 <defs>
 <clipPath id="c0"><rect x="38.62" y="5" width="820.38" height="87.71"/></clipPath>
 <clipPath id="c1"><rect x="38.62" y="120.81" width="820.38" height="87.71"/></clipPath>
 <clipPath id="c2"><rect x="38.62" y="236.63" width="820.38" height="87.71"/></clipPath>
 </defs>
-<rect x="-1" y="-1.45" width="1088.1" height="362.45" fill="#ffffff"/>
+<rect x="-1" y="-1.45" width="1070.58" height="362.45" fill="#ffffff"/>
 <g clip-path="url(#c0)">
 <path d="M107.82 90.06L107.82 7.65" fill="none" stroke="#cccccc" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="1.1 1.81"/>
 <path d="M114.64 90.06L114.64 7.65" fill="none" stroke="#cccccc" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="1.1 1.81"/>
@@ -99,7 +99,7 @@
 <circle cx="537.47" cy="147.33" r="4" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
 </g>
 <text x="868.23" y="156.1" font-size="11" fill="#1a1a1a" font-weight="bold">0.1 radians per position</text>
-<text x="868.23" y="180.69" font-size="10.5" fill="#d9730d">63 positions per turn: 10 and 73 are the same</text>
+<text x="868.23" y="180.69" font-size="10.5" fill="#d9730d">63 positions per turn: 10 and 73 look alike</text>
 <g clip-path="url(#c2)">
 <path d="M107.82 321.69L107.82 239.28" fill="none" stroke="#cccccc" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="1.1 1.81"/>
 <path d="M114.64 321.69L114.64 239.28" fill="none" stroke="#cccccc" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="1.1 1.81"/>

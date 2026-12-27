@@ -89,31 +89,33 @@ Four more words, each with our seven pixels. (The first two rows use the filter 
 | **max pooling** | has no weights; keeps the largest number of each block, here blocks of 2 | 2, 8, 8 (the last pixel has no partner and is dropped) |
 | **average pooling** | keeps the average of each block | 2, 5, 8 |
 
-A window of $k$ on $n$ pixels fits at $\left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1$ places
-([Fenceposts and windows](../counting/README.md#fenceposts-and-windows)). Every step that leaves fewer numbers is called **downsampling**. Metrics
-systems do it, too: they replace 30 samples (five minutes) by their minimum, maximum, sum and count. These are 4 numbers instead of 30, 7.5 times
-fewer. Why is the average not enough? 29 samples of 20 ms and one of 500 ms have the average 36 ms. The peak is gone. The maximum still shows it.
+A window of $k$ on $n$ pixels fits at $\left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1$ places. (The brackets mean "round down". The proof is in
+[Fenceposts and windows](../counting/README.md#fenceposts-and-windows).) To keep fewer numbers for the same stretch, as stride and pooling do, is
+called **downsampling**. Metrics systems do it, too: they replace 30 samples (five minutes) by their minimum, maximum, sum and count. These are 4
+numbers instead of 30, 7.5 times fewer. Why is the average not enough? 29 samples of 20 ms and one of 500 ms have the average 36 ms. The peak is gone.
+The maximum still shows it.
 
 **Why it is true** that two filters in a row are one longer filter, and that a stack of small filters sees far.
 
-Take the filter (1, 1): it adds two neighbours. Use it twice. Three neighbours $a, b, c$ first become $a + b$ and $b + c$, and then
-$(a + b) + (b + c) = a + 2b + c$. So the two filters together are the one filter (1, 2, 1).
+Take the filter (1, 1): it adds two neighbours. Use it twice. Three neighbours $x_0, x_1, x_2$ first become $x_0 + x_1$ and $x_1 + x_2$, and then
+$(x_0 + x_1) + (x_1 + x_2) = x_0 + 2 x_1 + x_2$. So the two filters together are the one filter (1, 2, 1).
 
-Now take any two filters, first $a$ with $k$ weights and then $b$ with $m$ weights. The second one reads the results of the first one:
+Now take any two filters, first $a$ with $k$ weights and then $b$ with $m$ weights. The second one reads the results $y$ of the first one and gives
+$z$. Put one formula into the other:
 
 ```math
 z_i = \sum_v b_v \, y_{i+v} = \sum_v \sum_u b_v \, a_u \, x_{i+u+v}
 ```
 
-Collect everything that is multiplied by the same pixel $x_{i+s}$. These are all pairs whose places add up to $s$:
+Collect everything that is multiplied by the same pixel $x_{i+r}$. These are all pairs whose places add up to $r$:
 
 ```math
-z_i = \sum_s c_s \, x_{i+s} \qquad \text{with} \qquad c_s = \sum_{u+v=s} a_u \, b_v
+z_i = \sum_r c_r \, x_{i+r} \qquad \text{with} \qquad c_r = \sum_{u+v=r} a_u \, b_v
 ```
 
-This is one filter with the weights $c_s$. Its last place is $(k - 1) + (m - 1)$, so it has $k + m - 1$ weights. In words: **every further filter
-widens the view by its own width minus 1.** Three filters of width 3 see $3 + 2 + 2 = 7$ pixels. The part of the input that one result can see is
-called its **receptive field**.
+This is one filter with the weights $c_r$. Its last place is $(k - 1) + (m - 1)$, so it has $k + m - 1$ weights. In words: **every further filter
+widens the view by its own width minus 1**, if all of them move one place at a time. Three filters of width 3 see $3 + 2 + 2 = 7$ pixels. The part of
+the input that one result can see is called its **receptive field**.
 
 ![Three layers of filters above seven inputs, and a stack with a step of 2 above eight inputs](images/receptive_field.svg)
 
@@ -126,7 +128,7 @@ for a bend like ReLU between them. They need it: without a bend they are only on
 ([S-curves and non-linearity](../functions/README.md#s-curves-and-non-linearity)). You can count in the same way in a language model whose layers look
 31 tokens back: with two layers, information travels 62 tokens.
 
-**Convolution or cross-correlation?** The pairs with $u + v = s$ are the pairs $a_u, b_{s-u}$. When $u$ goes up, $s - u$ goes down, so one of the two
+**Convolution or cross-correlation?** The pairs with $u + v = r$ are the pairs $a_u, b_{r-u}$. When $u$ goes up, $r - u$ goes down, so one of the two
 lists is read backwards. *This* sum is what mathematicians call the **convolution** of $a$ and $b$, written $a \ast b$ ("a convolved with b"). You
 know it from school. The digits 1, 2, 3 and 1, 1 give 1, 3, 5, 3, and $123 \cdot 11 = 1353$. Sliding without reading backwards, as in the first
 example, is called **cross-correlation**. Deep-learning libraries do exactly this and call it convolution. For learning it makes no difference: a
@@ -193,7 +195,7 @@ sliding filter and $g$ the rule "take the largest result of the filter". Here $d
 input. A rule is **invariant** if the output does not notice the move. (A move is also called a *translation*. So the books say "translation
 equivariant".)
 
-**Why it is true.** *The filter.* Put the moved signal into the formula of the last lesson:
+**Why it is true.** *The filter.* Think of an endless row first, so that there is no border. Put the moved signal into the formula of the last lesson:
 
 ```math
 \sum_u w_u \, (Sx)_{i+u} = \sum_u w_u \, x_{i+u-d} = y_{i-d}
@@ -203,15 +205,15 @@ The first step is the definition of $S$. For the second step, look at the sum in
 $i$. So the new result at place $i$ is the old result at place $i - d$. That is the old result, moved by $d$. This works for one reason: the weight
 $w_u$ has no $i$ in it. It is the same at every place (**weight sharing**). The neuron has one weight per place, and there the step fails.
 
-*The largest result.* If nothing falls off the end, the same numbers stand at other places after the move. A maximum, a sum or an average does not ask
-for places. So a network forgets the place in two steps: filters that move along, and then a maximum or an average over all places (**global
-pooling**).
+*The largest result.* On an endless row nothing falls off the end, so the same numbers stand at other places after the move. A maximum, a sum or an
+average does not ask for places. So a network forgets the place in two steps: filters that move along, and then a maximum or an average over all
+places (**global pooling**).
 
-*There is no other way.* Take any rule for an endless row of numbers that is equivariant and **linear** (scaling an input scales the output, and
-adding two inputs adds the outputs). Give it the signal with a single 1 at place 0, and call the answer $h$. Then a 1 at place 5 must give the same
-$h$, moved by 5. But every signal is a sum of single numbers: $x_0$ at place 0, $x_1$ at place 1 and so on. So its output is a sum of moved copies of
-$h$, and at place $n$ this sum is $\sum_j x_j h_{n-j}$. That is the convolution of $x$ and $h$. **A linear layer that treats all places alike is
-always a convolution.**
+*There is no other way.* Take the endless row again, and signals in which only finitely many numbers are not 0. Take any rule for them that is
+equivariant and **linear** (scaling an input scales the output, and adding two inputs adds the outputs). Give it the signal with a single 1 at place
+0, and call the answer $h$. Then a 1 at place 5 must give the same $h$, moved by 5. But every signal is a sum of single numbers: $x_0$ at place 0,
+$x_1$ at place 1 and so on. So its output is a sum of moved copies of $h$, each one times its number, and at place $n$ this sum is
+$\sum_j x_j h_{n-j}$. That is the convolution of $x$ and $h$. **A linear layer that treats all places alike is always a convolution.**
 
 **Two more places where this decides everything.**
 
@@ -228,14 +230,16 @@ a file of 1 MiB. Such a program could keep at least 98.8% of the file. With fixe
 
 *Positions in a text.* In many language models the score of two words depends on the words and on the distance $m - n$ of their positions, but not on
 $m$ or $n$ alone. Move both by 1,000, and $(m + 1000) - (n + 1000) = m - n$: the score is invariant. So a sentence gets the same attention at position
-0 and at position 1,000. [Rotations and complex numbers](../geometry/README.md#rotations-and-complex-numbers) shows how RoPE does this.
+0 and at position 1,000. The usual method is called **RoPE**, rotary position embedding:
+[Rotations and complex numbers](../geometry/README.md#rotations-and-complex-numbers) shows how it works.
 
 **Careful.** *"A picture network does not care where the object is."* Only if nothing breaks the chain:
 
 - *A step of 2.* Keep only every second result. The bright pixel at place 2 gives 5, 5, 0. At place 3 it gives 0, 10, 0. That is not the old list
   moved; it is another list. Only moves by a multiple of the step are safe.
 - *Own weights at the end.* A network with sliding filters, but with one weight per place in its last layer, got only 18.5% in the test above.
-- *The border.* The zeros of the padding do not move along.
+- *The border.* A real picture ends somewhere. If the bright pixel stands at place 0, the filter never has it in the middle, and the largest result is
+  5, not 10. With padding the filter fits there, but the zeros of the padding do not move along.
 
 **Your turn.** Everything in the input moves three places to the right, and nothing falls off the end. Which of these rules are equivariant, which are
 invariant, and which are neither? (a) double every number, (b) the sum of all numbers, (c) the number at place 3, (d) the place of the largest number,
@@ -276,7 +280,7 @@ between 400 and 2,000. The users and the requests are the same. Only the *time* 
 **In symbols.** A wave can be described with four numbers. The load of region A after $t$ hours is
 
 ```math
-x(t) = m + A \cos\left( 2 \pi \cdot \frac{t - t_0}{T} \right)
+x(t) = m + a \cos\left( 2 \pi \cdot \frac{t - t_0}{T} \right)
 ```
 
 "The mean, plus the amplitude times the cosine of an angle that turns evenly." The fraction counts the turns since the peak at $t_0$. Times $2\pi$ it
@@ -286,7 +290,7 @@ the load is 600.
 | Symbol | Name | Region A |
 |---|---|---|
 | $m$ | mean | 600 per second |
-| $A$ | **amplitude**: how far it swings to each side | 400 per second |
+| $a$ | **amplitude**: how far it swings to each side | 400 per second |
 | $T$ | **period**: the time until it repeats. If the signal runs over places and not over time, it is called the **wavelength** | 24 hours |
 | $f = 1/T$ | **frequency**: how often it repeats per unit of time | 1/24 per hour |
 | $t_0$ | the time of a peak. Written as an angle it is called the **phase** | 0 (for B: 12 hours, half a turn) |
@@ -299,16 +303,17 @@ time alone decides whether the total swings a lot, a little or not at all.
 **Why it is true** that two waves with the same period always add up to one wave with this period.
 
 1. Think of an arrow that turns evenly, like the hand of a clock. The cosine is its shadow on a horizontal line. So every wave is the shadow of a
-   turning arrow, and the amplitude is the length of the arrow.
+   turning arrow, and the amplitude is the length of the arrow. (Two means simply add up, so leave them out here.)
 2. Put the second arrow at the tip of the first one. The two shadows add up, and the sum is the shadow of the long arrow from the start to the end.
 3. Both arrows turn at the same speed. So the whole figure turns like a stiff piece of wire, and the long arrow keeps its length. Its shadow is again
-   a wave, with the same period.
+   a wave, with the same period. (If its length is 0, the two waves cancel.)
 
-How long is the long arrow? Let both arrows have the length $A$, with the angle $\delta$ ("delta") between them. The sum points exactly into the
-middle. Each arrow is $\delta / 2$ away from the middle, so it adds $A \cos(\delta / 2)$ in this direction. The parts to the side cancel. Together:
+How long is the long arrow? Let both arrows have the length $a$, with the angle $\delta$ ("delta", at most half a turn) between them. The sum points
+exactly into the middle. Each arrow is $\delta / 2$ away from the middle, so it adds $a \cos(\delta / 2)$ in this direction. The parts to the side
+cancel. Together:
 
 ```math
-\text{amplitude of the sum} = 2 A \cos\left( \frac{\delta}{2} \right)
+\text{amplitude of the sum} = 2 a \cos\left( \frac{\delta}{2} \right)
 ```
 
 | B is later by | $\delta$ | $2 \cos(\delta / 2)$ | The total swings by | Highest total |
@@ -328,14 +333,14 @@ right side belongs to the next paragraph.
 **Whole turns add up to zero.** Take a wave that makes $j$ full turns on $N$ places, with $j$ between 1 and $N - 1$, and draw its $N$ arrows from one
 point. Now turn the picture by the angle between two neighbours. Every arrow lands on the next one, and the last one lands on the first, because the
 wave makes whole turns. So the picture is the same as before, and the sum of all arrows is the same, too. But this sum was turned with the picture, by
-less than a full turn. Only an arrow of length 0 looks the same after that. So the sum is 0. In other words: **over whole periods, the ups and downs
-of a wave cancel exactly.**
+$j / N$ of a turn. That is more than nothing and less than a full turn, and only an arrow of length 0 looks the same after it. So the sum is 0. In
+other words: **over whole periods, the ups and downs of a wave cancel exactly.**
 
 **Seasonality.** A shop gets 100 orders on a weekday and 200 on a day of the weekend. You measure for 10 days. If you start on a Monday, there are 2
 weekend days inside, and the average is 120 orders per day. If you start on a Saturday, there are 4, and it is 140. Nothing has changed except the
-calendar. In 14 days every weekday occurs exactly twice, so the average is 128.6 for every start. In an A/B test both groups live through the same
-days, so the calendar alone does not favour one of them. But a new design may help on weekdays and hurt at the weekend. Then a test of 10 days gives
-the weekend the wrong weight. That is why such tests run for whole weeks.
+calendar. In 14 days every day of the week occurs exactly twice, so the average is 128.6 for every start. In an A/B test both groups live through the
+same days, so the calendar alone does not favour one of them. But a new design may help on weekdays and hurt at the weekend. Then a test of 10 days
+gives the weekend the wrong weight. That is why such tests run for whole weeks.
 
 **Waves as positions.** RoPE tells a language model where a token stands: it turns a pair of numbers by a fixed angle $\theta$ ("theta") per position.
 A full turn takes $2\pi / \theta$ positions. That is the wavelength of this pair:
@@ -351,8 +356,8 @@ and 11 look alike. Every wave alone confuses some positions. All of them togethe
 
 **Careful.** *"1,002 instead of 1,000 is an error of 0.2%. That does not matter."* For an angle $\varphi$ ("phi") it matters a lot. A wave forgets
 full turns: $\cos(\varphi + 2\pi) = \cos \varphi$, so only the rest after the last full turn counts. $\cos 1000 = 0.56$, but $\cos 1002 = -0.99$. In
-the number format bf16, neighbouring numbers near 1,000 are 4 apart, so 1,002 is rounded to 1,000. That is why programs calculate such angles with
-more digits.
+the number format [bf16](../numerics/README.md#floating-point-numbers), neighbouring numbers near 1,000 are 4 apart, so 1,002 is rounded to 1,000.
+That is why programs calculate such angles with more digits.
 
 **Your turn.** *Three* regions have the same daily wave (600 on average, ± 400), 8 hours apart. What is the highest total load? Test your answer at a
 peak of region A and at its lowest point.
@@ -403,7 +408,7 @@ on the left, bright on the right.
 **What to look at:** the grey lines are the waves, the bars are their values at the four places. Add the four bars of one place, and you have the
 pixel.
 
-**In symbols.** For a list of $N$ numbers, wave number $k$ makes $k$ full turns on the $N$ places:
+**In symbols.** For a list of $N$ numbers ($N$ even), wave number $k$ makes $k$ full turns on the $N$ places:
 
 ```math
 x_t = a_0 + \sum_{k=1}^{N/2} \left( a_k \cos \frac{2 \pi k t}{N} + b_k \sin \frac{2 \pi k t}{N} \right)
@@ -415,23 +420,29 @@ a_k = \frac{x \cdot c_k}{c_k \cdot c_k}
 cosine values of wave $k$. For $b_k$ take the sine values. In the example $N = 4$, $a_0 = 6$, $a_1 = -4$, $b_1 = -2$ and $a_2 = 1$. The list of all
 weights is the **Fourier transform** of the signal (in full: the *discrete* Fourier transform, DFT).
 
-Libraries return [complex numbers](../geometry/README.md#rotations-and-complex-numbers) and leave out the division. For our pixels they are 24,
-$-8 + 4i$, 4 and $-8 - 4i$. The first and the third one divided by $N$ are 6 and 1. The second one divided by $N/2$ is $-4 + 2i$: the cosine weight
-−4, and the sine weight −2 with the opposite sign.
+A cosine and a sine with the same $k$ are together one wave ([Waves](#waves)). Their arrows stand at a right angle, so by Pythagoras its amplitude is
+$\sqrt{a_k^2 + b_k^2}$. We call this the **height** of wave $k$. For the slow wave of our pixels it is $\sqrt{16 + 4} = 4.5$.
 
-**Why it is true** that this works for every list of $N$ numbers ($N$ even).
+Libraries return [complex numbers](../geometry/README.md#rotations-and-complex-numbers) and leave out the division. For our pixels they are 24,
+$-8 + 4j$, 4 and $-8 - 4j$. The first and the third one divided by $N$ are 6 and 1. The second one divided by $N/2$ is $-4 + 2j$: the cosine weight
+−4, and the sine weight −2 with the opposite sign. The fourth one is the mirror image of the second and says nothing new.
+
+**Why it is true** that this works for every list of $N$ numbers. (We take an even $N$. For an odd one the last wave is number $(N - 1) / 2$, and the
+proof is the same.)
 
 1. *Different patterns are at a right angle: their dot product is 0.* In the example you can check all six pairs by hand, for instance
-   $1 \cdot 1 + 0 \cdot (-1) + (-1) \cdot 1 + 0 \cdot (-1) = 0$. In general, use the rule for the sum of two waves with the amplitude 1, a middle
-   angle $\alpha$ ("alpha") and half the difference $\beta$ ("beta"). It says
-   $\cos(\alpha + \beta) + \cos(\alpha - \beta) = 2 \cos \alpha \cos \beta$. So the product of two waves with $k$ and $m$ turns is half the sum of two
-   waves with $k + m$ and $k - m$ turns. For different $k$ and $m$ up to $N/2$ these are whole turns, but never 0 and never $N$. So each of the two
-   adds up to 0 over the whole list ([Waves](#waves)), and the dot product is 0. The same works with sines. (A cosine and a sine with the same $k$
-   give a sine with $2k$ turns, which adds up to 0, and a sine with 0 turns, which is 0 everywhere.)
+   $1 \cdot 1 + 0 \cdot (-1) + (-1) \cdot 1 + 0 \cdot (-1) = 0$. In general, take two arrows of length 1 at the angles $\alpha + \beta$ and
+   $\alpha - \beta$ ("alpha" and "beta"). As in [Waves](#waves), their sum has the direction $\alpha$ and the length $2 \cos \beta$. (If $\cos \beta$
+   is negative, it points the other way.) The shadows say: $\cos(\alpha + \beta) + \cos(\alpha - \beta) = 2 \cos \alpha \cos \beta$. So the product of
+   two waves with $k$ and $m$ turns is half the sum of two waves with $k + m$ and $k - m$ turns. For different $k$ and $m$ up to $N/2$ these are whole
+   turns, never 0 and always fewer than $N$. So each of the two adds up to 0 over the whole list, and the dot product is 0. The same works with sines.
+   (A cosine and a sine with the same $k$ give a sine with $2k$ turns, which adds up to 0, and a sine with 0 turns, which is 0 everywhere.)
 2. *N patterns at right angles are enough.* There are exactly $N$ of them: the flat one, the fastest one (its sine is 0 at every place), and a cosine
-   and a sine for each $k$ between them. Subtract from the signal its part along each pattern. The rest is at a right angle to all $N$ patterns. But
-   in a space of $N$ dimensions there is no room for one more direction ([Independence and rank](../matrices/README.md#independence-and-rank)). So the
-   rest is 0, and the signal *is* the sum of its parts.
+   and a sine for each $k$ between them. Subtract from the signal its part along each pattern. The rest is at a right angle to all $N$ patterns. If it
+   were not 0, we would have $N + 1$ vectors at right angles. Such vectors are independent. Take one of them: a mix of the others has the dot product
+   0 with it, but its dot product with itself is not 0. So the mix is another vector. But in a space of $N$ dimensions there is no room for $N + 1$
+   independent vectors ([Independence and rank](../matrices/README.md#independence-and-rank)). So the rest is 0, and the signal *is* the sum of its
+   parts.
 
 This is a complete proof for lists, and a computer has only lists. For smooth curves you need infinitely many waves, and the theorem needs some
 conditions on the curve. We do not prove that here.
@@ -449,8 +460,8 @@ is better, and 10 dB less means ten times the squared error.
 
 **Back to the question.** A smaller copy with a lower quality has lost its fast waves: fine lines and sharp edges. The slow waves are the large bright
 and dark areas, and they are almost the same. The hash PDQ shrinks every picture to 64 × 64 pixels, takes 16 × 16 of the slowest waves, and writes one
-bit for each: is its weight above the median? A [cryptographic hash](../number_theory/README.md#hash-functions) is the opposite: change one bit of the
-file, and about half of the hash changes.
+bit for each: is its weight above the median, the middle one of all 256? A [cryptographic hash](../number_theory/README.md#hash-functions) is the
+opposite: change one bit of the file, and about half of the hash changes.
 
 ![A picture, a rough smaller copy and another picture, each with its 256 bits](images/fingerprint.svg)
 
@@ -465,15 +476,16 @@ the heights 2.6, 1.4, 1.1 and 0.5. For the cosines with half turns, one wave doe
 **The fast way.** In the small example you can share work. First add and subtract in pairs: $3 + 11 = 14$, $3 + 7 = 10$, $3 - 11 = -8$, $3 - 7 = -4$.
 Then $14 + 10 = 24$ and $14 - 10 = 4$. Now divide: $24/4 = 6$, $-8/2 = -4$, $-4/2 = -2$, $4/4 = 1$. These are 6 additions and subtractions. One
 pattern after the other needs 8. That is not much of a gain, but it grows. Split a longer list into its even and its odd places, again and again, and
-you have the **fast Fourier transform** (FFT). Putting the halves together costs about $N$ steps per round, and there are $\log_2 N$ rounds, as in
-[merge sort](../complexity/README.md#sorting-and-merging). So it needs about $N \log_2 N$ steps instead of $N^2$: for a million numbers 20 million
-instead of a million million.
+you have the **fast Fourier transform** (FFT). (This is easiest if $N$ is a power of two.) Putting the halves together costs about $N$ steps per
+round, and there are $\log_2 N$ rounds, as in [merge sort](../complexity/README.md#sorting-and-merging). So it needs about $N \log_2 N$ steps instead
+of $N^2$: for a million numbers 20 million instead of a million million.
 
 *And what has it to do with convolution?* A filter adds up moved copies of a wave, and the sum of such copies is one wave with the same period
 ([Waves](#waves)). So **a wave that goes into a filter comes out as the same wave**, only smaller or larger, and a bit moved. The filter
 $\frac{1}{4}, \frac{1}{2}, \frac{1}{4}$ leaves the flat pattern as it is and turns the fastest wave into
 $\frac{1}{4} - \frac{1}{2} + \frac{1}{4} = 0$. Smoothing means: remove the fast waves. So a long convolution can be done in three steps: take both
-lists apart, multiply wave by wave, and add up again. (Put zeros at the end first, because waves start again after $N$ places.)
+lists apart, multiply wave by wave, and add up again. (Multiply the complex numbers of the libraries. The one of the filter says how much the filter
+stretches this wave and how far it moves it. And first put zeros at the end of both lists, because waves start again after $N$ places.)
 
 ![Two weeks of noisy traffic, and the height of each wave in it](images/rhythm.svg)
 
@@ -493,7 +505,7 @@ Flat: $8 / 4 = 2$. The slow wave: $(5 - 1) / 2 = 2$. A quarter later: $(1 - 1) /
 pixel: $2 + 2 + 0 + 1 = 5$.
 
 Without the fastest wave: 4, 2, 0, 2. Every pixel is wrong by 1, so the MSE is 1 and the PSNR is 48 dB. A single bright pixel needs slow *and* fast
-waves. If the fast ones are missing, the pixel gets wider, and faint waves appear around it. You see this in a JPEG around letters.
+waves. If the fast ones are missing, the pixel gets wider, and weak waves appear around it. You see this in a JPEG around letters.
 
 </details>
 
@@ -529,15 +541,18 @@ settles at 100. With a quarter of the gap: 50, 62.5, 75, 84, 91, 95, 97, … It 
 **What to look at:** the delay is the same for all three curves. Only the size of the correction is different, and the *smallest* one is the first to
 stay near the target.
 
-**In symbols.** Let $T$ be the target, $g$ the **gain** (the share of the gap that is corrected per step) and $d$ the **delay** in steps:
+**In symbols.** Let $x_t$ be the number of servers at step $t$, with the ones that are starting. $T$ is the target, $g$ the **gain** (the share of the
+gap that is corrected per step) and $d$ the **delay** in steps:
 
 ```math
 x_{t+1} = x_t + g \, (T - x_{t-d})
 ```
 
 "The next value is this value plus the share g of the gap that you see, and what you see is d steps old." In the table $T = 100$, $g = 1$ and $d = 1$.
-Measure, compare with the target, correct, measure again: this circle is called a **feedback loop**. Here it pushes back towards the target. A loop
-can also push away from where it was: places that are popular are shown more often, get more clicks and become more popular still
+Measure, compare with the target, correct, measure again: this circle is called a **feedback loop**. Here it pushes back towards the target. That is
+*negative feedback*. *Positive feedback* pushes further in the same direction:
+[popular places](https://github.com/aman1117/system-design/blob/main/interviews/13-proximity-service.md#12-what-great-looks-like-senior-vs-staff-vs-principal)
+are shown more often, get more clicks and become more popular still
 ([Feedback, growth and epidemics](../stochastic/README.md#feedback-growth-and-epidemics)).
 
 **Why it is true** that the delay makes it swing. Take $d = 1$ and write $e_t = T - x_t$ for the gap. Subtract both sides of the rule from $T$, and
@@ -560,21 +575,30 @@ $Q_t = (e_t - \frac{1}{2} e_{t-1})^2 + (g - \frac{1}{4}) e_{t-1}^2$, so $Q$ is s
 shrinks to 0, and the gaps with it. With $g = 1$ it stays, and the loop swings for ever. With $g$ above 1 it grows, and the swings grow without a
 limit.
 
-*A small gain,* $g \le \frac{1}{4}$. Then every gap is at least half as large as the one before. At the start both gaps are equal, so it is true. If
-it is true now, then $e_{t-1} \le 2 e_t$, so the next gap is at least $e_t - \frac{1}{4} \cdot 2 e_t = \frac{1}{2} e_t$, and it is true again
-([Induction](../logic_proof/README.md#induction)). So the gap shrinks in every step, but it never changes its side. There is no swing at all.
+*A small gain,* $g \le \frac{1}{4}$. Take a positive gap; a negative one is the mirror image. Then every gap is at least half as large as the one
+before. At the start both gaps are equal, so it is true. If it is true now, then $e_{t-1} \le 2 e_t$, so the next gap is at least
+$e_t - \frac{1}{4} \cdot 2 e_t = \frac{1}{2} e_t$, and it is true again ([Induction](../logic_proof/README.md#induction)). So the gap never changes
+its side: there is no swing at all. And the gap goes to 0. The older gap is never the smaller one, so every step takes away at least the share $g$ of
+the gap now.
 
-**Longer delays need smaller steps.** The two limits for other delays (Levin and May, 1976; we tested them with a program, but did not prove them
-here):
+**Longer delays need smaller steps.** The two limits for other delays:
 
 | Delay $d$, in steps | 0 | 1 | 2 | 5 | 10 |
 |---|---|---|---|---|---|
-| no overshoot up to $g =  \frac{d^d}{(d+1)^{d+1}}$ | 1 | 0.25 | 0.15 | 0.067 | 0.035 |
+| no overshoot up to $g = \frac{d^d}{(d+1)^{d+1}}$ | 1 | 0.25 | 0.15 | 0.067 | 0.035 |
 | settles below $g = 2 \cos \frac{\pi d}{2d + 1}$ | 2 | 1 | 0.62 | 0.28 | 0.15 |
 
-A rule that is easy to remember, and safe for every delay from one step on: keep gain times delay at or below one quarter, and the loop is calm. And a
-loop near the second limit swings once in $4d + 2$ steps, about four times the delay. So if a graph goes up and down every 20 minutes, look for a
-delay of about 5 minutes.
+The first limit follows as above. Say that every gap so far is at least $\frac{d}{d+1}$ of the one before. Then the gap from $d$ steps ago is at most
+$\left( \frac{d+1}{d} \right)^d$ times the gap now. The correction is $g$ times that. With $g$ up to the limit, this is at most $\frac{1}{d+1}$ of the
+gap now. So at least $\frac{d}{d+1}$ is left, and the statement is true again. (For $d = 0$, read $0^0$ as 1.) Two theorems say the rest. Above the
+first limit the loop always overshoots (Ladas, Philos and Sficas, 1989). And it settles if the gain is below the second limit, and only then (Levin
+and May, 1976). We tested both with a program, but do not prove them here.
+
+A rule that is easy to remember, and safe for every delay from one step on: keep gain times delay at or below one quarter, and the loop is calm. (The
+first limit times $d$ is $(1 - \frac{1}{n})^n$ with $n = d + 1$. This grows from 0.25 towards $1/e = 0.37$, see
+[The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm).) And a loop near the second limit swings once in $4d + 2$ steps: 6
+in our table, and a little more than four times the delay if the delay is long. So if a graph goes up and down every 20 minutes, look for a delay of
+about 5 minutes.
 
 **Three cures.**
 
@@ -582,20 +606,21 @@ delay of about 5 minutes.
    [the better of two networks](https://github.com/aman1117/system-design/blob/main/interviews/10-video-streaming.md#12-what-great-looks-like-senior-vs-staff-vs-principal)
    moves only a part of it each time. A taxi app
    [smooths its prices](https://github.com/aman1117/system-design/blob/main/interviews/12-ride-hailing.md#64-surge-pricing-from-streams).
-2. *Wait until you see the result.* The pause between two decisions, the **cool-down**, must be longer than the start of a server.
+2. *Wait until you see the result.* The pause between two decisions, the **cool-down**, must be longer than the whole delay: the start of a server
+   plus the age of the numbers.
 3. *Count what you have already ordered.* 50 running plus 50 starting is 100, so there is no gap, and the delay is gone from the loop. A navigation
    system counts the drivers whom it has already sent to a detour.
 
 Try them: `./run signals/control_loop --gain 0.25`, or with `--wait`, or with `--count-orders`.
 
-The autoscaler of Kubernetes has some caution built in, too. It ignores differences of up to 10%. And before it removes anything, it takes the highest
-number that it wanted in the last 5 minutes.
+The autoscaler of Kubernetes has some caution built in, too. By default it ignores differences of up to 10%. And before it removes anything, it takes
+the highest number that it wanted in the last 5 minutes.
 
 **One limit or two?** A news feed handles accounts with more than 1,000,000 followers
 [in a special way](https://github.com/aman1117/system-design/blob/main/interviews/05-news-feed.md#61-fan-out-on-write-on-read-or-hybrid-and-where-exactly-the-line-is).
 One account has, in thousands, 990, 1003, 996, 1001, 998, 1004, 985. With the single limit 1,000 it is switched 6 times. With two limits, "on at
 1,000, off at 800", it is switched once. This is called **hysteresis**: between the limits, the state depends on where you came from. Why it helps:
-between "on" and "off" the number has to travel the whole distance of 200, and a number that only trembles by ± 10 around 1,000 never gets there.
+between "on" and "off" the number has to travel the whole distance of 200, and a number that only moves by ± 15 around 1,000 never gets there.
 
 ![A number that crosses a limit again and again, with one limit and with two](images/hysteresis.svg)
 
@@ -614,9 +639,12 @@ surprise is that AIMD is also *fair*. Two senders start with 80 and 20 on a line
 | sender 2 | 20 | 15 | 22.5 | 26.25 | 28.1 |
 | difference | 60 | 30 | 15 | 7.5 | 3.75 |
 
-Adding the same to both does not change the difference. Halving both halves it. So after $n$ cuts it is $60 / 2^n$, and the two become equal although
-they never talk to each other. (Chiu and Jain showed this in 1989. It needs the same rhythm for both: a TCP connection with longer round trips adds
-less often and gets less.) If the senders *multiplied* their speeds when all goes well, 80 and 20 would stay 4 to 1 for ever.
+Follow the first two cuts by hand. 80 and 20 are 100 together, not above it, so both add: 90 and 30. That is 120 and too much, so both halve: 45 and
+15. Now they can add three times, up to 75 and 45, and then they halve again.
+
+Adding the same to both does not change the difference. Halving both halves it. So after $n$ cuts it is $60 / 2^n$. The two speeds come as close as
+you like, although the senders never talk to each other. (Chiu and Jain showed this in 1989. It needs the same rhythm for both: a TCP connection with
+longer round trips adds less often and gets less.) If the senders *multiplied* their speeds when all goes well, 80 and 20 would stay 4 to 1 for ever.
 
 ![Two senders over time, and the same path in a plane with a fair line](images/share.svg)
 
@@ -624,11 +652,11 @@ less often and gets less.) If the senders *multiplied* their speeds when all goe
 $(0, 0)$, and so closer to the fair line.
 
 **A gap that never closes.** Again 100 servers are needed, but now 10 of them crash every minute. The autoscaler orders half of the gap, this time
-without a delay. The fleet settles where both are equal: half of the gap is 10, so the gap is 20, and it stays at 80 for ever. The cure is a second
-part, a share of the [running total](../sequences_sums/README.md#differences-and-running-totals) of all gaps so far. If the loop settles, this total
-no longer changes, and that is only possible when the gap is 0. With a tenth of the total added to each order, the fleet falls to 85 and then comes
-back to 100. The first part is *proportional* to the gap, the second one is an *integral* (a running total). So this is called a **PI controller**. It
-also makes the budget of an advertisement last until the evening.
+without a delay. The fleet settles where orders and crashes are equal: half of the gap is 10, so the gap is 20, and the fleet stays at 80 for ever.
+The cure is a second part, a share of the [running total](../sequences_sums/README.md#differences-and-running-totals) of all gaps so far. If the loop
+settles, this total no longer changes, and that is only possible when the gap is 0. With a tenth of the total added to each order, the fleet falls to
+85 and then comes back to 100. The first part is *proportional* to the gap, the second one is an *integral* (a running total). So this is called a
+**PI controller**. It also makes the budget of an advertisement last until the evening.
 
 **Careful.** *"Let us look every 10 seconds instead of every minute, then we react faster."* The data are still a minute old. So the delay is now 6
 steps instead of 1. With a gain of 0.5 the loop was fine (the limit was 1). Now the limit is 0.24, and it explodes. If you look more often, you must
@@ -660,11 +688,11 @@ distance between the two limits must be larger than the noise *and* larger than 
 
 | Wrong idea | Why it is wrong | Right idea |
 |---|---|---|
-| "A large result means that the filter found its pattern." | Flat grey 8, 8, 8 gives 32, one bright pixel gives 10. | Use weights that add up to 0. |
+| "A large result means that the filter found its pattern." | With (1, 2, 1), flat grey 8, 8, 8 gives 32 and one bright pixel gives 10. | Use weights that add up to 0. |
 | "A CNN does not care where the object is." | With a step of 2, a move by 1 gives a different list. | Filters move along. Only a maximum or an average over all places forgets the place. |
 | "Two waves together swing twice as much." | 12 hours apart they cancel. | The phase decides: anything between 0 and 2 times. |
 | "1,002 instead of 1,000 is a small error." | As an angle it is a third of a turn. | Only the rest after the last full turn counts. |
-| "The FFT makes every convolution faster." | For a filter of width 3 it needs about 20 times as many steps. | It pays for long filters. |
+| "The FFT makes every convolution faster." | A filter of width 3 on a million numbers: about 20 times as many steps as sliding. | It pays for long filters. |
 | "A faster reaction makes a system calmer." | A full correction with old numbers never settles. | The older the numbers, the smaller the steps. |
 | "One limit is enough." | Seven measurements near the limit switch it 6 times. | Two limits, further apart than the noise and than the effect of your own action. |
 
@@ -701,13 +729,14 @@ Without it, the two filters together are only one filter of 5 × 5, and you can'
 
 </details>
 
-**4.** A browser loads a page over six connections, each with a window of 10 packets. Another browser uses one connection with a window of 60. One
-packet gets lost, and the connection that lost it halves its window. How much of the total window is left in each case?
+**4.** A browser loads a page over six connections, each with a window of 10 packets (so many may be on their way at once). Another browser uses one
+connection with a window of 60. One packet gets lost, and the connection that lost it halves its window. How much of the total window is left in each
+case?
 
 <details><summary>Answer</summary>
 
 Six connections: $50 + 5 = 55$ of 60, that is $\frac{11}{12}$ or 92%. One connection: 30 of 60, 50%. A single loss hurts a single large window much
-more ([an exercise in networking](https://github.com/aman1117/system-design/blob/main/networking/README.md#21-exercises) measures it).
+more (in [an exercise in networking](https://github.com/aman1117/system-design/blob/main/networking/README.md#21-exercises) you can measure it).
 
 </details>
 
@@ -729,7 +758,8 @@ do to a rhythm of 8 hours? And to one of 36 hours?
 <details><summary>Answer</summary>
 
 24 numbers. Then the window always holds one full turn of the daily wave, and its average is 0. A wave of 8 hours makes 3 full turns inside, so it
-disappears as well. A wave of 36 hours makes only two thirds of a turn. It does not disappear, it only gets smaller (41% of its height is left).
+disappears as well. A wave of 36 hours makes only two thirds of a turn. It does not disappear, it only gets smaller. (A program says that 41% of its
+height is left.)
 
 </details>
 
@@ -738,7 +768,7 @@ error?
 
 <details><summary>Answer</summary>
 
-3 dB are a factor of $10^{3/10} = 2$ ([Logarithms](../exponents_logs/README.md#logarithms)). The squared error has doubled, so the typical error of a
+3 dB is a factor of $10^{3/10} = 2$ ([Logarithms](../exponents_logs/README.md#logarithms)). The squared error has doubled, so the typical error of a
 pixel is $\sqrt{2} = 1.4$ times as large.
 
 </details>
@@ -809,7 +839,7 @@ and the output stays the same. That comes from a maximum or an average over all 
 
 </details>
 
-<details><summary>4. You insert 16 bytes into a large file. Why does a sync program upload half of the file with one method and a single block with another?</summary>
+<details><summary>4. You insert 16 bytes in the middle of a large file. Why does a sync program upload half of the file with one method and a single block with another?</summary>
 
 Fixed blocks are cut by the distance from the start, and after the insertion every later byte has a new distance. Content-defined blocks are cut where
 the bytes themselves fulfil a condition, so the cuts move along with the content, and only the block with the insertion is new.
@@ -825,7 +855,7 @@ wavelengths from 6 to tens of thousands of positions, every position has its own
 
 <details><summary>6. Why does a perceptual hash survive a smaller size and a lower quality, but SHA-256 does not?</summary>
 
-A perceptual hash keeps only the slowest waves of the picture, one bit per wave: is it stronger than the median? A smaller size and a lower quality
+A perceptual hash keeps only the slowest waves of the picture, one bit per wave: is its weight above the median? A smaller size and a lower quality
 change mostly the fast waves. Then compare the number of different bits with a limit, for PDQ 31 of 256. SHA-256 is made so that one changed bit of
 the file changes about half of the hash.
 
@@ -842,16 +872,16 @@ or Winograd's trick is faster.
 <details><summary>8. The number of your servers goes up and down every 20 minutes, although the traffic is constant. What do you check, and what do you change?</summary>
 
 I look for a delay of about a quarter of that, 5 minutes: the start time of servers plus the age of the metrics. Then the loop probably corrects the
-same gap several times. I would count servers that are still starting, make the cool-down longer than the start time, and correct only a part of the
-gap. I would also check whether two autoscalers work against each other.
+same gap several times. I would count servers that are still starting, make the cool-down longer than this delay, and correct only a part of the gap.
+I would also check whether two autoscalers work against each other.
 
 </details>
 
 <details><summary>9. Why does TCP add a little but cut by half?</summary>
 
 It does not know the speed of the line, so it has to try. Too fast is worse than too slow, because everybody loses packets. So it goes up carefully
-and down quickly. The combination is also fair: adding the same keeps the difference between two connections, halving halves it, so they become equal.
-(CUBIC, the default in Linux, Windows and Apple systems today, goes up along a curve and cuts to 70%.)
+and down quickly. The combination is also fair: adding the same keeps the difference between two connections, halving halves it, so the two come
+closer and closer. (CUBIC, the default in Linux, Windows and Apple systems today, goes up along a curve and cuts to 70%.)
 
 </details>
 

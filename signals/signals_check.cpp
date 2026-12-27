@@ -69,10 +69,10 @@ void convolution(Checks& checks, Generator& rng) {
         const List c = combine(a, b);
         one_filter &= c.size() == a.size() + b.size() - 1 && near(slide(slide(v, a), b), slide(v, c), 1e-12);
         either_order &= near(c, combine(b, a), 1e-12);
-        for (std::size_t s = 0; s < c.size(); ++s) {  // the same sum, written with s − u
+        for (std::size_t r = 0; r < c.size(); ++r) {  // the same sum, written with r − u
             double sum = 0;
-            for (std::size_t u = 0; u < a.size(); ++u) if (s >= u && s - u < b.size()) sum += a[u] * b[s - u];
-            backwards &= near(sum, c[s], 1e-12);
+            for (std::size_t u = 0; u < a.size(); ++u) if (r >= u && r - u < b.size()) sum += a[u] * b[r - u];
+            backwards &= near(sum, c[r], 1e-12);
         }
     }
     checks.report("any two filters in a row are one filter with k + m − 1 weights (300 random pairs)", one_filter);
@@ -138,7 +138,7 @@ void shifting(Checks& checks, Generator& rng) {
         forgets &= near(largest(y), largest(z), 1e-12) && near(total(y), total(z), 1e-9);
     }
     checks.report("filter(move(x)) = move(filter(x)) for 300 random filters; largest value and sum do not change", moves && forgets);
-    checks.report("but only if nothing falls off the end", largest(slide(shifted(x, 5), w)) != largest(slide(x, w)));
+    checks.report("but not at the border: at place 0 and at place 6 the largest result is 5, not 10", largest(slide({5, 0, 0, 0, 0, 0, 0}, w)) == 5 && largest(slide(shifted(x, 4), w)) == 5);
     // A linear rule on a ring of 8 places is a table M. Averaging it over all shifts makes it equivariant.
     const i64 n = 8;
     const ArrD any = randn(rng, {n, n});
@@ -239,12 +239,12 @@ void fourier_idea(Checks& checks, Generator& rng) {
     checks.section("4. The Fourier idea");
     const List x = {3, 3, 11, 7};
     const Recipe r = recipe(x);
-    checks.report("3, 3, 11, 7 is 6 flat, −4 and −2 of the slow wave, 1 of the fastest", near(r.a, {6, -4, 1}) && near(r.b, {0, -2, 0}));
+    checks.report("3, 3, 11, 7 is 6 flat, −4 and −2 of the slow wave (height 4.5), 1 of the fastest", near(r.a, {6, -4, 1}) && near(r.b, {0, -2, 0}) && near(r.height(1), 4.5, 0.05));
     checks.report("without the fastest wave: 2, 4, 10, 8", near(r.only({0, 1}).rebuild(), {2, 4, 10, 8}));
     const auto X = fourier({3, 3, 11, 7});
-    checks.report("libraries: 24, −8 + 4i, 4, −8 − 4i", std::abs(X[0] - Complex(24, 0)) < 1e-12 && std::abs(X[1] - Complex(-8, 4)) < 1e-12 && std::abs(X[2] - Complex(4, 0)) < 1e-12 && std::abs(X[3] - Complex(-8, -4)) < 1e-12);
+    checks.report("libraries: 24, −8 + 4j, 4, −8 − 4j", std::abs(X[0] - Complex(24, 0)) < 1e-12 && std::abs(X[1] - Complex(-8, 4)) < 1e-12 && std::abs(X[2] - Complex(4, 0)) < 1e-12 && std::abs(X[3] - Complex(-8, -4)) < 1e-12);
     bool right_angles = true, rebuilt = true, fast = true, pythagoras = true;
-    for (std::size_t n = 2; n <= 32; n += 2) {
+    for (std::size_t n = 2; n <= 33; ++n) {
         std::vector<List> patterns;
         for (std::size_t k = 0; k <= n / 2; ++k) {
             List c, s;
@@ -262,11 +262,11 @@ void fourier_idea(Checks& checks, Generator& rng) {
             const List part = w.only({0, n / 2}).rebuild();
             for (std::size_t t = 0; t < n; ++t) left_out[t] = v[t] - part[t];
             double own_size = 0;  // the mean square of a wave is half of its height squared
-            for (std::size_t k = 1; 2 * k < n; ++k) own_size += w.height(k) * w.height(k) / 2;
+            for (std::size_t k = 1; k < n / 2; ++k) own_size += w.height(k) * w.height(k) / 2;
             pythagoras &= near(mean_square_error(v, part), own_size, 1e-10) && near(dot(left_out, part), 0, 1e-9);
         }
     }
-    checks.report("there are N patterns, and any two of them are at a right angle (N = 2, 4, ..., 32)", right_angles);
+    checks.report("there are N patterns, and any two of them are at a right angle (N = 2, 3, ..., 33)", right_angles);
     checks.report("random lists are exactly the sum of their waves", rebuilt);
     checks.report("leaving out waves costs exactly their mean squares; 1, 2 and 1 + 2 = 3 in the example",
                   pythagoras && near(mean_square_error(x, {2, 4, 10, 8}), 1) && near(mean_square_error(x, {3, 5, 11, 5}), 2) && near(mean_square_error(x, {2, 6, 10, 6}), 3));
@@ -297,7 +297,7 @@ void fourier_idea(Checks& checks, Generator& rng) {
     }
     checks.report("the fast transform gives the same weights (sine with the opposite sign)", fast);
     checks.report("steps for about a million numbers: N log2 N = 21 million, three transforms 63 million, 3 products per place 3 million", near(std::ldexp(1.0, 20) * 20 / 1e6, 21, 0.1) && near(3 * std::ldexp(1.0, 20) * 20 / 1e6, 63, 0.1));
-    bool by_waves = true, stays_wave = true, four_products = true;
+    bool by_waves = true, stays_wave = true, one_number = true, four_products = true;
     for (int run = 0; run < 100; ++run) {
         const List v = rng.standard_normal(static_cast<std::size_t>(rng.integers(1, 80))), w = rng.standard_normal(static_cast<std::size_t>(rng.integers(1, 40)));
         by_waves &= near(combine_with_waves(v, w), combine(v, w), 1e-10);
@@ -305,12 +305,21 @@ void fourier_idea(Checks& checks, Generator& rng) {
         List pure;
         for (int t = 0; t < 80; ++t) pure.push_back(std::cos(angle * t + 1));
         stays_wave &= is_wave(slide(pure, w), angle, 1e-8);
+        std::vector<Complex> filter(64);  // the library's number for wave k: how much the filter stretches it and how far it turns it
+        std::copy(w.begin(), w.end(), filter.begin());
+        const auto k = static_cast<std::size_t>(rng.integers(0, 33));
+        const Complex number = fourier(filter)[k];
+        List wave_k;
+        for (std::size_t t = 0; t < 128; ++t) wave_k.push_back(Recipe::cosine(k, static_cast<double>(t), 64));
+        const List out = combine(wave_k, w);
+        for (std::size_t t = 40; t < 128; ++t) one_number &= near(out[t], std::abs(number) * std::cos(TURN * static_cast<double>(k * t) / 64 + std::arg(number)), 1e-9);
         const List d = rng.standard_normal(4), g = rng.standard_normal(3);  // Winograd: two results of a filter of width 3
         const double m1 = (d[0] - d[2]) * g[0], m2 = (d[1] + d[2]) * ((g[0] + g[1] + g[2]) / 2), m3 = (d[2] - d[1]) * ((g[0] - g[1] + g[2]) / 2), m4 = (d[1] - d[3]) * g[2];
         four_products &= near(slide(d, g), {m1 + m2 + m3, m2 - m3 - m4}, 1e-12);
     }
     checks.report("multiply wave by wave = convolution (100 random pairs)", by_waves);
     checks.report("a wave that goes into a random filter comes out as a wave with the same period", stays_wave);
+    checks.report("the complex number of the filter says how much it stretches a wave and how far it moves it", one_number);
     checks.report("¼, ½, ¼: the flat pattern stays, the fastest wave becomes 0", near(slide({1, 1, 1, 1}, {0.25, 0.5, 0.25}), {1, 1}) && near(slide({1, -1, 1, -1}, {0.25, 0.5, 0.25}), {0, 0}));
     checks.report("Winograd: two results of a filter of width 3 with 4 products", four_products);
     const auto top = recipe(noisy_traffic(28, 150, 1)).strongest();
@@ -343,9 +352,15 @@ void feedback(Checks& checks, Generator& rng) {
     bool small = true;
     for (double g = 0.01; g <= 0.25; g += 0.01) {
         const List gap = gaps_of(delayed_loop(50, 100, g, 1, 200));
-        for (std::size_t t = 1; t < gap.size() && gap[t - 1] > 1e-9; ++t) small &= gap[t] >= gap[t - 1] / 2 - 1e-12 && gap[t] < gap[t - 1];  // later only rounding is left
+        for (std::size_t t = 1; t < gap.size() && gap[t - 1] > 1e-9; ++t) small &= gap[t] >= gap[t - 1] / 2 - 1e-12 && gap[t] <= (1 - g) * gap[t - 1] + 1e-12;  // later only rounding is left
     }
-    checks.report("a gain up to 1/4: every gap is smaller than the one before, but at least half of it", small);
+    checks.report("a gain up to 1/4: every gap is at least half of the one before, and at least the share g smaller", small);
+    bool keeps_share = true;
+    for (int d = 1; d <= 10; ++d) for (const double part : {0.3, 1.0}) {
+        const List gap = gaps_of(delayed_loop(50, 100, part * calm_limit(d), d, 600));
+        for (std::size_t t = 1; t < gap.size() && gap[t - 1] > 1e-9; ++t) keeps_share &= gap[t] >= gap[t - 1] * d / (d + 1) - 1e-12;
+    }
+    checks.report("up to the first limit every gap is at least d / (d + 1) of the one before (d = 1 to 10)", keeps_share);
     bool calm = true, settle = true, roots = true, period = true;
     for (int d = 0; d <= 10; ++d) {
         const double c = calm_limit(d), s = settle_limit(d);
@@ -364,8 +379,8 @@ void feedback(Checks& checks, Generator& rng) {
                   near(calm_limit(0), 1) && near(calm_limit(1), 0.25) && near(calm_limit(2), 0.15, 5e-3) && near(calm_limit(5), 0.067, 5e-4) && near(calm_limit(10), 0.035, 5e-4) && near(settle_limit(0), 2) &&
                       near(settle_limit(1), 1) && near(settle_limit(2), 0.62, 5e-3) && near(settle_limit(5), 0.28, 5e-3) && near(settle_limit(10), 0.15, 5e-3));
     bool safe = true;
-    for (int d = 1; d <= 100; ++d) safe &= d * calm_limit(d) >= 0.25 - 1e-12;
-    checks.report("gain × delay of at most 1/4 is below the calm limit for every delay from 1 to 100 (without a delay it says nothing)", safe && largest(delayed_loop(50, 100, 1.5, 0, 20)) > 100);
+    for (int d = 1; d <= 100; ++d) safe &= d * calm_limit(d) >= 0.25 - 1e-12 && near(d * calm_limit(d), std::pow(1 - 1.0 / (d + 1), d + 1)) && d * calm_limit(d) < 1 / std::numbers::e;
+    checks.report("gain × delay of at most 1/4 is below the calm limit for every delay from 1 to 100: the limit is (1 − 1/n)^n / d with n = d + 1 (without a delay it says nothing)", safe && largest(delayed_loop(50, 100, 1.5, 0, 20)) > 100);
     checks.report("cures: with a cool-down, or when orders are counted, a full correction works", near(delayed_loop(50, 100, 1, 1, 20, 2).back(), 100) && largest(delayed_loop(50, 100, 1, 1, 20, 2)) == 100 &&
                   largest(delayed_loop(50, 100, 1, 5, 40, 6)) == 100 && largest(delayed_loop(50, 100, 1, 0, 20)) == 100);
     const List followers = {990, 1003, 996, 1001, 998, 1004, 985};
