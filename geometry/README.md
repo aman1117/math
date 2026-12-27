@@ -82,7 +82,7 @@ of the point.
 
 **Radians.** A full turn is 360 degrees, or 2π ≈ 6.28 **radians**. A radian has a simple meaning: it measures the angle by the length of the walk on
 the circle with radius 1. So on a circle with radius $r$, the walk is $r \theta$ long. One radian is 57.3°. All C++ functions want radians:
-`std::cos(60)` is −0.95, the cosine of 60 *radians*. Write `std::cos(60 * pi / 180)`.
+`std::cos(60)` is −0.95, the cosine of 60 *radians*. Write `std::cos(60 * std::numbers::pi / 180)`.
 
 **Back to the angle.** $\arcsin$ ("arc sine") asks "which angle has this sine?": the arc sine of 0.5 is 30°. (150° has the same sine, but the answer
 is always between −90° and 90°.) $\arccos$ asks the same for the cosine, and answers from 0° to 180°. For any point $(x, y)$ except $(0, 0)$,
@@ -122,15 +122,15 @@ positions 103 and 105 at 1,030° and 1,050°. Both times the difference is 20°,
 
 ![Six clock faces for the positions 3 and 5, and 103 and 105, and a table of dot products with constant diagonals](images/clock_hands.svg)
 
-**What to look at:** in the second row all hands point somewhere else, but the red angles are the same. Right, every diagonal has one colour. There is
-a second dark stripe at the distance 36: after 36 positions the first clock has made 4 full turns and the second one 1, and both look as if nothing
-had happened. That is why real models use many different speeds.
+**What to look at:** in the second row all hands point somewhere else, but the red angles are the same. Right, every diagonal has one colour. After
+the one in the middle, the darkest stripe is at the distance 36: after 36 positions the first clock has made 4 full turns and the second one 1, and
+both look as if nothing had happened. That is why real models use many different speeds.
 
 **Things that repeat** fit on a circle, too.
 
 - *A day.* A usual model of traffic is $r(t) = \bar{r} \thinspace \big(1 + 0.6 \sin(2\pi t / 1440 - \pi/2)\big)$, with $t$ in minutes and the average
-  $\bar{r}$. A day has 1,440 minutes, so after one day the angle has grown by exactly $2\pi$. At midnight the sine is −1 and the traffic is 40% of the
-  average. At noon it is 160%. The quiet hours are the time for
+  $\bar{r}$ ("r bar"). A day has 1,440 minutes, so after one day the angle has grown by exactly $2\pi$. At midnight the sine is −1 and the traffic is
+  40% of the average. At noon it is 160%. The quiet hours are the time for
   [copying videos to the caches](https://github.com/aman1117/system-design/blob/main/case_studies/architectures.md#7-netflix-streaming-control-plane-in-the-cloud-bytes-inside-the-isp).
 - *A timer.* 2,000 cache keys are written in the same second and live for 20 s. They expire together, are loaded again together, and expire together
   again: a [load spike every 20 s](https://github.com/aman1117/system-design/blob/main/caching/README.md#10-avalanches-cold-starts-and-penetration).
@@ -182,8 +182,8 @@ The sine is 1: 1,600 per second.
 both, by an angle that grows with the position. Put the same sentence at the positions 0 to 9 and at the positions 1,000 to 1,009, and all attention
 scores between its words come out the same. Why does turning do that?
 
-**Small example.** Take one pair of numbers, and a quarter turn (to the left) per position. A quarter turn moves $(x, y)$ to $(-y, x)$. The query is
-$q = (2, 1)$ and the key is $k = (1, 4)$:
+**Small example.** Take one pair of numbers, and a quarter turn (to the left) per position. A quarter turn moves $(x, y)$ to $(-y, x)$: "2 to the
+right and 1 up" becomes "2 up and 1 to the left". The query is $q = (2, 1)$ and the key is $k = (1, 4)$:
 
 | Position | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -216,7 +216,8 @@ R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta 
 ```
 
 "New x: x times the cosine minus y times the sine." For 90° the cosine is 0 and the sine is 1, and you get $(-y, x)$. The turn *back* has the minus
-sign in the other corner: $R(-\theta) = R(\theta)^\top$. In this way `llama`
+sign in the other corner. That is the same table with rows and columns swapped, the
+[transpose](../matrices/README.md#transpose-reshape-and-broadcasting): $R(-\theta) = R(\theta)^\top$. In this way `llama`
 [turns the gradients back](https://github.com/aman1117/ml/blob/main/llama/README.md#33-backward). (You also get this second table if you write vectors
 as rows, as in [Special matrices](../matrices/README.md#special-matrices).)
 
@@ -265,9 +266,9 @@ These are exactly the two lines of the turning formula. So one multiplication do
 e^{j\theta} = \cos\theta + j \sin\theta
 ```
 
-What has $e$ to do with a turn? Think of a very small angle $t$. The point $z$ moves almost straight, at a right angle to its arrow, and the way is
-$t$ times as long as the arrow. "At a right angle" means $j$. So the new point is about $z + j t z = (1 + jt) z$. A large turn is many small ones:
-multiply $n$ times by $1 + j\theta/n$. For ordinary numbers, $(1 + x/n)^n$ becomes $e^x$ when $n$ grows
+What has $e$ to do with a turn? Think of a very small angle $t$, in radians. The point $z$ moves almost straight, at a right angle to its arrow, and
+the way is $t$ times as long as the arrow. "At a right angle" means $j$. So the new point is about $z + j t z = (1 + jt) z$. A large turn is many
+small ones: multiply $n$ times by $1 + j\theta/n$. For ordinary numbers, $(1 + x/n)^n$ becomes $e^x$ when $n$ grows
 ([The number e](../exponents_logs/README.md#the-number-e-and-the-natural-logarithm)). So we give the result of these steps the same name,
 $e^{j\theta}$.
 
@@ -278,12 +279,14 @@ better.
 
 Do the steps really end at the exact turn? Let $t = \theta/n$ be the angle that one step should have.
 
-- *The length.* By Pythagoras, one step makes the arrow $\sqrt{1 + t^2}$ times as long. Because $1 + t^2 \le e^{t^2}$, all $n$ steps together make it
-  at most $e^{\theta^2/(2n)}$ times as long.
-- *The angle.* In the left picture, the arc is shorter than the red step $t$, but longer than its own sine, which is $t / \sqrt{1 + t^2} > t - t^3/2$.
-  So each step loses less than $t^3/2$, and all of them together less than $\theta^3/(2n^2)$.
+- *The length.* By Pythagoras, one step makes the arrow $\sqrt{1 + t^2}$ times as long. The lesson on $e$ also shows that $1 + x \le e^x$. So
+  $1 + t^2 \le e^{t^2}$, and all $n$ steps together make the arrow at most $e^{\theta^2/(2n)}$ times as long.
+- *The angle.* In the left picture, the arc is shorter than the red step $t$, but longer than its own sine, which is $t / \sqrt{1 + t^2}$. The root is
+  at most $1 + t^2/2$ (square both to see it). And $1 / (1 + u) > 1 - u$, because $(1 + u)(1 - u) = 1 - u^2 < 1$. So the sine is more than
+  $t \cdot (1 - t^2/2) = t - t^3/2$. Each step loses less than $t^3/2$, and all of them together less than $\theta^3/(2n^2)$.
 
-When $n$ grows, both mistakes disappear. For a quarter turn in 200 steps, the arrow is 0.6% too long and the angle 0.002° too small.
+When $n$ grows, both mistakes disappear. (For a turn to the right, everything is mirrored.) For a quarter turn in 200 steps, the arrow is 0.6% too
+long and the angle 0.002° too small.
 
 So every complex number except 0 can be written as $z = r e^{j\theta}$. Here $r$ is the length of its arrow, called the **size**
 $\lvert z \rvert = \sqrt{x^2 + y^2}$, and $\theta$ is its angle. To multiply by $z$ means: stretch by $r$ and turn by $\theta$. So sizes multiply, and
@@ -377,7 +380,7 @@ h = \sin^2 \frac{\Delta\varphi}{2} + \cos\varphi_1 \cos\varphi_2 \sin^2 \frac{\D
 the diameter of the Earth."
 
 Now with real cities. London is at 51.51° and −0.13°. From Paris that is 2.65° to the north, or 294.7 km, and 2.48° to the west. Halfway, at 50.18°,
-the cosine is 0.640, so the 2.48° are 176.6 km. Pythagoras: $\sqrt{294.7^2 + 176.6^2} = 343.6$ km. The published distance is 344 km.
+the cosine is 0.640, so this is 2.48 · 111.2 · 0.640 = 176.5 km. Pythagoras: $\sqrt{294.7^2 + 176.5^2} = 343.5$ km. The published distance is 344 km.
 
 | From, to | Flat | Haversine | Published |
 |---|---|---|---|
@@ -419,12 +422,13 @@ a globe, and you see it.) So we need the angle $\delta$ ("delta") between the tw
 3. The double angle says $\cos\Delta\lambda = 1 - 2 \sin^2(\Delta\lambda/2)$. Put it in. The terms without the 2 are
    $\cos\varphi_1 \cos\varphi_2 + \sin\varphi_1 \sin\varphi_2 = \cos\Delta\varphi$, and this is $1 - 2 \sin^2(\Delta\varphi/2)$. Together,
    $\cos\delta = 1 - 2h$.
-4. For the same reason, $\cos\delta = 1 - 2 \sin^2(\delta/2)$. Compare: $h = \sin^2(\delta/2)$. So $\delta = 2 \arcsin\sqrt{h}$, and the way along the
-   surface is $R\delta$.
+4. For the same reason, $\cos\delta = 1 - 2 \sin^2(\delta/2)$. Compare: $h = \sin^2(\delta/2)$. The angle $\delta$ is at most 180°, so $\delta/2$ is
+   at most 90°. There the sine is not negative, and the arc sine gives the angle back: $\delta = 2 \arcsin\sqrt{h}$. The way along the surface is
+   $R\delta$.
 
 Why not stop at step 2 and take the angle from its cosine? For close places the cosine is almost 1, and the digits you need are lost. The largest
-32-bit number below 1 is 0.99999994, and this cosine already means 2.2 km. So with 32-bit numbers, step 2 knows nothing between 0 and 2.2 km, and two
-places 500 m apart come out as 0 m apart. The haversine formula works with the small numbers themselves.
+32-bit number below 1 is 0.99999994, and this cosine already means 2.2 km. So with 32-bit numbers, step 2 knows nothing between 0 and 2.2 km. Two
+places 500 m apart come out as 0 m apart, or sometimes as 2.2 km. The haversine formula works with the small numbers themselves.
 
 **Careful.** *"The straight line on the map is the shortest way."* Paris and Vancouver lie on almost the same latitude, so on the map you would fly
 straight to the west. The shortest way goes far to the north, over Greenland, and saves 1,200 km.
@@ -450,17 +454,17 @@ places.
 
 | You want | Formula | Example |
 |---|---|---|
-| the width of a map cell | width at the equator · cos φ | a geohash cell with 6 characters: 1,223 m at the equator, 805 m in Paris |
-| the width of a map tile on the ground | 40,075 km / 2^zoom · cos φ | zoom 14 at 40° north: 2.446 · 0.766 = 1.87 km |
-| the surface of a sphere | 4πR² | the Earth: 510 million km². Divided by 6 · 4^12 S2 cells: 5.07 km² per cell |
+| the width of a map cell | width at the equator · cos φ | a [geohash](#grids-quadtrees-and-space-filling-curves) cell with 6 characters: 1,223 m at the equator, 805 m in Paris |
+| the width of a map tile on the ground (2^zoom tiles go once around the Earth) | 40,075 km / 2^zoom · cos φ | zoom 14 at 40° north: 2.446 · 0.766 = 1.87 km |
+| the surface of a sphere | 4πR² | the Earth: 510 million km². Divided by the 6 · 4^12 S2 cells of level 12 (see below): 5.07 km² per cell |
 
 *Why 4πR²?* Put a paper tube around the equator, as high as the sphere. It is 2πR around and 2R high, so its area is 4πR². Cut tube and sphere into
 thin rings at the same heights. At the latitude φ, the ring of the sphere is shorter by the factor cos φ. But its surface is tilted, so it is wider by
 the factor 1/cos φ. The two cancel in every ring.
 
 Cells made of degrees shrink to nothing at the poles. Google's **S2** avoids this. It puts the globe into a cube, projects every point from the middle
-onto one of the six faces, and divides the faces into squares. (Near the edges of a face the squares are made a little larger, because they come out
-smaller on the globe.) Then the largest and the smallest cells of one level differ only by a factor of about 2.
+onto one of the six faces, and divides the faces into squares: each into four, again and again, once per level. (Near the edges of a face the squares
+are made larger, because they come out smaller on the globe.) Then the largest and the smallest cells of one level differ only by a factor of about 2.
 
 **Your turn.** (a) Helsinki is at 60.17° north, and the cosine is 0.497. How wide is a geohash cell with 6 characters there? How many degrees of
 longitude are 1 km? (b) New York and London are 5,570 km apart. Light in a glass fibre covers about 200 km per millisecond. What is the shortest
@@ -527,9 +531,10 @@ east):
 11010 is 26. The geohash alphabet has 32 characters: the digits, and the letters without a, i, l and o. Start counting at 0, and number 26 is **u**.
 Five more questions give the next character. The centre of Paris is `u09tvw`, and every place in the same cell has a geohash that starts like this.
 
-**Why it is true** that a square is one unbroken piece of the list. The first two bits tell you the quarter of the map. The next two bits tell you the
-quarter of that quarter, and so on. So all cells with the same first $2k$ bits form one square. Their other bits run through everything from 00…0 to
-11…1, and nobody else has these numbers. So the numbers of the square have no gap.
+**Why it is true** that every quarter of the map, and every quarter of a quarter, is one unbroken piece of the list. The first two bits tell you the
+quarter of the map. The next two bits tell you the quarter of that quarter, and so on. So all cells with the same first $2k$ bits (the same *prefix*)
+form one square. Their other bits run through everything from 00…0 to 11…1, and nobody else has these numbers. So the numbers of the square have no
+gap.
 
 ![Three maps: two bits choose a quarter, two more a quarter of it, two more a single cell](images/quadrants.svg)
 
@@ -561,9 +566,11 @@ border, on average over all places where the square can be.
    places, if the map is much larger than the square. Divide: an average square is crossed $2q$ times.
 3. The curve comes in as often as it goes out (unless it starts or ends inside). So it comes in $q$ times: **about q pieces for Hilbert.**
 4. A jump over $L$ cells (columns plus rows) counts almost like $L$ single steps. (Over $a$ columns and $b$ rows, exactly $2q(a + b) - 2ab$ places cut
-   it, as long as both are at most $q$.) On the Z-order curve, half of the steps are 1 long. Then come the lengths 2, 2, 4, 4, 8, 8 and so on, each
-   half as frequent as the one before. The average length is $\frac12 + \frac12 + \frac14 + \frac14 + \frac18 + \frac18 + \dots = 2$
-   ([Geometric sums](../sequences_sums/README.md#geometric-sums)). So: **almost 2q pieces for Z-order.**
+   it, as long as both are at most $q$.) How long are the steps of the Z-order curve? In binary, half of all numbers end in 0. Add 1, and only
+   this last bit changes. It belongs to x, so the step is 1 long. A quarter of all numbers end in 01, and this becomes 10: y grows by 1 and x falls by
+   1, so the step is 2 long. Go on like this, and the next lengths are 2, 4, 4, 8, 8 and so on, each half as frequent as the one before. The average
+   length is $\frac12 + \frac12 + \frac14 + \frac14 + \frac18 + \frac18 + \dots = 2$ ([Geometric sums](../sequences_sums/README.md#geometric-sums)).
+   So: **almost 2q pieces for Z-order.**
 
 ![The lengths of the steps on the Z-order curve, and the average number of key ranges for both curves](images/ranges.svg)
 
@@ -578,11 +585,11 @@ tree (which quarter, which quarter of it, …) is the same list of bits as the Z
 
 **What to look at:** left, one cell has 160 points and 44 cells have none. Right, with fewer cells, no cell has more than 16 points.
 
-**A table is a map, too.** Sort the rows of a table by the mixed bits of two columns (customer and event type), and cut the list into $N$ files. If
-every file were an exact square of the map, they would form $\sqrt{N}$ rows and $\sqrt{N}$ columns, and a filter on one column would hit one row of
-them: 55 of 3,000 files. Real files begin and end somewhere in the pattern, so it is more. In a simulation it was 113 files for one column and 77 for
-the other. Compare: sorted by the customer alone, the filter "customer = 7" opens 1 or 2 files, but the filter "type = purchase" all 3,000. Mixing the
-bits is good for both and perfect for neither.
+**A table is a map, too.** Sort the rows of a table by the mixed bits of two columns with many different values (customer and product), and cut the
+list into $N$ files. If every file were an exact square of the map, they would form $\sqrt{N}$ rows and $\sqrt{N}$ columns, and a filter on one column
+would hit one row of them: 55 of 3,000 files. Real files begin and end somewhere in the pattern, so it is more. In a simulation it was 114 files for
+one column and 78 for the other. Compare: sorted by the customer alone, the filter "customer = 7" opens 1 or 2 files, but the filter "product = 12"
+all 3,000. Mixing the bits is good for both and perfect for neither.
 
 **Careful.** Two traps:
 
@@ -600,8 +607,8 @@ and x = 3? What do you notice?
 <details><summary>Answer</summary>
 
 (a) x = 101, y = 011. The bits in turn, y first: 01 10 11 = 27. (b) x = 4 is 100: 01 10 10 = 26. x = 3 is 011: 00 11 11 = 15. The first neighbour is
-next to it in the list, the second one is far away. Between x = 3 and x = 4 lies the middle of the map, and the curve does the whole left side before
-it comes back.
+next to it in the list, the second one is far away. Between x = 3 and x = 4 lies the middle of the map. The cell (3, 3) is the last one of the quarter
+at the bottom left. Then the curve jumps down to (4, 0), which has the number 16, and needs ten more steps to (4, 3).
 
 </details>
 
@@ -667,7 +674,7 @@ possible.)
 | Question | Test | Example |
 |---|---|---|
 | Is a point in a box? | x and y are both in their range | C is not in the box from 0 to 6 and from 0 to 5 |
-| Do two boxes overlap? | they overlap in x *and* in y ([Overlapping intervals](../sets_orders/README.md#overlapping-intervals)) | two boxes that overlap only in x lie above each other |
+| Do two boxes overlap? | they overlap in x *and* in y ([Overlapping intervals](../sets_orders/README.md#overlapping-intervals)) | if two boxes overlap only in x, one lies above the other |
 | How far is a point from a box? | the gap in x is max(x₀ − x, 0, x − x₁), the same for y, then Pythagoras | from (9, 9) to the box of the zone: gaps 3 and 4, distance 5 |
 
 The last one is right because the closest point of a box has the closest x and the closest y, and the two choices don't disturb each other.
@@ -694,12 +701,14 @@ fit), in a square 90° (4), in a hexagon 120° (3). Pentagons have 108°, and th
 
 ![Squares and hexagons with their neighbours, rings of hexagons, and three pentagons with a gap](images/hexagons.svg)
 
-**What to look at:** a square has neighbours at two different distances. A hexagon has six neighbours, all equally far away (√3 times its side).
+**What to look at:** a square has neighbours at two different distances. A hexagon has six neighbours, all equally far away (1 in the picture, that is
+√3 times its side).
 
 Hexagons have more to offer:
 
-- *Rings are easy to count.* Ring number $k$ has $6k$ cells. With the middle, that is $1 + 6 (1 + 2 + \dots + k) = 1 + 3k(k + 1)$: 7 cells for one
-  ring, 19 for two ([Adding 1 + 2 + ... + n](../sequences_sums/README.md#adding-1--2----n)).
+- *Rings are easy to count.* Ring number $k$ is a large hexagon with $k$ steps along each of its 6 sides, so it has $6k$ cells. With the middle, that
+  is $1 + 6 (1 + 2 + \dots + k) = 1 + 3k(k + 1)$: 7 cells for one ring, 19 for two
+  ([Adding 1 + 2 + ... + n](../sequences_sums/README.md#adding-1--2----n)).
 - *They have the shortest border.* A hexagon with the side $s$ consists of 6 triangles. Its area is $2.6 s^2$ and its border $6s$. So for the area 1,
   the border is 3.72. A square needs 4, a triangle 4.56. This matters for things that move. Someone who goes $s$ metres in a random direction crosses
   $\frac{2}{\pi} s B$ borders on average, where $B$ is the length of all borders per area. (A step crosses a wall if it starts in the strip beside the
@@ -715,8 +724,8 @@ $$\text{corners} - \text{edges} + \text{faces} = 2$$
 (a cube, blown up to a ball, has 8 − 12 + 6 = 2).
 
 1. *Why 2?* Take away edges, one after the other, but only edges between two different faces. Each time, two faces become one: one edge less, one face
-   less. The result does not change. And nothing falls apart, because the rest of the way around the face still connects both ends. At the end there
-   is only one face. Then the edges contain no closed loop, because a loop would have an inside and an outside. They form a
+   less. The result does not change. And nothing falls apart, because the rest of the way around the face still connects both ends. Go on until there
+   is only one face. Now the edges contain no closed loop, because a loop would have an inside and an outside, and that makes two faces. They form a
    [tree](../graphs/README.md#trees), and a tree with $V$ corners has $V - 1$ edges: $V - (V - 1) + 1 = 2$.
 2. *Count.* Let there be $P$ pentagons and $H$ hexagons, and three cells at every corner. All cells together have $5P + 6H$ sides. Every edge belongs
    to 2 cells and every corner to 3. So there are $(5P + 6H)/2$ edges and $(5P + 6H)/3$ corners.
@@ -729,8 +738,8 @@ set*), as on a hiking map. For $x^2 + y^2$ these are circles. In a
 value of the loss.
 
 **Careful.** *"Hexagons are always the better cells."* They don't fit into each other: 7 small hexagons cover a large one only roughly. Four small
-squares fill a large square exactly, so squares are better for keys and prefixes. Also, on a globe hexagons can't all have the same size: at one size,
-the largest H3 cells have up to twice the area of the smallest.
+squares fill a large square exactly, so squares are better for keys and prefixes. Also, on a globe hexagons can't all be equally large: at each of the
+16 sizes of H3, the largest hexagons have up to twice the area of the smallest.
 
 **Your turn.** (a) Is (3, 1) inside the L-shaped zone? Count the crossings to the right, and then to the left. (b) How many hexagons can you reach
 with at most 3 steps from cell to cell? (c) A delivery route is 30 km long. How large is the area within 1 km of it?
@@ -795,7 +804,7 @@ out both sides. The term $x \cdot x$ appears on both and cancels:
 $$2 (b - a) \cdot x = b \cdot b - a \cdot a$$
 
 This has no squares of $x$ any more, so it is a straight line. (For points with three numbers it is a plane, with more a *hyperplane*.) In the
-example: $12 x_1 = 73 - 13$. The border is the line $x_1 = 5$, halfway between the two centres.
+example, $a = (2, 3)$ and $b = (8, 3)$: $12 x_1 = 73 - 13$. The border is the line $x_1 = 5$, halfway between the two centres.
 
 *Walking finds the closest centre.* You stand at the centre $p$, and $p$ is not the closest one to $q$.
 
@@ -821,14 +830,15 @@ every centre moves to the average of its points. (A centre without points stays 
 
 ![Four pictures of k-means: a bad start, two rounds, and the end](images/k_means.svg)
 
-**What to look at:** all three centres start in the same corner. The number below each picture is the total of all squared distances between the
-points and their centres. It never goes up.
+**What to look at:** all three centres start close together, at the top. The number below each picture is the total of all squared distances between
+the points and their centres. It never goes up.
 
 Why? In step 1 every point takes the smallest distance it can get. In step 2 every group takes the centre with the smallest total of squares, and that
-is the average ([Variance](../expectation/README.md#variance)). There are only finitely many ways to form groups, so the total can't fall forever. The
-process must stop. But it does not always stop at the *best* solution. Four points at (0, 0), (0, 1), (10, 0), (10, 1), and the centres (5, 0) and (5,
-1): nothing moves any more, and the total is 100. The best groups have a total of 1. So good programs try several starts. To move the centres takes
-long, so it is done offline. To find the closest centre for one new point is fast, so it can be done
+is the average ([Variance](../expectation/README.md#variance)). There are only finitely many ways to form groups, so the total can't fall forever. And
+when it stays the same, no centre has moved, because a group has only one best centre. So the process must stop. But it does not always stop at the
+*best* solution. Four points at (0, 0), (0, 1), (10, 0), (10, 1), and the centres (5, 0) and (5, 1): nothing moves any more, and the total is 100. The
+best groups have a total of 1. So good programs try several starts. To move the centres takes long, so it is done offline. To find the closest centre
+for one new point is fast, so it can be done
 [while the user waits](https://github.com/aman1117/system-design/blob/main/case_studies/architectures.md#16-netflix-personalization-offline-nearline-and-online-computation-with-fallbacks).
 
 **A vector in 64 bytes.** 1,024 numbers of 4 bytes are 4,096 bytes per vector. **Product quantisation** (PQ) needs 64. Cut the vector into 64 pieces
@@ -847,8 +857,8 @@ table look-ups. The one mistake is that each piece of $x$ was moved to its typic
 
 ![One vector with 8 numbers, cut into 4 pieces, and each piece replaced by the centre of its cell](images/pieces.svg)
 
-**What to look at:** four small maps, one per piece. The blue dot is replaced by the orange square. The red lines give 74.9 together, and the exact
-answer is 78.1. For the best few candidates, programs look up the full vectors and calculate again.
+**What to look at:** four small maps, one per piece. The blue dot is replaced by the orange square. The squared lengths of the four red lines add up
+to 74.9, and the exact answer is 78.1. For the best few candidates, programs look up the full vectors and calculate again.
 
 **When may a search stop?** Drivers are stored in a grid of square cells. You look into your own cell, then into the ring around it, then into the
 next ring. You found one. Is it the nearest?
@@ -1012,7 +1022,7 @@ No. The closest point of the box is that corner, and it is $\sqrt{9 + 20.25} = 5
 </details>
 
 **10.** A table has 10,000 files and is sorted by the mixed bits of two columns. A query filters on one of them. How many files does it read in the
-best case, if every file is an exact square of the pattern? And if the table is sorted by the mixed bits of *four* columns?
+best case, if every file is an exact square of the map? And if the table is sorted by the mixed bits of *four* columns?
 
 <details><summary>Answer</summary>
 
@@ -1062,8 +1072,8 @@ different geohashes. So you always read the neighbouring cells. And the cells ge
 <details><summary>4. Z-order or Hilbert: what is the difference for a database?</summary>
 
 Both turn two coordinates into one key, and both keep every square of the pattern (a quarter, a quarter of a quarter, …) in one range. But the Z-order
-curve jumps, and the Hilbert curve only goes to a neighbour. A square of q × q cells needs almost 2q ranges on Z-order and only about q on Hilbert, so
-half as many jumps on the disk. Z-order is easier to calculate: it only mixes bits.
+curve jumps, and the Hilbert curve only goes to a neighbour. On average, a square of q × q cells needs almost 2q ranges on Z-order and only about q on
+Hilbert, so half as many jumps on the disk. Z-order is easier to calculate: it only mixes bits.
 
 </details>
 

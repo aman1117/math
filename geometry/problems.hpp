@@ -95,7 +95,7 @@ inline Problem positions_per_turn(Random& rng) {
     const double speed = rng.choice(std::vector<double>{1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001}) * pick(rng, 1, 3);
     const double x = 2 * PI / speed;
     return {f("A pair in a RoPE head turns by {:g} radian{} per position. After how many positions has it made one full turn?", speed, speed == 1 ? "" : "s"), x, "positions",
-            f("A full turn is 2π = 6.283 radians.\n6.283 / {:g} = {} positions. After that the pair repeats itself: to this pair, a distance of 1 and a distance of about {:,.0f} look the same. Slower pairs can tell them apart.", speed, readable(x), x + 1)};
+            f("A full turn is 2π = 6.283 radians.\n6.283 / {:g} = {} positions. After that the pair repeats itself: to this pair, a distance of 1 and a distance of about {:,.0f} look almost the same. Slower pairs can tell them apart.", speed, readable(x), x + 1)};
 }
 
 // ---------------------------------------------------------------- lesson 3
@@ -118,7 +118,7 @@ inline Problem width_of_a_cell(Random& rng) {
 inline Problem short_way_on_a_map(Random& rng) {
     const double north = pick(rng, 2, 30) / 10.0, east = pick(rng, 2, 30) / 10.0, c = pick(rng, 45, 98) / 100.0;
     const double a = 111.2 * north, b = 111.2 * c * east, x = std::hypot(a, b);
-    return {f("Town B lies {:g}° further north and {:g}° further east than town A. The cosine of the latitude between them is {:.2f}. How far apart are they, in km? (One degree of latitude is 111.2 km.)", north, east, c), x, "km",
+    return {f("Town B lies {:g}° further north and {:g}° further east than town A. The cosine of the latitude halfway between them is {:.2f}. How far apart are they, in km? (One degree of latitude is 111.2 km.)", north, east, c), x, "km",
             f("North: 111.2 · {:g} = {:.4g} km. East: 111.2 · {:.2f} · {:g} = {:.4g} km.\nFor such a short way the Earth is almost flat, so use Pythagoras: √({:.4g}² + {:.4g}²) = {:.4g} km", north, a, c, east, b, a, b, x)};
 }
 
@@ -155,7 +155,7 @@ inline Problem first_number_of_a_square(Random& rng) {
 
 inline Problem filter_on_one_column(Random& rng) {
     const int root = pick(rng, 5, 120), files = root * root;
-    return {f("A table is sorted by the mixed bits of two columns and cut into {:,} files. Every file is an exact square of the pattern. A query filters on ONE value of one of the columns. How many files does it read?", files), static_cast<double>(root), "files",
+    return {f("A table is sorted by the mixed bits of two columns and cut into {:,} files. Picture the files as equal squares that cover the map of the two columns. A query filters on ONE value of one of the columns. How many files does it read?", files), static_cast<double>(root), "files",
             f("The files form a square of √{:,} = {} rows and {} columns.\nA filter on one column hits one row (or one column) of files: {}. (Real files don't fit so well, and it is up to about twice as many.)", files, root, root, root), EXACT};
 }
 
@@ -183,11 +183,15 @@ inline Problem distance_to_a_box(Random& rng) {
 }
 
 inline Problem places_in_a_circle(Random& rng) {
-    const double radius = pick(rng, 5, 40) / 10.0;
-    const int density = rng.choice(std::vector<int>{2, 5, 12, 50, 80, 200, 750, 2000});
-    const double x = PI * radius * radius * density;
-    return {f("There are {:,} shops per km². How many do you expect within {:g} km of you?", density, radius), x, "shops",
-            f("The area of the circle is πr² = 3.142 · {:g}² = {:.4g} km².\nTimes {:,} shops per km²: about {} shops.", radius, PI * radius * radius, density, readable(x))};
+    double radius = 0, x = 0;
+    int density = 0;
+    while (x < 40) {  // enough shops that the nearest whole number counts as right
+        radius = pick(rng, 5, 40) / 10.0;
+        density = rng.choice(std::vector<int>{2, 5, 12, 50, 80, 200, 750, 2000});
+        x = PI * radius * radius * density;
+    }
+    return {f("There are {:,} shops per km². How many do you expect within {:g} km of you?", density, radius), std::round(x), "shops",
+            f("The area of the circle is πr² = 3.142 · {:g}² = {:.4g} km².\nTimes {:,} shops per km²: about {:,.0f} shops.", radius, PI * radius * radius, density, x)};
 }
 
 inline Problem radius_for_results(Random& rng) {

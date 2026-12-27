@@ -41,11 +41,12 @@ class Picture {
   public:
     Picture(int columns, int rows) : cells_(static_cast<std::size_t>(rows), std::vector<std::string>(static_cast<std::size_t>(columns), " ")) {}
     void put(long column, long row, const std::string& mark) {
-        if (row >= 0 && row < std::ssize(cells_) && column >= 0 && column < std::ssize(cells_[0])) cells_[static_cast<std::size_t>(row)][static_cast<std::size_t>(column)] = mark;
+        if (contains(column, row)) cells_[static_cast<std::size_t>(row)][static_cast<std::size_t>(column)] = mark;
     }
     void write(long column, long row, const std::string& text, Paint paint) {
         for (const std::string& c : utf8_chars(text)) put(column++, row, paint(c));
     }
+    bool contains(long column, long row) const { return row >= 0 && row < std::ssize(cells_) && column >= 0 && column < std::ssize(cells_[0]); }
     void show() const { for (const auto& row : cells_) print("  {}", rstrip(join(row, ""), " ")); }
 
   private:
@@ -64,29 +65,36 @@ void step_circle(double angle) {
     for (long r = std::min(row(0), row(tip.y)); r <= std::max(row(0), row(tip.y)); ++r) p.put(column(tip.x), r, yellow("│"));
     p.put(column(0), row(0), "+");
     p.put(column(tip.x), row(tip.y), red("●"));
-    p.write(46, 4, f("cosine of {:g}° = {}", angle, number(tip.x)), cyan);
-    p.write(46, 5, f("sine of {:g}°   = {}", angle, number(tip.y)), yellow);
-    p.write(46, 8, f("east:  40 ·{} ={} m", number(tip.x), number(40 * tip.x, 1)), cyan);
-    p.write(46, 9, f("north: 40 ·{} ={} m", number(tip.y), number(40 * tip.y, 1)), yellow);
-    p.write(46, 12, f("{:g}° are {:.3f} radians: the way along", angle, a), dim);
-    p.write(46, 13, "a circle with radius 1 is so long.", dim);
+    p.write(46, 4, f("cosine of {:g}° = {}", angle, number(tip.x, 3)), cyan);
+    p.write(46, 5, f("sine of {:g}°   = {}", angle, number(tip.y, 3)), yellow);
+    p.write(46, 8, f("east:  40 ·{} ={} m", number(tip.x, 3), number(40 * tip.x, 1)), cyan);
+    p.write(46, 9, f("north: 40 ·{} ={} m", number(tip.y, 3), number(40 * tip.y, 1)), yellow);
+    p.write(46, 12, f("{:g}° are {:.4g} radians.", angle, a), dim);
+    p.write(46, 13, "On a circle with radius 1, this is", dim);
+    p.write(46, 14, "the length of the way.", dim);
     p.show();
     print("\n  The point on the circle with radius 1 IS the pair (cosine, sine). Other radius? Multiply.");
-    print("  The two always satisfy cosine² + sine² = {:.2f}² + {:.2f}² = 1: that is Pythagoras.", std::abs(tip.x), std::abs(tip.y));
+    print("  The two always satisfy cosine² + sine² = {:.3f}² + {:.3f}² = 1: that is Pythagoras.", std::abs(tip.x), std::abs(tip.y));
 }
 
 void step_turn(double turn) {
     const Vec2 q{2, 1}, k{1, 4};
     print("STEP 2: a query q = (2, 1) and a key k = (1, 4). Both turn by {:g}° for every position.\n", turn);
     print("  {:>9s} {:>9s} {:>10s} {:>20s} {:>20s} {:>8s}", "query at", "key at", "apart", "query, turned", "key, turned", "score");
-    for (const auto& [m, n] : std::vector<std::pair<int, int>>{{0, 2}, {1, 3}, {7, 9}, {100, 102}, {0, 3}, {100, 103}}) {
+    for (const auto& [m, n] : std::vector<std::pair<int, int>>{{0, 2}, {1, 3}, {7, 9}, {103, 105}, {0, 3}, {103, 106}}) {
         const Vec2 a = turned(q, radians(turn * m)), b = turned(k, radians(turn * n));
         const std::string line = f("  {:>9d} {:>9d} {:>10d} {:>20s} {:>20s} ", m, n, n - m, f("({},{})", number(a.x), number(a.y)), f("({},{})", number(b.x), number(b.y)));
         print("{}{}", line, n - m == 2 ? green(rjust(number(dot(a, b)), 8)) : yellow(rjust(number(dot(a, b)), 8)));
     }
-    print("\n  The arrows are somewhere else every time. But if both turn, the angle BETWEEN them only");
-    print("  changes by (key position − query position) · {:g}°. The lengths stay the same, too. So the", turn);
-    print("  score knows how far apart the two tokens are, and nothing else about their positions.");
+    if (std::abs(std::remainder(turn, 360)) < 1e-9) {
+        print("\n  With {:g}° per position every arrow ends where it started, and all scores are equal. So this pair", turn);
+        print("  can't see any distance. A model needs pairs that turn by other angles, too.");
+        return;
+    }
+    print("\n  Other positions, other arrows (unless they are full turns apart). But both arrows turn, so the");
+    print("  angle BETWEEN them only changes by (key position − query position) · {:g}°. The lengths stay the", turn);
+    print("  same, too. So the score knows how far apart the two tokens are, and nothing else about their");
+    print("  positions.");
 }
 
 void step_cities(const City& a, const City& b) {
@@ -95,10 +103,10 @@ void step_cities(const City& a, const City& b) {
     for (const City& c : {a, b}) print("  {:14s} latitude {:>8.4f}° {}   longitude {:>8.4f}° {}", c.name, std::abs(c.lat), c.lat >= 0 ? "north" : "south", std::abs(c.lng), c.lng >= 0 ? "east" : "west");
     print("\n  One degree of latitude is {:.1f} km, everywhere. One degree of longitude is that times the", KM_PER_DEGREE);
     print("  cosine of the latitude: {:.1f} km at {:.1f}°, half way between the two.\n", KM_PER_DEGREE * std::cos(radians(middle)), middle);
-    print("  to the {}  {:>9.4f}° · {:>5.1f} km = {:>8,.0f} km", b.lat >= a.lat ? "north" : "south", std::abs(b.lat - a.lat), KM_PER_DEGREE, std::abs(b.lat - a.lat) * KM_PER_DEGREE);
-    print("  to the {}  {:>9.4f}° · {:>5.1f} km = {:>8,.0f} km", east >= 0 ? "east " : "west ", std::abs(east), KM_PER_DEGREE * std::cos(radians(middle)), std::abs(east) * KM_PER_DEGREE * std::cos(radians(middle)));
-    print("  Pythagoras, as if the Earth were flat     {}", yellow(f("{:>8,.0f} km", flat)));
-    print("  haversine formula, around the globe       {}", green(f("{:>8,.0f} km", way)));
+    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", b.lat >= a.lat ? "north" : "south", std::abs(b.lat - a.lat), KM_PER_DEGREE, std::abs(b.lat - a.lat) * KM_PER_DEGREE);
+    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", east >= 0 ? "east " : "west ", std::abs(east), KM_PER_DEGREE * std::cos(radians(middle)), std::abs(east) * KM_PER_DEGREE * std::cos(radians(middle)));
+    print("  Pythagoras, as if the Earth were flat      {}", yellow(f("{:>8,.0f} km", flat)));
+    print("  haversine formula, around the globe        {}", green(f("{:>8,.0f} km", way)));
     if (way > 0) print("\n  The flat formula is {} here.", std::abs(flat / way - 1) < 0.005 ? "good enough" : f("{:.1f}% too {}: a straight line on the map is not straight", 100 * std::abs(flat / way - 1), flat > way ? "long" : "short"));
     print("  Light in a glass fibre covers about 200 km per millisecond. So a request and its answer");
     print("  need at least {:.0f} ms, whatever you do with your servers.", 2 * way / 200);
@@ -179,7 +187,7 @@ void step_zone(Vec2 you) {
         if (you.x < x) p.put(column(x), row(you.y), red("✕"));
     p.put(column(you.x), row(you.y), red("●"));
     p.show();
-    print("");
+    print("{}", p.contains(column(you.x), row(you.y)) ? "" : "  (You stand outside this picture.)\n");
     std::sort(passed.begin(), passed.end());
     for (const auto& [x, line] : passed) print("{}", line);
     const int n = crossings(zone, you);

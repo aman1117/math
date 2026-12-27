@@ -79,7 +79,7 @@ inline const City& city(const std::string& name) {
 /// A difference of longitudes, brought into -180..180: the shorter way around.
 inline double shorter_way(double dlng) { return floormod(dlng + 180, 360.0) - 180; }
 
-/// Pythagoras with degrees turned into kilometres. Good for up to about 1,000 km.
+/// Pythagoras with degrees turned into kilometres. Good for up to a few hundred km, but not close to a pole.
 inline double flat_km(const City& a, const City& b) {
     const double north = b.lat - a.lat, east = shorter_way(b.lng - a.lng) * std::cos(radians((a.lat + b.lat) / 2));
     return KM_PER_DEGREE * std::hypot(north, east);

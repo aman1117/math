@@ -24,7 +24,7 @@
 <text x="102.79" y="186.98" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
 <rect x="155.79" y="218.06" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
 <text x="110.85" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 1</text>
-<text x="110.85" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 22.8</text>
+<text x="110.85" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 22.75</text>
 <circle cx="152.52" cy="220.39" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
 <path d="M71.31 178.57L73.03 183.68 78.42 183.73 74.09 186.95 75.71 192.09 71.31 188.97 66.92 192.09 68.53 186.95 64.2 183.73 69.59 183.68Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
 <text x="110.85" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 1 and 2</text>
@@ -46,7 +46,7 @@
 <text x="342.42" y="213.87" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
 <rect x="289.18" y="141.93" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
 <text x="334.55" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 1</text>
-<text x="334.55" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 20.7</text>
+<text x="334.55" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 20.66</text>
 <circle cx="267.8" cy="134.81" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
 <path d="M381.05 111.23L382.77 116.34 388.16 116.4 383.83 119.61 385.44 124.76 381.05 121.63 376.65 124.76 378.27 119.61 373.94 116.4 379.33 116.34Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
 <text x="334.55" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 3 and 4</text>
@@ -68,7 +68,7 @@
 <text x="622.4" y="203.07" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">6</text>
 <rect x="525.48" y="104.4" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
 <text x="558.25" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 7</text>
-<text x="558.25" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 30.0</text>
+<text x="558.25" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 29.97</text>
 <circle cx="539.01" cy="104.01" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
 <path d="M639.7 89.35L641.42 94.46 646.81 94.51 642.48 97.73 644.1 102.87 639.7 99.75 635.31 102.87 636.92 97.73 632.59 94.51 637.98 94.46Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
 <text x="558.25" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 5 and 6</text>
@@ -90,7 +90,7 @@
 <text x="843.76" y="73.68" font-size="11" fill="#9a9a9a" text-anchor="middle" font-weight="bold">7</text>
 <rect x="756.87" y="182.09" width="9" height="9" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
 <text x="781.95" y="257.88" font-size="11.5" fill="#d9730d" text-anchor="middle" font-weight="bold">code 0</text>
-<text x="781.95" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 1.5</text>
+<text x="781.95" y="279.05" font-size="11.5" fill="#c62828" text-anchor="middle" font-weight="bold">distance² 1.54</text>
 <circle cx="748.25" cy="198.4" r="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
 <path d="M740.51 165.31L742.22 170.42 747.61 170.48 743.29 173.69 744.9 178.84 740.51 175.71 736.11 178.84 737.72 173.69 733.4 170.48 738.79 170.42Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
 <text x="781.95" y="25.99" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">numbers 7 and 8</text>

@@ -25,7 +25,7 @@ const std::vector<std::pair<std::string, Curve>> ORDERS = {{"row by row", row_ke
 
 void one_square(Cell corner, int side, int bits) {
     const int cells = 1 << bits;
-    print("PART 1: a map with {} × {} cells. You need the marked square, {} cells wide and high.\n", cells, cells, side);
+    print("PART 1: a map with {} × {} cells. You need the marked square, {} cell{} wide and high.\n", cells, cells, side, side == 1 ? "" : "s");
     std::string head = "  ";
     for (const auto& [name, key] : ORDERS) head += bold(ljust(name, static_cast<std::size_t>(4 * cells + 3)));
     print("{}", rstrip(head, " "));
@@ -72,7 +72,7 @@ void size_of_the_cells() {
         const int touched = m + 1;
         print("  {:>8g} m {:>12d} {:>19.2f}× {:>10.1f} {:>10.1f}", 1000.0 / m, touched * touched, static_cast<double>(touched * touched) / (m * m), average_ranges(z_cell, touched, 8), average_ranges(hilbert_cell, touched, 8));
     }
-    print("\n  Large cells: few seeks, but you read up to 4 times too much and throw it away afterwards.");
+    print("\n  Large cells: few seeks, but you read up to 4 times as much as you need and throw the rest away.");
     print("  Small cells: little waste, but many seeks. A good index chooses something in between.");
     print("  Sorted row by row you cannot choose. The key of a real place has a fine row number, for");
     print("  example one row per metre. Then this square is always {} pieces, one per row.", bold("1,000"));
@@ -82,16 +82,16 @@ void size_of_the_cells() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "How many pieces of a sorted list does a square on the map need?");
-    const int x = static_cast<int>(args.integer("--x", 2, "part 1: the left column of the square, 0 to 7"));
-    const int y = static_cast<int>(args.integer("--y", 1, "part 1: the bottom row of the square, 0 to 7"));
-    const int side = static_cast<int>(args.integer("--side", 3, "part 1: how many cells wide and high"));
+    const i64 x = args.integer("--x", 2, "part 1: the left column of the square, 0 to 7");
+    const i64 y = args.integer("--y", 1, "part 1: the bottom row of the square, 0 to 7");
+    const i64 side = args.integer("--side", 3, "part 1: how many cells wide and high");
     args.done();
     const int bits = 3, cells = 1 << bits;
-    if (x < 0 || y < 0 || side < 1 || x + side > cells || y + side > cells) {
-        eprint("The square must lie inside the map: columns and rows are 0 to {}.", cells - 1);
+    if (side < 1 || side > cells || x < 0 || x > cells - side || y < 0 || y > cells - side) {
+        eprint("The square needs a side of at least 1 and must lie inside the map: columns and rows are 0 to {}.", cells - 1);
         return 2;
     }
-    one_square({x, y}, side, bits);
+    one_square({static_cast<int>(x), static_cast<int>(y)}, static_cast<int>(side), bits);
     all_places();
     size_of_the_cells();
 }

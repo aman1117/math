@@ -836,7 +836,7 @@ void fig_pieces() {
         a.plot({c.x}, {c.y}, "s", color(ORANGE), ms(9), zorder(3));
         a.plot({s.x}, {s.y}, "o", color(BLUE), ms(8), zorder(4)), a.plot({q.x}, {q.y}, "*", color(RED), ms(13), zorder(4));
         a.text(5, -0.55, f("code {}", id), ha("center"), va("top"), fontsize(11.5), color(ORANGE), bold());
-        a.text(5, -1.6, f("distance² {:.1f}", dot(q - c, q - c)), ha("center"), va("top"), fontsize(11.5), color(RED), bold());
+        a.text(5, -1.6, f("distance² {:.2f}", dot(q - c, q - c)), ha("center"), va("top"), fontsize(11.5), color(RED), bold());
         clean(a, -0.2, 10.2, -2.7, 10.1);
         a.set_title(f("numbers {} and {}", 2 * m + 1, 2 * m + 2), bold(), fontsize(12));
     }

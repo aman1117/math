@@ -82,6 +82,9 @@ void cells_from_k_means(Cloud cloud, i64 count, i64 cells, i64 queries) {
     print("  more than no index at all, because of the centres. The useful settings lie in between.");
 }
 
+/// 1 -> "1 cell", 100 -> "100 cells".
+std::string counted(i64 n, const std::string& thing) { return f("{:,} {}{}", n, thing, n == 1 ? "" : "s"); }
+
 /// The share of all points that an exact search in a k-d tree has to measure.
 double share_measured(Cloud cloud, i64 count, i64 queries) {
     const Points points = cloud.draw(count);
@@ -104,12 +107,16 @@ int main(int argc, char** argv) {
     const i64 seed = args.integer("--seed", 1, "another seed gives other points");
     args.done();
     if (count < 1 || dims < 1 || groups < 0 || cells < 1 || cells > count || queries < 1 || noise < 0) {
-        eprint("All numbers must be positive, and there must be at least as many points as cells.");
+        eprint("--points, --dims, --cells and --queries must be at least 1, --groups and --noise at least 0, and --cells at most --points.");
         return 2;
     }
-    const std::string kind = groups ? f("in {} groups", groups) : "without groups";
+    if (count > 1000000 || dims > 10000 || groups > 100000 || queries > 1000000 || static_cast<double>(count) * static_cast<double>(dims) * static_cast<double>(25 * cells + queries) > 2e10) {
+        eprint("That needs too much time or memory. Use at most 1,000,000 points, 10,000 numbers per point and 100,000 groups, and make --points, --dims, --cells or --queries smaller.");
+        return 2;
+    }
+    const std::string kind = groups ? "in " + counted(groups, "group") : "without groups";
 
-    print("PART 1: {:,} points with {} numbers each, {}. {} cells from k-means.\n", count, dims, kind, cells);
+    print("PART 1: {} with {} each, {}. {} from k-means.\n", counted(count, "point"), counted(dims, "number"), kind, counted(cells, "cell"));
     cells_from_k_means(Cloud(seed, dims, groups, noise), count, cells, queries);
 
     print("\nPART 2: the same number of points, {}, in a k-d tree with at most 8 points per box.", kind);
@@ -121,11 +128,17 @@ int main(int argc, char** argv) {
         std::getline(std::cin, line);
     }
     print("\n  {:>18s} {:>20s}", "numbers per point", "points it measures");
+    double share = 0;
     for (const i64 d : {2, 4, 8, 16, 32}) {
-        const double share = share_measured(Cloud(seed, d, groups, noise), count, std::min<i64>(queries, 100));
+        share = share_measured(Cloud(seed, d, groups, noise), count, std::min<i64>(queries, 100));
         print("  {:>18d} {:>20.1%}  {}", d, share, bar(share, 1, 30));
     }
-    print("\n  With many numbers per point, almost no box is farther away than the best point. Then there is");
-    print("  nothing to skip, and an index that wants to be fast has to accept a few misses.");
+    if (share > 0.5) {
+        print("\n  With many numbers per point, almost no box is farther away than the best point. Then there is");
+        print("  nothing to skip, and an index that wants to be fast has to accept a few misses.");
+    } else {
+        print("\n  Here the nearest point is so close that most boxes are farther away, also with 32 numbers per");
+        print("  point. The tree can skip them. With wider groups (a larger --noise) or fewer points it can't.");
+    }
     print("  {}", groups ? "Now try points without groups: ./run geometry/nearest --groups 0" : "Real embeddings form groups. Compare with --groups 200.");
 }

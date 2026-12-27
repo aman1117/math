@@ -171,8 +171,8 @@ void distances(Checks& checks) {
     const double north = 40000 / 360.0, east = north * deg_cos(paris.lat);
     checks.report("1 km in Paris is 0.0090° to the north and 0.0137° to the east", near(1 / north, 0.0090, 5e-5) && near(1 / east, 0.0137, 5e-5) && near(deg_cos(paris.lat), 0.658, 5e-4) && near(east, 73, 0.5));
     checks.report("one degree of latitude: 111.2 km; one degree of the equator: 111.32 km", near(KM_PER_DEGREE, 111.2, 0.05) && near(EQUATOR_KM / 360, 111.32, 5e-3));
-    const double up = (london.lat - paris.lat) * 111.2, left = (paris.lng - london.lng) * 111.2 * deg_cos((london.lat + paris.lat) / 2);
-    checks.report("Paris to London by hand: 294.7 km and 176.6 km make 343.6 km", near(up, 294.7, 0.06) && near(left, 176.6, 0.06) && near(std::hypot(294.7, 176.6), 343.6, 0.05) && near(deg_cos(50.18), 0.640, 5e-4));
+    checks.report("Paris to London: 2.65° and 2.48°, halfway at 50.18°", near(london.lat - paris.lat, 2.65, 5e-3) && near(paris.lng - london.lng, 2.48, 5e-3) && near((london.lat + paris.lat) / 2, 50.18, 5e-3) && near(deg_cos(50.18), 0.640, 5e-4));
+    checks.report("by hand, with these numbers: 294.7 km and 176.5 km make 343.5 km", near(2.65 * 111.2, 294.7, 0.05) && near(2.48 * 111.2 * 0.640, 176.5, 0.05) && near(std::hypot(294.7, 176.5), 343.5, 0.05));
 
     struct Row {
         std::string from, to;
@@ -222,9 +222,17 @@ void distances(Checks& checks) {
     checks.report("both ways, walked in 20,000 steps: 9,142 km and 7,923 km, 1,200 km shorter", near(orange, 9142, 1) && near(blue, 7923, 1) && near(orange - blue, 1200, 25), f("{:.0f} and {:.0f}", orange, blue));
     checks.report("the short way goes up to 68° north and crosses Greenland", near(highest, 68.3, 0.05) && greenland);
 
-    const float lat = 48.8567f * static_cast<float>(PI) / 180, other = lat + 0.5f / 6371;  // 500 m further north, with 32-bit numbers
-    const float cosine = std::cos(lat) * std::cos(other) + std::sin(lat) * std::sin(other), half = std::sin((other - lat) / 2);
-    checks.report("32-bit numbers, 500 m: 0 m from the cosine, 500 m from the haversine formula", 6371 * std::acos(std::min(1.0f, cosine)) == 0 && near(2 * 6371 * std::asin(std::sqrt(half * half)), 0.5, 0.01));
+    int zero = 0, too_far = 0;
+    bool right = true;
+    for (int i = 0; i < 20000; ++i) {  // 500 m from a random place in a random direction, all with 32-bit numbers
+        const double here = rng.uniform(-1.4, 1.4), direction = rng.uniform(0, 2 * PI), way = 0.5 / 6371;
+        const float a = static_cast<float>(here), b = static_cast<float>(here + way * std::cos(direction)), l = static_cast<float>(way * std::sin(direction) / std::cos(here));
+        const float cosine = std::cos(a) * std::cos(b) * std::cos(l) + std::sin(a) * std::sin(b), p = std::sin((b - a) / 2), q = std::sin(l / 2);
+        const double km = 6371 * std::acos(static_cast<double>(std::min(1.0f, cosine)));
+        zero += km == 0, too_far += km > 2.19;
+        right &= near(2 * 6371 * std::asin(std::sqrt(p * p + std::cos(a) * std::cos(b) * q * q)), 0.5, 0.01);
+    }
+    checks.report("32-bit numbers, 500 m: the cosine says 0 m or sometimes 2.2 km, nothing in between; the haversine formula 500 m", right && zero + too_far == 20000 && zero > 10000 && too_far > 200, f("{:.0f}% and {:.0f}%", zero / 200.0, too_far / 200.0));
     const float below = std::nextafter(1.0f, 0.0f);
     bool exact_way = true;
     double low = 0, pole = 0;  // the largest error of the flat formula, for 300 km in any direction
@@ -338,6 +346,13 @@ void curves(Checks& checks) {
     }
     checks.report("Z-order steps: half are 1 long, 1/4 + 1/8 are 2, 1/16 + 1/32 are 4; the average is 2", near(steps[1], 0.5, 1e-3) && near(steps[2], 0.375, 1e-3) && near(steps[4], 0.09375, 1e-3) && near(total, 2, 3e-3), f("average {:.3f}", total));
 
+    bool last_bits = true;
+    for (i64 key = 0; key < 4095; ++key) {
+        const Cell a = z_cell(key, 6), b = z_cell(key + 1, 6);
+        last_bits &= (key % 2 != 0 || b == Cell{a.x + 1, a.y}) && (key % 4 != 1 || b == Cell{a.x - 1, a.y + 1});
+    }
+    checks.report("a number that ends in 0: the next cell is on the right; in 01: one up and one to the left", last_bits);
+
     const City paris = city("Paris");
     std::string first;
     for (const Halving& h : halve_the_map(paris.lat, paris.lng, 5)) first += h.bit ? '1' : '0';
@@ -375,12 +390,12 @@ void curves(Checks& checks) {
             }
         return read;
     };
-    const auto two = files_read(2, 3000, 12, 200);
-    checks.report("a filter on one of two mixed columns: √3,000 = 55 files at best, 113 and 77 in the simulation", near(std::sqrt(3000.0), 55, 0.5) && near(two[0], 113, 4) && near(two[1], 77, 4), f("{:.0f} and {:.0f}", two[0], two[1]));
+    const auto two = files_read(2, 3000, 12, 1000);
+    checks.report("a filter on one of two mixed columns: √3,000 = 55 files at best, 114 and 78 in the simulation", near(std::sqrt(3000.0), 55, 0.5) && near(two[0], 114, 2) && near(two[1], 78, 2), f("{:.0f} and {:.0f}", two[0], two[1]));
     const auto four = files_read(4, 10000, 7, 60);
     checks.report("four mixed columns: 1,000 of 10,000 files at best, up to about twice as many in the simulation", near(std::pow(10000, 0.75), 1000, 1e-6) && four[0] > 1000 && four[0] < 2100, f("{:.0f}", four[0]));
     checks.report("rows of 1 m: a square of 1 km is 1,000 ranges", key_ranges(row_key, {37, 21}, 100, 100, 8).size() == 100);
-    checks.report("your turn: 27, 26 and 15; careful: 3 and 6", z_key({5, 3}, 3) == 27 && z_key({4, 3}, 3) == 26 && z_key({3, 3}, 3) == 15 && z_key({1, 1}, 2) == 3 && z_key({2, 1}, 2) == 6);
+    checks.report("your turn: 27, 26 and 15, and 16 is the cell (4, 0); careful: 3 and 6", z_key({5, 3}, 3) == 27 && z_key({4, 3}, 3) == 26 && z_key({3, 3}, 3) == 15 && z_cell(16, 3) == Cell{4, 0} && z_key({1, 1}, 2) == 3 && z_key({2, 1}, 2) == 6);
 }
 
 // ---------------------------------------------------------------- lesson 5
