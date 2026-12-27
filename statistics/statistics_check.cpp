@@ -93,6 +93,8 @@ int main() {
         slope &= near((distance_sum(v, c + h, 1) - distance_sum(v, c, 1)) / h, (left - right) / 100 * n, 1e-4);
     }
     checks.report("moving the centre changes the total distance by (values left) − (values right)", slope);
+    const Values even = {8, 9, 10, 12};
+    checks.report("four values: every centre from 9 to 10 has the same, smallest total distance", near(distance_sum(even, 9, 1), 5) && near(distance_sum(even, 9.3, 1), 5) && near(distance_sum(even, 10, 1), 5) && distance_sum(even, 8.9, 1) > 5 && distance_sum(even, 10.1, 1) > 5);
     checks.report("the median has the smallest total distance, the mean the smallest total of squares (200 lists)", smallest && squares);
     checks.report("one value grows by 950: the mean moves by 950 / 5 = 190", near(average(FIVE) - average(Values{10, 8, 11, 12, 9}), 190));
     double middle = median(FIVE);
@@ -285,6 +287,7 @@ int main() {
         }
     checks.report("m (1 + 1/k) − 1 is right on average for every N ≤ 10 and every k", unbiased);
     checks.report("all k + 1 gaps hold (N − k)/(k + 1) unseen numbers on average", gaps);
+    checks.report("5 of 1,000 orders seen: the largest number is 1000 − 5·1001/6 = 166 too low on average", near(1000 - 5 * 1001 / 6.0, 166, 0.5));
     checks.report("19, 40, 42, 60: 74 orders. 8, 15, 21: 27 tickets", near(60 * 1.25 - 1, 74) && near(21 * (1 + 1 / 3.0) - 1, 27));
     bool pass = true, too_high = true;
     for (const double p : {0.1, 0.5, 0.75, 0.9}) {
@@ -310,6 +313,9 @@ int main() {
             sharp &= near(-bend / (n / (best * (1 - best))), 1, 1e-3);
         }
     checks.report("the best p is c/n for every n ≤ 20", top);
+    bool edge = true;
+    for (double p = 0.01; p < 0.985; p += 0.01) edge &= log_likelihood(p + 0.01, 7, 0) > log_likelihood(p, 7, 0) && log_likelihood(p + 0.01, 0, 7) < log_likelihood(p, 0, 7);
+    checks.report("7 of 7: the likelihood rises up to p = 1; 0 of 7: it falls from p = 0 on", edge);
     checks.report("the top bends by n / (p (1 − p)): sharper with more data", sharp);
     checks.report("the product of 1,000 probabilities of 0.4 is 0 in a double, the sum of logarithms is fine", std::pow(0.4, 1000) == 0 && near(1000 * std::log(0.4), -916.3, 0.05));
     double area = 0;
@@ -322,12 +328,12 @@ int main() {
         if (distance_sum(FIVE, c, 1) < best_absolute) best_absolute = distance_sum(FIVE, c, 1), at_absolute = c;
     }
     checks.report("bell-shaped noise leads to the mean, noise with density exp(−|x|)/2 to the median", near(at_square, data_mean) && near(at_absolute, 10));
-    checks.report("z = 2: p = 0.88, loss 0.13 if relevant, 2.13 if not", near(sigmoid(2), 0.88, 0.002) && near(logistic_loss(2, true), 0.13, 0.005) && near(logistic_loss(2, false), 2.13, 0.005));
+    checks.report("z = 2: p = 0.881, loss 0.13 if relevant, 2.13 if not", near(sigmoid(2), 0.881, 5e-4) && near(-std::log(0.119), 2.13, 0.005) && near(logistic_loss(2, true), 0.13, 0.005) && near(logistic_loss(2, false), 2.13, 0.005));
     const auto odds = [](double z) { return sigmoid(z) / (1 - sigmoid(z)); };
     const double e = 1e-6;
     checks.report("one more unit multiplies the odds by e^w; the slope of the loss is p − y", near(odds(0.3 + 0.7) / odds(0.3), std::exp(0.7), 1e-9) && near((logistic_loss(2 + e, true) - logistic_loss(2 - e, true)) / (2 * e), sigmoid(2) - 1, 1e-6) &&
                                                                                                       near((logistic_loss(2 + e, false) - logistic_loss(2 - e, false)) / (2 * e), sigmoid(2), 1e-6));
-    checks.report("18 of 20: −6.50 against −13.86, so 1,570 times more probable", near(log_likelihood(0.9, 18, 2), -6.50, 0.005) && near(20 * std::log(0.5), -13.86, 0.005) && near(std::exp(7.36), 1570, 5) && near(18 * std::log(0.9), -1.90, 0.005) && near(2 * std::log(0.1), -4.61, 0.006));
+    checks.report("18 of 20: −6.50 against −13.86, so 1,570 times more probable", near(log_likelihood(0.9, 18, 2), -6.50, 0.005) && near(20 * std::log(0.5), -13.86, 0.005) && near(std::exp(7.36), 1570, 5) && near(18 * std::log(0.9), -1.896, 5.1e-4) && near(2 * std::log(0.1), -4.605, 5e-4));
 
     checks.section("8. Confidence intervals");
     const Interval seventy = simple_interval(70, 100);
@@ -402,13 +408,16 @@ int main() {
         med += middle_95(bootstrap(latencies(rng, 40), median_of, 400, rng)).contains(50);
     }
     const auto percent_of = [&](int k) { return static_cast<double>(k) / runs; };
-    checks.report("with 10 values the interval of a mean catches the truth in 91%, with a long tail in 84%", near(percent_of(bell), 0.91, 0.025) && near(percent_of(tail), 0.84, 0.03), f("{:.0%} and {:.0%}", percent_of(bell), percent_of(tail)));
+    checks.report("with 10 values the interval of a mean catches the truth in 90%, with a long tail in 84%", near(percent_of(bell), 0.90, 0.025) && near(percent_of(tail), 0.84, 0.03), f("{:.0%} and {:.0%}", percent_of(bell), percent_of(tail)));
     checks.report("the median of 40 requests: about 95%", near(percent_of(med), 0.945, 0.025), f("{:.0%}", percent_of(med)));
     // Questions in groups: 7 paragraphs of 30 questions that succeed or fail together.
     Values paragraphs, questions;
     for (const double right : {1, 0, 1, 1, 0, 1, 0}) paragraphs.push_back(right), questions.insert(questions.end(), 30, right);
     const double narrow = middle_95(bootstrap(questions, mean_of, 2000, rng)).width(), wide = middle_95(bootstrap(paragraphs, mean_of, 2000, rng)).width();
     checks.report("drawing single questions out of groups gives an interval that is far too narrow", wide > 3 * narrow, f("{:.2f} instead of {:.2f}", narrow, wide));
+
+    // The numbers of ml/evals/README.md, section 6: 0.227 to 0.347 from questions, 0.164 to 0.483 from paragraphs.
+    checks.report("the evals module: the interval from paragraphs is 2.7 times as wide", near((0.483 - 0.164) / (0.347 - 0.227), 2.7, 0.05));
 
     checks.section("10. Samples that lie");
     const auto answer = [](double start, double from, double to, double service) { return start + service > from && start < to ? to + service - start : service; };
@@ -441,6 +450,7 @@ int main() {
         bias.push_back(sum / kept - 5);
     }
     checks.report("2,000 or 200,000 values: the same error", near(bias[0], bias[1], 0.3) && bias[1] < -1, f("{:.2f} and {:.2f}", bias[0], bias[1]));
+    checks.report("the best of 12 models in ml/evals/README.md, section 13: 0.338 where it was selected, 0.284 on other words", near(0.338, 0.34, 0.005) && near(0.284, 0.28, 0.005));
     checks.report("five elections, two cut off: median 4 s, mean at least 5.8 s", near(median(Values{2, 3, 4, 1e9, 1e9}), 4) && near(median(Values{2, 3, 4}), 3) && near((2 + 3 + 4 + 10 + 10) / 5.0, 5.8));
     Values many_users, one_client;
     free_at = 0;

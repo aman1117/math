@@ -135,18 +135,18 @@ void step_language_model() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Surprise, entropy, codes, cross-entropy and perplexity, built from yes/no questions.");
-    const int secret = static_cast<int>(args.integer("--secret", 6, "the number to guess in step 1 (1 to 8)"));
-    const i64 draws = args.integer("--draws", 10000, "how many letters are drawn in steps 3 and 5");
+    const i64 secret = args.integer("--secret", 6, "the number to guess in step 1 (1 to 8)");
+    const i64 draws = args.integer("--draws", 10000, "how many letters are drawn in steps 3 and 5 (1 to 10,000,000)");
     const i64 seed = args.integer("--seed", 1, "another seed draws other letters");
     args.done();
-    if (secret < 1 || secret > 8 || draws < 1) {
-        eprint("--secret must be between 1 and 8, and --draws at least 1.");
+    if (secret < 1 || secret > 8 || draws < 1 || draws > 10000000) {
+        eprint("--secret must be between 1 and 8, and --draws between 1 and 10,000,000.");
         return 2;
     }
     Random rng(seed);
     const std::vector<i64> drawn = rng.choices(std::vector<i64>{0, 1, 2, 3}, TRUTH, static_cast<int>(draws));
 
-    step_halving(secret);
+    step_halving(static_cast<int>(secret));
     next_step();
     step_surprise();
     next_step();

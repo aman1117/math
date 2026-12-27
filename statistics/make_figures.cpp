@@ -46,7 +46,7 @@ void fig_mean_median() {
     a.text(30, 44, "11 ms: both\nare 10 ms", fontsize(10.5), va("bottom"));
     a.set_xlim(0, 1020);
     a.set_ylim(0, 225);
-    a.set_xlabel("time of the fifth request (ms); the others: 8, 9, 10, 12");
+    a.set_xlabel("time of the third request (ms); the others: 8, 9, 10, 12");
     a.set_ylabel("ms");
     a.set_title("One value drags the mean, not the median");
 

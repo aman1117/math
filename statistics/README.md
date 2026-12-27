@@ -58,7 +58,7 @@ With an even number of values there are two in the middle. Take their average: t
 ![The mean follows one changing value, the median does not; the total distance is smallest at the median](images/mean_median.svg)
 
 **What to look at:** on the left only one of the five values changes. The mean follows it along a straight line, the median stays. The right
-side belongs to the proof below.
+side belongs to the proof below. (There the third request took 16 ms, so that everything fits into the picture.)
 
 **In symbols.** For $N$ values $x_1, \dots, x_N$:
 
@@ -73,14 +73,16 @@ $x_{(1)} = 8$ is the smallest value, $x_{(5)} = 961$ the largest. With $N = 5$ t
 list".
 
 **Why it is true** that the median does not care how far away an outlier is. Look for the centre $c$ with the smallest *total distance* to
-all values. Put $c$ somewhere and move it 1 ms to the right:
+all values. Put $c$ between two values and move it 0.1 ms to the right, without passing a value:
 
-1. Every value on the left of $c$ is now 1 ms farther away.
-2. Every value on the right is 1 ms closer.
-3. So the total changes by (number of values on the left) − (number of values on the right).
+1. Every value on the left of $c$ is now 0.1 ms farther away.
+2. Every value on the right is 0.1 ms closer.
+3. So the total changes by 0.1 ms times (number of values on the left − number of values on the right).
 
-As long as there are more values on the right, moving right makes the total smaller. This ends where both sides have the same number of
-values: at the median. The argument only *counts* values. It never asks how far away they are, so 961 ms counts exactly as much as 12 ms.
+As long as there are more values on the right, moving right makes the total smaller. Between 9 and 10 ms there are 2 values on the left and
+3 on the right: go on. Between 10 and 12 ms there are 3 on the left and 2 on the right: go back. So the best place is 10 ms, the median.
+(With an even number of values, every place between the two middle ones is equally good.) The argument only *counts* values. It never asks
+how far away they are, so 961 ms counts exactly as much as 12 ms.
 
 The mean is the centre for another total, the sum of the *squared* distances ([Variance](../expectation/README.md#variance) proves it). A
 square makes far values count much more. If one of $N$ values grows by $d$, the mean moves by $d / N$. Here: $950 / 5 = 190$ ms.
@@ -139,7 +141,8 @@ is broken? And what is a p90 in the first place?
 The **percentile** p90 (say "p ninety") is the time within which 90% of the requests are done. So sort and count:
 
 - p90: $0.90 \cdot 10 = 9$. The value at place 9 is **90 ms**. Nine of the ten requests took 90 ms or less.
-- p50: $0.50 \cdot 10 = 5$. Place 5: **17 ms**. Half of the requests are done. This is the median again.
+- p50: $0.50 \cdot 10 = 5$. Place 5: **17 ms**. Half of the requests are done. This is almost the median: the two values in the middle are
+  17 and 18, and their average is 17.5.
 - p99: $0.99 \cdot 10 = 9.9$. There is no place 9.9, and 9 places are not enough, so round up. Place 10: **300 ms**.
 
 ![Ten sorted bars with p50 and p90, and the same data as a staircase](images/percentiles.svg)
@@ -183,7 +186,7 @@ $90 + 0.1 \cdot (300 - 90) = 111$ ms. (The exclusive p99 needs place 10.89, behi
 some extrapolate, and some report an error.)
 
 No tool is broken. All three places lie between $qN$ and $qN + 1$, so they never differ by a whole place. With ten requests one place can
-mean 210 ms. With 10,000 requests neighbours are almost equal, and all rules agree. (R even
+mean 210 ms. With 10,000 requests the neighbours of the p90 are almost equal, and all rules agree. (R even
 [offers nine rules](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html).) So if two tools disagree about a p99, ask
 first how many values there were.
 
@@ -287,9 +290,11 @@ Solve each equation for $v$, and you get the formula. An example for factors: a 
 
 For positive values always harmonic ≤ geometric ≤ arithmetic. For two values: $(\sqrt{a} - \sqrt{b})^2 \ge 0$ multiplied out gives
 $a + b \ge 2 \sqrt{ab}$, and that says arithmetic ≥ geometric. Write the same for $1/a$ and $1/b$ and take the reciprocal of both sides:
-geometric ≥ harmonic. So the harmonic mean is the strictest one, because a small value pulls it down. That is why
-[precision and recall](../metrics/README.md#precision-and-recall) are joined by it (the $F_1$ score). A search that returns everything has
-recall 1 and precision 0.01. The usual mean says 0.505, the harmonic mean says 0.02.
+geometric ≥ harmonic. (For more than two values: the logarithm bends downward, so the average of the logarithms is at most the logarithm of
+the average, by [Jensen's inequality](../expectation/README.md#jensens-inequality). That says $\ln G$ is at most the logarithm of the usual
+mean. The same with all $1/x_i$ gives the other half.) So the harmonic mean is the strictest one, because a small value pulls it down. That
+is why [precision and recall](../metrics/README.md#precision-and-recall) are joined by it (the $F_1$ score). A search that returns
+everything has recall 1 and precision 0.01. The usual mean says 0.505, the harmonic mean says 0.02.
 
 **Simpson's paradox: better every day, worse in total.** You test a new checkout B against the old one A. On Friday only 10% of the users get
 B, a careful start. On Saturday half of them do. On Saturdays people look around and rarely buy.
@@ -313,8 +318,8 @@ the fair comparison. (The day influenced both who got B and who bought. More abo
 
 **Three more traps:**
 
-- *Dilution.* Only 10% of the users ever see your change, and it helps them by 5%. Measured over all users, the effect is
-  $0.1 \cdot 5 + 0.9 \cdot 0 = 0.5$ percent. Analyse the users who could see it.
+- *Dilution.* Only 10% of the users ever see your change, and it raises the share of buyers among them by 5 percentage points. Measured over
+  all users, the effect is $0.1 \cdot 5 + 0.9 \cdot 0 = 0.5$ points. Analyse the users who could see it.
 - *A hidden group.* A service can be up 99.99% of the time on average while one customer was down for an hour. Report per customer, too.
 - *A promise about the average.* A filter that is wrong in at most 1% of the cases *on average* can still show 1.1% in one test. A limit for
   the expected value is no limit for one measurement.
@@ -377,9 +382,10 @@ count of the buckets 1 to $i$ together.
 an estimate. In the p90 example: $b_{i-1} = 50$, $b_i = 100$, $C_{i-1} = 8$, $n_i = 1$. Prometheus does exactly this for its classic
 histograms (`histogram_quantile`).
 
-**Why it is true** that the error is never larger than one bucket: fewer than $qN$ values lie up to the lower edge, so the true percentile is
-above it. At least $qN$ values lie up to the upper edge, so the true percentile is not above *that* edge. The truth and the estimate are in the
-same bucket. Nothing was assumed about the data.
+**Why it is true** that the error is never larger than one bucket: fewer than $qN$ values lie up to the lower edge, so the true percentile
+is above it. At least $qN$ values lie up to the upper edge, so the true percentile is not above *that* edge. The truth and the estimate are
+in the same bucket. Nothing was assumed about the data. (But the bucket needs an upper edge. The last bucket of Prometheus has none. If the
+percentile lies there, you get the last finite edge, and the truth can be far above it.)
 
 **Why buckets are worth this error:** *counts can be added.* Whether a request took between 50 and 100 ms does not depend on which server
 counted it. So the sum of the counters of 200 servers is exactly the histogram of all requests, and you can read one p99 for all of them.
@@ -394,7 +400,7 @@ Wide buckets hide this, very narrow ones show mostly noise. There is no correct 
 
 - *Put an edge at the limit you care about.* With an edge at 300 ms, "which share took at most 300 ms?" has an exact answer: one counter
   divided by another.
-- *Let the edges grow by a constant factor* (100, 110, 121 ms, ...). Then the error in percent is the same everywhere.
+- *Let the edges grow by a constant factor* (100, 110, 121 ms, ...). Then the largest possible error in percent is the same everywhere.
   [Quantile sketches](../sketches/README.md#quantile-sketches) are built on this.
 - *Make the buckets equally full* ("equi-depth") by putting the edges at percentiles. Then the detail is where the data are.
 - *Compare shares, not counts*, when two data sets have different sizes. When buckets have different widths, also divide by the width, or the
@@ -431,7 +437,7 @@ an edge.
 **The question.** At 12:00 something breaks, and from now on 2% of all requests fail. Your alarm looks at the error rate of the *last hour* and
 rings at 1.44%. When does it ring?
 
-**Small example.** Seven values with one spike. Smooth them in two ways:
+**Small example.** Seven values with one spike. (Before step 1 every value was 10, too.) Smooth them in two ways:
 
 | Step | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
@@ -472,11 +478,15 @@ $1 - \beta$ is brand new: age 0. The share $\beta$ comes from the old average, a
 
 $$A = (1 - \beta) \cdot 0 + \beta \cdot (1 + A) \quad \Rightarrow \quad A = \frac{\beta}{1 - \beta}$$
 
-For $\beta = 0.9$ this is 9 steps. The values in a window have the ages 0 to $w - 1$, on average $(w - 1) / 2$. So $\beta = 0.9$ is as late as a
-window of 19. It is also exactly as smooth: for independent noise the variance of a weighted sum is $\sigma^2$ times the sum of the *squared*
-weights, and that sum is $1/19$ for both. In general $\beta$ belongs to a window of
+For $\beta = 0.9$ this is 9 steps. The values in a window have the ages 0 to $w - 1$, on average $(w - 1) / 2$. So $\beta = 0.9$ is as late
+as a window of 19. It is also exactly as smooth: for independent noise the variance of a weighted sum is $\sigma^2$ times the sum of the
+*squared* weights, and that sum is $1/19$ for both. In general, make the two ages equal, $(w - 1) / 2 = \beta / (1 - \beta)$, and solve for
+$w$. So $\beta$ belongs to a window of
 
 $$w = \frac{1 + \beta}{1 - \beta}$$
+
+Then the smoothness is equal, too: the squared weights of the exponential average are a geometric sum,
+$(1 - \beta)^2 / (1 - \beta^2) = (1 - \beta) / (1 + \beta) = 1/w$.
 
 People also say that $\beta = 0.9$ "remembers about 10 values", $1 / (1 - \beta)$. After 10 steps a value has lost about two thirds of its
 weight: $0.9^{10} = 0.35$.
@@ -555,7 +565,9 @@ and after the last. No gap is special, so on average each one holds $\frac{N - k
 Add one extra place where the two ends meet, and call it "seen" as well. On a circle all gaps look alike.) Only the last gap lies above the largest
 seen number $m$. So on average
 
-$$m = N - \frac{N - k}{k + 1} \quad \Rightarrow \quad \hat{N} = m \Big( 1 + \frac{1}{k} \Big) - 1$$
+$$m = N - \frac{N - k}{k + 1} = \frac{k (N + 1)}{k + 1} \quad \Rightarrow \quad \hat{N} = m \Big( 1 + \frac{1}{k} \Big) - 1$$
+
+(To get $N$ alone, multiply by $\frac{k + 1}{k} = 1 + \frac{1}{k}$ and subtract 1.)
 
 In the small world $N = 5$ and $k = 2$: 3 unseen numbers in 3 gaps, one each, and $m = 5 - 1 = 4$ on average. For the competitor:
 $60 \cdot 1.25 - 1 = 74$ orders.
@@ -565,8 +577,8 @@ This is the **German tank problem**. In the Second World War the Allies used it 
 
 ![Histograms of three estimators for the number of orders](images/tanks.svg)
 
-**What to look at:** 1,000 orders, 5 of them seen, repeated 100,000 times. Red: always too low (bias). Blue: twice the mean minus 1, right on
-average (the mean of 1 to $N$ is $(N + 1)/2$) but widely scattered (variance). Green: right on average and less scattered.
+**What to look at:** 1,000 orders, 5 of them seen, repeated 100,000 times. Red: never too high, and on average 166 too low (bias). Blue: twice the mean minus 1,
+right on average (the mean of 1 to $N$ is $(N + 1)/2$) but widely scattered (variance). Green: right on average and less scattered.
 
 **Unbiased is not everything.** In the small world of 5 orders:
 
@@ -660,7 +672,8 @@ $-1/(1 - p)$. So
 $$\frac{c}{p} - \frac{n - c}{1 - p} = 0 \quad \Rightarrow \quad c (1 - p) = (n - c) p \quad \Rightarrow \quad c = n p \quad \Rightarrow \quad p = \frac{c}{n}$$
 
 It is a top and not a bottom: for a smaller $p$ the first term wins and the curve rises, for a larger $p$ the second term wins and it falls. For 3 of 4:
-$p = 3/4$.
+$p = 3/4$. (If every test succeeds, $c = n$, the slope is never 0: $\ln L = n \ln p$ rises all the way to $p = 1$. So the best $p$ is again $c/n = 1$. In the
+same way it is 0 for $c = 0$.)
 
 ![Likelihood curves for 3 of 4, 30 of 40 and 300 of 400, and a fitted S-curve](images/likelihood.svg)
 
@@ -670,14 +683,16 @@ for the old task.) On the right the same idea fits a curve.
 
 **The same idea gives you most loss functions.** Say what the data look like, take the logarithm, change the sign:
 
-| What you assume | $-\ln$ of the probability | So maximum likelihood means |
+| What you assume | $-\ln$ of the probability (or density) | So maximum likelihood means |
 |---|---|---|
-| value = prediction + bell-shaped noise | squared error, plus a constant | [least squares](../eigen_svd/README.md#least-squares); for one constant prediction: the mean |
+| value = prediction + bell-shaped noise | squared error divided by $2 \sigma^2$, plus a constant | [least squares](../eigen_svd/README.md#least-squares); for one constant prediction: the mean |
 | value = prediction + noise with the density $\frac{1}{2} e^{-\lvert \text{noise} \rvert}$ | absolute error, plus a constant | for one constant prediction: the median |
 | yes or no, predicted with probability $p$ | $-\ln p$ for "yes", $-\ln(1 - p)$ for "no" | logistic loss |
 | the next one of many tokens | $-\ln$ of the probability of the token that came | [cross-entropy](../information/README.md#cross-entropy-and-perplexity) |
 
-So a language model that is trained with "minus the average log-probability of the next token" does maximum likelihood.
+So a language model that is trained with "minus the average log-probability of the next token" does maximum likelihood. (The tokens of a text are not
+independent. But the [chain rule](../probability/README.md#conditional-probability) also makes the probability of a text a product: one factor per token, given
+all tokens before it.)
 
 **Logistic regression: many clues, one probability.** Does a text chunk answer the question? You have clues $f_1, f_2, \dots$ (a search score, the number of
 shared words). Weigh them, add them, and turn the sum into a probability with the [sigmoid](../functions/README.md#s-curves-and-non-linearity) $\sigma$:
@@ -686,7 +701,7 @@ shared words). Weigh them, add them, and turn the sum into a probability with th
 z = w_1 f_1 + w_2 f_2 + \dots + b \qquad\qquad p = \sigma(z) = \frac{1}{1 + e^{-z}}
 ```
 
-Say $z = 2$, so $p = 0.88$. If the chunk is relevant, the loss is $-\ln 0.88 = 0.13$. If it is not, the loss is $-\ln 0.12 = 2.13$: the model was confident
+Say $z = 2$, so $p = 0.881$. If the chunk is relevant, the loss is $-\ln 0.881 = 0.13$. If it is not, the loss is $-\ln 0.119 = 2.13$: the model was confident
 and wrong. The best weights are those with the smallest total loss over all labelled examples. There is no formula for them; a program walks downhill
 ([Gradient descent](../optimization/README.md#gradient-descent-and-the-step-size)). You can read the weights: $z$ is the logarithm of the **odds**
 $p / (1 - p)$, so one more unit of the clue $f_1$ multiplies the odds by $e^{w_1}$.
@@ -706,7 +721,7 @@ $p$ than with $p = 0.5$? Use logarithms.
 
 <details><summary>Answer</summary>
 
-(a) $18/20 = 0.9$. (b) $18 \ln 0.9 + 2 \ln 0.1 = -1.90 - 4.61 = -6.50$, and $20 \ln 0.5 = -13.86$. The difference is 7.36, so the results are
+(a) $18/20 = 0.9$. (b) $18 \ln 0.9 + 2 \ln 0.1 = -1.896 - 4.605 = -6.50$, and $20 \ln 0.5 = -13.86$. The difference is 7.36, so the results are
 $e^{7.36} \approx 1{,}570$ times more probable.
 
 </details>
@@ -781,10 +796,10 @@ a *credible interval* ([Updating beliefs with data](../inference/README.md#updat
 (The 83%: the difference between two equal tests has the standard error $\sqrt{2} \cdot \text{SE}$, and 83% of a bell curve lies within
 $1.96 / \sqrt{2} = 1.39$.)
 
-**A recipe must keep its promise, and you can test that.** Steps 1 and 2 are only approximately true. So play it through with a known truth and count. This
-is the **coverage** of the recipe (`./run statistics/coverage`). For $p = 0.7$ and $n = 100$ it is 95.0%, as promised. But for a model that is right in 95%
-of all cases and $n = 20$ questions it is only **64%**. The reason: often all 20 answers are right. Then $\hat{p} = 1$, the standard error is 0, and the
-recipe reports "100% ± 0".
+**A recipe must keep its promise, and you can test that.** Steps 1 and 2 are only approximately true: the shape is not exactly a bell curve, and we don't know
+the true standard error and compute it from the measured share. So play it through with a known truth and count. This is the **coverage** of the recipe
+(`./run statistics/coverage`). For $p = 0.7$ and $n = 100$ it is 95.0%, as promised. But for a model that is right in 95% of all cases and $n = 20$ questions it
+is only **64%**. The reason: often all 20 answers are right. Then $\hat{p} = 1$, the standard error is 0, and the recipe reports "100% ± 0".
 
 The **Wilson interval** repairs this. It takes every possible truth $p$ and asks: is the measured share within 1.96 standard errors of $p$, with the
 standard error of *this* $p$? All $p$ with the answer "yes" form the interval. As a formula, $\lvert \hat{p} - p \rvert \le z \sqrt{p (1 - p) / n}$. Square
@@ -890,15 +905,15 @@ then you have 7 independent units and not 216. Draw paragraphs. In the evals mod
 questions. In the same way draw users and not page views, tasks and not runs.
 
 To compare two systems on the same questions, draw questions and keep both results of a question together: the *paired* bootstrap
-([Less noise](../inference/README.md#less-noise-pairs-strata-and-control-variates)). If the whole interval of the difference lies above −1 point, the new system
-is at most 1 point worse. This is called a *non-inferiority* test.
+([Less noise](../inference/README.md#less-noise-pairs-strata-and-control-variates)). If the whole 95% interval of the difference lies above −1 point, you can
+say with 95% confidence that the new system is at most 1 point worse. This is called a *non-inferiority* test.
 
 **Careful.**
 
 - *"10,000 resamples are as good as 10,000 measurements."* No new information appears. More resamples only make the two ends of the interval steadier.
 - *"The bootstrap always works."* It knows nothing except the sample. If 15 of 15 answers are right, every resample is 15 of 15, and the interval is "100% to
-  100%". (Use [Wilson](#confidence-intervals).) A maximum, or a p99.9 of 100 values, can't be bootstrapped either. And with only 10 values the "95%" interval of a
-  mean catches the truth in only about 91% of the cases, with long-tailed data in 84%.
+  100%". (Use [Wilson](#confidence-intervals).) A maximum, or a p99.9 of 100 values, can't be bootstrapped either. And with only 10 values the "95%" interval of
+  a mean catches the truth in only about 90% of the cases, with long-tailed data in 84%.
 
 **Your turn.** Five response times: 3, 3, 3, 3 and 8 ms. (a) With which probability does a resample contain no 8 at all? (b) What follows for the lower end of the
 95% interval of the mean?
@@ -929,8 +944,8 @@ slow. Same server, same twelve seconds. Who is lying?
 ![A test client that waits for each answer, and users who arrive every second](images/closed_loop.svg)
 
 **What to look at:** on the right the users don't know each other. They keep coming, and those who come at 4, 5, 6, 7 and 8 s wait until the freeze is over. On
-the left the test client sends a request, *waits for the answer*, and only then sends the next one. During the freeze it sends nothing. The four requests that it
-did not send would all have been slow.
+the left the test client also wants to send one request per second, but it *waits for each answer* before it sends the next one. During the freeze it sends
+nothing. The four requests that it did not send would all have been slow.
 
 | | Requests | Slow | Mean |
 |---|---|---|---|
@@ -976,9 +991,10 @@ Divide the second equation by $\mathbb{E}[s]$ and add $\mathbb{E}[X]$ on both si
 | surrogate metric | you measure what is easy, not what you want | clicks instead of satisfied users | compare with the real goal from time to time |
 | post-treatment bias | you filter by something that the change itself influences | comparing only the users who finished the new checkout | filter only by facts from before the change |
 
-**A median survives censoring.** Five elections took 2, 3 and 4 s, and two were stopped at 10 s without a leader. The median of the *finished* ones is 3 s. But the
-two others belong into the list, at its end: 2, 3, **4**, > 10, > 10. The median is 4 s. We know it exactly, although we don't know the two long times. (This works
-as long as more than half of the values are finished.) A mean can't be saved like this. We only know that it is at least $(2 + 3 + 4 + 10 + 10) / 5 = 5.8$ s.
+**A median survives censoring.** Of five elections, three took 2, 3 and 4 s, and two were stopped at 10 s without a leader. The median of the *finished* ones is
+3 s. But the two others belong in the list, at its end: 2, 3, **4**, > 10, > 10. The median is 4 s. We know it exactly, although we don't know the two long
+times. (This works as long as more than half of the values are finished.) A mean can't be saved like this. We only know that it is at least
+$(2 + 3 + 4 + 10 + 10) / 5 = 5.8$ s.
 
 **Your turn.** 100 requests per second for 100 s. A normal answer takes 10 ms. Once, the server freezes for 10 s. (a) Which p99 does a test client report that waits
 for each answer? (b) Which p99 do users see who arrive every 10 ms?

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 333.2" width="1155.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23.48" width="395.6" height="272.06"/></clipPath>
+<clipPath id="c1"><rect x="463.4" y="23.48" width="395.6" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="39.18" y="157.22" width="240" height="137.32" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="279.18" y="65.68" width="48" height="91.55" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="39.18" y="65.68" width="240" height="91.55" fill="#f7c1c1" stroke="#c62828" stroke-width="1.8"/>
+</g>
+<path d="M39.18 24.48L39.18 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 294.54L432.78 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 294.54L39.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="39.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M87.18 294.54L87.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="87.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M279.18 294.54L279.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="279.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M327.18 294.54L327.18 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="327.18" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="235.98" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">minutes</text>
+<path d="M39.18 294.54L35.68 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 157.22L35.68 157.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="159.92" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 65.68L35.68 65.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="68.38" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<text x="11.28" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 159.51)">people per minute who see a bad post</text>
+<text x="159.18" y="228.85" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">A: 6 · 10 = 60</text>
+<text x="159.18" y="114.42" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">B waits for A: 4 · 10 = 40</text>
+<text x="331.98" y="114.42" font-size="11" fill="#1f5fbf" font-weight="bold">B: 4 · 2 = 8</text>
+<text x="235.98" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">A first: 108 people see a bad post</text>
+<g clip-path="url(#c1)">
+<rect x="464.4" y="202.99" width="48" height="91.55" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.8"/>
+<rect x="512.4" y="65.68" width="240" height="137.32" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<rect x="464.4" y="65.68" width="48" height="137.32" fill="#f7c1c1" stroke="#c62828" stroke-width="1.8"/>
+</g>
+<path d="M517.2 51.94L493.08 77.94" fill="none" stroke="#c62828" stroke-width="1.5"/>
+<path d="M489.6 81.7L491.61 74.83 496.3 79.18Z" fill="#c62828" stroke="#c62828" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M464.4 24.48L464.4 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M464.4 294.54L858 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M464.4 294.54L464.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="464.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M512.4 294.54L512.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="512.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M704.4 294.54L704.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="704.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">10</text>
+<path d="M752.4 294.54L752.4 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="752.4" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="661.2" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">minutes</text>
+<path d="M464.4 294.54L460.9 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="457.9" y="297.24" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M464.4 202.99L460.9 202.99" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="457.9" y="205.69" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M464.4 65.68L460.9 65.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="457.9" y="68.38" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<text x="517.2" y="251.74" font-size="11" fill="#1f5fbf" font-weight="bold">B: 4 · 2 = 8</text>
+<text x="632.4" y="137.3" font-size="11" fill="#d9730d" text-anchor="middle" font-weight="bold">A: 6 · 10 = 60</text>
+<text x="519.6" y="51.48" font-size="11" fill="#c62828" font-weight="bold">A waits for B: 6 · 2 = 12</text>
+<text x="661.2" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">B first: 80 people see a bad post</text>
+</svg>

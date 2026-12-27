@@ -208,7 +208,8 @@ logarithms is at most the logarithm of the average ([Jensen's inequality](../exp
 H = \text{average of } \log_2 \frac{1}{p} \ \le\ \log_2 \left( \text{average of } \frac{1}{p} \right) = \log_2 n
 ```
 
-In the example, $1.75 \le \log_2 4 = 2$. The two sides are equal only if all the $1/p$ are equal, that is for equal chances.
+In the example, $1.75 \le \log_2 4 = 2$. The two sides are equal only if all the $1/p$ are equal, that is for equal chances. (Leave out an outcome
+with $p = 0$: it has no $1/p$. The average is then smaller than $n$, so the result still holds.)
 
 **Why you may say "bits per symbol".** Draw two rows independently. The surprise of the pair is the sum of the two surprises (last lesson), and
 [expected values add up](../expectation/README.md#linearity-of-expectation). So the pair has the entropy $2H$, and 1,000 independent rows have
@@ -308,7 +309,8 @@ budget.) Rounding costs less than 1 bit, so the best code has $H \le \bar{\ell} 
 
 **Huffman's method** finds the best code: glue the two rarest symbols together, treat them as one symbol, and repeat until one is left. In the
 example: C and D make $1/4$, with B $1/2$, with A 1. Why the two rarest? In a best code, the longest word has a twin that differs only in its last bit
-(otherwise you could drop that bit). If the two twins don't belong to the two rarest symbols, swap them, and the average cannot get longer. For the 42
+(otherwise you could drop that bit). If the two twins don't belong to the two rarest symbols, swap them, and the average cannot get longer. So the two
+rarest can share their word up to the last bit. Glued together they are one symbol, and the same question is left with one symbol less. For the 42
 different characters of `story.txt`, Huffman needs 4.38 bits per character. The entropy is 4.34, and equal lengths need 6. Try your own text:
 `./run information/huffman --text "..."`.
 
@@ -415,7 +417,7 @@ H(p, q) = -\sum_i p_i \ln q_i
 In training data every position has one right answer. So $p$ is 1 for this answer and 0 for all others, and only one term of the sum is left:
 $-\ln q_y$. *Watch the letters:* in the `ml` repo, $p_y$ is the model's probability. In the formula with two distributions, the model is $q$. For
 yes/no predictions such as clicks or fraud, let $y$ be 1 for "yes" and 0 for "no", and $\hat{p}$ ("p hat") the predicted chance of "yes". Then the
-same formula is $-y \ln \hat{p} - (1 - y) \ln (1 - \hat{p})$, called **log loss**. One of the two terms is always 0.
+same formula is $-y \ln \hat{p} - (1 - y) \ln (1 - \hat{p})$, called **log loss** or **logistic loss**. One of the two terms is always 0.
 
 **Why it is true** that this is the right thing to make small.
 
@@ -450,7 +452,7 @@ the same height read in nats (left side) and as a number of choices (right side)
 | $\ln 44 = 3.78$ | 2.3% | 44 | knows nothing. The first loss should be close to this |
 | 2.98 | 5% | 20 | knows only how often each character occurs |
 | 1.02 | 36% | 2.8 | a small RNN on the text that it was trained on |
-| 0.93 | 40% | 2.5 | the mini-GPT on text that it has never seen |
+| 0.925 | 40% | 2.5 | the mini-GPT on text that it has never seen |
 | 0.24 | 79% | 1.3 | the mini-GPT on the text that it has memorised |
 
 So 1.0 is good on new text and weak on text that the model has already read. A loss says little without two facts: how many choices were there, and
@@ -496,7 +498,7 @@ Perplexity: $e^{1.073} = 2.92$.
 [transformer: loss and perplexity of a mini-GPT](https://github.com/aman1117/ml/blob/main/transformer/README.md#9-results-and-an-honest-look-at-them) ·
 [tokenizer: bits per byte](https://github.com/aman1117/ml/blob/main/tokenizer/README.md#8-bits-per-byte-comparing-models-across-tokenizers) ·
 [rag: picking the right passage out of 128](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives) ·
-[recommendations: log loss of predicted clicks](https://github.com/aman1117/system-design/blob/main/interviews/29-recommendation-system.md#65-cold-start-new-users-and-new-items)
+[mlp: the validation loss rises, although the accuracy still improves](https://github.com/aman1117/ml/blob/main/mlp/README.md#9-overfitting-and-underfitting)
 
 ---
 
@@ -578,7 +580,7 @@ mathematics.
 **PSI is noisy.** Two samples are never exactly equal, so PSI is above 0 even if nothing has changed. With $k$ groups and samples of $n$ and $m$
 requests it is about $(k - 1) (\frac{1}{n} + \frac{1}{m})$ on average
 ([Yurdakul and Naranjo](https://files.wmich.edu/s3fs-public/attachments/u730/2022/PSIfinal.pdf)). With 10 groups, 80 requests per window and a huge
-reference, that is $9 / 80 = 0.11$: a false alarm.
+reference, that is $9 / 80 = 0.11$: a false alarm. (The formula needs about 10 requests or more in every group. With fewer, PSI is larger still.)
 
 ![Histogram of PSI values for windows of 80 and 400 requests when nothing has changed](images/psi_noise.svg)
 
@@ -677,7 +679,7 @@ $\frac{6}{8} \cdot 0.585 - \frac{2}{8} \cdot 1 = 0.19$ bits: seeing the umbrella
    $$\mathrm{PMI}(a, b) = \log_2 \frac{P(b \mid a)}{P(b)} = \log_2 \frac{1}{P(b)} - \log_2 \frac{1}{P(b \mid a)}$$
 
    "The surprise about $b$ before, minus the surprise about $b$ after you have seen $a$." *york* alone has 9.97 bits. After *new* it comes in 5% of
-   the cases, 4.32 bits. Saved: 5.64 bits. The formula treats $a$ and $b$ alike, so $b$ tells just as much about $a$.
+   the cases, 4.32 bits. Saved: 5.6 bits. The formula treats $a$ and $b$ alike, so $b$ tells just as much about $a$.
 3. **So mutual information is the drop in entropy:** the average surprise before minus the average surprise after. Without the umbrella, the weather
    has 1 bit. With it, the chances are 3 to 1, which is 0.811 bits (*Your turn* of the [entropy](#entropy) lesson). $1 - 0.811 = 0.19$ bits, as in the
    picture.

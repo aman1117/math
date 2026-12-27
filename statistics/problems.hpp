@@ -86,8 +86,8 @@ inline Problem which_total(Random& rng) {
         return {"Ten servers report their average latency. How do you get the average over all requests?", 0, "",
                 "The total time is the sum of (requests × average) over the servers. Divide it by the number of all requests.", 0.02,
                 {"Weight each server's average by its number of requests.", "Average the ten averages.", "Take the median of the ten averages.", "Take the harmonic mean of the ten averages."}};
-    return {"A change helps the 10% of the users who see it by 6%. What do you measure if you compare ALL users?", 0, "",
-            "0.1 × 6% + 0.9 × 0% = 0.6%. The other 90% dilute the effect, so compare only the users who could see the change.", 0.02, {"An effect of 0.6%.", "An effect of 6%.", "An effect of 60%.", "No effect at all, exactly 0."}};
+    return {"A change raises the share of buyers by 6 percentage points, but only among the 10% of the users who see it. What do you measure if you compare ALL users?", 0, "",
+            "0.1 × 6 + 0.9 × 0 = 0.6 points. The other 90% dilute the effect, so compare only the users who could see the change.", 0.02, {"An effect of 0.6 points.", "An effect of 6 points.", "An effect of 60 points.", "No effect at all, exactly 0."}};
 }
 
 inline Problem percentile_from_buckets(Random& rng) {

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 703.76 354.8" width="938.35" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="54.29" y="23.48" width="631.91" height="293.66"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="703.76" height="354.8" fill="#ffffff"/>
+<path d="M55.29 24.48L55.29 316.14" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M212.77 24.48L212.77 316.14" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M370.25 24.48L370.25 316.14" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M527.72 24.48L527.72 316.14" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M685.2 24.48L685.2 316.14" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M55.29 299.22L685.2 299.22" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M55.29 222.95L685.2 222.95" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M55.29 146.67L685.2 146.67" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M55.29 70.4L685.2 70.4" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<g clip-path="url(#c0)">
+<path d="M55.29 299.05L105.68 298.5 123.79 298.01 139.54 297.33 153.71 296.4 166.31 295.21 178.12 293.69 189.15 291.81 199.38 289.57 209.62 286.77 219.85 283.34 229.3 279.55 238.75 275.14 248.2 270.09 257.65 264.44 267.1 258.21 275.76 252.04 285.21 244.87 294.66 237.31 304.89 228.74 328.51 207.89 357.65 180.89 389.93 150.2 435.6 106.23 685.2 -135.46" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M55.29 299.08L71.83 299.08 72.61 276.12 95.45 276.12 96.23 262.69 119.07 262.69 119.86 253.16 142.69 253.16 143.48 245.77 166.31 245.77 167.1 239.73 189.93 239.73 190.72 234.63 214.34 234.63 215.13 230.2 237.96 230.2 238.75 226.3 261.59 226.3 262.37 222.81 285.21 222.81 285.99 219.65 308.83 219.65 309.62 216.77 332.45 216.77 333.24 214.12 356.07 214.12 356.86 211.67 379.69 211.67 380.48 209.38 403.32 209.38 404.1 207.24 426.94 207.24 427.72 205.23 451.35 205.23 452.13 203.34 474.97 203.34 475.75 201.55 498.59 201.55 499.38 199.85 522.21 199.85 523 198.23 545.83 198.23 546.62 196.69 569.45 196.69 570.24 195.22 593.08 195.22 593.86 193.81 616.7 193.81 617.48 192.46 640.32 192.46 641.11 191.16 664.73 191.16 665.52 189.91 685.2 189.91" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M55.29 276.12L229.3 276.12 230.09 262.69 410.4 262.69 411.19 253.16 591.5 253.16 592.29 245.77 685.2 245.77" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M55.29 24.48L55.29 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M55.29 316.14L685.2 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M55.29 316.14L55.29 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="55.29" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10 KB</text>
+<path d="M212.77 316.14L212.77 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="212.77" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1 MB</text>
+<path d="M370.25 316.14L370.25 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="370.25" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">100 MB</text>
+<path d="M527.72 316.14L527.72 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="527.72" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">10 GB</text>
+<path d="M685.2 316.14L685.2 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="685.2" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1 TB</text>
+<text x="370.25" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">size of the sorted file</text>
+<path d="M55.29 299.22L51.79 299.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.79" y="301.92" font-size="10" fill="#1a1a1a" text-anchor="end">10 ms</text>
+<path d="M55.29 222.95L51.79 222.95" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.79" y="225.65" font-size="10" fill="#1a1a1a" text-anchor="end">0.1 s</text>
+<path d="M55.29 146.67L51.79 146.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.79" y="149.37" font-size="10" fill="#1a1a1a" text-anchor="end">1 s</text>
+<path d="M55.29 70.4L51.79 70.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="48.79" y="73.1" font-size="10" fill="#1a1a1a" text-anchor="end">10 s</text>
+<text x="11.28" y="173.28" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 170.31)">time to find one record</text>
+<text x="450.65" y="63.01" font-size="12" fill="#d9730d" text-anchor="end" font-weight="bold">read everything</text>
+<text x="681.6" y="175.41" font-size="12" fill="#1f5fbf" text-anchor="end" font-weight="bold">halving: a jump for every look</text>
+<text x="681.6" y="277.87" font-size="12" fill="#2e7d32" text-anchor="end" font-weight="bold">tree with 200 children per page</text>
+<path d="M142.28 187.41L184.88 289.66" fill="none" stroke="#777777" stroke-width="1.1"/>
+<path d="M180.15 285.56L184.88 289.66 185.32 283.41" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="73.44" y="168.59" font-size="10.5" fill="#777777">below about 4 MB, reading</text>
+<text x="73.44" y="181.19" font-size="10.5" fill="#777777">everything is the fastest</text>
+<text x="370.25" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">One record on a hard disk: a jump takes 10 ms</text>
+</svg>

@@ -17,15 +17,16 @@ using namespace statistics;
 int main(int argc, char** argv) {
     Args args(argc, argv, "How far apart are repeated measurements of the same percentile?");
     const double percent = args.real("--q", 99.9, "the percentile, between 1 and 99.99");
-    const double sigma = args.real("--sigma", 0.8, "how long the tail is (0.8 is typical for latencies)");
-    const int runs = static_cast<int>(args.integer("--runs", 1000, "how often each measurement is repeated"));
-    const i64 largest = args.integer("--largest", 100000, "the largest N");
+    const double sigma = args.real("--sigma", 0.8, "how long the tail is, up to 5 (0.8 is typical for latencies)");
+    const i64 repeats = args.integer("--runs", 1000, "how often each measurement is repeated (40 to 100,000)");
+    const i64 largest = args.integer("--largest", 100000, "the largest N (100 to 10,000,000)");
     args.done();
     const double q = percent / 100;
-    if (q < 0.01 || q > 0.9999 || runs < 40) {
-        eprint("--q must be between 1 and 99.99, --runs at least 40");
+    if (!(q >= 0.01 && q <= 0.9999 && sigma > 0 && sigma <= 5) || repeats < 40 || repeats > 100000 || largest < 100 || largest > 10000000) {
+        eprint("--q must be between 1 and 99.99, --sigma above 0 and at most 5, --runs between 40 and 100,000, --largest between 100 and 10,000,000");
         return 2;
     }
+    const int runs = static_cast<int>(repeats);
     const auto latency = [&](double share) { return 50 * std::exp(sigma * normal_quantile(share)); };
     const double truth = latency(q);
     Generator rng(0);
@@ -53,6 +54,8 @@ int main(int argc, char** argv) {
               f("{:,.0f} to {:,.0f} ms ({:+.0f}% to {:+.0f}%)", seen.lo, seen.hi, 100 * (seen.lo / truth - 1), 100 * (seen.hi / truth - 1)), rule);
     }
     print("\nThe rule: with fewer than about 10 values beyond the percentile the answer is mostly luck.");
-    print("With 100 values beyond it, the place is uncertain by ± 20 of them, and the answer is usable.");
-    print("For p{:g} that means N = 100 / (1 − {:g}) = {:,.0f} requests.", percent, q, 100 / (1 - q));
+    print("With 100 values beyond it, the place is uncertain by at most ± 20 of them, and the answer is usable.");
+    if (q < 0.5) print("(Below the p50 the rare requests are the FASTER ones, so count those.)");
+    const double rare = std::min(q, 1 - q);
+    print("For p{:g} that means N = 100 / {:g} = {:,.0f} requests.", percent, rare, 100 / rare);
 }

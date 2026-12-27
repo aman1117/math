@@ -44,14 +44,15 @@ struct Score {
 int main(int argc, char** argv) {
     Args args(argc, argv, "How often does a 95% interval contain the truth?");
     const double p = args.real("--p", 0.7, "the true share of right answers");
-    const int n = static_cast<int>(args.integer("--n", 100, "questions per test"));
-    const int runs = static_cast<int>(args.integer("--runs", 20000, "how many tests"));
+    const i64 questions = args.integer("--n", 100, "questions per test (1 to 10,000)");
+    const i64 tests = args.integer("--runs", 20000, "how many tests (1 to 1,000,000)");
     const double level = args.real("--level", 95, "the promise in percent") / 100;
     args.done();
-    if (p <= 0 || p >= 1 || n < 1 || runs < 1 || level <= 0 || level >= 1) {
-        eprint("--p must lie between 0 and 1, --level between 0 and 100, --n and --runs above 0");
+    if (!(p > 0 && p < 1 && level > 0 && level < 1) || questions < 1 || questions > 10000 || tests < 1 || tests > 1000000) {
+        eprint("--p must lie between 0 and 1, --level between 0 and 100, --n between 1 and 10,000, --runs between 1 and 1,000,000");
         return 2;
     }
+    const int n = static_cast<int>(questions), runs = static_cast<int>(tests);
     const double z = normal_quantile((1 + level) / 2);
     Generator rng(0);
 
@@ -85,5 +86,5 @@ int main(int argc, char** argv) {
         print("{}", row);
     }
     print("\nThe simple recipe breaks its promise when only a few answers are wrong (or right): then the");
-    print("test often contains no wrong answer at all, and it reports \"100% ± 0\". Wilson stays near {:g}%.", 100 * level);
+    print("test often contains no wrong answer at all, and it reports \"100% ± 0\". Wilson stays much closer to {:g}%.", 100 * level);
 }

@@ -143,6 +143,7 @@ void check_entropy(Checks& checks, Generator& rng) {
         pairs &= near(entropy(both), entropy(p) + entropy(q));
     }
     checks.report("the average of 1/p is the number of outcomes, so H is at most log2 n (2,000 random cases)", near(average, 4) && always_n && below);
+    checks.report("an outcome with p = 0 changes nothing: the entropy stays below log2 of the others", near(entropy({0.5, 0.25, 0.25, 0}), entropy({0.5, 0.25, 0.25})) && entropy({0.5, 0.25, 0.25, 0}) <= std::log2(3));
     checks.report("entropies of independent things add up; 1,000 rows: 1,750 bits", pairs && near(1000 * entropy(LETTERS), 1750));
     checks.report("97%, 1%, 1%, 1%: 0.24 bits", near(entropy(Dist{0.97, 0.01, 0.01, 0.01}), 0.24, 5e-3));
     std::map<std::string, double> after;  // which letter follows which in ABCDABCD...
@@ -307,6 +308,8 @@ void check_kl(Checks& checks, Generator& rng) {
     checks.report("no change, 10 groups, 80 requests: PSI about 9/80 = 0.11, more than half above 0.1", near(small.first, 9 / 80.0, 0.015) && small.second > 0.5, f("{:.3f}, {:.0%} above", small.first, small.second));
     checks.report("400 requests: 9/400 and almost nothing above 0.1", near(large.first, 9 / 400.0, 2e-3) && large.second < 0.001, f("{:.4f}", large.first));
     checks.report("two samples: (k − 1)(1/n + 1/m)", near(two.first, 9 * (1 / 500.0 + 1 / 250.0), 4e-3), f("{:.4f} vs {:.4f}", two.first, 9 * (1 / 500.0 + 1 / 250.0)));
+    const auto ten_each = noise(20, 200, 200, 4000), few_each = noise(20, 50, 50, 4000);
+    checks.report("the formula is close with 10 requests per group and much too low with 2.5", near(ten_each.first / 0.19, 1, 0.1) && few_each.first > 1.5 * 0.76, f("{:.3f} for 0.19, {:.2f} for 0.76", ten_each.first, few_each.first));
     checks.report("not symmetric: 0.51 and 0.37 nats", near(kl({0.5, 0.5}, {0.9, 0.1}) * LN2, 0.51, 5e-3) && near(kl({0.9, 0.1}, {0.5, 0.5}) * LN2, 0.37, 5e-3));
     checks.report("an impossible thing that happens costs infinitely much", std::isinf(kl({0.5, 0.5}, {1, 0})));
     checks.report("your turn: 0.5 − 0.29 = 0.21 bits, 0.14 nats", near(kl({0.5, 0.5}, {0.25, 0.75}), 0.21, 5e-3) && near(std::log2(0.5 / 0.75), -0.585, 5e-4) && near(kl({0.5, 0.5}, {0.25, 0.75}) * LN2, 0.14, 5e-3));

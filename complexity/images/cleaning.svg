@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 878.78 311.6" width="1171.71" height="415.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="392.82" height="250.46"/></clipPath>
+<clipPath id="c1"><rect x="466.18" y="23.48" width="392.82" height="250.46"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="878.78" height="311.6" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M44.74 177.38L142.44 81.82 142.44 177.38 240.15 81.82 240.15 177.38 337.86 81.82 337.86 177.38 435.56 81.82 435.56 177.38 435.56 177.38 435.56 177.38 337.86 177.38 337.86 177.38 240.15 177.38 240.15 177.38 142.44 177.38 142.44 177.38 44.74 177.38Z" fill="#f7c1c1"/>
+<rect x="44.74" y="177.38" width="390.82" height="95.56" fill="#dbe8fb"/>
+<path d="M44.74 177.38L142.44 81.82 142.44 177.38 240.15 81.82 240.15 177.38 337.86 81.82 337.86 177.38 435.56 81.82 435.56 177.38" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M44.74 24.48L44.74 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 272.94L435.56 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 272.94L44.74 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="44.74" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M142.44 272.94L142.44 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="142.44" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M240.15 272.94L240.15 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="240.15" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<path d="M337.86 272.94L337.86 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="337.86" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">300</text>
+<path d="M435.56 272.94L435.56 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="435.56" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">400</text>
+<text x="240.15" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">new data written (MB)</text>
+<path d="M44.74 272.94L41.24 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="275.64" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 225.16L41.24 225.16" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="227.86" font-size="10" fill="#1a1a1a" text-anchor="end">50</text>
+<path d="M44.74 177.38L41.24 177.38" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="180.08" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M44.74 129.6L41.24 129.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="132.3" font-size="10" fill="#1a1a1a" text-anchor="end">150</text>
+<path d="M44.74 81.82L41.24 81.82" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="84.52" font-size="10" fill="#1a1a1a" text-anchor="end">200</text>
+<path d="M44.74 34.04L41.24 34.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="36.74" font-size="10" fill="#1a1a1a" text-anchor="end">250</text>
+<text x="11.28" y="151.68" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 148.71)">size of the files (MB)</text>
+<text x="240.15" y="228.13" font-size="11" fill="#1f5fbf" text-anchor="middle" font-weight="bold">living data: 100 MB</text>
+<text x="115.09" y="163.01" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">garbage</text>
+<path d="M313.46 61.83L241.58 84.24" fill="none" stroke="#777777" stroke-width="1.1"/>
+<path d="M246.09 79.9L241.58 84.24 247.76 85.24" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="300.73" y="43.95" font-size="10.5" fill="#777777">half is garbage:</text>
+<text x="300.73" y="56.55" font-size="10.5" fill="#777777">copy the 100 MB that live</text>
+<text x="240.15" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Clean when half is garbage: 100 MB new, 100 MB copied</text>
+<g clip-path="url(#c1)">
+<path d="M498.45 -9.4L502.35 21.97 506.26 47.07 510.17 67.6 514.08 84.71 517.99 99.19 521.89 111.6 525.8 122.36 529.71 131.77 533.62 140.07 537.53 147.46 541.44 154.06 545.34 160 549.25 165.38 553.16 170.27 557.07 174.73 560.98 178.83 564.88 182.59 568.79 186.07 572.7 189.28 576.61 192.27 580.52 195.05 584.43 197.65 588.33 200.08 592.24 202.35 596.15 204.49 600.06 206.51 603.97 208.4 607.88 210.2 611.78 211.89 615.69 213.5 619.6 215.02 623.51 216.47 627.42 217.85 631.32 219.16 635.23 220.41 639.14 221.61 643.05 222.75 646.96 223.84 650.87 224.88 654.77 225.88 658.68 226.84 662.59 227.77 666.5 228.65 670.41 229.5 674.31 230.32 678.22 231.11 682.13 231.87 686.04 232.61 689.95 233.31 693.86 234 697.76 234.66 701.67 235.29 705.58 235.91 709.49 236.51 713.4 237.09 717.3 237.65 721.21 238.19 725.12 238.72 729.03 239.23 732.94 239.72 736.85 240.2 740.75 240.67 744.66 241.13 748.57 241.57 752.48 242 756.39 242.42 760.3 242.82 764.2 243.22 768.11 243.61 772.02 243.98 775.93 244.35 779.84 244.71 783.74 245.05 787.65 245.39 791.56 245.73 795.47 246.05 799.38 246.37 803.29 246.68 807.19 246.98 811.1 247.27 815.01 247.56 818.92 247.84 822.83 248.12 826.73 248.39" fill="none" stroke="#d9730d" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M498.45 248.39L502.35 248.12 506.26 247.84 510.17 247.56 514.08 247.27 517.99 246.98 521.89 246.68 525.8 246.37 529.71 246.05 533.62 245.73 537.53 245.39 541.44 245.05 545.34 244.71 549.25 244.35 553.16 243.98 557.07 243.61 560.98 243.22 564.88 242.82 568.79 242.42 572.7 242 576.61 241.57 580.52 241.13 584.43 240.67 588.33 240.2 592.24 239.72 596.15 239.23 600.06 238.72 603.97 238.19 607.88 237.65 611.78 237.09 615.69 236.51 619.6 235.91 623.51 235.29 627.42 234.66 631.32 234 635.23 233.31 639.14 232.61 643.05 231.87 646.96 231.11 650.87 230.32 654.77 229.5 658.68 228.65 662.59 227.77 666.5 226.84 670.41 225.88 674.31 224.88 678.22 223.84 682.13 222.75 686.04 221.61 689.95 220.41 693.86 219.16 697.76 217.85 701.67 216.47 705.58 215.02 709.49 213.5 713.4 211.89 717.3 210.2 721.21 208.4 725.12 206.51 729.03 204.49 732.94 202.35 736.85 200.08 740.75 197.65 744.66 195.05 748.57 192.27 752.48 189.28 756.39 186.07 760.3 182.59 764.2 178.83 768.11 174.73 772.02 170.27 775.93 165.38 779.84 160 783.74 154.06 787.65 147.46 791.56 140.07 795.47 131.77 799.38 122.36 803.29 111.6 807.19 99.19 811.1 84.71 815.01 67.6 818.92 47.07 822.83 21.97 826.73 -9.4" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<path d="M467.18 24.48L467.18 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M467.18 272.94L858 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M467.18 272.94L467.18 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="467.18" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">0%</text>
+<path d="M545.34 272.94L545.34 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="545.34" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">20%</text>
+<path d="M623.51 272.94L623.51 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="623.51" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">40%</text>
+<path d="M701.67 272.94L701.67 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="701.67" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">60%</text>
+<path d="M779.84 272.94L779.84 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="779.84" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">80%</text>
+<path d="M858 272.94L858 276.44" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="858" y="286.94" font-size="10" fill="#1a1a1a" text-anchor="middle">100%</text>
+<text x="662.59" y="301.29" font-size="11" fill="#1a1a1a" text-anchor="middle">d: share of garbage that starts a cleaning</text>
+<path d="M467.18 272.94L463.68 272.94" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="275.64" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M467.18 227.77L463.68 227.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="230.47" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M467.18 182.59L463.68 182.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="185.29" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M467.18 137.42L463.68 137.42" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="140.12" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M467.18 92.24L463.68 92.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="94.94" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M467.18 47.07L463.68 47.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.68" y="49.77" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<text x="662.59" y="216.47" font-size="11" fill="#1a1a1a" text-anchor="middle">2 and 2</text>
+<text x="527.76" y="72.27" font-size="11" fill="#d9730d" font-weight="bold">bytes written</text>
+<text x="527.76" y="85.47" font-size="11" fill="#d9730d" font-weight="bold">per new byte: 1 / d</text>
+<text x="797.42" y="72.27" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">size of the files compared</text>
+<text x="797.42" y="85.47" font-size="11" fill="#1f5fbf" text-anchor="end" font-weight="bold">with living data: 1 / (1 − d)</text>
+<g clip-path="url(#c1)">
+<circle cx="662.59" cy="227.77" r="4" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="662.59" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">You pay with writes or with space</text>
+</svg>

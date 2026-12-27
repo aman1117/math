@@ -17,23 +17,28 @@ using namespace information;
 
 namespace {
 
-/// A character that can be printed inside a table.
-std::string shown(char c) { return c == ' ' ? "␣" : c == '\n' ? "⏎" : std::string(1, c); }
+/// A character that can be printed inside a table. The model reads bytes, and é or – has several of
+/// them; such a byte alone can't be printed, so its number is shown.
+std::string shown(char c) {
+    const auto byte = static_cast<unsigned char>(c);
+    return c == ' ' ? "␣" : c == '\n' ? "⏎" : byte < 32 || byte > 126 ? f("{:02x}", static_cast<int>(byte)) : std::string(1, c);
+}
 
 }  // namespace
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Loss and perplexity of a model that counts letters.");
     const double doubt = args.real("--doubt", 1, "how many observations the guess with a shorter context is worth (> 0)");
-    const int back = static_cast<int>(args.integer("--back", 6, "the longest context to try"));
+    const i64 longest = args.integer("--back", 6, "the longest context to try (0 to 20)");
     const std::string file = args.str("--file", "information/story.txt", "a text of your own");
     args.done();
 
     const std::string path = file_exists(file) ? file : repo_path(file);
-    if (!file_exists(path) || doubt <= 0 || back < 0) {
-        eprint("I need a text file that exists, --doubt above 0 and --back of at least 0.");
+    if (!file_exists(path) || !(doubt > 0 && doubt <= 1e6) || longest < 0 || longest > 20) {
+        eprint("I need a text file that exists, --doubt above 0 and up to 1,000,000, and --back between 0 and 20.");
         return 2;
     }
+    const int back = static_cast<int>(longest);
     const Text text = split_text(read_file(path));
     if (text.fresh.empty()) {
         eprint("The text is too short: nothing is left to test the model on.");
@@ -55,7 +60,7 @@ int main(int argc, char** argv) {
               fresh > nothing ? red("worse than knowing nothing") : bar(fresh, nothing, 20));
     }
     print("\nLooking back further always helps on the text it has learned. On new text the best choice");
-    print("here is {}. After that the model is too sure of what it saw once or twice.", green(f("{} characters", best)));
+    print("here is {}.{}", green(f("{} character{}", best, best == 1 ? "" : "s")), best < back ? " After that the model is too sure of what it saw once or twice." : "");
 
     print("\nWhere does the loss come from? The first line of the new text, with the best model:\n");
     const LetterModel model(text.known, best, doubt, text.alphabet);
@@ -69,6 +74,7 @@ int main(int argc, char** argv) {
     }
     print("\n  The mean of these {} is {:.2f} nats per character, a perplexity of {:.1f}. The first letters of a", n, sum / n, std::exp(sum / n));
     print("  word are expensive. The last ones cost little, because by then the word is almost clear.");
+    if (doubt <= 0.01) return 0;
     print("\nNow try --doubt 0.01. The model gives almost nothing to what it has never seen, and every");
     print("wrong guess becomes very expensive. The loss punishes being sure and wrong.");
 }

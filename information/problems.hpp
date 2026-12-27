@@ -20,7 +20,7 @@ inline Problem questions_for_n(Random& rng) {
     const int n = static_cast<int>(rng.randint(5, 900)) * (rng.random() < 0.5 ? 1 : 100) + 1;
     const int k = static_cast<int>(std::bit_width(static_cast<unsigned>(n - 1)));
     return {f("One of {:,} servers is broken, and each one is equally suspicious. A test tells you whether the broken one is in a group that you choose. How many tests do you need so that you ALWAYS find it?", n), static_cast<double>(k), "tests",
-            f("Every test halves what is left, so you need log2 {:,} = {:.2f} tests, rounded up: {}.\nCheck: 2^{} = {:,} is too small, 2^{} = {:,} is enough.", n, std::log2(n), k, k - 1, 1 << (k - 1), k, 1 << k)};
+            f("Every test halves what is left, so you need log2 {:,} = {:.3f} tests, rounded up: {}.\nCheck: 2^{} = {:,} is too small, 2^{} = {:,} is enough.", n, std::log2(n), k, k - 1, 1 << (k - 1), k, 1 << k)};
 }
 
 inline Problem random_token(Random& rng) {
@@ -92,7 +92,7 @@ inline Problem packed_column(Random& rng) {
     const int bits = static_cast<int>(std::bit_width(static_cast<unsigned>(values - 1)));
     const double x = rows * bits / 8.0;
     return {f("A column has {} million rows. Every row is one of {:,} different strings. You store the strings once and use the same small number of bits for every row. How many MB do the rows need?", rows, values), x, "MB",
-            f("Bits to name one of {:,} things: log2 {:,} = {:.2f}, rounded up: {}.\n{} million × {} bits / 8 = {:.4g} MB.", values, values, std::log2(values), bits, rows, bits, x)};
+            f("Bits to name one of {:,} things: log2 {:,} = {:.3f}, rounded up: {}.\n{} million × {} bits / 8 = {:.4g} MB.", values, values, std::log2(values), bits, rows, bits, x)};
 }
 
 inline Problem code_budget(Random& rng) {
@@ -167,7 +167,7 @@ inline Problem psi_two_groups(Random& rng) {
 }
 
 inline Problem psi_noise(Random& rng) {
-    const int groups = static_cast<int>(rng.randint(5, 20)), n = static_cast<int>(rng.randint(2, 40)) * 25, m = static_cast<int>(rng.randint(2, 40)) * 25;
+    const int groups = static_cast<int>(rng.randint(5, 20)), n = static_cast<int>(rng.randint(8, 40)) * 25, m = static_cast<int>(rng.randint(8, 40)) * 25;  // 10 or more in a group: with fewer the formula is too low
     const double x = (groups - 1) * (1.0 / n + 1.0 / m);
     return {f("You compare {} requests of today with {} requests of last month in {} groups. Nothing has changed. About which PSI do you see on average, by chance alone?", n, m, groups), x, "",
             f("(groups − 1) × (1/n + 1/m) = {} × (1/{} + 1/{}) = {:.4g}.{}", groups - 1, n, m, x, x > 0.1 ? " That is above the usual limit of 0.1: a false alarm." : ""), 0.03};

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 871.44 340.4" width="1161.92" height="453.87" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="23.48" width="432.49" height="279.26"/></clipPath>
+<clipPath id="c1"><rect x="482.67" y="23.48" width="376.33" height="279.26"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="871.44" height="340.4" fill="#ffffff"/>
+<path d="M270.44 148.04L319.64 93.8" fill="none" stroke="#777777" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M368.84 148.04L319.64 93.8" fill="none" stroke="#777777" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M239.69 202.29L270.44 148.04" fill="none" stroke="#777777" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="70.57" y="63.66" width="30.75" height="30.14" fill="#fde5cc" stroke="#d9730d" stroke-width="1.2"/>
+<rect x="101.32" y="63.66" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="132.07" y="63.66" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="70.57" y="107.36" width="30.75" height="30.14" fill="#fde5cc" stroke="#d9730d" stroke-width="1.2"/>
+<rect x="101.32" y="107.36" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="132.07" y="107.36" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="70.57" y="151.06" width="30.75" height="30.14" fill="#fde5cc" stroke="#d9730d" stroke-width="1.2"/>
+<rect x="101.32" y="151.06" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="132.07" y="151.06" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="70.57" y="194.75" width="30.75" height="30.14" fill="#fde5cc" stroke="#d9730d" stroke-width="1.2"/>
+<rect x="101.32" y="194.75" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<rect x="132.07" y="194.75" width="30.75" height="30.14" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.2"/>
+<circle cx="319.64" cy="93.8" r="19.06" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.8"/>
+<circle cx="270.44" cy="148.04" r="19.06" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="368.84" cy="148.04" r="19.06" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="239.69" cy="202.29" r="19.06" fill="#fde5cc" stroke="#d9730d" stroke-width="1.8"/>
+<text x="10.61" y="81.56" font-size="10.5" fill="#1a1a1a">list 1</text>
+<text x="85.95" y="81.7" font-size="11" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="116.7" y="81.7" font-size="11" fill="#1a1a1a" text-anchor="middle">9</text>
+<text x="147.45" y="81.7" font-size="11" fill="#1a1a1a" text-anchor="middle">14</text>
+<text x="10.61" y="125.26" font-size="10.5" fill="#1a1a1a">list 2</text>
+<text x="85.95" y="125.4" font-size="11" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="116.7" y="125.4" font-size="11" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="147.45" y="125.4" font-size="11" fill="#1a1a1a" text-anchor="middle">20</text>
+<text x="10.61" y="168.96" font-size="10.5" fill="#1a1a1a">list 3</text>
+<text x="85.95" y="169.09" font-size="11" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="116.7" y="169.09" font-size="11" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="147.45" y="169.09" font-size="11" fill="#1a1a1a" text-anchor="middle">12</text>
+<text x="10.61" y="212.66" font-size="10.5" fill="#1a1a1a">list 4</text>
+<text x="85.95" y="212.79" font-size="11" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="116.7" y="212.79" font-size="11" fill="#1a1a1a" text-anchor="middle">11</text>
+<text x="147.45" y="212.79" font-size="11" fill="#1a1a1a" text-anchor="middle">13</text>
+<text x="116.7" y="41.06" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4 sorted lists</text>
+<text x="319.64" y="41.06" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a heap of their first entries</text>
+<text x="319.64" y="97.03" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="270.44" y="151.28" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="368.84" y="151.28" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">5</text>
+<text x="239.69" y="205.53" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="347.31" y="90.33" font-size="10.5" fill="#2e7d32" font-weight="bold">smallest on top:</text>
+<text x="347.31" y="102.93" font-size="10.5" fill="#2e7d32" font-weight="bold">take it</text>
+<text x="270.44" y="200.06" font-size="10.5" fill="#777777">then put in the next entry</text>
+<text x="270.44" y="212.66" font-size="10.5" fill="#777777">of the same list (8):</text>
+<text x="270.44" y="225.26" font-size="10.5" fill="#777777">it sinks at most 2 levels</text>
+<text x="221.24" y="288.4" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold" xml:space="preserve">result:  1, then 2, 3, 5, 6, 8, ...</text>
+<path d="M483.67 301.74L858 301.74" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M483.67 235.73L858 235.73" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M483.67 169.71L858 169.71" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M483.67 103.7L858 103.7" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M483.67 37.68L858 37.68" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<g clip-path="url(#c1)">
+<path d="M492.21 228.2L534.31 204.57 580.44 186.76 622.53 164.5 668.66 138.52 710.75 121.1 756.88 94.9 798.98 71.47 845.11 54.63" fill="none" stroke="#c62828" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="492.21" cy="228.2" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="534.31" cy="204.57" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="580.44" cy="186.76" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="622.53" cy="164.5" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="668.66" cy="138.52" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="710.75" cy="121.1" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="756.88" cy="94.9" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="798.98" cy="71.47" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="845.11" cy="54.63" r="2.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<path d="M492.21 271.37L534.31 278.86 580.44 285.46 622.53 287.43 668.66 288.12 710.75 288.35 756.88 288.49 798.98 288.51 845.11 288.53" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="492.21" cy="271.37" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="534.31" cy="278.86" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="580.44" cy="285.46" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="622.53" cy="287.43" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="668.66" cy="288.12" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="710.75" cy="288.35" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="756.88" cy="288.49" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="798.98" cy="288.51" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="845.11" cy="288.53" r="2.5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<path d="M483.67 24.48L483.67 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M483.67 301.74L858 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M492.21 301.74L492.21 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="492.21" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M580.44 301.74L580.44 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="580.44" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1,000</text>
+<path d="M668.66 301.74L668.66 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="668.66" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">10,000</text>
+<path d="M756.88 301.74L756.88 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="756.88" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">100,000</text>
+<path d="M845.11 301.74L845.11 305.24" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="845.11" y="315.74" font-size="10" fill="#1a1a1a" text-anchor="middle">1 million</text>
+<text x="670.83" y="330.09" font-size="11" fill="#1a1a1a" text-anchor="middle">number of scores</text>
+<path d="M483.67 301.74L480.17 301.74" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.17" y="304.44" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M483.67 235.73L480.17 235.73" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.17" y="238.43" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M483.67 169.71L480.17 169.71" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.17" y="172.41" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M483.67 103.7L480.17 103.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.17" y="106.4" font-size="10" fill="#1a1a1a" text-anchor="end">15</text>
+<path d="M483.67 37.68L480.17 37.68" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="477.17" y="40.38" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<text x="455.77" y="166.08" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 455.77 163.11)">comparisons per score</text>
+<text x="684.2" y="114.26" font-size="11.5" fill="#c62828" text-anchor="end" font-weight="bold">sort everything</text>
+<text x="845.11" y="275.33" font-size="11.5" fill="#2e7d32" text-anchor="end" font-weight="bold">only the best 10, with a heap</text>
+<text x="670.83" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The best 10 need about one look at each score</text>
+</svg>
