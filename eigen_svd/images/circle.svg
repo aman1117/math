@@ -38,7 +38,7 @@
 <path d="M24.06 47.19L20.56 47.19" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
 <text x="17.56" y="49.89" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
 <text x="174.71" y="108.74" font-size="10" fill="#1f5fbf" font-weight="bold">(0.8, 0.6)</text>
-<text x="89.97" y="96.03" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">(−0.6, 0.8)</text>
+<text x="79.14" y="93.2" font-size="10" fill="#d9730d" text-anchor="middle" font-weight="bold">(−0.6, 0.8)</text>
 <text x="125.28" y="36.21" font-size="12.5" fill="#1a1a1a" text-anchor="middle">All arrows of length 1</text>
 <g clip-path="url(#c1)">
 <path d="M258.56 141.35L461 141.35" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-linejoin="round"/>

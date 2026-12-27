@@ -340,7 +340,7 @@ void fig_circle() {
         a.polygon(shape, fc("#f1f1f1"), ec(GREY), lw(1.6), zorder(0.5));
         const ArrD p = matmul(T, v1), q = matmul(T, v2);
         arrow(a, ZERO, p, BLUE, 3), arrow(a, ZERO, q, ORANGE, 3);
-        const std::vector<Point> blue_at = {{1.05, 0.75}, {1.12, 0.22}, {1.3, 0.66}, {1.12, 1.78}}, orange_at = {{-0.75, 1.02}, {0, 1.2}, {0, 0.75}, {-0.6, 0.5}};
+        const std::vector<Point> blue_at = {{1.05, 0.75}, {1.12, 0.22}, {1.3, 0.66}, {1.12, 1.78}}, orange_at = {{-0.98, 1.08}, {0, 1.2}, {0, 0.75}, {-0.6, 0.5}};
         a.text(blue_at[k].first, blue_at[k].second, shown(p), ha(k == 3 ? "right" : "left"), va("center"), fontsize(10), color(BLUE), bold(), offset(k == 3 ? -4 : 0, 0));
         a.text(orange_at[k].first, orange_at[k].second, shown(q), ha(k == 0 ? "center" : k == 3 ? "right" : "center"), va("center"), fontsize(10), color(ORANGE), bold());
         a.set_xticks({-2, -1, 0, 1, 2});
@@ -529,8 +529,8 @@ void fig_closest() {
 
     Axes& b = *ax[1];
     Vec starts, slopes;
-    for (double s = 5; s <= 16.501; s += 0.125) starts.push_back(s);
-    for (double s = -1; s <= 5.001; s += 0.075) slopes.push_back(s);
+    for (double s = 5; s <= 16.501; s += 0.0625) starts.push_back(s);  // fine enough for the narrow tips of the rings
+    for (double s = -1; s <= 5.001; s += 0.0375) slopes.push_back(s);
     ArrD z({static_cast<i64>(slopes.size()), static_cast<i64>(starts.size())});
     for (std::size_t i = 0; i < slopes.size(); ++i)
         for (std::size_t j = 0; j < starts.size(); ++j) z(static_cast<i64>(i), static_cast<i64>(j)) = sum_of_squares(residuals({starts[j], slopes[i]}, MONTH, PEAK));

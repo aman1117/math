@@ -3,11 +3,11 @@
 Send many arrows through a matrix. Almost all of them come out turned and stretched. But in a few special directions the matrix does something much simpler: it only
 stretches. If you know these directions and their stretch factors, you know what the matrix does after one step, after a hundred steps, and which part of it you can throw away.
 
-Many questions in both repos are about exactly this: why the memory of an RNN fades, how a search engine ranks billions of pages, what "low-rank" means in LoRA, how to draw 128
-numbers on flat paper, and which line to draw through the traffic of the last months.
+Many questions in both repos are about exactly this. Why does the memory of an RNN fade? How does a search engine rank billions of pages? What does "low-rank" mean in LoRA? How do you draw 128
+numbers on flat paper? And which line do you draw through the traffic of the last months?
 
-**After this module** you can find the special directions of a small matrix by hand, say whether a step that is repeated many times fades or explodes, explain PCA, low-rank updates
-and PageRank with one picture each, and fit a trend line and prove that no other line fits better.
+**After this module** you can find the special directions of a small matrix by hand, and say whether a step that is repeated many times fades or explodes. You can explain PCA, low-rank updates
+and PageRank with one picture each. And you can fit a trend line and prove that no other line fits better.
 
 **Before you start:** you need matrices ([A matrix is a function](../matrices/README.md#a-matrix-is-a-function), [Matrix multiplication](../matrices/README.md#matrix-multiplication))
 and two ideas about arrows ([The dot product](../vectors/README.md#the-dot-product), [Projection](../vectors/README.md#projection)). Quick test: the matrix with the rows $(2, 2)$
@@ -95,7 +95,7 @@ M v = \lambda v
 ```
 
 "M times v is lambda times v." (*Eigen* is German for "own": these are the matrix's own directions.) Here $\lambda_1 = 4$ belongs to $v_1 = (1, 1)$, and $\lambda_2 = 1$ to
-$v_2 = (2, -1)$. Twice an eigenvector is an eigenvector, too, so only its direction counts. A factor between 0 and 1 makes the arrow shorter. A negative factor turns it around.
+$v_2 = (2, -1)$. Twice an eigenvector is an eigenvector, too, so only its direction counts. A factor between 0 and 1 makes the arrow shorter, 0 makes it vanish, and a negative factor turns it around.
 
 For a $2 \times 2$ matrix you find them with one quadratic equation:
 
@@ -104,23 +104,25 @@ For a $2 \times 2$ matrix you find them with one quadratic equation:
 ```
 
 For $M$ this is $\lambda^2 - 5 \lambda + 4 = 0$, so $\lambda = \frac{5 \pm \sqrt{25 - 16}}{2}$: 4 or 1. The directions are $(2, 4 - 2)$ and $(2, 1 - 2)$. (If this recipe gives $(0, 0)$, take
-$(\lambda - d, c)$ instead. If that is $(0, 0)$, too, the matrix stretches every arrow in the same way.) A quick check: the two eigenvalues add up to $a + d$, which is called the **trace**, and their product is the determinant $ad - bc$. Here $4 + 1 = 2 + 3$ and
-$4 \cdot 1 = 2 \cdot 3 - 2 \cdot 1$.
+$(\lambda - d, c)$ instead. If that is $(0, 0)$, too, the matrix stretches every arrow in the same way.) A quick check: the two eigenvalues add up to $a + d$, which is called the **trace**. Their product is the determinant $ad - bc$.
+Here $4 + 1 = 2 + 3$ and $4 \cdot 1 = 2 \cdot 3 - 2 \cdot 1$. (Multiply out $(\lambda - \lambda_1)(\lambda - \lambda_2) = 0$ and compare it with the equation, and you see why.)
 
 **Why it is true.**
 
-1. *Where the equation comes from.* Write $M v = \lambda v$ as $(M - \lambda I) v = 0$. So the matrix $M - \lambda I$ sends an arrow that is not zero to zero. Nobody can undo that, so its
-   [determinant](../matrices/README.md#linear-equations-and-inverses) must be 0: $(a - \lambda)(d - \lambda) - bc = 0$. Multiply out, and you have the equation.
-2. *Two eigenvalues, two directions.* One direction cannot be multiplied by 4 and by 1 at the same time. So different eigenvalues have different directions, and two different directions
+1. *Where the equation comes from.* Write $M v = \lambda v$ as $(M - \lambda I) v = 0$. Here $I$ is the matrix that changes nothing. So the matrix $M - \lambda I$ sends an arrow that is not zero to zero. Nobody can undo that, so its
+   [determinant](../matrices/README.md#linear-equations-and-inverses) must be 0: $(a - \lambda)(d - \lambda) - bc = 0$. Multiply out, and you have the equation. It has at most two solutions.
+2. *Where the direction comes from.* With $v = (s, t)$ the first row of $(M - \lambda I) v = 0$ says $(a - \lambda) s + b t = 0$, and $s = b$, $t = \lambda - a$ solves it. All other solutions are multiples of this one. The second
+   row says nothing new, because the determinant is 0. So each eigenvalue has one direction, and a $2 \times 2$ matrix has at most two. (The only exception is $\lambda I$, which stretches every arrow in the same way.)
+3. *Two eigenvalues, two directions.* One direction cannot be multiplied by 4 and by 1 at the same time. So different eigenvalues have different directions, and two different directions
    [reach every arrow](../matrices/README.md#independence-and-rank) of the plane. Every start $x$ can be split: $x = c_1 v_1 + c_2 v_2$.
-3. *Each part goes its own way.* A matrix [respects adding and scaling](../matrices/README.md#a-matrix-is-a-function):
+4. *Each part goes its own way.* A matrix [respects adding and scaling](../matrices/README.md#a-matrix-is-a-function):
 
    $$M (c_1 v_1 + c_2 v_2) = c_1 M v_1 + c_2 M v_2 = \lambda_1 c_1 v_1 + \lambda_2 c_2 v_2$$
 
    Every further step multiplies the two parts by $\lambda_1$ and $\lambda_2$ once more. After $n$ steps the factors are $\lambda_1^n$ and $\lambda_2^n$.
 
 So **in its own directions, a matrix is nothing but a list of numbers.** Books write the three moves "split, stretch, put together" as a product, $M = E D E^{-1}$. The columns of $E$ are the
-eigenvectors, $D$ has the eigenvalues on its diagonal, and you read from right to left. This is called **diagonalising** the matrix. A matrix with $n$ rows works
+eigenvectors, $D$ has the eigenvalues on its diagonal, and you read from right to left. This is called **diagonalising** the matrix. A square matrix with $n$ rows works
 in the same way if it has $n$ independent directions. ($n$ different eigenvalues are enough for that. We don't prove it here.)
 
 **Careful.** *"Every matrix has directions that it only stretches."* A quarter turn has none, because it turns every arrow. Its equation is $\lambda^2 + 1 = 0$, and no ordinary number solves
@@ -144,7 +146,7 @@ left. (More about such steps: [Steady states and balance](../stochastic/README.m
 
 **Where it is used.**
 [rnn: the largest eigenvalue sets the growth per step](https://github.com/aman1117/ml/blob/main/rnn/README.md#5-vanishing-and-exploding-gradients) ·
-[papers: PageRank, the arrow that a click does not change](https://github.com/aman1117/system-design/blob/main/papers/README.md#search-and-geo) ·
+[search: PageRank, the share of time that a random surfer spends on each page](https://github.com/aman1117/system-design/blob/main/search_geo/README.md#161-google-1998-barrels-hit-lists-and-pagerank) ·
 [rag: two directions make a map of 275 texts](https://github.com/aman1117/ml/blob/main/rag/README.md#infonce-with-in-batch-negatives)
 
 ---
@@ -185,7 +187,7 @@ possible stretch 59 times. The real length soon runs parallel to the green line 
 \rho(W) = \max_i \lvert \lambda_i \rvert \qquad\qquad W^n x \approx \lambda_1^n \, c_1 v_1 \quad \text{for large } n
 ```
 
-"In the long run, every step multiplies the length by rho." Here $\rho = 0.9$.
+"In the long run, every step multiplies the length by rho." ($W^n x$ is the arrow $x$ after $n$ steps.) Here $\rho = 0.9$.
 
 | $\rho$ | In the long run | You meet it as |
 |---|---|---|
@@ -198,13 +200,14 @@ possible stretch 59 times. The real length soon runs parallel to the green line 
 $$W^n x = \lambda_1^n \left( c_1 v_1 + c_2 \left( \frac{\lambda_2}{\lambda_1} \right)^n v_2 \right)$$
 
 The fraction is smaller than 1 in size, so its power goes to 0 ([Exponential decay](../exponents_logs/README.md#exponential-decay-and-half-life)). Inside the brackets only $c_1 v_1$ is left. This
-proves two things at once: the *length* is multiplied by $\lvert \lambda_1 \rvert$ per step, and the *direction* becomes $v_1$, unless the start has no such part ($c_1 = 0$).
+proves two things at once: the *length* is multiplied by $\lvert \lambda_1 \rvert$ per step, and the *direction* becomes $v_1$, unless the start has no such part ($c_1 = 0$). (If $\lambda_1$ is negative, the arrow also
+turns around in every step. But it stays on the line of $v_1$.)
 
-With more rows there are more terms, and each of them loses against the first one. Two cases are missing in this proof. If two eigenvalues share the largest size (a complex pair, or 2 and −2), the arrow
-never settles on one direction, but on average its length is still multiplied by $\rho$ per step. And if a matrix has too few directions, extra factors such as $n$ appear in front of $\rho^n$. For $\rho$ below 1 the
+With more rows there are more terms, and each of them loses against the first one. Two cases are missing in this proof. If two *different* eigenvalues share the largest size (a complex pair, or 2 and −2), the arrow
+does not settle on one direction. But on average its length is still multiplied by $\rho$ per step. And if a matrix has too few directions, extra factors such as $n$ appear in front of $\rho^n$. For $\rho$ below 1 the
 product still goes to 0. We don't prove these two cases here.
 
-**Power iteration.** The second fact is a recipe. To find the strongest direction of a matrix, start anywhere, multiply, shorten to length 1, and repeat:
+**Power iteration.** The second fact is a recipe. To find the eigenvector with the largest eigenvalue, start with a random arrow, multiply, bring it back to length 1, and repeat:
 
 ```cpp
 for (int k = 0; k < steps; ++k) {
@@ -223,7 +226,7 @@ P = \begin{bmatrix} 0 & 0 & 1 \\ 0.5 & 0 & 0 \\ 0.5 & 1 & 0 \end{bmatrix} \qquad
 ```
 
 The shares $(0.4, 0.2, 0.4)$ do not change with a click: they are an eigenvector with the eigenvalue 1. The real web has corners without a way out. So in the last formula the surfer follows a link only with
-the probability $d = 0.85$ and jumps to a random one of the $n$ pages otherwise. Then the shares settle at 0.388, 0.215 and 0.397.
+the probability $d = 0.85$ and jumps to a random one of the $n$ pages otherwise. That adds $(1 - d) / n$ to every share. Then the shares settle at 0.388, 0.215 and 0.397.
 
 ![Three pages with links, and their shares after each click](images/pagerank.svg)
 
@@ -235,7 +238,8 @@ shares $x^\ast$ ("x star"). A step does not change them. Subtract them from the 
 
 $$x_{t+1} - x^\ast = d \cdot P (x_t - x^\ast)$$
 
-Every column of $P$ adds up to 1, so $P$ only passes the errors from page to page. Their total (the sum of their sizes) never grows. Then $d$ makes it smaller, by at least 15% per step. After 50 steps at most
+Every column of $P$ adds up to 1, so $P$ only passes the errors from page to page. Their total (the sum of their sizes) never grows. Then $d$ makes it smaller, by at least 15% per step. (The change from one step to
+the next shrinks in the same way. So the shares do come to rest, and final shares exist.) After 50 steps at most
 $0.85^{50} = 0.0003$ of the error is left, for 3 pages and for 3 billion. The authors of PageRank needed about 52 steps for 322 million links ([section 4 of their paper](https://www.cis.upenn.edu/~mkearns/teaching/NetworkedLife/pagerank.pdf)). (A page
 without links is usually treated as if it linked to every page.)
 
@@ -246,12 +250,12 @@ together, the numbers $-a$ stand in a matrix $A$, and the factor is the **matrix
 e^{A \Delta} = I + A \Delta + \frac{(A \Delta)^2}{2} + \frac{(A \Delta)^3}{6} + \dots \qquad\qquad e^{A \Delta} v = e^{\lambda \Delta} v \quad \text{if } A v = \lambda v
 ```
 
-Eigenvectors make it easy again: on $v$ every $A$ is just the number $\lambda$, and the sum is the ordinary $e^{\lambda \Delta}$. In Mamba $A$ is diagonal, so every cell is a special direction of its own. With
+Eigenvectors make it easy again: on $v$ every $A$ is just the number $\lambda$, and the sum is the ordinary $e^{\lambda \Delta}$ ([Taylor](../derivatives/README.md#small-changes-linear-approximation)). In Mamba $A$ is diagonal, so every cell is a special direction of its own. With
 $\lambda = -0.1$ and $\Delta = 2$ a cell keeps $e^{-0.2} = 82$ percent. The memory fades if every $\lambda$ is negative.
 
 **Careful.** Two wrong ideas, one in each direction:
 
-- *"One step can stretch by 1.4, so 59 steps can stretch by 1.4 to the power 59."* That is only an upper limit. The best direction for the first step is not the best one for the second.
+- *"One step can stretch by 1.4, so 59 steps can stretch by 1.4 to the power 59."* That is only an upper limit. The best direction for the first step is usually not the best one for the second.
 - *"The eigenvalues are below 1, so nothing ever grows."* The memory grew by half before it faded. What one step can do at most is a different number:
   a [singular value](#the-singular-value-decomposition).
 
@@ -327,16 +331,17 @@ the 128 numbers. It keeps two mixes of all of them. The share of the spread that
 
 1. *The formula.* The shadow of a point $p$ on $u$ is $p \cdot u$. Its square is $(u^\top p)(p^\top u) = u^\top (p p^\top) u$. Now average over all points. The two $u$ are the same for every point, and what is
    averaged in the middle, $p p^\top$, gives $S$.
-2. *The best direction is an eigenvector.* Let $u$ be the direction with the largest spread. (There is one: the directions form a closed circle, or a sphere, and the spread has no jumps.) Turn $u$ a little towards an
+2. *The best direction is an eigenvector.* Let $u$ be a direction with the largest spread. (There is one: the directions form a closed circle, or a sphere, and the spread has no jumps.) Turn $u$ a little towards an
    arrow $z$ that stands at a right angle to it, from $u$ to $u + t z$. Multiply out: $(u + t z) \cdot S (u + t z) = u \cdot S u + 2t (z \cdot S u) + t^2 (z \cdot S z)$. (The two mixed terms are equal, because $S$ is symmetric.) The length of the arrow also changes only by a term with $t^2$. So at the
    start the spread changes at the rate $2 (z \cdot S u)$. But at the top of a curve [the slope is 0](../derivatives/README.md#curvature-minima-and-convexity). So $z \cdot S u = 0$, for every $z$ at a right angle to $u$. This means that $Su$ has no part across $u$. It lies on the line of $u$: $S u = \lambda u$. And
    the spread is $u \cdot S u = \lambda$, the eigenvalue itself.
 3. *The next one stands at a right angle.* Take any $z$ at a right angle to $u$. A matrix can [move to the other side of a dot product](../matrices/README.md#transpose-reshape-and-broadcasting) if you flip it, and flipping does not change $S$.
-   So $(S z) \cdot u = z \cdot (S u) = \lambda (z \cdot u) = 0$. The directions at a right angle to $u$ stay among themselves. Look for the best one *there*. By step 2 it is an eigenvector again, and so on.
+   So $(S z) \cdot u = z \cdot (S u) = \lambda (z \cdot u) = 0$. The directions at a right angle to $u$ stay among themselves. Look for the best one *there*. By step 2 it is an eigenvector again, and so on. (No other two directions keep more *together*, either: that is
+   the budget in step 4 of the [low-rank lesson](#the-best-low-rank-approximation).)
 
 So a symmetric matrix with $n$ rows always has $n$ eigenvectors at right angles to each other, and all its eigenvalues are ordinary numbers. This is the **spectral theorem**.
 
-**The same matrix as a bowl.** Close to its lowest point, a loss with two weights looks like a bowl: $L(w) = \frac{1}{2} w^\top S w$, plus a constant, if you measure the weights $w$ from the lowest point. The numbers in
+**The same matrix as a bowl.** Close to its lowest point, a loss with two weights usually looks like a bowl: $L(w) = \frac{1}{2} w^\top S w$, plus a constant, if you measure the weights $w$ from the lowest point. The numbers in
 $S$ are now second derivatives: $S_{ij}$ says how much the slope for weight $i$ changes when weight $j$ grows by 1. This table is called the **Hessian**. The number $u^\top S u$ is the [curvature](../derivatives/README.md#curvature-minima-and-convexity) in the direction $u$. So our $S$ is also a bowl. It is steepest along
 $(2, 1)$, with curvature 6, and flattest along $(1, -2)$, with curvature 1.
 
@@ -345,13 +350,14 @@ $(2, 1)$, with curvature 6, and flattest along $(1, -2)$, with curvature 1.
 **What to look at:** left, the path jumps from side to side in the steep direction and moves slowly in the flat one. Right, the matrix has one negative eigenvalue. The middle is not the lowest point: the
 height goes up in one direction and down in the other. This is a **saddle**.
 
-The gradient of the bowl is $S w$. A training step with the step size $\eta$ ("eta") goes from $w$ to $w - \eta S w$. In the picture both weights change in every step. But along an eigenvector the step is one
+The gradient of the bowl is $S w$. (Check its first number: the slope of $\frac{1}{2} (5 w_1^2 + 4 w_1 w_2 + 2 w_2^2)$ for $w_1$ is $5 w_1 + 2 w_2$, row 1 of $S$ times $w$.) A training step with the step size $\eta$ ("eta") goes
+from $w$ to $w - \eta S w$. In the picture both weights change in every step. But along an eigenvector the step is one
 multiplication, by $1 - \eta \lambda$. For $\eta = 0.3$ the factors are $1 - 0.3 \cdot 6 = -0.8$ (it changes sides in every step) and $1 - 0.3 \cdot 1 = 0.7$. Above $\eta = 2 / 6$ the first factor is below $-1$, and training
 explodes. So the rule from [Gradient descent and the step size](../optimization/README.md#gradient-descent-and-the-step-size) holds for every bowl, also for a tilted one: the steepest direction limits the step size, the flattest one
-decides how long you wait, and their ratio, here 6, is the **condition number**. If all eigenvalues are positive, the matrix is called **positive definite**, and there is only one lowest point.
+decides how long you wait. Their ratio, here 6, is the **condition number**. If all eigenvalues are positive, the matrix is called **positive definite**, and there is only one lowest point.
 
 **Careful.** *"PCA finds the most important numbers."* It finds the largest spread, and spread depends on the unit. Write a latency in ms and not in s, and its variance becomes a million times as large. Then the first
-direction is "latency", whatever the other numbers say. If the columns have different units, [standardise](../expectation/README.md#standardising) them first. And a map that keeps 18% is a shadow: two texts that touch each other
+direction is usually just "latency". If the columns have different units, [standardise](../expectation/README.md#standardising) them first. And a map that keeps 18% is a shadow: two texts that touch each other
 on paper can be far apart in truth.
 
 **Your turn.** (a) The spread of some points has the matrix with the rows $(5, 4)$ and $(4, 5)$. What are the main directions, and how much does the first one keep? (b) $x^2$ and $y^2$ both bend upward. Is
@@ -361,7 +367,7 @@ $f(x, y) = x^2 + 4xy + y^2$ a bowl?
 
 (a) $(1, 1)$ becomes $(9, 9)$, and $(1, -1)$ becomes $(1, -1)$. So the eigenvalues are 9 and 1, and the first direction keeps $9 / 10 = 90$ percent.
 
-(b) No. Try $(1, -1)$: $1 - 4 + 1 = -2$. That is below $f(0, 0) = 0$. The matrix has the rows $(1, 2)$ and $(2, 1)$, with the eigenvalues 3 and −1: a saddle. Looking only along the two axes is not enough.
+(b) No. Try $(1, -1)$: $1 - 4 + 1 = -2$. That is below $f(0, 0) = 0$. The matrix has the rows $(1, 2)$ and $(2, 1)$, because $4xy = 2xy + 2yx$. Its eigenvalues are 3 and −1: a saddle. Looking only along the two axes is not enough.
 
 </details>
 
@@ -423,7 +429,7 @@ Check the second one: $1.44 + 0.16 + 1.21 + 1.44 = 4.25$, and $2^2 + 0.5^2 = 4.2
 2. *The outputs stand at right angles, too.* $(A v_1) \cdot (A v_2) = v_1 \cdot (A^\top A v_2) = \sigma_2^2 (v_1 \cdot v_2) = 0$. The length of $A v_i$ is $\sigma_i$, so $A v_i = \sigma_i u_i$ with an arrow $u_i$ of length 1. (If
    $\sigma_i = 0$, any missing direction will do for $u_i$.)
 3. *Every other input is a mix.* $x = c_1 v_1 + c_2 v_2$ with the shadows $c_i = v_i \cdot x$. So $A x = \sigma_1 c_1 u_1 + \sigma_2 c_2 u_2$. In words: measure the shadows (that is $V^\top x$), stretch each one ($\Sigma$), build the output from the $u_i$ ($U$). This is
-   the product $U \Sigma V^\top x$.
+   the product $U \Sigma V^\top x$. The outputs are mixes of the $u_i$ with $\sigma_i > 0$ and of nothing else, so the number of these is the rank.
 4. *Nothing is stretched more than the first direction.* For length 1 we have $c_1^2 + c_2^2 = 1$ by Pythagoras. So $\lVert A x \rVert^2 = \sigma_1^2 c_1^2 + \sigma_2^2 c_2^2 \le \sigma_1^2 (c_1^2 + c_2^2) = \sigma_1^2$. More rows and columns only
    add more terms of the same kind.
 
@@ -503,11 +509,11 @@ Can another table of rank 1 come closer? Try the average row, twice: $(1.15, 0.8
 A_r = \sum_{i=1}^{r} \sigma_i \, u_i v_i^\top \qquad\qquad \lVert A - A_r \rVert_F = \sqrt{\sigma_{r+1}^2 + \sigma_{r+2}^2 + \dots}
 ```
 
-"Keep the r largest stretches. The error is made of the dropped ones." No matrix of rank $r$ comes closer to $A$ (**Eckart-Young theorem**, 1936). The *share kept* is $(\sigma_1^2 + \dots + \sigma_r^2)$ divided by the sum of all $\sigma_i^2$.
+"Keep the r largest stretches. The error is made of the dropped ones." No matrix of rank $r$ or less comes closer to $A$ (**Eckart-Young theorem**, 1936). The *share kept* is $(\sigma_1^2 + \dots + \sigma_r^2)$ divided by the sum of all $\sigma_i^2$.
 
-**Why it is true.** Let $B$ be any matrix of rank $r$. We show that its error cannot be smaller.
+**Why it is true.** Let $B$ be any matrix of rank $r$ or less. We show that its error cannot be smaller.
 
-1. *What B can do.* All rows of $B$ are mixes of only $r$ arrows. We may take arrows $w_1, \dots, w_r$ of length 1 at right angles. (Start with any $r$ arrows, and subtract from each one its projections on those before it. The mixes stay the same.)
+1. *What B can do.* All rows of $B$ are mixes of only $r$ arrows. We may take arrows $w_1, \dots, w_r$ of length 1 at right angles. (Start with any $r$ arrows. Subtract from each one its projections on those before it, and scale the rest to length 1. The mixes stay the same.)
 2. *The best that is possible in each row.* The closest mix to a row of $A$ is its [projection](../vectors/README.md#projection) on these arrows: the sum of its $r$ shadows. By Pythagoras, the squared miss is the squared length of the row minus the squares of its $r$ shadows. The
    shadows of all rows on $w$ are the entries of $A w$. So for the whole table:
 
@@ -524,7 +530,7 @@ A_r = \sum_{i=1}^{r} \sigma_i \, u_i v_i^\top \qquad\qquad \lVert A - A_r \rVert
 
 **What to look at:** one direction can only say "a typical day, times how busy each day is". So Saturday looks like a pale Monday. The second direction adds what is different at the weekend. What is left after two directions is noise.
 
-**What rank does an update have?** Real tables always contain some noise, so their rank is full. The useful question is: how many directions hold 90% of the squares? For the fine-tuned matrix it is about 37 of 128, and for random numbers it would be about 94. So
+**What rank does an update have?** Measured tables contain some noise, so their rank is almost always full. The useful question is: how many directions hold 90% of the squares? For the fine-tuned matrix it is about 37 of 128, and for random numbers it would be about 94. So
 the change is concentrated, but the best copy of rank 8 still loses more than 10% of the squares. And yet LoRA with rank 8 reached the same accuracy there. How can both be true? Try it in small. Here a task needs a change of rank 4, and the model learns it from 200
 noisy examples:
 
@@ -538,7 +544,7 @@ its best copy with rank 1 has 2.57, and LoRA with rank 1 has 1.07. Try it: `./ru
 
 **Careful.** *"90% of the squares are kept, so the error is 10%."* The squares of the error are 10%. Its length is $\sqrt{0.1} = 32$ percent of the length of $A$. In the example we kept 94% of the squares, and the error is still $0.5 / 2.06 = 24$ percent.
 
-**Your turn.** An update $\Delta W$ has the singular values 6, 3 and 2. (a) How long is it (Frobenius norm)? (b) How large is the error of the best copy with rank 1, and with rank 2? (c) Which rank do you need to keep 90% of the squares?
+**Your turn.** An update $\Delta W$ ("delta W", the change of the weights) has the singular values 6, 3 and 2. (a) How long is it (Frobenius norm)? (b) How large is the error of the best copy with rank 1, and with rank 2? (c) Which rank do you need to keep 90% of the squares?
 
 <details><summary>Answer</summary>
 
@@ -563,7 +569,7 @@ line do you believe?
 | Line | Misses | Squares of the misses | Reaches 30 in month |
 |---|---|---|---|
 | through the last two points: $13 + t$ | −2, −4, 0, 0 | $4 + 16 = 20$ | 17 |
-| through the first and the last point: $11 + \frac{5}{3} t$ | 0, −2.67, 0.67, 0 | $7.11 + 0.44 = 7.56$ | 11.4 |
+| through the first and the last point: $11 + \frac{5}{3} t$ | 0, −2.67, 0.67, 0 | $7.11 + 0.44 \approx 7.56$ | 11.4 |
 | $10 + 2t$ | 1, −2, 1, 0 | $1 + 4 + 1 = 6$ | 10 |
 
 The answers differ by up to seven months. **Least squares** chooses the line with the smallest sum of squares, and that is $10 + 2t$. (To fit a line like this is called **linear regression**.) How do you find it without trying? Measure everything from the middle. The mean of $t$ is 1.5, and the mean of $y$ is 13:
@@ -587,7 +593,7 @@ The slope is $10 / 5 = 2$ thousand requests per second per month. The line goes 
 \text{slope} = \frac{\sum_i (t_i - \bar{t})(y_i - \bar{y})}{\sum_i (t_i - \bar{t})^2} = \frac{\mathrm{Cov}(t, y)}{\mathrm{Var}(t)} \qquad\qquad \text{start} = \bar{y} - \text{slope} \cdot \bar{t}
 ```
 
-"The slope is the covariance divided by the variance of t." ($\bar{t}$, "t bar", is the mean of $t$.) For any number of unknowns, write one row per measurement. The unknowns, here start and slope, form a column $\beta$ ("beta"):
+"The slope is the covariance divided by the variance of t." ($\bar{t}$, "t bar", is the mean of $t$, and $\bar{y}$ that of $y$.) For any number of unknowns, write one row per measurement. The unknowns, here start and slope, form a column $\beta$ ("beta"):
 
 ```math
 \underbrace{\begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}}_{A} \beta \approx \underbrace{\begin{bmatrix} 11 \\ 10 \\ 15 \\ 16 \end{bmatrix}}_{y} \qquad\qquad A^\top A \, \beta = A^\top y \qquad\qquad \begin{bmatrix} 4 & 6 \\ 6 & 14 \end{bmatrix} \begin{bmatrix} 10 \\ 2 \end{bmatrix} = \begin{bmatrix} 52 \\ 88 \end{bmatrix}
@@ -615,12 +621,15 @@ a [bowl](#symmetric-matrices-and-quadratic-bowls), so there is only one lowest p
    $\lVert r - s \rVert^2 = \lVert r \rVert^2 + \lVert s \rVert^2$. That is larger, unless $s = 0$.
 2. *A right angle as an equation.* It is enough that $r$ stands at a right angle to both columns of $A$. In one line: $A^\top r = 0$. Put in $r = y - A \beta$, and you have $A^\top A \beta = A^\top y$. ("Normal" is another word for "at a right angle".)
 3. *Test it.* The misses are $(1, -2, 1, 0)$. With $(1, 1, 1, 1)$ the dot product is $1 - 2 + 1 + 0 = 0$, with $(0, 1, 2, 3)$ it is $0 - 2 + 2 + 0 = 0$.
-4. *Is there only one answer?* If $A^\top A d = 0$ for some $d$, then $\lVert A d \rVert^2 = d \cdot (A^\top A d) = 0$, so $A d = 0$. If the columns of $A$ are independent, only $d = 0$ can do that. So: yes, if no column is a mix of the others.
+4. *Is there only one answer?* If $A^\top A d = 0$ for some $d$, then $\lVert A d \rVert^2 = d \cdot (A^\top A d) = 0$, so $A d = 0$. If the columns of $A$ are independent, only $d = 0$ can do that. So: yes, if no column is a mix of the others. (And there always is an answer then: a square matrix that sends
+   only 0 to 0 [has an inverse](../matrices/README.md#linear-equations-and-inverses).)
 5. *The formula for the slope b.* The first equation says that the misses add up to 0, so the line goes through the middle. Then a miss is $(y_i - \bar{y}) - b (t_i - \bar{t})$. The second equation says that the products of the misses with $t_i$ add up to 0.
    Because of the first one, the products with $t_i - \bar{t}$ do so, too. So the sum of $(t_i - \bar{t})(y_i - \bar{y})$ is $b$ times the sum of $(t_i - \bar{t})^2$, and that is the formula.
+6. *Why R² is the squared correlation.* The line minus the mean, $b (t_i - \bar{t})$, is an arrow of the sheet. So it stands at a right angle to the misses, and Pythagoras splits the squares around the mean: $26 = 6 + 2^2 \cdot 5$.
+   So $R^2 = 20 / 26 = b^2 \cdot \mathrm{Var}(t) / \mathrm{Var}(y)$. Put in $b = \mathrm{Cov}(t, y) / \mathrm{Var}(t)$, and you get the squared covariance divided by both variances.
 
-**Why squares?** Squares belong to right angles, that is Pythagoras. So there is a formula, and exactly one answer, as for the [variance](../expectation/README.md#variance). And if the noise is bell-shaped and equally strong for every point, this is also the line that [makes the measured points most likely](../statistics/README.md#maximum-likelihood). The price: a single
-outlier has a lot of power.
+**Why squares?** Squares belong to right angles, that is Pythagoras. So there is a formula, and exactly one answer, as for the [variance](../expectation/README.md#variance). And if the noise is independent, bell-shaped and equally strong for every point, this is also the line that [makes the measured points most likely](../statistics/README.md#maximum-likelihood). The price: a single
+outlier (a point far away from the others) has a lot of power.
 
 **More than straight lines.** "Linear" means linear in the *unknowns*. Choose the columns of $A$, and least squares fits much more:
 
@@ -631,7 +640,7 @@ outlier has a lot of power.
 | a power law $y = c \cdot x^k$ | fit $\ln y$ against $\ln x$. [The slope is the exponent](../exponents_logs/README.md#log-scales-and-log-log-plots) | [tokenizer: −0.95 for token counts](https://github.com/aman1117/ml/blob/main/tokenizer/README.md#7-vocabulary-size-compression-vs-parameters-vs-rare-tokens), [papers: scaling laws](https://github.com/aman1117/ml/blob/main/papers/README.md#transformers-and-modern-llm-architecture) |
 | throughput of $n$ nodes (one node = 1), $X = \frac{n}{1 + \sigma (n - 1) + \kappa n (n - 1)}$ | turn it around: $\frac{n}{X} - 1 = \sigma (n - 1) + \kappa n (n - 1)$. Two columns, and two unknown costs $\sigma$ and $\kappa$ ("kappa") | [estimation: does adding nodes still help?](https://github.com/aman1117/system-design/blob/main/estimation/README.md#12-capacity-planning-and-headroom) |
 
-A trap with the seasons: the 12 month columns add up to the column of ones. So the columns are dependent, and step 4 fails. "Level + 5, every month − 5" predicts exactly the same. The usual repair is one more rule: the 12 numbers must add up to 0.
+A trap with the seasons: the 12 month columns add up to the column of ones. So the columns are dependent, and step 4 fails. "Level + 5, every month − 5" predicts exactly the same. The repair in this forecast is one more rule: the 12 numbers must add up to 0. (Or leave one month out, and compare the others with it.)
 
 **Work with what is left.** Often the residual is the interesting part:
 
@@ -644,7 +653,8 @@ A trap with the seasons: the 12 month columns add up to the column of ones. So t
 
 (The *residual life* in queueing is something else: the time that a running service still needs when you arrive. See [The inspection paradox](../stochastic/README.md#the-inspection-paradox).)
 
-**In code.** `lstsq(A, y)` in `common/linalg.hpp` solves this for any $A$. It does not build $A^\top A$, because that squares the condition number and loses digits ([Rounding errors that grow](../numerics/README.md#rounding-errors-that-grow)).
+**In code.** `lstsq(A, y)` in `common/linalg.hpp` solves this for any $A$ with independent columns. It does not build $A^\top A$. That would square the condition number (for a table: its largest singular value divided by its smallest)
+and lose digits ([Rounding errors that grow](../numerics/README.md#rounding-errors-that-grow)).
 
 **Careful.** *"A high R² means a good forecast."* It only says how well the line fits the months that you measured. It knows nothing about month 10. And one bad month can turn the line: if an outage makes the last peak 4 and not 16, the
 slope becomes −1.6, and your traffic seems to shrink. Look at the points before you believe a slope. Try it with your own numbers: `./run eigen_svd/trend --y 11 10 15 4`.
@@ -653,7 +663,7 @@ slope becomes −1.6, and your traffic seems to shrink. Look at the points befor
 
 <details><summary>Answer</summary>
 
-The means are 1 and 24. The products are $(-1) \cdot (-4) + 0 \cdot 2 + 1 \cdot 2 = 6$, the squares of $t$ are 2. The slope is 3 ms per group and the start is $24 - 3 = 21$ ms. The delay grows, so a queue is filling up, and the sender should slow down.
+The means are 1 and 24. The products are $(-1) \cdot (-4) + 0 \cdot 2 + 1 \cdot 2 = 6$, and the squares $(t - 1)^2$ add up to $1 + 0 + 1 = 2$. The slope is 3 ms per group and the start is $24 - 3 = 21$ ms. The delay grows, so a queue is filling up, and the sender should slow down.
 The misses are −1, 2 and −1, with the squares 6. Around the mean the squares are $16 + 4 + 4 = 24$. So $R^2 = 1 - 6/24 = 0.75$.
 
 </details>
@@ -670,7 +680,7 @@ The misses are −1, 2 and −1, with the squares 6. Around the mean the squares
 
 | Wrong idea | Why it is wrong | Right idea |
 |---|---|---|
-| "Every matrix has directions that only stretch." | A quarter turn turns every arrow. | Up to $n$ directions, sometimes none. A symmetric matrix always has all $n$. |
+| "Every matrix has directions that only stretch." | A quarter turn turns every arrow. | Up to $n$ independent directions, sometimes none. A symmetric matrix always has all $n$. |
 | "All numbers are below 1, so it fades." | $0.9$ and $0.3$ in both rows: 1.2 times per step. | Look at the largest eigenvalue. |
 | "One step stretches by 1.4, so 59 steps by $1.4^{59}$." | The memory ended at 0.005. | Singular values limit one step, eigenvalues decide the long run. |
 | "PCA finds the important numbers." | In ms the variance is a million times as large as in s. | It finds the largest spread. Bring the columns to one scale first. |
@@ -801,7 +811,7 @@ only moves errors around and the factor 0.85 makes them smaller. $0.85^{50}$ is 
 
 <details><summary>4. What does the SVD say about a matrix, in words?</summary>
 
-Every matrix turns, stretches along the axes, and turns again. The stretch factors are the singular values. The largest one is the most that the matrix can stretch an arrow, the number of them that are not 0 is the rank, and their squares add up to the sum
+Every matrix turns, stretches along the axes, and turns again. The stretch factors are the singular values. The largest one is the most that the matrix can stretch an arrow. The number of them that are not 0 is the rank. And their squares add up to the sum
 of all squared entries.
 
 </details>

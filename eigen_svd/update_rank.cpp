@@ -19,16 +19,23 @@
 
 using namespace eigen_svd;
 
+namespace {
+
+/// Three digits after the point, or a power of ten if the error is very small or very large.
+std::string shown(double error) { return f(error >= 0.01 && error < 1e5 ? "{:.3f}" : "{:.2e}", error); }
+
+}  // namespace
+
 int main(int argc, char** argv) {
     Args args(argc, argv, "The rank of a fine-tuning update: what it has and what it needs.");
     Task task;
     task.needed = args.integer("--needed", 4, "the rank of the change that the task needs");
-    task.examples = args.integer("--examples", 200, "training examples (at least 80)");
+    task.examples = args.integer("--examples", 200, "training examples (80 to 100,000)");
     task.noise = args.real("--noise", 1, "standard deviation of the noise in every output (at least 0.01)");
     task.seed = static_cast<u64>(args.integer("--seed", 0, "another seed gives another task"));
     args.done();
-    if (task.needed < 1 || task.needed > task.outputs || task.examples < 80 || task.noise < 0.01) {
-        eprint("--needed must be between 1 and {}, --examples at least 80, --noise at least 0.01", task.outputs);
+    if (task.needed < 1 || task.needed > task.outputs || task.examples < 80 || task.examples > 100000 || task.noise < 0.01) {
+        eprint("--needed must be between 1 and {}, --examples between 80 and 100,000, --noise at least 0.01", task.outputs);
         return 2;
     }
     const FineTune tune(task);
@@ -49,7 +56,7 @@ int main(int argc, char** argv) {
     const double floor = task.noise * task.noise;
     print("2. The error on new examples, for r directions. The noise alone gives {:.3g}, and nobody can beat that.\n", floor);
     print("  {:>4s} | {:>8s} | {:>14s} | {:>10s} {:>10s}", "r", "numbers", "squares kept", "copy", "LoRA");
-    print("  {:>4d} | {:>8d} | {:>14s} | {:>10.3f} {:>10s}   not trained at all", 0, 0, "", tune.error_without_training(), "");
+    print("  {:>4d} | {:>8d} | {:>14s} | {:>10s} {:>10s}   not trained at all", 0, 0, "", shown(tune.error_without_training()), "");
     std::set<i64> ranks = {1, 2, 4, 8, 16, 32, task.needed};
     double best = 1e300;
     i64 best_rank = 0;
@@ -57,11 +64,11 @@ int main(int argc, char** argv) {
     for (const i64 r : ranks) {
         const double copy = tune.error_on_new_data(best_copy(update, r)), lora = tune.error_on_new_data(tune.lora_update(r));
         if (lora < best) best = lora, best_rank = r;
-        rows.push_back(f("  {:>4d} | {:>8,} | {:>14.0%} | {:>10.3f} {:>10.3f}", r, r * (task.inputs + task.outputs), share_kept(singular, r), copy, lora));
+        rows.push_back(f("  {:>4d} | {:>8,} | {:>14.0%} | {:>10s} {:>10s}", r, r * (task.inputs + task.outputs), share_kept(singular, r), shown(copy), shown(lora)));
     }
     std::size_t k = 0;
     for (const i64 r : ranks) print("{}{}", rows[k++], r == best_rank ? green("   ← smallest error") : "");
-    print("  {:>4d} | {:>8,} | {:>14.0%} | {:>10.3f} {:>10s}   the full update", all, task.inputs * task.outputs, 1.0, tune.error_on_new_data(update), "");
+    print("  {:>4d} | {:>8,} | {:>14.0%} | {:>10s} {:>10s}   the full update", all, task.inputs * task.outputs, 1.0, shown(tune.error_on_new_data(update)), "");
 
     if (best >= tune.error_without_training()) {
         print("\n   Here every update makes things worse than no training at all. {} examples are too few for this much", task.examples);

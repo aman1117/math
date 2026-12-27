@@ -6,7 +6,8 @@
 ///     ./run eigen_svd/trend                                          the four months of the lesson
 ///     ./run eigen_svd/trend --y 11 10 15 4 --limit 30                an outage in the last month
 ///     ./run eigen_svd/trend --y 20 26 26                             three packet delays (Your turn)
-///     ./run eigen_svd/trend --growth --y 100 104 109 112 118 122     growth in percent: fit the logarithm
+///     ./run eigen_svd/trend --growth --y 100 104 109 112 118 122 --limit 200
+///                                                                    growth in percent: fit the logarithm
 #include "common/args.hpp"
 #include "common/term.hpp"
 #include "common/text.hpp"
@@ -20,10 +21,15 @@ namespace {
 std::string number(double x) { return (x < 0 ? "−" : "") + f("{:.4g}", std::abs(x)); }
 std::string signed_number(double x) { return std::abs(x) < 5e-10 ? "0" : (x < 0 ? "−" : "+") + f("{:.4g}", std::abs(x)); }
 
-/// "in step 10.0", or why there is no such step.
-std::string arrival(const Line& line, double level, double last) {
-    if (line.slope == 0 || line.reaches(level) < last) return "never, if the line goes on like this";
-    return f("in step {:.1f}", line.reaches(level));
+/// "in step 10.0", or why there is no such step to come. The measurements begin with the value `first`
+/// and end at step `last`.
+std::string arrival(const Line& line, double level, double first, double last) {
+    const std::string never = "never, if the line goes on like this";
+    if (line.slope == 0) return line.start == level ? "in every step" : never;
+    const double step = line.reaches(level);
+    if (step >= last - 1e-9) return f(step < 1e6 ? "in step {:.1f}" : "in step {:.3g}", step);
+    const bool other_side = (first - level) * (line.at(last) - level) <= 0;
+    return other_side ? "already passed" : never;
 }
 
 }  // namespace
@@ -69,7 +75,7 @@ int main(int argc, char** argv) {
     if (growth && limit <= 0) return 0;
     const double level = growth ? std::log(limit) : limit;
     print("\nWhen is {:g} reached?", limit);
-    print("     least squares                          {}", bold(arrival(line, level, t[last])));
-    for (std::size_t k = 0; k < 2; ++k) print("     {:<38s} {}", others[k].first, arrival(others[k].second, level, t[last]));
+    print("     least squares                          {}", bold(arrival(line, level, y[0], t[last])));
+    for (std::size_t k = 0; k < 2; ++k) print("     {:<38s} {}", others[k].first, arrival(others[k].second, level, y[0], t[last]));
     print("\nThe line knows only the {} points above. Far to the right it is a hope, not a measurement.", t.size());
 }

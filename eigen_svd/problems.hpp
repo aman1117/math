@@ -17,6 +17,8 @@ using review::Problem;
 /// "−3" with a real minus sign, "+ 3" or "− 3" as the next term of a sum.
 inline std::string num(double x) { return (x < 0 ? "−" : "") + f("{:.4g}", std::abs(x)); }
 inline std::string term(double x) { return (x < 0 ? "− " : "+ ") + f("{:.4g}", std::abs(x)); }
+/// A factor after "·": a negative one stands in brackets.
+inline std::string factor(double x) { return x < 0 ? "(" + num(x) + ")" : num(x); }
 inline std::string links(int n) { return f("{} link{}", n, n == 1 ? "" : "s"); }
 
 // ---------------------------------------------------------------- eigenvectors
@@ -27,7 +29,7 @@ inline Problem stretch_factor(Random& rng) {
     const int p = rng.choice(steps), L = static_cast<int>(rng.randint(2, 9)), a = L - rng.choice(steps), c = static_cast<int>(rng.randint(-3, 4));
     const int b = (L - a) * p, d = L - c * p;
     return {f("A matrix has the rows ({}, {}) and ({}, {}). It does not turn the arrow ({}, 1). By which factor does it stretch this arrow?", num(a), num(b), num(c), num(d), num(p)), static_cast<double>(L), "",
-            f("Multiply:\nrow 1: {} · ({}) {} · 1 = {}\nrow 2: {} · ({}) {} · 1 = {}\nThe result ({}, {}) is {} times ({}, 1). So the eigenvalue is {}.", num(a), num(p), term(b), num(L * p), num(c), num(p), term(d), num(L), num(L * p), num(L), L, num(p), L)};
+            f("Multiply:\nrow 1: {} · {} {} · 1 = {}\nrow 2: {} · {} {} · 1 = {}\nThe result ({}, {}) is {} times ({}, 1). So the eigenvalue is {}.", num(a), factor(p), term(b), num(L * p), num(c), factor(p), term(d), num(L), num(L * p), num(L), L, num(p), L)};
 }
 
 inline Problem largest_eigenvalue(Random& rng) {
@@ -39,10 +41,12 @@ inline Problem largest_eigenvalue(Random& rng) {
 }
 
 inline Problem after_n_steps(Random& rng) {
-    const int L = static_cast<int>(rng.randint(2, 5)), n = static_cast<int>(rng.randint(3, 6)), p = static_cast<int>(rng.randint(1, 4)), q = static_cast<int>(rng.randint(1, 5));
+    // The answer stays near 1,000 at most, and the tolerance is tight: forgetting the part that does not grow is a mistake.
+    const int L = static_cast<int>(rng.randint(2, 5)), n = static_cast<int>(rng.randint(3, 8 - L)), p = static_cast<int>(rng.randint(1, 4)), q = static_cast<int>(rng.randint(1, 5));
     const double x = p * std::pow(L, n) + q;
     return {f("A matrix stretches the arrow ({}, 1) by the factor {} and does not change the arrow ({}, −1). You start with their sum, ({}, 0), and apply the matrix {} times. What is the first number of the result?", p, L, q, p + q, n), x, "",
-            f("Split the start: ({}, 0) = ({}, 1) + ({}, −1). Each part goes its own way:\nfirst part: {}^{} · {} = {:,.0f}, second part: 1 · {} = {}\nTogether: {:,.0f}", p + q, p, q, L, n, p, p * std::pow(L, n), q, q, x)};
+            f("Split the start: ({}, 0) = ({}, 1) + ({}, −1). Each part goes its own way:\nfirst part: {}^{} · {} = {:,.0f}, second part: 1 · {} = {}\nTogether: {:,.0f}", p + q, p, q, L, n, p, p * std::pow(L, n), q, q, x),
+            0.0005};
 }
 
 // ---------------------------------------------------------------- powers of a matrix
@@ -50,7 +54,7 @@ inline Problem after_n_steps(Random& rng) {
 inline Problem memory_left(Random& rng) {
     const int pct = static_cast<int>(rng.randint(90, 99)), n = static_cast<int>(rng.randint(2, 12)) * 5;
     const double x = 100 * std::pow(pct / 100.0, n);
-    return {f("An RNN multiplies its memory by the same matrix in every step (no other effects). The largest eigenvalue has the size {:.2f}. How many percent of the slowest part of the memory are left after {} steps?", pct / 100.0, n), x, "%",
+    return {f("An RNN multiplies its memory by the same matrix in every step (no other effects). The largest eigenvalue has the size {:.2f}. How many percent of the part that fades most slowly are left after {} steps?", pct / 100.0, n), x, "%",
             f("Every step multiplies this part by {:.2f}:\n{:.2f}^{} = {:.4g}, that is {:.4g}%.", pct / 100.0, pct / 100.0, n, x / 100, x)};
 }
 
@@ -62,7 +66,8 @@ inline Problem steps_until_faint(Random& rng) {
 }
 
 inline Problem one_click(Random& rng) {
-    const int pages = static_cast<int>(rng.randint(3, 10)), links_a = static_cast<int>(rng.randint(1, 4)), links_b = static_cast<int>(rng.randint(1, 5));
+    const int pages = static_cast<int>(rng.randint(3, 10)), most = pages - 1;  // a page links to other pages only
+    const int links_a = static_cast<int>(rng.randint(1, std::min(4, most))), links_b = static_cast<int>(rng.randint(1, std::min(5, most)));
     const int share_a = static_cast<int>(rng.randint(5, 30)), share_b = static_cast<int>(rng.randint(5, 30));
     const double in = share_a / static_cast<double>(links_a) + share_b / static_cast<double>(links_b), x = 0.85 * in + 15.0 / pages;
     return {f("PageRank with d = 0.85 on a web of {} pages. Only two pages link to page Z: page A (now {}% of the surfers, {} in total) and page B ({}%, {} in total). What share does Z have after the next step?", pages, share_a, links(links_a), share_b,
@@ -173,7 +178,8 @@ inline Problem slope_by_hand(Random& rng) {
     for (int t = 0; t < 4; ++t) y.push_back(start + slope * t + k * wiggle[t]), mean += y.back() / 4;
     for (int t = 0; t < 4; ++t) products += (t - 1.5) * (y[t] - mean);
     return {f("Four measurements at t = 0, 1, 2, 3: {:g}, {:g}, {:g}, {:g}. What is the slope of the least-squares line?", y[0], y[1], y[2], y[3]), static_cast<double>(slope), "",
-            f("Measure from the middle: t̄ = 1.5, ȳ = {:g}.\nSum of the products (t − 1.5)(y − ȳ): {}\nSum of the squares (t − 1.5)²: 2.25 + 0.25 + 0.25 + 2.25 = 5\nSlope = {} / 5 = {}", mean, num(products), num(products), num(slope))};
+            f("Measure from the middle: t̄ = 1.5, ȳ = {:g}.\nThe products (t − 1.5)(y − ȳ): (−1.5) · {} + (−0.5) · {} + 0.5 · {} + 1.5 · {} = {}\nThe squares (t − 1.5)²: 2.25 + 0.25 + 0.25 + 2.25 = 5\nSlope = {} / 5 = {}", mean, factor(y[0] - mean), factor(y[1] - mean), factor(y[2] - mean),
+              factor(y[3] - mean), num(products), num(products), num(slope))};
 }
 
 inline Problem when_is_it_full(Random& rng) {
@@ -182,7 +188,7 @@ inline Problem when_is_it_full(Random& rng) {
     const int y0 = start - k, y1 = start + slope + 2 * k, y2 = start + 2 * slope - k;
     const double x = (limit - start) / static_cast<double>(slope);
     return {f("A disk held {}, {} and {} TB at the start of month 0, 1 and 2. Fit a line by least squares. In which month (as a decimal number) does it reach {} TB?", y0, y1, y2, limit), x, "",
-            f("t̄ = 1, ȳ = {}. The products: (−1)({}) + 0 + 1 · {} = {}, the squares of t: 2. So the slope is {}.\nThe line goes through the middle, so it starts at {} − {} = {}.\n{} + {} t = {} gives t = {:.4g}", start + slope, num(-slope - k), num(slope - k), 2 * slope,
+            f("t̄ = 1, ȳ = {}.\nThe products (t − 1)(y − ȳ): (−1) · {} + 0 · {} + 1 · {} = {}\nThe squares (t − 1)²: 1 + 0 + 1 = 2. So the slope is {}.\nThe line goes through the middle, so it starts at {} − {} = {}.\n{} + {} t = {} gives t = {:.4g}", start + slope, factor(-slope - k), factor(2 * k), factor(slope - k), 2 * slope,
               slope, start + slope, slope, start, start, slope, limit, x)};
 }
 

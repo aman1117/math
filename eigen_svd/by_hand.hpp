@@ -25,10 +25,11 @@ using namespace lab;
 
 /// The two eigenvalues of [a b; c d], the larger one (by size) first. They solve
 /// λ² − (a + d) λ + (ad − bc) = 0. If the number under the root is negative they are complex, and the
-/// matrix turns every arrow.
+/// matrix turns every arrow. That number is ((a + d)/2)² − (ad − bc). Written as ((a − d)/2)² + bc it is
+/// the same, but nothing large cancels, so 10⁹ + 1 and 10⁹ − 1 stay two eigenvalues.
 inline std::array<std::complex<double>, 2> eigenvalues(const ArrD& M) {
-    const double half_sum = (M(0, 0) + M(1, 1)) / 2, product = M(0, 0) * M(1, 1) - M(0, 1) * M(1, 0);
-    const std::complex<double> root = std::sqrt(std::complex<double>(half_sum * half_sum - product));
+    const double half_sum = (M(0, 0) + M(1, 1)) / 2, half_gap = (M(0, 0) - M(1, 1)) / 2;
+    const std::complex<double> root = std::sqrt(std::complex<double>(half_gap * half_gap + M(0, 1) * M(1, 0)));
     const std::complex<double> p = half_sum + root, q = half_sum - root;
     return std::abs(p) >= std::abs(q) ? std::array{p, q} : std::array{q, p};
 }
@@ -48,10 +49,13 @@ inline ArrD arrow_at(double degrees) {
     return ArrD::of({std::cos(t), std::sin(t)});
 }
 
-/// By how many degrees does M turn this arrow? Between −180 and 180, positive to the left.
+/// By how many degrees does M turn this arrow? Between −180 and 180, positive to the left. A half turn is
+/// always 180, and an arrow that M sends to zero counts as not turned.
 inline double turned_by(const ArrD& M, const ArrD& x) {
     const ArrD y = matmul(M, x);
-    return std::atan2(x[0] * y[1] - x[1] * y[0], dot(x, y)) * 180 / std::numbers::pi;
+    if (norm(y) <= 1e-12 * norm(M) * norm(x)) return 0;
+    const double turn = std::atan2(x[0] * y[1] - x[1] * y[0], dot(x, y)) * 180 / std::numbers::pi;
+    return turn < -180 + 1e-9 ? 180 : turn;
 }
 
 /// Power iteration: multiply again and again, and scale back to length 1 each time. The direction

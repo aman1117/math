@@ -81,6 +81,12 @@ void check_eigenvectors(Checks& checks) {
     const ArrD quarter = ArrD::of({{0, -1}, {1, 0}}), slide = ArrD::of({{1, 1}, {0, 1}});
     checks.report("a quarter turn: λ = ±i, every arrow turned by 90°", near(eigenvalues(quarter)[0].real(), 0) && near(std::abs(eigenvalues(quarter)[0].imag()), 1) && near(turned_by(quarter, arrow_at(17)), 90));
     checks.report("the rows (1, 1), (0, 1): only the direction (1, 0)", near(eigenvalues(slide)[0].real(), 1) && near(eigenvalues(slide)[1].real(), 1) && near(turned_by(slide, vec({1, 0})), 0) && turned_by(slide, vec({1, 1e-3})) < 0 && turned_by(slide, vec({1, -1e-3})) < 0);
+    const ArrD huge = ArrD::of({{1e9, 1}, {1, 1e9}}), flat = ArrD::of({{1, 0}, {0, 0}});
+    const auto h = eigenvalues(huge);
+    checks.report("huge numbers: 10⁹ + 1 and 10⁹ − 1 with the directions (1, 1) and (1, −1)", h[0].real() == 1e9 + 1 && h[1].real() == 1e9 - 1 && near(std::abs(dot(eigenvector(huge, h[0].real()), vec({1, -1}))), 0) && near(std::abs(dot(eigenvector(huge, h[1].real()), vec({1, 1}))), 0));
+    bool half_turn = true;
+    for (int a = -90; a < 90; ++a) half_turn &= turned_by(eye(2) * -1.0, arrow_at(a)) > 179.999;
+    checks.report("a half turn is always 180° and never −180°; an arrow that becomes (0, 0) is not turned", half_turn && turned_by(flat, arrow_at(-90)) == 0);
     const ArrD spiral = ArrD::of({{0.6, -0.9}, {0.5, 0.7}});
     const double per_step = std::pow(norm(matmul(power(spiral, 400), vec({1, 0}))), 1.0 / 400);
     checks.report("complex λ: its size is the average stretch per step", near(per_step, std::abs(eigenvalues(spiral)[0]), 2e-3), f("{:.4f} and {:.4f}", per_step, std::abs(eigenvalues(spiral)[0])));
@@ -131,6 +137,11 @@ void check_powers(Checks& checks) {
     const ArrD M = ArrD::of({{2, 2}, {1, 3}}), found = power_iteration(M, vec({3, 0}), 10), goal = vec({1, 1}) / std::sqrt(2.0);
     checks.report("power iteration finds (1, 1): after 10 steps the wrong part is a millionth", norm(found - goal) < 2e-6 && std::pow(4, -10) < 1e-6);
 
+    const ArrD minus = ArrD::of({{-3, 1}, {1, -3}}), swap = ArrD::of({{0, 2}, {2, 0}});  // eigenvalues −4 and −2, 2 and −2
+    const ArrD late = power_iteration(minus, vec({3, 0}), 60), later = power_iteration(minus, vec({3, 0}), 61);
+    checks.report("λ₁ = −4: the arrow stays on the line of (1, −1) and turns around in every step", near(late[0] + late[1], 0) && same(late + later, vec({0, 0})));
+    checks.report("2 and −2: the arrow never settles, but its length doubles per step on average", !same(power_iteration(swap, vec({1, 0}), 60), power_iteration(swap, vec({1, 0}), 61), 0.5) && same(matmul(power(swap, 10), vec({1, 0})), vec({1024, 0})));
+
     const ArrD P = ArrD::of({{0, 0, 1}, {0.5, 0, 0}, {0.5, 1, 0}});
     checks.report("PageRank without jumps: (0.4, 0.2, 0.4) stays", same(matmul(P, vec({0.4, 0.2, 0.4})), vec({0.4, 0.2, 0.4})));
     ArrD x = full({3}, 1.0 / 3);
@@ -150,14 +161,15 @@ void check_powers(Checks& checks) {
         for (int k = 0; k < 400; ++k) end = pagerank_step(web, end, 0.85);
         double error = sum(abs(y - end));
         for (int k = 0; k < 50; ++k) {
+            const ArrD old = y;
             y = pagerank_step(web, y, 0.85);
             const double next = sum(abs(y - end));
-            shrinks &= next <= 0.85 * error + 1e-15;
+            shrinks &= next <= 0.85 * error + 1e-15 && sum(abs(pagerank_step(web, y, 0.85) - y)) <= 0.85 * sum(abs(y - old)) + 1e-15;
             if (error > 1e-12) worst = std::max(worst, next / error);
             error = next;
         }
     }
-    checks.report("webs with 3, 30 and 300 pages: the total error shrinks by at least 15% per step", shrinks, f("largest factor {:.3f}", worst));
+    checks.report("webs with 3, 30 and 300 pages: the error and the change shrink by at least 15% per step", shrinks, f("largest factor {:.3f}", worst));
     checks.report("0.85⁵⁰ = 0.0003", near(std::pow(0.85, 50), 0.0003, 5e-5));
 
     const ArrD A = ArrD::of({{-0.5, 0.2}, {0.1, -0.4}});
@@ -197,7 +209,7 @@ void check_symmetric(Checks& checks) {
     checks.report("spread = u · S u in 360 directions, never above 6 or below 1", formula && between);
 
     Generator rng(2);
-    bool theorem = true, best = true, second = true;
+    bool theorem = true, best = true, second = true, pair = true;
     for (int k = 0; k < 40; ++k) {
         const i64 n = rng.integers(2, 8);
         const ArrD R = randn(rng, {n, n}), T = R + R.t();
@@ -211,10 +223,13 @@ void check_symmetric(Checks& checks) {
             ArrD w = u - top * dot(u, top);  // the part at a right angle to the best direction
             w /= norm(w);
             second &= near(dot(matmul(T, w), top), 0, 1e-9) && dot(w, matmul(T, w)) <= e.values[n - 2] + 1e-9;
+            const ArrD two = random_frame(rng, n, 2);
+            pair &= sum(two * matmul(T, two)) <= e.values[n - 1] + e.values[n - 2] + 1e-9;
         }
     }
     checks.report("40 random symmetric matrices: n eigenvectors at right angles", theorem);
     checks.report("no direction beats the first one, and at a right angle none beats the second", best && second);
+    checks.report("no two directions at a right angle beat the first two together", pair);
     const ArrD u = arrow_at(75), w = arrow_at(165);
     const auto spread_at = [&](double t) {
         const ArrD v = u + w * t;
@@ -393,6 +408,7 @@ void check_least_squares(Checks& checks) {
     checks.report("lstsq, polyfit and the normal equations agree", same(lstsq(A, Y), vec({10, 2})) && same(polyfit(ArrD::from(t), Y, 1), vec({2, 10})) && same(solve(AtA, Aty), vec({10, 2})));
     checks.report("the misses stand at a right angle to both columns", same(matmul(A.t(), Y - matmul(A, vec({10, 2}))), vec({0, 0})));
     checks.report("R² = 0.77 = square of the correlation 0.877", near(r_squared(best, t, y), 0.77, 5e-3) && near(correlation(t, y), 0.877, 5e-4) && near(r_squared(best, t, y), std::pow(correlation(t, y), 2)));
+    checks.report("Pythagoras around the mean: 26 = 6 + 2² · 5, and R² = b² Var(t) / Var(y)", near(squares(flat), squares(best) + best.slope * best.slope * 5) && near(r_squared(best, t, y), best.slope * best.slope * variance(t) / variance(y)));
     bool pythagoras = true;
     for (int k = 0; k < 1000; ++k) {
         const ArrD X = randn(rng, {7, 3}), z = randn(rng, {7}), beta = lstsq(X, z), other = randn(rng, {3}), r = z - matmul(X, beta), s = matmul(X, other - beta);
