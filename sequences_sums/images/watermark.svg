@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 758.45 362" width="1011.27" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23.48" width="712.82" height="300.86"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="758.45" height="362" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="39.18" y="191.84" width="582.2" height="99.62" fill="#f3f3f3"/>
+<path d="M39.18 191.84L621.38 191.84" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1 1.65"/>
+<path d="M79.8 251.61L147.5 251.61 147.5 191.84 215.19 191.84 215.19 191.84 282.89 191.84 282.89 112.15 350.59 112.15 350.59 112.15 418.28 112.15 418.28 112.15 485.98 112.15 485.98 52.37 553.68 52.37 553.68 52.37 621.38 52.37 621.38 52.37" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M79.8 311.39L147.5 311.39 147.5 251.61 215.19 251.61 215.19 251.61 282.89 251.61 282.89 171.92 350.59 171.92 350.59 171.92 418.28 171.92 418.28 171.92 485.98 171.92 485.98 112.15 553.68 112.15 553.68 112.15 621.38 112.15 621.38 112.15" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+<path d="M39.18 24.48L39.18 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 323.34L750 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M79.8 323.34L79.8 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="79.8" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M147.5 323.34L147.5 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="147.5" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M215.19 323.34L215.19 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="215.19" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M282.89 323.34L282.89 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="282.89" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M350.59 323.34L350.59 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="350.59" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M418.28 323.34L418.28 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="418.28" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M485.98 323.34L485.98 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="485.98" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M553.68 323.34L553.68 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="553.68" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="394.59" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">clicks in the order in which they arrive</text>
+<path d="M39.18 291.46L35.68 291.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="294.16" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 251.61L35.68 251.61" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="254.31" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M39.18 211.77L35.68 211.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="214.47" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M39.18 171.92L35.68 171.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="174.62" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 132.07L35.68 132.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="134.77" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M39.18 92.22L35.68 92.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="94.92" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M39.18 52.37L35.68 52.37" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="55.07" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<text x="11.28" y="176.88" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.91)">time of the click (s)</text>
+<text x="88.6" y="264.47" font-size="10.5" fill="black">2 s</text>
+<text x="156.3" y="204.7" font-size="10.5" fill="black">5 s</text>
+<text x="223.99" y="224.62" font-size="10.5" fill="black">4 s</text>
+<text x="291.69" y="125" font-size="10.5" fill="black">9 s</text>
+<text x="359.39" y="164.85" font-size="10.5" fill="black">7 s</text>
+<text x="427.08" y="244.55" font-size="10.5" fill="#c62828">3 s: too late,</text>
+<text x="427.08" y="257.15" font-size="10.5" fill="#c62828">the window is closed</text>
+<text x="494.78" y="65.23" font-size="10.5" fill="black">12 s</text>
+<text x="562.48" y="105.08" font-size="10.5" fill="black">10 s</text>
+<text x="628.15" y="48.74" font-size="11" fill="#1f5fbf" font-weight="bold">newest so far:</text>
+<text x="628.15" y="61.94" font-size="11" fill="#1f5fbf" font-weight="bold">only up</text>
+<text x="628.15" y="108.52" font-size="11" fill="#2e7d32" font-weight="bold">watermark:</text>
+<text x="628.15" y="121.72" font-size="11" fill="#2e7d32" font-weight="bold">3 s behind it</text>
+<text x="628.15" y="238.02" font-size="11" fill="#777777">window from</text>
+<text x="628.15" y="251.22" font-size="11" fill="#777777">0 to 5 s</text>
+<path d="M201.51 96.04L281.92 190.7" fill="none" stroke="#2e7d32" stroke-width="1.2"/>
+<path d="M276.16 188.24L281.92 190.7 280.43 184.62" fill="none" stroke="#2e7d32" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="188.11" y="76.64" font-size="11" fill="#2e7d32" text-anchor="middle">the watermark passes 5:</text>
+<text x="188.11" y="89.84" font-size="11" fill="#2e7d32" text-anchor="middle">the window closes</text>
+<g clip-path="url(#c0)">
+<circle cx="79.8" cy="251.61" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="147.5" cy="191.84" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="215.19" cy="211.77" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="282.89" cy="112.15" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="350.59" cy="151.99" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="418.28" cy="231.69" r="4.5" fill="#c62828" stroke="#c62828" stroke-width="1"/>
+<circle cx="485.98" cy="52.37" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+<circle cx="553.68" cy="92.22" r="4.5" fill="black" stroke="black" stroke-width="1"/>
+</g>
+<text x="394.59" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">The dots jump up and down, the two lines only go up</text>
+</svg>
