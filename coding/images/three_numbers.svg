@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 333.2" width="1154.67" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="854" height="321.2"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="333.2" fill="#ffffff"/>
+<rect x="25.04" y="40.7" width="166.59" height="127.22" fill="#fbe9e9" rx="9.52" ry="9.52" stroke="#c62828" stroke-width="1.4"/>
+<rect x="236.85" y="40.7" width="166.59" height="127.22" fill="#f1f1f1" rx="9.52" ry="9.52" stroke="#bbbbbb" stroke-width="1.4"/>
+<rect x="448.66" y="40.7" width="166.59" height="127.22" fill="#f1f1f1" rx="9.52" ry="9.52" stroke="#bbbbbb" stroke-width="1.4"/>
+<rect x="660.47" y="40.7" width="166.59" height="127.22" fill="#f1f1f1" rx="9.52" ry="9.52" stroke="#bbbbbb" stroke-width="1.4"/>
+<rect x="36.94" y="51.1" width="142.79" height="43.95" fill="white" rx="6.78" ry="6.78" stroke="#c62828" stroke-width="1.1"/>
+<rect x="36.94" y="108.93" width="142.79" height="43.95" fill="white" rx="6.78" ry="6.78" stroke="#c62828" stroke-width="1.1"/>
+<rect x="248.75" y="51.1" width="142.79" height="43.95" fill="white" rx="6.78" ry="6.78" stroke="#bbbbbb" stroke-width="1.1"/>
+<rect x="248.75" y="108.93" width="142.79" height="43.95" fill="#cfe8cf" rx="6.78" ry="6.78" stroke="#2e7d32" stroke-width="2"/>
+<path d="M320.15 156.35L320.15 225.25" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M320.15 230.37L316.95 223.97 323.35 223.97Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="460.56" y="51.1" width="142.79" height="43.95" fill="white" rx="6.78" ry="6.78" stroke="#bbbbbb" stroke-width="1.1"/>
+<rect x="460.56" y="108.93" width="142.79" height="43.95" fill="#cfe8cf" rx="6.78" ry="6.78" stroke="#2e7d32" stroke-width="2"/>
+<path d="M531.96 156.35L531.96 225.25" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M531.96 230.37L528.76 223.97 535.16 223.97Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="672.37" y="51.1" width="142.79" height="43.95" fill="white" rx="6.78" ry="6.78" stroke="#bbbbbb" stroke-width="1.1"/>
+<rect x="672.37" y="108.93" width="142.79" height="43.95" fill="#cfe8cf" rx="6.78" ry="6.78" stroke="#2e7d32" stroke-width="2"/>
+<path d="M743.77 156.35L743.77 225.25" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M743.77 230.37L740.57 223.97 746.97 223.97Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="108.34" y="76.05" font-size="11" fill="#c98b8b" text-anchor="middle">a1 = 3</text>
+<text x="108.34" y="133.87" font-size="11" fill="#c98b8b" text-anchor="middle">a2 = 1</text>
+<text x="320.15" y="76.05" font-size="11" fill="#1a1a1a" text-anchor="middle">b1 = 4</text>
+<text x="320.15" y="133.87" font-size="11" fill="#1a1a1a" text-anchor="middle">b2 = 2</text>
+<text x="531.96" y="76.05" font-size="11" fill="#1a1a1a" text-anchor="middle">a1 + b1 = 7</text>
+<text x="531.96" y="133.87" font-size="11" fill="#1a1a1a" text-anchor="middle">a2 + b2 = 3</text>
+<text x="743.77" y="76.05" font-size="11" fill="#1a1a1a" text-anchor="middle">a2 + b1 = 5</text>
+<text x="743.77" y="133.87" font-size="11" fill="#1a1a1a" text-anchor="middle">a1 + a2 + b2 = 6</text>
+<text x="108.34" y="25.16" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">disk 1: dead</text>
+<text x="320.15" y="25.16" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">disk 2</text>
+<text x="531.96" y="25.16" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">disk 3</text>
+<text x="743.77" y="25.16" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">disk 4</text>
+<text x="446.28" y="261.5" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">a2 = 3 − 2 = 1          a1 = 6 − 3 = 3</text>
+<text x="446.28" y="302.73" font-size="11" fill="#2e7d32" text-anchor="middle">3 numbers travel. Rebuilding everything from two whole disks would need 4.</text>
+</svg>

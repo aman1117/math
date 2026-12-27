@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 851.6 362" width="1135.47" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="839.6" height="350"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="851.6" height="362" fill="#ffffff"/>
+<rect x="163.37" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="56.34" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="163.37" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="102.3" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="163.37" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="148.26" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="163.37" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="194.23" width="63.45" height="41.58" fill="#dbe8fb" stroke="white" stroke-width="1.6"/>
+<rect x="163.37" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="255.51" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="163.37" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="226.82" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="290.28" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="353.73" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="417.19" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<rect x="480.64" y="301.47" width="63.45" height="41.58" fill="#fde5cc" stroke="white" stroke-width="1.6"/>
+<text x="153.21" y="79.97" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold" xml:space="preserve">disk 0  (x = 0)</text>
+<text x="195.09" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">E</text>
+<text x="195.09" y="89.24" font-size="10" fill="#777777" text-anchor="middle">69</text>
+<text x="258.55" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">r</text>
+<text x="258.55" y="89.24" font-size="10" fill="#777777" text-anchor="middle">114</text>
+<text x="322" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a</text>
+<text x="322" y="89.24" font-size="10" fill="#777777" text-anchor="middle">97</text>
+<text x="385.46" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">s</text>
+<text x="385.46" y="89.24" font-size="10" fill="#777777" text-anchor="middle">115</text>
+<text x="448.91" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">u</text>
+<text x="448.91" y="89.24" font-size="10" fill="#777777" text-anchor="middle">117</text>
+<text x="512.37" y="72.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">r</text>
+<text x="512.37" y="89.24" font-size="10" fill="#777777" text-anchor="middle">114</text>
+<text x="153.21" y="125.93" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold" xml:space="preserve">disk 1  (x = 1)</text>
+<text x="195.09" y="118.67" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<text x="195.09" y="135.21" font-size="10" fill="#777777" text-anchor="middle">101</text>
+<text x="258.55" y="117.86" font-size="9" fill="#1a1a1a" text-anchor="middle">(space)</text>
+<text x="258.55" y="135.21" font-size="10" fill="#777777" text-anchor="middle">32</text>
+<text x="322" y="118.67" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">c</text>
+<text x="322" y="135.21" font-size="10" fill="#777777" text-anchor="middle">99</text>
+<text x="385.46" y="118.67" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">o</text>
+<text x="385.46" y="135.21" font-size="10" fill="#777777" text-anchor="middle">111</text>
+<text x="448.91" y="118.67" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d</text>
+<text x="448.91" y="135.21" font-size="10" fill="#777777" text-anchor="middle">100</text>
+<text x="512.37" y="118.67" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<text x="512.37" y="135.21" font-size="10" fill="#777777" text-anchor="middle">101</text>
+<text x="153.21" y="171.89" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold" xml:space="preserve">disk 2  (x = 2)</text>
+<text x="195.09" y="164.64" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">s</text>
+<text x="195.09" y="181.17" font-size="10" fill="#777777" text-anchor="middle">115</text>
+<text x="258.55" y="163.83" font-size="9" fill="#1a1a1a" text-anchor="middle">(space)</text>
+<text x="258.55" y="181.17" font-size="10" fill="#777777" text-anchor="middle">32</text>
+<text x="322" y="164.64" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">s</text>
+<text x="322" y="181.17" font-size="10" fill="#777777" text-anchor="middle">115</text>
+<text x="385.46" y="164.64" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">a</text>
+<text x="385.46" y="181.17" font-size="10" fill="#777777" text-anchor="middle">97</text>
+<text x="448.91" y="164.64" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">v</text>
+<text x="448.91" y="181.17" font-size="10" fill="#777777" text-anchor="middle">118</text>
+<text x="512.37" y="164.64" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">e</text>
+<text x="512.37" y="181.17" font-size="10" fill="#777777" text-anchor="middle">101</text>
+<text x="153.21" y="217.85" font-size="10.5" fill="#1f5fbf" text-anchor="end" font-weight="bold" xml:space="preserve">disk 3  (x = 3)</text>
+<text x="195.09" y="209.79" font-size="9" fill="#1a1a1a" text-anchor="middle">(space)</text>
+<text x="195.09" y="227.13" font-size="10" fill="#777777" text-anchor="middle">32</text>
+<text x="258.55" y="210.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">$</text>
+<text x="258.55" y="227.13" font-size="10" fill="#777777" text-anchor="middle">36</text>
+<text x="322" y="210.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">$</text>
+<text x="322" y="227.13" font-size="10" fill="#777777" text-anchor="middle">36</text>
+<text x="385.46" y="210.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">$</text>
+<text x="385.46" y="227.13" font-size="10" fill="#777777" text-anchor="middle">36</text>
+<text x="448.91" y="210.6" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">!</text>
+<text x="448.91" y="227.13" font-size="10" fill="#777777" text-anchor="middle">33</text>
+<text x="512.37" y="209.79" font-size="9" fill="#1a1a1a" text-anchor="middle">(empty)</text>
+<text x="512.37" y="227.13" font-size="10" fill="#777777" text-anchor="middle">0</text>
+<text x="153.21" y="279.14" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold" xml:space="preserve">extra disk  (x = 4)</text>
+<text x="195.09" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">94</text>
+<text x="258.55" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">101</text>
+<text x="322" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">109</text>
+<text x="385.46" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">127</text>
+<text x="448.91" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">230</text>
+<text x="512.37" y="279.27" font-size="11" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="153.21" y="325.1" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold" xml:space="preserve">extra disk  (x = 5)</text>
+<text x="195.09" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">73</text>
+<text x="258.55" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">222</text>
+<text x="322" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">140</text>
+<text x="385.46" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">168</text>
+<text x="448.91" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">126</text>
+<text x="512.37" y="325.23" font-size="11" fill="#1a1a1a" text-anchor="middle">56</text>
+<rect x="161.84" y="50.65" width="66.5" height="295.47" fill="none" rx="6.09" ry="6.09" stroke="#2e7d32" stroke-width="2.4"/>
+<text x="569.48" y="79.41" font-size="12.5" fill="#2e7d32" font-weight="bold">One column = one curve</text>
+<text x="569.48" y="122.75" font-size="11" fill="#1a1a1a">69, 101, 115 and 32 are its heights</text>
+<text x="569.48" y="135.95" font-size="11" fill="#1a1a1a">at x = 0, 1, 2 and 3.</text>
+<text x="569.48" y="190.6" font-size="11" fill="#1a1a1a">These 4 points fix the curve</text>
+<text x="569.48" y="203.8" font-size="11" fill="#1a1a1a">c0 + c1·x + c2·x² + c3·x³.</text>
+<text x="569.48" y="289.05" font-size="11" fill="#1a1a1a">Its heights at x = 4 and x = 5 are</text>
+<text x="569.48" y="302.25" font-size="11" fill="#1a1a1a">94 and 73. Any 4 of the 6 numbers</text>
+<text x="569.48" y="315.45" font-size="11" fill="#1a1a1a">give the same curve again.</text>
+<text x="353.73" y="31.26" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">&quot;Erasure codes save $$$!&quot;, cut into 4 rows</text>
+</svg>

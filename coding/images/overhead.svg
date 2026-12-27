@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 636.05 354.8" width="848.07" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="32.62" y="23" width="595.98" height="294.14"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="636.05" height="354.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M100.36 232.67L167.1 173.05 233.84 113.43 300.58 53.81" fill="none" stroke="#d9730d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="100.36" cy="232.67" r="4.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="167.1" cy="173.05" r="4.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="233.84" cy="113.43" r="4.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="300.58" cy="53.81" r="4.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<path d="M33.62 292.29L43.19 291.44 52.75 290.58 62.32 289.73 71.88 288.87 81.45 288.02 91.02 287.16 100.58 286.31 110.15 285.46 119.71 284.6 129.28 283.75 138.85 282.89 148.41 282.04 157.98 281.18 167.54 280.33 177.11 279.47 186.68 278.62 196.24 277.76 205.81 276.91 215.37 276.06 224.94 275.2 234.51 274.35 244.07 273.49 253.64 272.64 263.2 271.78 272.77 270.93 282.34 270.07 291.9 269.22 301.47 268.36 311.03 267.51 320.6 266.66 330.17 265.8 339.73 264.95 349.3 264.09 358.86 263.24 368.43 262.38 377.99 261.53 387.56 260.67 397.13 259.82 406.69 258.96 416.26 258.11 425.82 257.25 435.39 256.4 444.96 255.55 454.52 254.69 464.09 253.84 473.65 252.98 483.22 252.13 492.79 251.27 502.35 250.42 511.92 249.56 521.48 248.71 531.05 247.85 540.62 247 550.18 246.15 559.75 245.29 569.31 244.44 578.88 243.58 588.45 242.73 598.01 241.87 607.58 241.02" fill="none" stroke="#1f5fbf" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5.92 2.56"/>
+<path d="M33.62 292.29L627.6 292.29" fill="none" stroke="#777777" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="1.3 2.15"/>
+</g>
+<path d="M33.62 24L33.62 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 316.14L627.6 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M33.62 316.14L33.62 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="33.62" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M100.36 316.14L100.36 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="100.36" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M167.1 316.14L167.1 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="167.1" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M233.84 316.14L233.84 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="233.84" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M300.58 316.14L300.58 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="300.58" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">4</text>
+<path d="M367.32 316.14L367.32 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="367.32" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">5</text>
+<path d="M434.06 316.14L434.06 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="434.06" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M500.8 316.14L500.8 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="500.8" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">7</text>
+<path d="M567.53 316.14L567.53 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="567.53" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">8</text>
+<text x="330.61" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">how many lost disks the data survives, whichever they are</text>
+<path d="M33.62 292.29L30.12 292.29" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="294.99" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M33.62 232.67L30.12 232.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="235.37" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M33.62 173.05L30.12 173.05" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="175.75" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M33.62 113.43L30.12 113.43" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="116.13" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M33.62 53.81L30.12 53.81" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="27.12" y="56.51" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<text x="11.28" y="173.04" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 170.07)">bytes on disk per byte of data</text>
+<text x="88.35" y="227.49" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">2 copies</text>
+<text x="155.09" y="167.87" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">3 copies</text>
+<text x="221.82" y="108.24" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">4 copies</text>
+<text x="288.56" y="48.62" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">5 copies</text>
+<text x="447.4" y="273.53" font-size="10" fill="#1f5fbf">10 data shards</text>
+<g clip-path="url(#c0)">
+<circle cx="167.1" cy="262.48" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="167.1" y="253.39" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">4 + 2</text>
+<g clip-path="url(#c0)">
+<circle cx="233.84" cy="262.48" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="237.17" y="253.39" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">6 + 3</text>
+<g clip-path="url(#c0)">
+<circle cx="300.58" cy="268.44" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="308.59" y="263.53" font-size="10.5" fill="#1f5fbf" font-weight="bold">10 + 4</text>
+<g clip-path="url(#c0)">
+<circle cx="233.84" cy="281.77" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="243.85" y="285.8" font-size="10.5" fill="#1f5fbf" font-weight="bold">17 + 3</text>
+<g clip-path="url(#c0)">
+<circle cx="567.53" cy="244.6" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="567.53" y="234.31" font-size="10.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">10 + 8</text>
+<text x="617.59" y="303.97" font-size="10" fill="#777777" text-anchor="end">the data itself</text>
+<text x="330.61" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Copies pay a whole byte for every extra loss, shards only a small part</text>
+</svg>

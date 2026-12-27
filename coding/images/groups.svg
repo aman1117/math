@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902 311.6" width="1202.67" height="415.47" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="890" height="299.6"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902" height="311.6" fill="#ffffff"/>
+<rect x="14.64" y="125.04" width="358.08" height="85.63" fill="#f1f1f1" rx="9.6" ry="9.6" stroke="#bbbbbb" stroke-width="1.1"/>
+<rect x="384.24" y="125.04" width="358.08" height="85.63" fill="#f1f1f1" rx="9.6" ry="9.6" stroke="#bbbbbb" stroke-width="1.1"/>
+<path d="M46.8 139.14L128.17 76.98" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M132.24 73.87L129.1 80.3 125.21 75.22Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M95.76 139.14L135.68 78.16" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M138.48 73.87L137.65 80.98 132.3 77.48Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M193.68 139.14L153.76 78.16" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M150.96 73.87L157.14 77.48 151.79 80.98Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M242.64 139.14L161.27 76.98" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M157.2 73.87L164.23 75.22 160.34 80.3Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M291.6 139.14L168 76.2" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M163.44 73.87L170.6 73.93 167.69 79.63Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M340.56 139.14L174.46 75.7" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M169.68 73.87L176.8 73.17 174.52 79.15Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="25.2" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="74.16" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="123.12" y="143.05" width="43.2" height="49.6" fill="#f7c1c1" rx="6.48" ry="6.48" stroke="#c62828" stroke-width="1.5"/>
+<rect x="172.08" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="221.04" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="270" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="318.96" y="143.05" width="43.2" height="49.6" fill="#cfe8cf" rx="6.48" ry="6.48" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="194.16" y="235.95" font-size="10.5" fill="#777777" text-anchor="middle">group 0: L0 is the XOR of its 6 data shards</text>
+<rect x="394.8" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="443.76" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="492.72" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="541.68" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="590.64" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="639.6" y="143.05" width="43.2" height="49.6" fill="#dbe8fb" rx="6.48" ry="6.48" stroke="#1f5fbf" stroke-width="1.5"/>
+<rect x="688.56" y="143.05" width="43.2" height="49.6" fill="#cfe8cf" rx="6.48" ry="6.48" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="563.76" y="235.95" font-size="10.5" fill="#777777" text-anchor="middle">group 1: L1 is the XOR of its 6 data shards</text>
+<rect x="776.4" y="143.05" width="43.2" height="49.6" fill="#fde5cc" rx="6.48" ry="6.48" stroke="#d9730d" stroke-width="1.5"/>
+<rect x="825.36" y="143.05" width="43.2" height="49.6" fill="#fde5cc" rx="6.48" ry="6.48" stroke="#d9730d" stroke-width="1.5"/>
+<text x="822.96" y="235.95" font-size="10.5" fill="#777777" text-anchor="middle">over all 12</text>
+<rect x="108.72" y="20.36" width="72" height="49.6" fill="#dbe8fb" rx="6.84" ry="6.84" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="231.6" y="37.82" font-size="11.5" fill="#2e7d32" font-weight="bold">XOR of the 6 others in its group: 6 shards travel.</text>
+<text x="231.6" y="71.62" font-size="11" fill="#1a1a1a">A 12 + 4 Reed-Solomon code needs 12.</text>
+<text x="462" y="288.3" font-size="11" fill="#1a1a1a" text-anchor="middle">16 disks for the data of 12 in both cases: 1.33 bytes per byte</text>
+<text x="46.8" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d0</text>
+<text x="95.76" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d1</text>
+<text x="144.72" y="170.82" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">✗</text>
+<text x="193.68" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d3</text>
+<text x="242.64" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d4</text>
+<text x="291.6" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d5</text>
+<text x="340.56" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">L0</text>
+<text x="416.4" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d6</text>
+<text x="465.36" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d7</text>
+<text x="514.32" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d8</text>
+<text x="563.28" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d9</text>
+<text x="612.24" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d10</text>
+<text x="661.2" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">d11</text>
+<text x="710.16" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">L1</text>
+<text x="798" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">G0</text>
+<text x="846.96" y="170.82" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">G1</text>
+<text x="144.72" y="48.13" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">new d2</text>
+</svg>

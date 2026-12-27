@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 664.85 362" width="886.47" height="482.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23" width="619.22" height="301.34"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="664.85" height="362" fill="#ffffff"/>
+<path d="M39.18 323.34L656.4 323.34" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 291.15L656.4 291.15" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 258.97L656.4 258.97" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 226.78L656.4 226.78" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 194.59L656.4 194.59" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 162.4L656.4 162.4" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 130.22L656.4 130.22" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 98.03L656.4 98.03" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 65.84L656.4 65.84" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M39.18 33.66L656.4 33.66" fill="none" stroke="#e5e5e5" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M132.7 139.87L132.7 199.93" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M132.7 205.05L129.5 198.65 135.9 198.65Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M151.4 172.06L151.4 256.26" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M151.4 261.38L148.2 254.98 154.6 254.98Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M39.18 24L39.18 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 323.34L656.4 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 323.34L39.18 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="39.18" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M179.46 323.34L179.46 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="179.46" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">1.5</text>
+<path d="M319.73 323.34L319.73 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="319.73" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M460.01 323.34L460.01 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="460.01" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">2.5</text>
+<path d="M600.29 323.34L600.29 326.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="600.29" y="337.34" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="347.79" y="351.69" font-size="11" fill="#1a1a1a" text-anchor="middle">bytes on disk per byte of data</text>
+<path d="M39.18 323.34L35.68 323.34" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="326.04" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 291.15L35.68 291.15" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="293.85" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M39.18 258.97L35.68 258.97" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="261.67" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M39.18 226.78L35.68 226.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="229.48" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 194.59L35.68 194.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="197.29" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M39.18 162.4L35.68 162.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="165.1" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M39.18 130.22L35.68 130.22" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="132.92" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<path d="M39.18 98.03L35.68 98.03" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="100.73" font-size="10" fill="#1a1a1a" text-anchor="end">14</text>
+<path d="M39.18 65.84L35.68 65.84" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="68.54" font-size="10" fill="#1a1a1a" text-anchor="end">16</text>
+<path d="M39.18 33.66L35.68 33.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="36.36" font-size="10" fill="#1a1a1a" text-anchor="end">18</text>
+<text x="11.28" y="176.64" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 173.67)">shards sent to rebuild one lost shard</text>
+<rect x="544.38" y="300.95" width="44.54" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="587.66" y="310.08" font-size="10.5" fill="#d9730d" text-anchor="end" font-weight="bold">3 copies</text>
+<rect x="188.02" y="252.67" width="26.17" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="189.28" y="261.8" font-size="10.5" fill="#1f5fbf" font-weight="bold">4 + 2</text>
+<rect x="188.02" y="220.48" width="26.17" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="189.28" y="229.61" font-size="10.5" fill="#1f5fbf" font-weight="bold">6 + 3</text>
+<rect x="159.96" y="152.89" width="32" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="161.22" y="162.02" font-size="10.5" fill="#1f5fbf" font-weight="bold">10 + 4</text>
+<rect x="141.26" y="119.09" width="32" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="142.52" y="128.22" font-size="10.5" fill="#1f5fbf" font-weight="bold">12 + 4</text>
+<rect x="97.25" y="41.84" width="32" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="98.51" y="50.98" font-size="10.5" fill="#1f5fbf" font-weight="bold">17 + 3</text>
+<rect x="60.59" y="203.72" width="64.95" height="25.2" fill="white" rx="1.26" ry="1.26"/>
+<text x="124.28" y="212.85" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">12 + 4 in</text>
+<text x="124.28" y="225.45" font-size="10.5" fill="#2e7d32" text-anchor="end" font-weight="bold">local groups</text>
+<rect x="100.68" y="280.83" width="101.44" height="12.6" fill="white" rx="1.26" ry="1.26"/>
+<text x="151.4" y="289.96" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">10 + 4, regenerating</text>
+<g clip-path="url(#c0)">
+<circle cx="600.29" cy="307.25" r="4.75" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="179.46" cy="258.97" r="4.75" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="179.46" cy="226.78" r="4.75" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="151.4" cy="162.4" r="4.75" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="132.7" cy="130.22" r="4.75" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="88.69" cy="49.75" r="4.75" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="132.7" cy="214.71" r="4.75" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+<circle cx="151.4" cy="271.04" r="4.75" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+</g>
+<text x="347.79" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Fewer disks mean more traffic. Two ideas help</text>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 938.45 354.8" width="1251.27" height="473.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="38.18" y="23" width="281.57" height="294.14"/></clipPath>
+<clipPath id="c1"><rect x="343.81" y="23" width="281.57" height="294.14"/></clipPath>
+<clipPath id="c2"><rect x="649.43" y="23" width="281.57" height="294.14"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="938.45" height="354.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<path d="M63.95 245.49L276.28 73.64" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+</g>
+<path d="M39.18 24L39.18 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M39.18 316.14L318.75 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M63.95 316.14L63.95 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="63.95" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M134.73 316.14L134.73 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="134.73" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M205.5 316.14L205.5 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="205.5" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M276.28 316.14L276.28 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="276.28" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="178.96" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">disk (x)</text>
+<path d="M39.18 302.77L35.68 302.77" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="305.47" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M39.18 264.59L35.68 264.59" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="267.29" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M39.18 226.4L35.68 226.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="229.1" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M39.18 188.21L35.68 188.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="190.91" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M39.18 150.02L35.68 150.02" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="152.72" font-size="10" fill="#1a1a1a" text-anchor="end">8</text>
+<path d="M39.18 111.83L35.68 111.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="114.53" font-size="10" fill="#1a1a1a" text-anchor="end">10</text>
+<path d="M39.18 73.64L35.68 73.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="76.34" font-size="10" fill="#1a1a1a" text-anchor="end">12</text>
+<path d="M39.18 35.46L35.68 35.46" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="32.68" y="38.16" font-size="10" fill="#1a1a1a" text-anchor="end">14</text>
+<text x="11.28" y="173.04" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 170.07)">stored number</text>
+<g clip-path="url(#c0)">
+<circle cx="63.95" cy="245.49" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="134.73" cy="188.21" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="205.5" cy="130.93" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="276.28" cy="73.64" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+</g>
+<text x="177.19" y="43.09" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">one line fits</text>
+<text x="73.86" y="248.6" font-size="11.5" fill="#1a1a1a" font-weight="bold">3</text>
+<text x="144.64" y="191.31" font-size="11.5" fill="#1f5fbf" font-weight="bold">6</text>
+<text x="215.41" y="134.03" font-size="11.5" fill="#1f5fbf" font-weight="bold">9</text>
+<text x="286.19" y="76.75" font-size="11.5" fill="#1a1a1a" font-weight="bold">12</text>
+<text x="178.96" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Ordinary numbers</text>
+<g clip-path="url(#c1)">
+<path d="M369.58 203.27L463.95 70.48" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+<path d="M463.95 302.86L581.91 136.87" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+<path d="M344.81 70.48L624.37 70.48" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4.07 1.76"/>
+</g>
+<path d="M344.81 24L344.81 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M344.81 316.14L624.37 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M369.58 316.14L369.58 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="369.58" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M440.35 316.14L440.35 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="440.35" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M511.13 316.14L511.13 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="511.13" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M581.91 316.14L581.91 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="581.91" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="484.59" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">disk (x)</text>
+<path d="M344.81 302.86L341.31 302.86" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="305.56" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M344.81 269.66L341.31 269.66" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="272.36" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M344.81 236.47L341.31 236.47" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="239.17" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M344.81 203.27L341.31 203.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="205.97" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M344.81 170.07L341.31 170.07" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="172.77" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M344.81 136.87L341.31 136.87" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="139.57" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M344.81 103.67L341.31 103.67" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="338.31" y="106.37" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<g clip-path="url(#c1)">
+<circle cx="369.58" cy="203.27" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="440.35" cy="103.67" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="511.13" cy="236.47" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="581.91" cy="136.87" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+</g>
+<text x="620.83" y="65.06" font-size="10" fill="#777777" text-anchor="end">7 is 0 again</text>
+<text x="482.82" y="42.26" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">one line fits</text>
+<text x="379.49" y="206.37" font-size="11.5" fill="#1a1a1a" font-weight="bold">3</text>
+<text x="450.26" y="106.78" font-size="11.5" fill="#1f5fbf" font-weight="bold">6</text>
+<text x="521.04" y="239.57" font-size="11.5" fill="#1f5fbf" font-weight="bold">2</text>
+<text x="591.82" y="139.98" font-size="11.5" fill="#1a1a1a" font-weight="bold">5</text>
+<text x="484.59" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Remainders modulo 7</text>
+<g clip-path="url(#c2)">
+<path d="M675.21 99.58L887.53 186.78" fill="none" stroke="#d9730d" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+<path d="M675.21 215.85L793.17 70.51" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+<path d="M793.17 303.06L887.53 186.78" fill="none" stroke="#1f5fbf" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="0.55"/>
+<path d="M650.43 70.51L930 70.51" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="4.07 1.76"/>
+</g>
+<path d="M650.43 24L650.43 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M650.43 316.14L930 316.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M675.21 316.14L675.21 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="675.21" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M745.98 316.14L745.98 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="745.98" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M816.76 316.14L816.76 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="816.76" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M887.53 316.14L887.53 319.64" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="887.53" y="330.14" font-size="10" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="790.22" y="344.49" font-size="11" fill="#1a1a1a" text-anchor="middle">disk (x)</text>
+<path d="M650.43 303.06L646.93 303.06" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="305.76" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M650.43 273.99L646.93 273.99" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="276.69" font-size="10" fill="#1a1a1a" text-anchor="end">1</text>
+<path d="M650.43 244.92L646.93 244.92" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="247.62" font-size="10" fill="#1a1a1a" text-anchor="end">2</text>
+<path d="M650.43 215.85L646.93 215.85" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="218.55" font-size="10" fill="#1a1a1a" text-anchor="end">3</text>
+<path d="M650.43 186.78L646.93 186.78" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="189.48" font-size="10" fill="#1a1a1a" text-anchor="end">4</text>
+<path d="M650.43 157.72L646.93 157.72" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="160.42" font-size="10" fill="#1a1a1a" text-anchor="end">5</text>
+<path d="M650.43 128.65L646.93 128.65" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="131.35" font-size="10" fill="#1a1a1a" text-anchor="end">6</text>
+<path d="M650.43 99.58L646.93 99.58" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="643.93" y="102.28" font-size="10" fill="#1a1a1a" text-anchor="end">7</text>
+<g clip-path="url(#c2)">
+<circle cx="675.21" cy="99.58" r="5.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="745.98" cy="128.65" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="816.76" cy="157.72" r="5.5" fill="#ffffff" stroke="#d9730d" stroke-width="1.8"/>
+<circle cx="887.53" cy="186.78" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="675.21" cy="215.85" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="745.98" cy="128.65" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+<circle cx="816.76" cy="273.99" r="5.5" fill="#ffffff" stroke="#1f5fbf" stroke-width="1.8"/>
+<circle cx="887.53" cy="186.78" r="6.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.8"/>
+</g>
+<text x="926.46" y="64.92" font-size="10" fill="#777777" text-anchor="end">8 is 0 again</text>
+<text x="788.45" y="42.31" font-size="11" fill="#c62828" text-anchor="middle" font-weight="bold">two lines fit: which one was stored?</text>
+<text x="685.11" y="102.68" font-size="11.5" fill="#d9730d" font-weight="bold">7</text>
+<text x="755.89" y="131.75" font-size="11.5" fill="#1a1a1a" font-weight="bold">6</text>
+<text x="826.67" y="160.82" font-size="11.5" fill="#d9730d" font-weight="bold">5</text>
+<text x="897.44" y="189.89" font-size="11.5" fill="#1a1a1a" font-weight="bold">4</text>
+<text x="685.11" y="218.96" font-size="11.5" fill="#1f5fbf" font-weight="bold">3</text>
+<text x="755.89" y="131.75" font-size="11.5" fill="#1a1a1a" font-weight="bold">6</text>
+<text x="826.67" y="277.1" font-size="11.5" fill="#1f5fbf" font-weight="bold">1</text>
+<text x="897.44" y="189.89" font-size="11.5" fill="#1a1a1a" font-weight="bold">4</text>
+<text x="790.22" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Remainders modulo 8</text>
+</svg>
