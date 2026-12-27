@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 4.82 902 350.36" width="1202.67" height="467.15" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="10.82" width="890" height="338.36"/></clipPath>
+</defs>
+<rect x="-1" y="4.82" width="902" height="350.36" fill="#ffffff"/>
+<rect x="12.73" y="23.59" width="141.27" height="57.18" fill="#dbe8fb" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M160.73 52.18L317.06 52.18" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M322.18 52.18L315.78 55.38 315.78 48.98Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="328.91" y="23.59" width="141.27" height="57.18" fill="#dbe8fb" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M476.91 52.18L673.61 52.18" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M678.73 52.18L672.33 55.38 672.33 48.98Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="685.45" y="23.59" width="201.82" height="57.18" fill="#d6ecd6" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M786.36 84.14L786.36 142.93" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M786.36 148.05L783.16 141.65 789.56 141.65Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="685.45" y="151.41" width="201.82" height="57.18" fill="#d6ecd6" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M678.73 180L549.3 180" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M544.18 180L550.58 176.8 550.58 183.2Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="335.64" y="151.41" width="201.82" height="57.18" fill="#fde5cc" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M328.91 180L226.39 180" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M221.27 180L227.67 176.8 227.67 183.2Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="12.73" y="151.41" width="201.82" height="57.18" fill="#d6ecd6" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M113.64 211.95L113.64 270.74" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M113.64 275.86L110.44 269.46 116.84 269.46Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="12.73" y="279.23" width="201.82" height="57.18" fill="#dbe8fb" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<path d="M221.27 307.82L384.33 307.82" fill="none" stroke="#444444" stroke-width="1.6"/>
+<path d="M389.45 307.82L383.05 311.02 383.05 304.62Z" fill="#444444" stroke="#444444" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="396.18" y="279.23" width="141.27" height="57.18" fill="#dbe8fb" rx="6.05" ry="6.05" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="241.45" y="42.09" font-size="10.5" fill="#1a1a1a" text-anchor="middle">@ W_qkv (C, 3C)</text>
+<text x="241.45" y="70.15" font-size="10.5" fill="#c62828" text-anchor="middle">C and C disappear</text>
+<text x="577.82" y="42.09" font-size="10.5" fill="#1a1a1a" text-anchor="middle">cut into 3, reshape, swap</text>
+<text x="577.82" y="70.15" font-size="10.5" fill="#c62828" text-anchor="middle">C = nh · hs</text>
+<text x="611.45" y="169.91" font-size="10.5" fill="#1a1a1a" text-anchor="middle">q @ kᵀ</text>
+<text x="611.45" y="197.97" font-size="10.5" fill="#c62828" text-anchor="middle">hs and hs disappear</text>
+<text x="275.09" y="169.91" font-size="10.5" fill="#1a1a1a" text-anchor="middle">@ v</text>
+<text x="275.09" y="197.97" font-size="10.5" fill="#c62828" text-anchor="middle">T and T disappear</text>
+<text x="123.73" y="246.74" font-size="10.5" fill="#1a1a1a">swap back, reshape</text>
+<text x="305.36" y="297.73" font-size="10.5" fill="#1a1a1a" text-anchor="middle">@ W_o (C, C)</text>
+<text x="305.36" y="325.78" font-size="10.5" fill="#c62828" text-anchor="middle">C and C disappear</text>
+<text x="557.64" y="310.79" font-size="11" fill="#777777">the same shape as x, so blocks can be stacked</text>
+<text x="83.36" y="44.39" font-size="11" fill="#1a1a1a" text-anchor="middle">tokens x</text>
+<text x="83.36" y="67.53" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, T, C)</text>
+<text x="399.55" y="44.39" font-size="11" fill="#1a1a1a" text-anchor="middle">q, k, v in one table</text>
+<text x="399.55" y="67.53" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, T, 3C)</text>
+<text x="786.36" y="44.39" font-size="11" fill="#1a1a1a" text-anchor="middle">q, k and v, each</text>
+<text x="786.36" y="67.53" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, nh, T, hs)</text>
+<text x="786.36" y="172.21" font-size="11" fill="#1a1a1a" text-anchor="middle">q and k flipped</text>
+<text x="786.36" y="195.35" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, nh, T, hs) @ (B, nh, hs, T)</text>
+<text x="436.55" y="172.21" font-size="11" fill="#1a1a1a" text-anchor="middle">scores, plus mask (T, T)</text>
+<text x="436.55" y="195.35" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, nh, T, T)</text>
+<text x="113.64" y="172.21" font-size="11" fill="#1a1a1a" text-anchor="middle">one row per head and token</text>
+<text x="113.64" y="195.35" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, nh, T, hs)</text>
+<text x="113.64" y="300.02" font-size="11" fill="#1a1a1a" text-anchor="middle">heads side by side</text>
+<text x="113.64" y="323.17" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, T, nh · hs) = (B, T, C)</text>
+<text x="466.82" y="300.02" font-size="11" fill="#1a1a1a" text-anchor="middle">output</text>
+<text x="466.82" y="323.17" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">(B, T, C)</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 902.45 333.2" width="1203.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="31.39" width="454.26" height="256.23"/></clipPath>
+<clipPath id="c1"><rect x="516.11" y="23.48" width="378.89" height="272.06"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="902.45" height="333.2" fill="#ffffff"/>
+<rect x="16.7" y="61.83" width="171.27" height="171.27" fill="#dbe8fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="233.47" y="61.83" width="10.7" height="171.27" fill="#f7bd86" stroke="#d9730d" stroke-width="1.6"/>
+<rect x="254.88" y="61.83" width="171.27" height="10.7" fill="#f7bd86" stroke="#d9730d" stroke-width="1.6"/>
+<text x="102.34" y="136.31" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">ΔW</text>
+<text x="102.34" y="150.71" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">128 × 128</text>
+<text x="102.34" y="165.11" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">= 16,384 numbers</text>
+<text x="210.72" y="152.33" font-size="18" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="238.82" y="53.8" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">A</text>
+<text x="340.51" y="53.8" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">B</text>
+<text x="340.51" y="143.51" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">128 × 8  and  8 × 128</text>
+<text x="340.51" y="157.91" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">= 2,048 numbers</text>
+<text x="230.79" y="267.89" font-size="10.5" fill="#777777" text-anchor="middle">drawn to scale</text>
+<text x="232.13" y="23.66" font-size="13" fill="#1a1a1a" text-anchor="middle">Two thin tables make a big one (r = 8)</text>
+<g clip-path="url(#c1)">
+<path d="M534.24 36.76L577.07 67.44 619.9 98.13 662.73 128.82 705.56 159.51 748.38 190.2 791.21 220.89 834.04 251.58 876.87 282.26" fill="none" stroke="#d9730d" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="534.24" cy="36.76" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="577.07" cy="67.44" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="619.9" cy="98.13" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="662.73" cy="128.82" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="705.56" cy="159.51" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="748.38" cy="190.2" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="791.21" cy="220.89" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="834.04" cy="251.58" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+<circle cx="876.87" cy="282.26" r="2.5" fill="#d9730d" stroke="#d9730d" stroke-width="1"/>
+</g>
+<path d="M517.11 24.48L517.11 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M517.11 294.54L894 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M534.24 294.54L534.24 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="534.24" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">64</text>
+<path d="M619.9 294.54L619.9 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="619.9" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">256</text>
+<path d="M705.56 294.54L705.56 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="705.56" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">1024</text>
+<path d="M791.21 294.54L791.21 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="791.21" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">4096</text>
+<path d="M876.87 294.54L876.87 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="876.87" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">16384</text>
+<text x="705.56" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">width d of the layer</text>
+<path d="M517.11 281.21L513.61 281.21" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="510.61" y="283.91" font-size="10" fill="#1a1a1a" text-anchor="end">0.1%</text>
+<path d="M517.11 179.27L513.61 179.27" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="510.61" y="181.97" font-size="10" fill="#1a1a1a" text-anchor="end">1%</text>
+<path d="M517.11 77.32L513.61 77.32" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="510.61" y="80.02" font-size="10" fill="#1a1a1a" text-anchor="end">10%</text>
+<text x="477.54" y="162.48" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 477.54 159.51)">numbers in A and B, in % of d²</text>
+<text x="587.3" y="62.43" font-size="11" fill="#1f5fbf" font-weight="bold">d = 128: 12.5%</text>
+<text x="801.44" y="215.87" font-size="11" fill="#1f5fbf" font-weight="bold">d = 4,096: 0.391%</text>
+<g clip-path="url(#c1)">
+<circle cx="577.07" cy="67.44" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+<circle cx="791.21" cy="220.89" r="4.5" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1"/>
+</g>
+<text x="705.56" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">The wider the layer, the smaller the share (r = 8)</text>
+</svg>
