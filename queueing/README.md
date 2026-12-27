@@ -85,7 +85,7 @@ the same as 0.5 requests per second. Then $\rho = \lambda / (c \mu)$, "arrivals 
 2. A busy server does 1 second of work per second. So the busy time of all servers together is exactly the work they have done.
 3. The work done is the work that has arrived minus the work that is still waiting. If the waiting work does not grow with $T$, it is tiny compared
    with $T$ in the long run. Then the busy time is $\lambda T S$.
-4. Divide by $T$: on average $\lambda S$ servers are busy. Shared by $c$ servers, each one is busy for the share $\lambda S / c$ of the time.
+4. Divide by $T$: on average $\lambda S$ servers are busy. With $c$ servers, an average server is busy for the share $\lambda S / c$ of the time.
 
 What if $\lambda S > c$? In the time $T$ the servers can do at most $c T$ seconds of work. At least $(\lambda S - c) T$ seconds are left over, and
 this grows for ever. This gives the most important condition of this module:
@@ -193,7 +193,8 @@ asking the requests:
 **One gap to close: the edges.** The proof counts whole rows. If a request is inside when the watching starts or ends, its row is cut off, and the two
 counts differ by at most the time it stays. So if $m$ requests are cut off, and none stays longer than $w$ seconds, then $L$ and $\lambda W$ differ by
 at most $m w / T$. With 500 such requests, none longer than 2 s, and one hour, that is $500 \cdot 2 / 3{,}600 \approx 0.28$ requests. The longer you
-watch, the smaller it gets. Only one thing can go wrong: a system in which the number inside grows for ever. It has no average number at all.
+watch, the smaller it gets. Two things can go wrong. If the number inside grows for ever, it has no average at all. And a request that never leaves (a
+leaked connection) is inside all the time, but it is missing in every list of finished requests.
 
 ![Stairs of a system without any chance, and the effect of cut-off requests for longer and longer windows](images/little_long.svg)
 
@@ -214,7 +215,7 @@ queue, with requests cut off at both ends. A window that is 10 times as long mak
 The last one is a **closed loop**. There $L$ is fixed, so the law gives the throughput: $\lambda = L / W$. Slower answers mean fewer requests.
 
 **Careful.** *"W is the service time."* No, it is the whole time inside the box, waiting included. And the law connects *averages*: $\lambda$ times
-the p99 of the time is not the p99 of the number inside.
+the [p99](../averages_tails/README.md#percentiles-and-tail-latency) of the time (99% stay below it) is not the p99 of the number inside.
 
 **Your turn.** 12,000 messages sit in a queue, and it has been about that many all day. 400 new ones arrive per second. How old is a message when it
 leaves the queue, on average?
@@ -251,8 +252,8 @@ minute, after ten minutes, or after an hour?
 with random traffic; it stays close to the straight line. On the right you see the end of that curve, enlarged. The straight line says that nobody
 waits any more. In truth short queues come and go all the time.
 
-**In symbols.** Let $\lambda$ be what arrives per second, $\mu$ what can be handled per second (the capacity) and $Q(t)$ the backlog at time $t$.
-While the queue is not empty:
+**In symbols.** Let $\lambda$ be what arrives per second, $\mu$ what can be handled per second (the capacity) and $Q(t)$ the **backlog**, that is what
+waits at time $t$. While the queue is not empty:
 
 ```math
 Q(t) = Q(0) + (\lambda - \mu)\, t \qquad\qquad T_{\text{drain}} = \frac{Q}{\mu - \lambda}
@@ -359,8 +360,9 @@ true for every pair of neighbours $n$ and $n + 1$. How frequent are they?
 
 $$\lambda P_n = \frac{P_{n+1}}{S} \quad \Rightarrow \quad P_{n+1} = \lambda S \cdot P_n = \rho P_n$$
 
-Each level gets $\rho$ times the time of the level below it. This is the place where we need *memoryless*: the rate of finishing is $1/S$ at every
-moment, no matter how long the current request has been running.
+Each level gets $\rho$ times the time of the level below it. This is the place where we need *memoryless*, twice. At every moment requests arrive at
+the rate $\lambda$, no matter when the last one came. And the server finishes at the rate $1/S$, no matter how long the current request has been
+running.
 
 ![A path of the number inside with marked steps between 2 and 3, and the time spent at each level](images/up_and_down.svg)
 
@@ -381,8 +383,8 @@ because $\rho = \lambda S$.
 We took one thing for granted: that the shares $P_n$ settle down in the long run. For $\rho < 1$ they do
 ([Steady states and balance](../stochastic/README.md#steady-states-and-balance)).
 
-**Read the formula.** $1 - \rho$ is the spare time, and a line gets shorter only in the spare time. From 90% to 95% the load grows by 5 points, but
-the spare time halves. So the time inside doubles.
+**Read the formula.** In every second $\rho$ seconds of new work arrive, and the server can do 1 second. Only the difference, the spare time
+$1 - \rho$, makes a line shorter. From 90% to 95% the load grows by 5 points, but the spare time halves. So the time inside doubles.
 
 **Not only the average.** A request comes at a random moment, so it finds $n$ others inside with the probability $P_n = (1 - \rho) \rho^n$. If the
 oldest goes first, it leaves at the completion number $n + 1$ from then on. These probabilities mean: each completion is its own with the same
@@ -390,9 +392,10 @@ probability $1 - \rho$, if the earlier ones were not. So its end is as memoryles
 with the mean $W$, and 1% of the requests need longer than $\ln(100) \cdot W \approx 4.6 \cdot W$. That is the p99 in the picture.
 
 **A queue with a limit.** Let there be room for at most $K$ requests; whoever finds it full is refused (M/M/1/K). Step 1 stays the same, but the
-levels end at $K$: $P_n = \rho^n \cdot \frac{1 - \rho}{1 - \rho^{K+1}}$. At 90% load and $K = 10$, 5% of the requests are refused, and nobody ever has
-more than 9 others in front. This works above 100% load, too. The server can even predict the wait of a new request: about $n \cdot S$ with $n$
-requests in front of it. If the client will not wait that long, refuse the request at the door.
+levels end at $K$. Take $1, \rho, \dots, \rho^K$ and divide by their [sum](../sequences_sums/README.md#geometric-sums), so that all shares add up
+to 1: $P_n = \rho^n \cdot \frac{1 - \rho}{1 - \rho^{K+1}}$. (At $\rho = 1$ all levels have the same share, $\frac{1}{K+1}$.) At 90% load and $K = 10$,
+5% of the requests are refused, and nobody ever has more than 9 others in front. This works above 100% load, too. The server can even predict the wait
+of a new request: about $n \cdot S$ with $n$ requests in front of it. If the client will not wait that long, refuse the request at the door.
 
 **Careful.** *"Twice the load, twice the time."* From 45% to 90% the time inside grows from $S / 0.55 \approx 1.8 \cdot S$ to $10 \cdot S$. And do not
 put an *average* load into the formula: the busy hours cost more than the quiet hours save
@@ -484,7 +487,7 @@ time averages*, 1982.) It is written for "oldest first", but every order that ig
 - *Take squares.* Write it as new wait − $I$ = old wait + $X$. The new wait or $I$ is always 0, so their product is 0 and the left square is just (new
   wait)² + $I^2$. The right square is (old wait)² + 2 · old wait · $X$ + $X^2$. Average both sides. In the long run the squares of the two waits have
   the same average, so they cancel, and the mean of old wait · $X$ is $-m W_q$, because both are independent:
-  $\mathbb{E}[I^2] = -2 m W_q + \mathbb{E}[X^2]$.
+  $\mathbb{E}[I^2] = -2 m W_q + \mathbb{E}[X^2]$, with $\mathbb{E}$ for "the average of".
 - *Solve.* $W_q = \frac{\mathbb{E}[X^2] - \mathbb{E}[I^2]}{2 m}$. Subtract $m^2$ from both averages of squares, and they become variances:
 
 $$W_q = \frac{\mathrm{Var}(X) - \mathrm{Var}(I)}{2 m} \qquad \text{with} \quad \mathrm{Var}(X) = c_s^2 S^2 + c_a^2 \left(\frac{S}{\rho}\right)^2$$
@@ -506,14 +509,18 @@ have to test it:
 | in bursts, $c_a = 2$ | 50% | 3.4 | 2.5 | 8.5 |
 | in bursts, $c_a = 2$ | 90% | 23 | 22.5 | 26.7 |
 
-(All waits in service times. Try your own traffic: `./run queueing/one_server --arrival-cv 0 --load 0.5`.) For a pool of servers people multiply the
-wait of the [next lesson](#many-servers-and-pooling) by the same variability factor. This *Allen-Cunneen approximation* is a rule of thumb as well:
-with 4 servers at 80% load it is within 5% for random arrivals, but up to 30% off for the others.
+(All waits in service times. Try your own traffic: `./run queueing/one_server --arrival-cv 0 --load 0.5`.) Not only $c_a$ matters, but also the shape
+of the bursts: two other kinds with $c_a = 2$ gave waits of 2.2 and 5.3 at 50% load. At 90% they gave 22 and 25, so there the shape matters less.
+
+For a pool of servers people multiply the wait of the [next lesson](#many-servers-and-pooling) by the same variability factor. This *Allen-Cunneen
+approximation* is a rule of thumb as well: with 4 servers at 80% load it was within 5% for random arrivals in our simulations, but 10% to 45% off for
+others.
 
 **Careful.** *"One slow request in a hundred does not matter."* Let 99 jobs take 1 ms and one take 101 ms. The mean is 2 ms. The average square is
-$(99 + 10{,}201) / 100 = 103$, so $R = 103 / 4 \approx 26$ ms instead of 1 ms. *Every* request waits 26 times as long as with equal jobs. Cut long
-jobs into pieces, limit them, or give them their own server. (Some [power-law](../distributions/README.md#zipf-pareto-and-the-8020-rule) sizes have an
-infinite variance. Then the mean wait is infinite, too, at any load.)
+$(99 + 10{,}201) / 100 = 103$, so $R = 103 / 4 \approx 26$ ms instead of 1 ms. On average *every* request, also a quick one, waits 26 times as long as
+with equal jobs. Cut long jobs into pieces, limit them, or give them their own server. (Some
+[power-law](../distributions/README.md#zipf-pareto-and-the-8020-rule) sizes have an infinite variance. Then the mean wait is infinite, too, at any
+load.)
 
 **Your turn.** A server is 75% busy, a request takes 4 ms on average, and the arrivals are random. How long is the mean wait if all requests are
 equal, if they are exponential, and if $c_s = 3$?
@@ -548,7 +555,7 @@ All weights together: $1 + 1 + \left(\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \
 are inside, and these levels have the weight 1 of 3. So **one third** of the requests must wait. If each server had its own line at 50% load, it would
 be **one half**.
 
-**In symbols.** For $c$ servers with one shared line (M/M/c) and the offered load $a = \lambda S$:
+**In symbols.** For $c$ servers with one shared line (M/M/c) and an offered load $a = \lambda S$ below $c$:
 
 ```math
 C(c, a) = \frac{w}{1 + a + \frac{a^2}{2!} + \dots + \frac{a^{c-1}}{(c-1)!} + w}
@@ -575,8 +582,8 @@ For the database pool, with $a = 10$ and $S = 5$ ms:
 
 ![The share of requests that must wait, for pools of 11 to 20, and for three pool sizes in units of the square root](images/pooling.svg)
 
-**What to look at:** on the left, a few spare connections do almost all the work. On the right, three pools of very different size. If you count the
-spare connections in units of $\sqrt{a}$, they all lie on nearly the same curve.
+**What to look at:** on the left, a few spare connections do almost all the work. (In the green pools less than 1% must wait.) On the right,
+three pools of very different size. If you count the spare connections in units of $\sqrt{a}$, they all lie on nearly the same curve.
 
 **Why it is true.** The same balance as for one server, with one change.
 
@@ -596,7 +603,8 @@ This is exact for random arrivals and exponential service times. For other servi
 
 **How much spare? The square-root rule.** Imagine that there are always enough servers. Then step 1 never stops, and the weights are $\frac{a^n}{n!}$
 for every $n$. That is the [Poisson distribution](../distributions/README.md#poisson-counting-rare-events) with the mean $a$, and its standard
-deviation is $\sqrt{a}$. So about $a \pm \sqrt{a}$ servers are busy at a random moment. A pool needs the mean plus a few standard deviations:
+deviation is $\sqrt{a}$. So about $a \pm \sqrt{a}$ servers are busy at a random moment. A pool needs the mean plus a few standard deviations,
+rounded up:
 
 $$c \approx a + \beta \sqrt{a}$$
 
@@ -624,7 +632,7 @@ to wait. How many do you need for about the same chance: 27, 30 or 34?
 
 <details><summary>Answer</summary>
 
-The old margin was $7 = \beta \sqrt{10}$, so $\beta \approx 2.2$. Now $20 + 2.2 \cdot \sqrt{20} \approx 29.9$, so **30**. Erlang C agrees: 2.5% must
+The old margin was $7 = \beta \sqrt{10}$, so $\beta \approx 2.2$. Now $20 + 2.2 \cdot \sqrt{20} \approx 29.8$, so **30**. Erlang C agrees: 2.5% must
 wait. 34 would be more than you need (0.3% wait), because the margin grows only with the square root. 27 would be too few (10% wait), because the old
 margin of 7 is no longer enough.
 
@@ -643,8 +651,8 @@ margin of 7 is no longer enough.
 **The question.** An API allows "100 requests per second with a burst of 20". How many requests can one client get through in one second? And in ten
 seconds?
 
-**Small example.** A **token bucket** has room for 3 tokens. One new token drops in per second, and a token that finds the bucket full is lost. A
-request takes one token. If there is no whole token, the request is refused.
+**Small example.** A **token bucket** has room for 3 tokens. Tokens drip in steadily, one per second, so half a token in half a second. What finds the
+bucket full is lost. A request takes one whole token. Without a whole token it is refused.
 
 | Time | Tokens before | Answer | Tokens after |
 |---|---|---|---|
@@ -678,10 +686,10 @@ Each accepted request takes one out, and the bucket never goes below 0. So at mo
 until the bucket is full, then send as fast as you can. In the long run the burst does not matter, because $(b + r t) / t = r + b / t$ comes closer
 and closer to $r$.
 
-**What the limit buys.** Put the accepted requests in front of a server that can do $\mu > r$ requests per second. Then its queue is never longer than
-$b$. Look at any moment of a busy period that began $t$ seconds ago. At most $b + r t$ requests have arrived since, and the server has done $\mu t$.
-So at most $b - (\mu - r) t \le b$ are left. With $b = 20$ and $\mu = 150$ per second nobody waits longer than $20 / 150 \approx 0.13$ s. This is a
-guarantee, not an average, and it needs no probability.
+**What the limit buys.** Put the accepted requests in front of a server that needs at most $1 / \mu$ seconds for every request, with $\mu > r$. Then
+never more than $b$ requests are inside. Look at any moment of a busy period that began $t$ seconds ago. At most $b + r t$ requests have arrived
+since, and the server has done at least $\mu t$. So at most $b - (\mu - r) t \le b$ are left. With $b = 20$ and $\mu = 150$ per second every request is
+done after at most $20 / 150 \approx 0.13$ s. This is a guarantee, not an average, and it needs no probability.
 
 **Two relatives.**
 
@@ -711,7 +719,7 @@ $r = 100$ per second, and $b + 100 \cdot 1 = 150$, so $b = 50$. In 60 seconds: $
 [reliability: seven algorithms and what each one promises](https://github.com/aman1117/system-design/blob/main/reliability/README.md#8-rate-limiting-algorithms) ·
 [rate limiter: GCRA in one Redis script](https://github.com/aman1117/system-design/blob/main/interviews/02-rate-limiter.md#61-which-algorithm-per-rule) ·
 [LLM gateway: twice the limit in the first minute](https://github.com/aman1117/system-design/blob/main/interviews/39-llm-gateway.md#62-token-quotas-and-dollar-budgets) ·
-[cluster scheduler: a limit on evictions per minute](https://github.com/aman1117/system-design/blob/main/interviews/43-cluster-scheduler.md#62-priorities-preemption-and-disruption-budgets)
+[cluster scheduler: a token bucket for evictions](https://github.com/aman1117/system-design/blob/main/interviews/43-cluster-scheduler.md#62-priorities-preemption-and-disruption-budgets)
 
 ---
 
@@ -759,7 +767,7 @@ average 5. The short one first: 0 and 1 s, on average 0.5.
 times as long, and most of the others wait less. The right side is explained below.
 
 **Priority.** A server is 80% busy with exponential requests of $S = 1$ s. Urgent requests make up 20% load, normal ones 60%. Without priority
-everybody waits $\frac{0.8}{0.2} \cdot 1 = 4$ s. Now urgent requests go first.
+everybody waits $\frac{0.8}{0.2} \cdot 1 = 4$ s. Now urgent requests go first, but a running request is not interrupted.
 
 - An urgent request waits for the current job ($\rho R = 0.8$ s, because $R = S$ for exponential times) and for the urgent ones already in line
   ($\rho_1 W_1$, by the same argument as in [Variability costs time](#variability-costs-time)): $W_1 = 0.8 + 0.2 \cdot W_1$, so $W_1 = 1$ s.
@@ -780,8 +788,8 @@ If a machine cannot be split, weights work over time: the next turn goes to the 
 
 ![Water-filling for three tenants, with equal and with different weights](images/fair_shares.svg)
 
-**What to look at:** on the left, A and B get all they want, and C gets the rest: the level is 5. On the right everybody wants more than there is, and
-C has the weight 2, so it gets two of four parts.
+**What to look at:** on the left, A and B get all they want, and C gets the rest: the level is 5. On the right all three want more than their part,
+and C has the weight 2, so it gets two of four parts.
 
 **Who is counted? Closed loops hide the bad moments.** A server answers in 1 ms, but once it freezes for 1 s. You test it with 100 requests per second
 for 10 s. A simple test program sends a request, waits for the answer, and only then sends the next. It meets the freeze with *one* request: 1 slow
@@ -887,12 +895,13 @@ $\frac{1}{0.22} = 4.5$ service times. With one server fewer, everybody is 35% sl
 
 </details>
 
-**7.** An API limits each client to 10 requests per second with a burst of 30. Behind it stands a service that can do 25 requests per second for this
-client. How long can a request of this client wait at most?
+**7.** An API limits each client to 10 requests per second with a burst of 30. Behind it stands a service that handles the requests of this client one
+after the other, 40 ms each. How long can it take at most until a request is done?
 
 <details><summary>Answer</summary>
 
-The queue is never longer than the burst, 30 requests. $30 / 25 = 1.2$ s.
+The service does $1 / 0.04 = 25$ requests per second, more than the 10 that keep coming. So never more than the burst, 30 requests, are inside, and
+the last of them is done after $30 \cdot 0.04 = 1.2$ s.
 
 </details>
 
@@ -959,12 +968,12 @@ time for each pool and compare it with its size. The pool with the highest load 
 
 <details><summary>3. Why does latency explode when a server gets close to 100% busy?</summary>
 
-Arrivals and service times are irregular, so lines form at any load. They get shorter only in the spare time, and that is the share $1 - \rho$. In
+Arrivals and service times are irregular, so lines form at any load. Only the spare time makes them shorter, and that is the share $1 - \rho$. In
 M/M/1 the time inside is $S / (1 - \rho)$: 2 service times at 50%, 10 at 90%, 20 at 95%. Each time the spare share halves, the time doubles.
 
 </details>
 
-<details><summary>4. A queue consumer was down for 10 minutes and has 25% headroom. When has it recovered?</summary>
+<details><summary>4. A queue consumer was down for 10 minutes. It can handle 25% more than what arrives. When has it recovered?</summary>
 
 After $10 / 0.25 = 40$ more minutes, because only the spare capacity works off the backlog. If fresh messages matter more than old ones, I process the
 newest first or drop what has expired.
@@ -998,7 +1007,7 @@ them their own queue.
 <details><summary>8. What does "100 per second, burst 50" promise?</summary>
 
 In any interval of $t$ seconds at most $50 + 100 t$ requests pass. So up to 150 in one second, but 100 per second in the long run. A service behind it
-that can do more than 100 per second never has more than 50 of these requests waiting.
+that needs less than 10 ms for every request never has more than 50 of them inside.
 
 </details>
 
@@ -1016,7 +1025,7 @@ moments are counted only once per user. I would send at a fixed rate and measure
 - [Surprising economics of load-balanced systems](https://brooker.co.za/blog/2020/08/06/erlang.html) by Marc Brooker: a short, clear text on why
   bigger pools wait less.
 - [How NOT to measure latency](https://www.youtube.com/watch?v=lJ8ydIuPFeU) by Gil Tene: the talk about coordinated omission.
-- [Queueing Systems](https://iadan.win.tue.nl/queueing.pdf) by Ivo Adan and Jacques Resing: free lecture notes about all the models on this page, for
+- [Queueing Systems](https://iadan.win.tue.nl/queueing.pdf) by Ivo Adan and Jacques Resing: free lecture notes about most of the models on this page, for
   readers who want more mathematics.
 - [Avoiding insurmountable queue backlogs](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/) by David Yanacek (AWS):
   the lesson on backlogs in practice.

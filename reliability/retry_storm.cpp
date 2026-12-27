@@ -23,13 +23,14 @@ int main(int argc, char** argv) {
     s.stop_for = args.real("--stop", 10, "for so many seconds the server stands still");
     const int seed = static_cast<int>(args.integer("--seed", 1, "another seed gives other arrivals"));
     args.done();
-    if (s.load <= 0 || s.load > 1000 || s.attempts < 1 || s.attempts > 20 || s.stop_for < 0) {
+    if (!(s.load > 0 && s.load <= 1000 && s.stop_for >= 0) || s.attempts < 1 || s.attempts > 20) {
         eprint("--load must be between 0 and 1000, --attempts between 1 and 20, --stop not negative");
         return 2;
     }
 
     print("A server can do {:g} calls per second. {:g} new requests arrive per second. A client waits {:g} second", s.capacity, s.load, s.patience);
-    print("for the answer and then sends the same request again, up to {} times in total.", s.attempts);
+    if (s.attempts == 1) print("for the answer and then gives up.");
+    else print("for the answer and then sends the same request again, up to {} times in total.", s.attempts);
     if (s.budget >= 0) print("Retry budget: at most {:g} retries per new request, over all clients.", s.budget);
     print("From second {:g} to second {:g} the server stands still. Then it works normally again.\n", s.stop_at, s.stop_at + s.stop_for);
     print("{:>12s} {:>14s} {:>22s} {:>14s}", "seconds", "calls per s", "answered in time per s", "queue (calls)");
@@ -42,8 +43,9 @@ int main(int argc, char** argv) {
 
     const double storm = s.load * (s.budget < 0 ? s.attempts : std::min<double>(1 + s.budget, s.attempts));
     print("\nWhile the queue is longer than a client waits, every call is answered too late, so every request uses");
-    print("up all its attempts. Then {:.0f} calls arrive per second, and the server can do {:g}.", storm, s.capacity);
-    if (storm <= s.capacity) print("{}", green("The queue gets shorter: the service comes back by itself."));
+    print("up all its attempts{}. Then {:.0f} calls arrive per second, and the server can do {:g}.", s.budget < 0 ? "" : " that the budget allows", storm, s.capacity);
+    if (s.load >= s.capacity) print("{}", red("The new requests alone are too many: this service is overloaded even without retries."));
+    else if (storm < s.capacity) print("{}", green("The queue gets shorter: the service comes back by itself."));
     else if (slices.back().answered < 0.9 * s.load) print("{}", red("The queue can't get shorter: the storm feeds itself."));
     else print("This time the queue never got that long. A longer stop would start a storm that feeds itself.");
 

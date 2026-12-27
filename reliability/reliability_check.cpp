@@ -118,6 +118,8 @@ int main() {
     checks.report("a 99.9% load balancer in front of the pair: 0.9989", near(series({0.999, parallel({0.99, 0.99})}), 0.9989, 5e-6));
     const double chain = series({0.9999, parallel({0.99, 0.99}), 0.9995});
     checks.report("gateway, pair, database: 0.9993, 6 h a year, 5 of 7 parts from the database", near(chain, 0.9993, 5e-6) && near((1 - chain) * 8760, 6.1, 0.05) && near(0.0005 / 0.0007, 5 / 7.0));
+    const double third = 1 - series({0.9999, parallel({0.99, 0.99, 0.99}), 0.9995});
+    checks.report("a third app server saves 1 of the 7 parts", close((1 - chain - third) / (1 - chain), 1 / 7.0, 0.02), f("{:.3f}", (1 - chain - third) / (1 - chain)));
 
     checks.section("3. Spare capacity");
     bool smallest = true;
@@ -127,7 +129,19 @@ int main() {
             while (per_zone * (z - 1) < need) ++per_zone;  // the survivors of any one loss must be enough
             smallest &= z * per_zone == z * ((need + z - 2) / (z - 1));
         }
-    checks.report("z · ⌈N / (z − 1)⌉ is the smallest number that survives (tried for N ≤ 200, z ≤ 10)", smallest);
+    checks.report("z · ⌈N / (z − 1)⌉ is the smallest number with equal zones (tried for N ≤ 200, z ≤ 10)", smallest);
+    bool never_below = true;
+    int gateways = 0;
+    for (int need = 1; need <= 40; ++need) {  // three zones of any size
+        int fewest = 1000;
+        for (int a = 0; a <= need; ++a)
+            for (int b = a; b <= need; ++b)
+                for (int c = b; c <= need; ++c)
+                    if (a + b >= need) fewest = std::min(fewest, a + b + c);  // the largest one, c, dies
+        never_below &= fewest >= need * 3 / 2.0;
+        if (need == 13) gateways = fewest;
+    }
+    checks.report("unequal zones never need fewer than N · z / (z − 1); 13 gateways: 7 + 7 + 6 = 20", never_below && gateways == 20);
     checks.report("18 servers: 24 leave 16, 27 leave 18, 67% busy", 24 - 8 < 18 && 27 - 9 == 18 && near(18 / 27.0, 0.67, 5e-3));
     checks.report("factors 2, 1.5, 1.33, 1.25; extra 1/(z − 1)", near(3 / 2.0, 1.5) && near(4 / 3.0, 1.33, 5e-3) && near(5 / 4.0, 1.25) && near(3 / 2.0 - 1, 1 / 2.0));
     checks.report("13 gateways in 3 zones with 2 spares: 23", 3 * ((13 + 1) / 2) + 2 == 23);
@@ -166,7 +180,7 @@ int main() {
     for (const double e : {0.015, 0.02, 0.05, 0.3, 1.0}) same_budget &= close(e * alarm_after(e, 60, 0.0144) / (0.001 * 43200), 0.02, 0.01);
     checks.report("whenever it rings, 2% of the budget are gone", same_budget);
     checks.report("43.2 min of total outage = 432 min with 10% errors; 5 min at 0.2% use 0.02%", near(0.001 * 43200, 43.2) && near(43.2 / 0.1, 432) && near(2 * 5 / 43200.0, 0.0002, 5e-5));
-    checks.report("809 of 895: burn rate 9.6, 75 h", near((895 - 809) / 895.0 / 0.01, 9.6, 0.02) && near(720 / 9.6, 75));
+    checks.report("819 of 895: burn rate 8.5, 85 h", near((895 - 819) / 895.0 / 0.01, 8.5, 0.02) && near(720 / 8.5, 85, 0.5));
 
     checks.section("6. Retries and storms");
     checks.report("five layers with 3 attempts: 243 calls (counted), 4 attempts in 3 layers: 64", calls_at_the_bottom(5, 3) == 243 && calls_at_the_bottom(2, 3) == 9 && calls_at_the_bottom(3, 4) == 64 && calls_at_the_bottom(1, 4) == 4);
@@ -231,6 +245,10 @@ int main() {
     const auto per_year = [](int r, double repair_hours) { return loss_rate(copies(r, 0.02, HOURS_PER_YEAR / repair_hours)); };
     checks.report("real disks: 1.8e-10, 1.1e-11, 3.1e-13 per year = 9.7, 10.9, 12.5 nines", close(per_year(3, 24), 1.8e-10, 0.01) && close(per_year(3, 6), 1.1e-11, 0.03) && close(per_year(3, 1), 3.1e-13, 0.01) &&
                       near(-std::log10(per_year(3, 24)), 9.7, 0.05) && near(-std::log10(per_year(3, 6)), 10.9, 0.051) && near(-std::log10(per_year(3, 1)), 12.5, 0.05));
+    bool one_more = true;
+    for (int r = 2; r <= 5; ++r) one_more &= close(mean_time_to_loss(copies(r + 1, 0.02, 365)) / mean_time_to_loss(copies(r, 0.02, 365)), r / (r + 1.0) * 365 / 0.02, 1e-3);
+    checks.report("one more copy: r / (r + 1) · μ / λ times as long; 2/3 · 100 = 67", one_more && near(2 / 3.0 * 100, 67, 0.4));
+    checks.report("exactly eleven nines need a repair in 5.7 hours", close(per_year(3, 5.654), 1e-11, 1e-3));
     checks.report("24 times faster repair: 576 times fewer losses; λ/μ is about 1/18,000 at one day", close(per_year(3, 24) / per_year(3, 1), 576) && close(365 / 0.02, 18000, 0.02));
     checks.report("rates of independent causes add up: 1e-6 per year leaves 6 nines", near(-std::log10(per_year(3, 6) + 1e-6), 6, 1e-4));
     const double shared = simulated_life(fast, 0.01, 20000, 4), sum_of_rates = 1 / (1 / mean_time_to_loss(fast) + 0.01);
@@ -244,7 +262,7 @@ int main() {
         product &= close(1 / loss_rate(coded), mean_time_to_loss(coded), 5e-3);
     }
     checks.report("any 10 of 14: elimination fails in double precision, the ladder agrees with the product", worst > 0.5 && product, f("worst relative error of 48 repair times: {:.0f}{}", worst, negative ? ", some results are negative" : ""));
-    checks.report("MTTDL 5.5 billion years; of a billion groups one is lost every 5.5 years", close(1 / per_year(3, 24), 5.5e9, 0.01) && near(1 / (1e9 * per_year(3, 24)), 5.5, 0.06));
+    checks.report("MTTDL 5.6 billion years; of a billion groups one is lost every 5.6 years", near(1 / per_year(3, 24) / 1e9, 5.6, 0.05) && near(1 / (1e9 * per_year(3, 24)), 5.6, 0.05));
     checks.report("two copies: 2.2e-6 per year, 2.2 of a million; 10 times faster: 10 and 100 times", close(per_year(2, 24), 2.2e-6, 0.01) && close(per_year(2, 24) / per_year(2, 2.4), 10) && close(per_year(3, 24) / per_year(3, 2.4), 100));
 
     checks.section("8. Mixed practice and interview check");

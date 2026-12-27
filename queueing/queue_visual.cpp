@@ -76,7 +76,7 @@ void four_systems(double load, int n, i64 seed) {
     print("  {:<58s} {:>9s} {:>9s} {:>9s} {:>9s}", "", "inside,", "rate", "mean time", "");
     print("  {:<58s} {:>9s} {:>9s} {:>9s} {:>9s}", "", "by time", "λ", "inside W", "λ · W");
     const Traffic random = make_traffic(load, 1, 1, n, seed);
-    little_row(f("random arrivals, one server, {:.0f}% busy", 100 * load), random, fifo_waits(random));
+    little_row(f("random arrivals, one server, {:g}% busy", 100 * load), random, fifo_waits(random));
     little_row("the same requests, newest first", random, newest_first(random));
     Traffic batch;  // no chance at all: 100 jobs of 0.5 s at the start of every minute
     for (int i = 0; i < 60000; ++i) batch.arrive.push_back(60.0 * (i / 100)), batch.service.push_back(0.5);
@@ -107,7 +107,7 @@ void five_by_hand() {
 void up_and_down(double load, int n, i64 seed) {
     const Traffic t = make_traffic(load, 1, 1, n, seed);
     const Diary d = watch(t.arrive, departures(t, fifo_waits(t)));
-    print("STEP 4: {:,} random requests at {:.0f}% load. Write down every change of the number inside.\n", n, 100 * load);
+    print("STEP 4: {:,} random requests at {:g}% load. Write down every change of the number inside.\n", n, 100 * load);
     print("  Before it can go from 2 to 3 a second time, it must come down from 3 to 2. So how do the");
     print("  number of steps 2 → 3 and the number of steps 3 → 2 compare?\n");
     print("  {:>8s} {:>14s} {:>16s} {:>16s} {:>14s} {:>14s}", "n inside", "steps n → n+1", "steps n+1 → n", "share of time", "÷ row above", "(1 − ρ)·ρⁿ");
@@ -128,8 +128,8 @@ void hockey_stick(int n, i64 seed) {
         const double sim = average(fifo_waits(t)) + average(t.service);
         print("  {:>6.0%} {:>12.1f} {:>12.1f}  {}", load, mm1_time(load), sim, load < 0.85 ? green(bar(mm1_time(load), 20, 60)) : red(bar(mm1_time(load), 20, 60)));
     }
-    print("\n  From 90% to 95% the load grows by 5 points, but the spare time halves: 10% → 5%. Only in the");
-    print("  spare time a line can get shorter, so the time inside doubles.");
+    print("\n  From 90% to 95% the load grows by 5 points, but the spare time halves: 10% → 5%. Only the spare");
+    print("  time makes a line shorter, so the time inside doubles.");
 }
 
 void darts(i64 seed) {
@@ -197,13 +197,18 @@ void bucket() {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Little's law, the hockey stick, long jobs, pooling and rate limits, step by step.");
     const double load = args.real("--load", 0.8, "load of the server in steps 2 and 4 (below 1)");
-    const int n = static_cast<int>(args.integer("--requests", 200000, "simulated requests"));
+    const i64 requests = args.integer("--requests", 200000, "simulated requests, 1,000 to 2,000,000");
     const i64 seed = args.integer("--seed", 1, "another seed gives other random requests");
     args.done();
-    if (load <= 0 || load >= 1) {
+    if (!(load > 0 && load < 1)) {
         eprint("--load must be between 0 and 1: at 1 or more the queue grows for ever, so there is no average");
         return 2;
     }
+    if (requests < 1000 || requests > 2000000) {
+        eprint("--requests must be between 1,000 and 2,000,000: averages of fewer requests say nothing");
+        return 2;
+    }
+    const int n = static_cast<int>(requests);
     five_requests();
     next_step();
     four_systems(load, n, seed);

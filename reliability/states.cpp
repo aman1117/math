@@ -25,7 +25,7 @@ int main(int argc, char** argv) {
     const double app = args.real("--app", 0.99, "share of time that one app server is up");
     const double database = args.real("--database", 0.999, "share of time that the database is up");
     args.done();
-    if (copies < 1 || copies > 5 || app < 0 || app > 1 || database < 0 || database > 1) {
+    if (copies < 1 || copies > 5 || !(app >= 0 && app <= 1 && database >= 0 && database <= 1)) {
         eprint("--copies must be 1 to 5, the other two are shares between 0 and 1");
         return 2;
     }
@@ -59,7 +59,7 @@ int main(int argc, char** argv) {
     result("formula, one database in series with the app servers:", series({parallel(std::vector<double>(static_cast<std::size_t>(copies), app)), database}));
     result("formula, a separate database for every app server:", wrong);
     if (wrong > works) {
-        print("\n  The wrong picture promises {:.0f} times less downtime. The formula is right, the picture is not:", (1 - works) / (1 - wrong));
+        print("\n  The wrong picture promises {:.3g} times less downtime. The formula is right, the picture is not:", (1 - works) / (1 - wrong));
         print("  the app servers don't fail independently, because they share the database.");
     }
     print("\nWhat would help?");

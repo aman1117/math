@@ -184,7 +184,7 @@ void fig_zones() {
             }
             a.rect(x - 0.36, 0, 0.72, per_zone, fc("none"), ec("black"), lw(1.8));
             a.text(x, before / 2, "own\nwork: 6", ha("center"), va("center"), fontsize(10.5));
-            a.text(x, (before + std::min(after, per_zone)) / 2, f("{:+.0f}", after - before), ha("center"), va("center"), fontsize(11.5), bold());
+            a.text(x, (before + std::min(after, per_zone)) / 2, f("{:+.0f}", std::min(after, per_zone) - before), ha("center"), va("center"), fontsize(11.5), bold());
         }
         a.set_ylim(0, 11);
         a.set_xlim(-0.55, 2.55);

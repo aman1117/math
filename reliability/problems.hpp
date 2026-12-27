@@ -3,6 +3,7 @@
 /// Practice problems for this module. Each function fills in fresh numbers and writes the worked
 /// solution; ./run review/today mixes them with problems from other modules.
 
+#include <algorithm>
 #include <cmath>
 
 #include "common/stats.hpp"
@@ -47,7 +48,7 @@ inline Problem chain_downtime(Random& rng) {
     const int parts = number(rng, 2, 12);
     const double up = one_of(rng, {99.5, 99.8, 99.9, 99.95}), all = std::pow(up / 100, parts), x = (1 - all) * 8760;
     return {f("A request needs {} services, and each one is up {:g}% of the time. They fail independently. How many hours per year (8,760 hours) is at least one of them down?", parts, up), x, "h",
-            f("All are up {:g}^{} = {:.5f} of the time.\nSo at least one is down {:.5f} of the time: {:.5f} × 8,760 = {:.4g} hours\n(Shortcut: {} × {:.3g}% = {:.3g}% down.)", up / 100, parts, all, 1 - all, 1 - all, x, parts, 100 - up,
+            f("All are up {:g}^{} = {:.6f} of the time.\nSo at least one is down {:.6f} of the time: {:.6f} × 8,760 = {:.4g} hours\n(Shortcut: {} × {:.3g}% = {:.3g}% down.)", up / 100, parts, all, 1 - all, 1 - all, x, parts, 100 - up,
               parts * (100 - up)), 0.03};
 }
 
@@ -55,20 +56,20 @@ inline Problem copies_down(Random& rng) {
     const int copies = number(rng, 2, 3), down = number(rng, 1, 12);
     const double share = std::pow(down / 100.0, copies), x = share * 525600;
     return {f("Each of {} copies of a service is down {}% of the time, independently of the others. One copy is enough. How many minutes per year (525,600 minutes) is the service down?", copies, down), x, "min",
-            f("It is down only while all {} are down: {:g}^{} = {:.4g} of the time.\n{:.4g} × 525,600 = {:.4g} minutes", copies, down / 100.0, copies, share, share, x)};
+            f("It is down only while {} are down: {:g}^{} = {:.{}f} of the time.\n{:.{}f} × 525,600 = {:.4g} minutes", copies == 2 ? "both" : "all 3", down / 100.0, copies, share, 2 * copies, share, 2 * copies, x)};
 }
 
 inline Problem majority(Random& rng) {
     const int down = number(rng, 1, 25);
     const double u = down / 100.0, x = 100 * (3 * u * u * (1 - u) + u * u * u);
     return {f("A database needs 2 of its 3 nodes. Each node is down {}% of the time, independently of the others. What percentage of the time is the database down?", down), x, "%",
-            f("It is down if two or three nodes are down.\nExactly two: 3 choices × {:g}² × {:g} = {:.4g}\nAll three: {:g}³ = {:.4g}\nTogether {:.4g}, that is {:.4g}%", u, 1 - u, 3 * u * u * (1 - u), u, u * u * u, x / 100, x)};
+            f("It is down if two or three nodes are down.\nExactly two: 3 choices × {:g}² × {:g} = {:.6f}\nAll three: {:g}³ = {:.6f}\nTogether {:.6f}, that is {:.4g}%", u, 1 - u, 3 * u * u * (1 - u), u, u * u * u, x / 100, x)};
 }
 
 inline Problem pieces_after_a_zone(Random& rng) {
     const int zones = number(rng, 3, 6), per_zone = number(rng, 2, 6), n = zones * per_zone;
-    const int extra = number(rng, 0, 3), needed = n - per_zone - extra;
-    return {f("A file is cut into {} pieces, and any {} of them are enough to rebuild it. The pieces are spread evenly over {} zones. One zone burns down. How many more pieces may get lost before the file is gone?", n, needed, zones),
+    const int extra = number(rng, 0, std::min(3, n - per_zone - 2)), needed = n - per_zone - extra;  // at least 2 are needed
+    return {f("A file is cut into {} pieces, and any {} of them are enough to rebuild it. The pieces are spread evenly over {} zones. One zone burns down. How many more pieces can the file lose and still be rebuilt?", n, needed, zones),
             static_cast<double>(extra), "", f("The file survives {} − {} = {} losses.\nThe zone held {} / {} = {} pieces.\n{} − {} = {}", n, needed, n - needed, n, zones, per_zone, n - needed, per_zone, extra)};
 }
 
@@ -77,10 +78,10 @@ inline Problem pieces_after_a_zone(Random& rng) {
 inline Problem survive_a_zone(Random& rng) {
     const int zones = number(rng, 2, 6), spares = number(rng, 0, 2), need = number(rng, 10, 120);
     const int per_zone = (need + zones - 2) / (zones - 1), x = zones * per_zone + spares;
-    return {f("At peak you need {} servers. They run in {} zones, and the loss of one whole zone must not hurt. {}How many servers do you buy?", need, zones, spares ? f("In addition you want {} spare{}. ", spares, spares > 1 ? "s" : "") : ""),
+    return {f("At peak you need {} servers. They run in {} zones of the same size, and the loss of one whole zone must not hurt. {}How many servers do you buy?", need, zones, spares ? f("In addition you want {} spare{}. ", spares, spares > 1 ? "s" : "") : ""),
             static_cast<double>(x), "servers",
-            f("The other {} zone{} must carry everything: {} / {} = {:.4g}, rounded up {} per zone.\n{} zones × {} = {}{}", zones - 1, zones > 2 ? "s" : "", need, zones - 1, static_cast<double>(need) / (zones - 1), per_zone, zones, per_zone, zones * per_zone,
-              spares ? f(", plus {} = {}", spares, x) : ""), 0.001};
+            f("The other {} zone{} must carry everything: {} / {} = {:.4g}{} per zone.\n{} zones × {} = {}{}", zones - 1, zones > 2 ? "s" : "", need, zones - 1, static_cast<double>(need) / (zones - 1), need % (zones - 1) ? f(", rounded up {}", per_zone) : "",
+              zones, per_zone, zones * per_zone, spares ? f(", plus {} = {}", spares, x) : ""), 0.001};
 }
 
 inline Problem busy_after_a_loss(Random& rng) {
@@ -133,9 +134,10 @@ inline Problem budget_of_an_incident(Random& rng) {
 }
 
 inline Problem alarm_level(Random& rng) {
-    const int used = number(rng, 1, 20), window = number(rng, 1, 48);
+    const int window = static_cast<int>(one_of(rng, {1, 2, 3, 4, 6, 8, 12, 24}));
+    const int used = number(rng, window / 6 + 1, 20);  // always faster than the budget allows: a burn rate above 1
     const double x = used / 100.0 * 720 / window;
-    return {f("An alarm shall ring when {}% of a 30-day error budget (720 hours) is used within {} hour{}. Which burn rate is that?", used, window, window > 1 ? "s" : ""), x, "",
+    return {f("An alarm should ring when {}% of a 30-day error budget (720 hours) is used within {} hour{}. Which burn rate is that?", used, window, window > 1 ? "s" : ""), x, "",
             f("Budget used = burn rate × window / period. Solve for the burn rate:\n{:g} × 720 / {} = {:.4g}", used / 100.0, window, x)};
 }
 

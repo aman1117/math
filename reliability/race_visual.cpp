@@ -53,7 +53,7 @@ int main(int argc, char** argv) {
     const double repair = args.real("--repair", 1, "a repair takes so many days, on average");
     const i64 seed = args.integer("--seed", 1, "another seed gives other deaths");
     args.done();
-    if (lives <= 0 || repair <= 0 || lives / repair > 1000) {
+    if (!(lives > 0 && repair > 0 && lives / repair <= 1000)) {
         eprint("both times must be positive, and a disk may live at most 1000 times as long as a repair takes");
         return 2;
     }
@@ -90,7 +90,7 @@ int main(int argc, char** argv) {
               second.died ? red(f("After {} disk {} dies too: the file is LOST.", days(second.time - first.time), second.disk == 0 ? "A" : "B"))
                           : green(f("Repaired after {}.", days(second.time - first.time))));
     }
-    print("\n  This file lived {} ({:.1f} years) and won {} races before it lost one.", days(events.back().time), events.back().time / 365, rounds - 1);
+    print("\n  This file lived {} ({:,.1f} years) and won {} race{} before it lost one.", days(events.back().time), events.back().time / 365, rounds - 1, rounds == 2 ? "" : "s");
     next_step();
 
     const double wait = 1 / (2 * fail), race = 1 / (fail + back);
@@ -100,7 +100,7 @@ int main(int argc, char** argv) {
     print("  One round:                                                                {:>14s}", days(wait + race));
     print("  Rounds until a race is lost, if you lose 1 in {:<6s}                      {:>14s}\n", times(1 / lose) + ":", times(1 / lose));
     const double mean = mean_time_to_loss(two);
-    print("  {} × {} = {}, about {:.1f} years.", times(1 / lose), days(wait + race), green(days(mean)), mean / 365);
+    print("  {} × {} = {}, about {:,.1f} years.", times(1 / lose), days(wait + race), green(days(mean)), mean / 365);
     double sum = 0;
     const int files = 20000;
     for (int i = 0; i < files; ++i) sum += life(rng, two).back().time;
@@ -120,7 +120,8 @@ int main(int argc, char** argv) {
     }
     const double mean3 = mean_time_to_loss(three);
     print("\n  Together {}, about {} years: {} times as long as with two copies.", green(days(mean3)), times(mean3 / 365), times(mean3 / mean));
-    print("  You pay for one copy more and get a new factor of about repair rate / death rate.");
+    print("  You pay for one copy more. If repairs are much faster than deaths, the new factor is about");
+    print("  2/3 × repair rate / death rate.");
     print("  The time of the last climb contains all the falls back to the bottom. That is why it is so long.");
     next_step();
 
@@ -130,7 +131,7 @@ int main(int argc, char** argv) {
     print("\n  Read one column from top to bottom: a faster repair is worth more with more copies. With 3");
     print("  copies you must lose two races in a row to lose the file, with 4 copies three, and a faster");
     print("  repair makes each lost race rarer. With 3 copies and a repair within 6 hours the calculation");
-    print("  gives {}.", green("the famous 11 nines"));
+    print("  gives almost {}.", green("the famous 11 nines"));
     next_step();
 
     print("STEP 6: the same table, but once in a million years something destroys all copies of a file");

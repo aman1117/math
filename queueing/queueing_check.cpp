@@ -100,6 +100,7 @@ void little(Checks& checks) {
     for (std::size_t i = 0; i < 5; ++i) width.push_back(stair[i] - arrive[i]);
     checks.report("between the stairs: widths 3, 4, 2, 3, 3, again 15", width == std::vector<double>{3, 4, 2, 3, 3} && near(total(width), 15));
     checks.report("L = 1.5 = 0.5 per second × 3 s", near(watch(arrive, leave).average(), 1.5) && near(5 / 10.0 * (15 / 5.0), 1.5));
+    checks.report("a request that never leaves is missing in the list of finished ones (D: 1.0 instead of 1.5)", near((3 + 4 + 2 + 1) / 10.0, 1.0) && near(watch(arrive, leave).average() - 5 / 10.0, 1.0));
     checks.report("50 calls per second: 1 at 20 ms, 50 at 1 s", near(50 * 0.02, 1) && near(50 * 1, 50));
 
     const Traffic random = make_traffic(0.8, 1, 1, 200000, 1);
@@ -228,6 +229,8 @@ void one_server(Checks& checks) {
     const auto limit = [](double r, int K) { return std::pow(r, K) * (1 - r) / (1 - std::pow(r, K + 1)); };
     const double refused = refused_share(0.9, 1, 10, 1000000, 1), overload = refused_share(1.2, 1, 10, 1000000, 2);
     checks.report("room for 10 at 90% load: 5% refused; at 120% it works, too", near(limit(0.9, 10), 0.05, 1e-3) && about(refused, limit(0.9, 10), 0.05) && about(overload, limit(1.2, 10), 0.03), f("{:.2%} and {:.1%}", refused, overload));
+    const double full = refused_share(1, 1, 10, 1000000, 4);
+    checks.report("at exactly 100% all 11 levels have the same share: 1/11 refused", near(limit(1 - 1e-7, 10), 1 / 11.0, 1e-6) && about(full, 1 / 11.0, 0.03), f("{:.2%}", full));
     checks.report("45% load: 1.8 · S; your turn: 16 ms and 80 ms", near(mm1_time(0.45), 1.8, 0.02) && near(mm1_time(0.75, 4), 16) && near(mm1_time(0.95, 4), 80));
 }
 
@@ -283,12 +286,26 @@ void variability(Checks& checks) {
         const double measured = average(fifo_waits(make_traffic(r, ca, 1, r < 0.8 ? 1000000 : 3000000, 2)));
         checks.report(f("table: arrivals cv {:g}, {:.0f}% load", ca, 100 * r), about(measured, sim, 0.04) && near(kingman_wait(r, ca, 1), formula, 0.05) && near(kingman_limit(r, ca, 1), limit, 0.05), f("{:.2f}", measured));
     }
+    // The same load and the same cv of the gaps (2), but bursts of another shape. The services are exponential.
+    const auto mixed = [](double r, Random& rng) { const double p = (1 + std::sqrt(0.6)) / 2; return rng.expovariate(2 * r * (rng.random() < p ? p : 1 - p)); };
+    const auto groups = [](double r, Random& rng) { return rng.random() < 0.8 ? 0 : 5 / r; };  // on average five requests at the same moment
+    const auto wait_with = [](double r, auto gap) {
+        Random gaps(6), services(7);
+        Traffic t;
+        double now = 0;
+        for (int i = 0; i < 2000000; ++i) now += gap(r, gaps), t.arrive.push_back(now), t.service.push_back(services.expovariate(1));
+        return average(fifo_waits(t));
+    };
+    const double mixed50 = wait_with(0.5, mixed), groups50 = wait_with(0.5, groups), mixed90 = wait_with(0.9, mixed), groups90 = wait_with(0.9, groups);
+    checks.report("two other kinds of bursts with cv 2: 2.2 and 5.3 at 50% load, 22 and 25 at 90%", about(mixed50, 2.16, 0.03) && about(groups50, 5.28, 0.03) && about(mixed90, 22.4, 0.08) && about(groups90, 24.9, 0.08), f("{:.2f}, {:.2f}, {:.1f}, {:.1f}", mixed50, groups50, mixed90, groups90));
     bool close = true, rough = true;
-    for (const auto& [ca, cs] : {std::pair{1.0, 0.0}, {1.0, 2.0}, {0.0, 1.0}, {2.0, 1.0}}) {
-        const double off = average(fifo_waits(make_traffic(0.8, ca, cs, 800000, 3, 4), 4)) / (pool_wait(4, 3.2) * (ca * ca + cs * cs) / 2);
-        (ca == 1 ? close : rough) &= std::abs(off - 1) < (ca == 1 ? 0.05 : 0.30);
+    std::string errors;
+    for (const auto& [ca, cs] : {std::pair{1.0, 0.0}, {1.0, 2.0}, {0.0, 0.5}, {0.0, 2.0}, {2.0, 0.0}, {3.0, 1.0}}) {
+        const double off = average(fifo_waits(make_traffic(0.8, ca, cs, 1000000, 3, 4), 4)) / (pool_wait(4, 3.2) * (ca * ca + cs * cs) / 2) - 1;
+        if (ca == 1) close &= std::abs(off) < 0.05;
+        else rough &= std::abs(off) > 0.10 && std::abs(off) < 0.45, errors += f(" {:+.0%}", off);
     }
-    checks.report("Allen-Cunneen, 4 servers at 80%: within 5% for random arrivals, within 30% for others", close && rough);
+    checks.report("Allen-Cunneen, 4 servers at 80%: within 5% for random arrivals, 10% to 45% off for others", close && rough, errors);
     checks.report("your turn: 6, 12 and 60 ms", near(kingman_wait(0.75, 1, 0, 4), 6) && near(kingman_wait(0.75, 1, 1, 4), 12) && near(kingman_wait(0.75, 1, 3, 4), 60));
 }
 
@@ -326,7 +343,7 @@ void pools(Checks& checks) {
     checks.report("no waiting line: 1/5 refused with two servers", near(erlang_b(2, 1), 0.2) && about(refused, 0.2, 0.02), f("{:.3f}", refused));
     checks.report("100 servers at 90%: 22% wait, 0.02 S; 10 servers: 67%, 0.67 S; one server: 9 S", near(erlang_c(100, 90), 0.22, 5e-3) && near(pool_wait(100, 90), 0.022, 5e-4) && near(erlang_c(10, 9), 0.67, 5e-3) && near(pool_wait(10, 9), 0.67, 5e-3) && near(pool_wait(1, 0.9), 9));
     const double beta = 7 / std::sqrt(10);
-    checks.report("your turn: β = 2.2, 29.9; 30 → 2.5%, 34 → 0.3%, 27 → 10%", near(beta, 2.2, 0.02) && near(20 + 2.2 * std::sqrt(20), 29.9, 0.1) && near(erlang_c(30, 20), 0.025, 5e-4) && near(erlang_c(34, 20), 0.003, 5e-4) && near(erlang_c(27, 20), 0.10, 5e-3));
+    checks.report("your turn: β = 2.2, 29.8; 30 → 2.5%, 34 → 0.3%, 27 → 10%", near(beta, 2.2, 0.02) && near(20 + 2.2 * std::sqrt(20), 29.8, 0.05) && near(erlang_c(30, 20), 0.025, 5e-4) && near(erlang_c(34, 20), 0.003, 5e-4) && near(erlang_c(27, 20), 0.10, 5e-3));
     bool wins = true;
     for (int c = 2; c <= 64; c *= 2) for (const double r : {0.3, 0.6, 0.9}) wins &= pool_wait(c, r * c) < pool_wait(c / 2, r * c / 2);
     checks.report("at the same load the larger pool always waits less", wins);
@@ -371,7 +388,7 @@ void limits(Checks& checks) {
     }
     checks.report("token bucket and GCRA agree on 24,000 random requests", agree);
     checks.report("every interval passes at most b + r · t, and the limit is reached", bounded && near(fullest, 1));
-    checks.report("a faster server behind the bucket never has more than b requests; 20 / 150 = 0.13 s", short_queue && near(20 / 150.0, 0.13, 5e-3));
+    checks.report("behind the bucket a faster server is done with every request after b / μ; 20 / 150 = 0.13 s", short_queue && near(20 / 150.0, 0.13, 5e-3));
     double last = -1, longest = 0, closest = 1;  // a leaky bucket for 5 requests; one leaves every 0.1 s
     double now = 0;
     for (int i = 0; i < 100000; ++i) {

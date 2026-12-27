@@ -163,8 +163,8 @@ inline Problem tokens_now(Random& rng) {
 inline Problem longest_line(Random& rng) {
     const int rate = pick(rng, 2, 40) * 10, burst = pick(rng, 2, 50) * 10, faster = rate + pick(rng, 1, 20) * 10;
     const double x = 1000.0 * burst / faster;
-    return {f("A limiter lets {} requests per second through, with a burst of {}. The service behind it handles {} per second and gets only these requests. How many ms does a request wait at most?", rate, burst, faster), x, "ms",
-            f("Because {} is more than {}, the line behind the limiter is never longer than the burst: {} requests.\n{} / {} = {:.4g} s = {:.4g} ms.", faster, rate, burst, burst, faster, x / 1000, x)};
+    return {f("A limiter lets {} requests per second through, with a burst of {}. The service behind it gets only these requests and handles {} per second, one after the other. How many ms does it take at most until a request is done?", rate, burst, faster), x, "ms",
+            f("Because {} is more than {}, never more than the burst is inside, the newest request included: {} requests.\nThe newest one is done after {} / {} = {:.4g} s = {:.4g} ms.", faster, rate, burst, burst, faster, x / 1000, x)};
 }
 
 // ---------------------------------------------------------------- order and fairness
@@ -172,7 +172,7 @@ inline Problem longest_line(Random& rng) {
 inline Problem fair_share(Random& rng) {
     const int a = pick(rng, 1, 20), b = a + pick(rng, 1, 20), rest = b + pick(rng, 1, 30), capacity = a + b + rest, c = rest + pick(rng, 5, 60);
     return {f("Three teams share {} requests per second fairly (max-min). They want {}, {} and {}. How many does the third one get?", capacity, a, b, c), static_cast<double>(rest), "",
-            f("Equal parts would be {:.4g} each. The first two want {} and {}. {}\nWhat is left goes to the third: {} − {} − {} = {}.", capacity / 3.0, a, b, b > capacity / 3.0 ? "The first needs less, so the others can take more, and the second gets all it wants, too." : "Both need less, so they get all they want.", capacity, a, b, rest), 0.005};
+            f("Equal parts would be {:.4g} each. The first two want {} and {}. {}\nWhat is left goes to the third: {} − {} − {} = {}.", capacity / 3.0, a, b, b > capacity / 3.0 ? "The first needs less, so the others can take more, and the second gets all it wants, too." : "Neither wants more than that, so both get all they want.", capacity, a, b, rest), 0.005};
 }
 
 inline Problem urgent_first(Random& rng) {

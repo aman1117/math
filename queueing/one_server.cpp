@@ -32,24 +32,28 @@ int main(int argc, char** argv) {
     const double arrival_cv = args.real("--arrival-cv", 1, "irregularity of the gaps: 0 = like clockwork, 1 = random, 2 = bursts");
     const double service_cv = args.real("--service-cv", 1, "irregularity of the service times: 0 = all equal, 1 = exponential");
     const std::string order = args.choice("--order", "oldest", {"oldest", "newest", "shortest"}, "who goes next");
-    const int n = static_cast<int>(args.integer("--requests", 1000000, "simulated requests"));
+    const i64 requests = args.integer("--requests", 1000000, "simulated requests, 100 to 20,000,000");
     const i64 seed = args.integer("--seed", 1, "another seed gives other requests");
     args.done();
-    if (load <= 0 || load >= 1 || arrival_cv < 0 || service_cv < 0 || n < 100) {
-        eprint("the load must be between 0 and 1, the cv values at least 0, and there must be 100 requests or more");
+    if (!(load > 0 && load < 1 && arrival_cv >= 0 && service_cv >= 0) || requests < 100 || requests > 20000000) {
+        eprint("the load must be between 0 and 1, the cv values at least 0, and there must be 100 to 20,000,000 requests");
         return 2;
     }
+    const int n = static_cast<int>(requests);
 
     const Traffic t = make_traffic(load, arrival_cv, service_cv, n, seed);
     const std::vector<double> wait = simulate(t, order);
     const double predicted = kingman_wait(load, arrival_cv, service_cv);
-    print("{:,} requests at one server that needs 1 ms for a request on average. It is {:.0f}% busy.\n", n, 100 * load);
+    print("{:,} requests at one server that needs 1 ms for a request on average. It is {:g}% busy.\n", n, 100 * load);
     print("  mean wait, simulated          {:>9.2f} ms", average(wait));
     print("  mean wait, formula            {:>9.2f} ms   load factor {:.2f} × variability factor {:.2f} × 1 ms", predicted, load / (1 - load),
           (arrival_cv * arrival_cv + service_cv * service_cv) / 2);
     if (order == "shortest") print("                                               The formula is for orders that ignore the size of the requests.");
     else if (arrival_cv == 1) print("                                               Exact: the arrivals are random (Pollaczek-Khinchine).");
-    else print("  proven limit                  {:>9.2f} ms   Kingman's formula is an approximation; the wait never exceeds this.", kingman_limit(load, arrival_cv, service_cv));
+    else print("  proven limit                  {:>9.2f} ms   Kingman's formula is an approximation; the mean wait never exceeds this.", kingman_limit(load, arrival_cv, service_cv));
+    // The queue forgets its past only after about (variability factor) / (1 − √ρ)² service times.
+    const double memory = (arrival_cv * arrival_cv + service_cv * service_cv) / 2 / std::pow(1 - std::sqrt(load), 2);
+    if (n < 100 * memory) print("  Too few requests for this traffic: the simulated average has not settled. Try more --requests.");
     print("  wait of the median, p99, max  {:>9.2f} {:>9.2f} {:>9.2f} ms", median(wait), percentile(wait, 99), *std::max_element(wait.begin(), wait.end()));
 
     const std::vector<double> leave = departures(t, wait);

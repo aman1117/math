@@ -38,7 +38,7 @@ inline double kingman_wait(double load, double arrival_cv, double service_cv, do
     return load / (1 - load) * (arrival_cv * arrival_cv + service_cv * service_cv) / 2 * service;
 }
 
-/// What is proven for every arrival pattern: the mean wait never exceeds this.
+/// What is proven for independent gaps of any kind: the mean wait never exceeds this.
 inline double kingman_limit(double load, double arrival_cv, double service_cv, double service = 1) {
     return kingman_wait(load, arrival_cv / load, service_cv, service);
 }
@@ -65,7 +65,8 @@ inline double pool_wait(int servers, double busy, double service = 1) { return e
 /// The smallest pool in which at most this share of the requests has to wait.
 inline int smallest_pool(double busy, double may_wait) {
     int c = static_cast<int>(busy) + 1;
-    while (erlang_c(c, busy) > may_wait) ++c;
+    double b = erlang_b(c, busy);
+    while (b / (1 - busy / c * (1 - b)) > may_wait) ++c, b = busy * b / (c + busy * b);  // one more server: one more step
     return c;
 }
 

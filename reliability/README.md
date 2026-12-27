@@ -177,7 +177,8 @@ time. (Exactly 0.996%; [At least one](../probability/README.md#at-least-one) sho
 - all three up: $0.9^3 = 0.729$
 - exactly two up: 3 choices for the node that is down, each $0.9^2 \cdot 0.1 = 0.081$, together $0.243$
 
-These cases can't happen at the same time, so add them: 97.2%. In general, if at least $k$ of $n$ parts must be up:
+These cases can't happen at the same time, so add them: 97.2%. In general, if at least $k$ of $n$ equal and
+independent parts must be up:
 
 ```math
 A_{k \text{ of } n} = \sum_{j=k}^{n} \binom{n}{j} A^j (1 - A)^{n-j}
@@ -216,8 +217,8 @@ available is the whole? Which part do you improve first?
 <details><summary>Answer</summary>
 
 The pair: $1 - 0.01^2 = 0.9999$. The chain: $0.9999 \cdot 0.9999 \cdot 0.9995 = 0.9993$. With the shortcut: 0.01% + 0.01% + 0.05%
-= 0.07% down, about 6 hours a year. The database causes 5 of these 7 parts, so start there. A third app server would change almost
-nothing.
+= 0.07% down, about 6 hours a year. The database causes 5 of these 7 parts, so start there. A third app server would save only 1
+of the 7.
 
 </details>
 
@@ -244,8 +245,9 @@ busy ($18 / 27$).
 
 ![Three zones before and after a loss, and the price for different numbers of zones](images/zones.svg)
 
-**What to look at:** the black frames are what you bought, the colours are the work. With 8 per zone the work of the lost zone
-does not fit. On the right: more zones make the same safety cheaper, and the simple guess is always too low.
+**What to look at:** the black frames are what you bought, the colours are the work: blue is a zone's own work, orange and red
+come from the lost zone. With 8 per zone the red part does not fit. On the right: more zones make the same safety cheaper, and the
+simple guess is always too low.
 
 **In symbols.** $N$ is the number of servers that the peak needs (18), and $z$ is the number of zones (3):
 
@@ -258,10 +260,12 @@ does not fit. On the right: more zones make the same safety cheaper, and the sim
 Servers come in whole numbers, and single machines break too. So round up in each zone and add $k$ spares ("N + k"):
 $z \cdot \lceil N / (z - 1) \rceil + k$. The brackets mean "round up"
 ([Floor, ceiling and rounding](../functions/README.md#floor-ceiling-and-rounding)). A rate limiter that needs 13 gateways, in 3
-zones and with 2 spares: $3 \cdot \lceil 13 / 2 \rceil + 2 = 3 \cdot 7 + 2 = 23$.
+zones and with 2 spares: $3 \cdot \lceil 13 / 2 \rceil + 2 = 3 \cdot 7 + 2 = 23$. (Without the spares, zones
+of 7, 7 and 6 would be enough, too. Equal zones are simpler.)
 
-**Why it is true.** After the loss, $z - 1$ zones share the work of $N$ servers, so each needs $N / (z - 1)$. Every zone can be
-among the survivors, so all $z$ zones must have this size. Multiply by $z$.
+**Why it is true.** Make all zones equally large. After the loss, $z - 1$ zones share the work of $N$ servers, so each needs
+$N / (z - 1)$. Every zone can be among the survivors, so all $z$ zones get this size. Multiply by $z$. With unequal zones you
+can't get below this number: the largest zone holds at least $1/z$ of all servers, and it may be the one that dies.
 
 And where is the mistake in "a third more"? You don't lose a third of what you *need*. You lose a third of what you *bought*, and
 that is more. If you buy $x N$ servers, $(1 - 1/z) \cdot x N$ are left, and this must be $N$. So
@@ -388,8 +392,8 @@ floor, not on the small part.
 
 So yes, wake somebody up: every hour costs $20 / 720$, or 2.8%, of the budget.
 
-**In symbols.** The promise is called SLO, *service level objective*: 0.999. With the error rate $e$ (0.02), the period $T$ (720
-hours) and a time window $w$ (1 hour):
+**In symbols.** The promise is called SLO, *service level objective*: 0.999. (What you measure, here the share of good requests,
+is the SLI, *service level indicator*.) With the error rate $e$ (0.02), the period $T$ (720 hours) and a time window $w$ (1 hour):
 
 ```math
 \text{burn rate } B = \frac{e}{1 - \text{SLO}} \qquad \text{budget used in } w = B \cdot \frac{w}{T} \qquad \text{budget empty after } \frac{T}{B}
@@ -432,20 +436,20 @@ you have an alarm for slowness, with the same arithmetic.
 $2 \cdot 5 / 43{,}200 = 0.0002$ of the budget, that is 0.02%. The promise is about the whole month. An alarm that rings every time
 the line is crossed teaches people to ignore it.
 
-**Your turn.** A model server promises 99% good answers. In a load test 809 of 895 valid requests were good. What is the burn
+**Your turn.** A model server promises 99% good answers. In a load test 819 of 895 valid requests were good. What is the burn
 rate? How long would a 30-day budget last at this rate?
 
 <details><summary>Answer</summary>
 
-Error rate: $(895 - 809) / 895 = 0.096$. Allowed: 0.01. The burn rate is 9.6. The budget lasts $720 / 9.6 = 75$ hours, about 3
+Error rate: $(895 - 819) / 895 = 0.085$. Allowed: 0.01. The burn rate is 8.5. The budget lasts $720 / 8.5 = 85$ hours, about 3.5
 days.
 
 </details>
 
 **Where it is used.**
 [observability: burn-rate alarms with two windows](https://github.com/aman1117/system-design/blob/main/observability/README.md#12-alerting-on-slos-multiwindow-multi-burn-rate) ·
-[observability: why a budget is better than "as reliable as possible"](https://github.com/aman1117/system-design/blob/main/observability/README.md#11-slis-slos-and-error-budgets) ·
-[serving: 9.6 times the budget in a load test](https://github.com/aman1117/ml/blob/main/serving/README.md#12-slis-slos-and-error-budgets) ·
+[observability: a budget that may be spent on releases](https://github.com/aman1117/system-design/blob/main/observability/README.md#11-slis-slos-and-error-budgets) ·
+[serving: 8.5 times the budget in a load test](https://github.com/aman1117/ml/blob/main/serving/README.md#12-slis-slos-and-error-budgets) ·
 [key-value store: 14.4 for one hour, 6 for six](https://github.com/aman1117/system-design/blob/main/interviews/03-key-value-store.md#10-observability-and-slos)
 
 ---
@@ -503,8 +507,8 @@ broken any more, but the service stays down. This is a **metastable failure**. T
 > A storm can feed itself if the load times the number of attempts is more than the server can do.
 
 So without other protection, 4 attempts are safe only below 25% load. Or you limit the retries: with a **retry budget** of 10% (at
-most one retry per ten new requests) at most $1.1 \cdot 70 = 77$ calls arrive per second. That is less than 100, so the queue
-drains.
+most one retry per ten new requests) on average at most $1.1 \cdot 70 = 77$ calls arrive per second. That is less than 100, so the
+queue drains.
 
 ![Calls per second and answered requests during and after a short stop](images/storm.svg)
 
@@ -625,8 +629,9 @@ $f = r - 1$; Reed-Solomon 10 + 4: $n = 14$ and $f = 4$):
 
 "One of $n$ disks dies, and then $f$ times in a row the next death beats all running repairs." Every step contains the factor
 $\lambda / \mu$: 1/100 in the example, about 1/18,000 for real disks with a repair in one day. That is what one more copy is
-worth. (We assumed that all missing pieces are rebuilt at the same time. If only one repair runs, the numbers 1, 2, ..., $f$ in
-front of $\mu$ disappear, and three copies lose data twice as often.)
+worth. More exactly, divide the MTTDL of $r + 1$ copies by that of $r$ copies: $\frac{r}{r+1} \cdot \frac{\mu}{\lambda}$. From two
+to three copies this is $\frac{2}{3} \cdot 100 = 67$, as you saw. (We assumed that all missing pieces are rebuilt at the same
+time. If only one repair runs, the numbers 1, 2, ..., $f$ in front of $\mu$ disappear, and three copies lose data twice as often.)
 
 **With real disks.** 2% per year means $\lambda = 0.02$ per year. This is a careful number:
 [Backblaze](https://ir.backblaze.com/news/news-details/2026/Backblaze-Publishes-2025-Drive-Stats-Report-13-Years-of-Data-Show-a-Growing-Healthier-Drive-Fleet/default.aspx)
@@ -638,7 +643,7 @@ measured 1.36% on its 344,000 disks in 2025. With three copies:
 | 6 hours | 1,460 | $1.1 \times 10^{-11}$ | 10.9 |
 | 1 hour | 8,760 | $3.1 \times 10^{-13}$ | 12.5 |
 
-A repair in 6 hours gives the eleven nines. (Count nines with $-\log_{10}$ of the loss, see
+A repair in a little less than 6 hours gives the eleven nines. (Count nines with $-\log_{10}$ of the loss, see
 [Logarithms](../exponents_logs/README.md#logarithms).) Because $\mu$ is squared, a repair that is 24 times faster loses
 $24^2 = 576$ times less. AWS [describes](https://aws.amazon.com/s3/faqs/) its design with the same two rates: "a function of
 storage device failure rates and the rate at which S3 can detect failure and then re-replicate data".
@@ -675,13 +680,14 @@ malicious deletes". Against the rest you need other buildings, old versions, a d
 
 **Computing it.** With real disks the two rates are more than 10,000 times apart. A normal equation solver subtracts numbers that
 are almost equal, step after step. For Reed-Solomon 10 + 4 its result in double precision is
-[wrong by 85%](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means),
-and for some repair times it is even negative. The rule of the ladder, $(n - i) \lambda T_i = 1 + i \mu T_{i-1}$, only adds,
-multiplies and divides positive numbers, so almost no digits are lost. `system-design/blob_storage/durability.hpp` works this way.
+[mostly rounding error](https://github.com/aman1117/system-design/blob/main/blob_storage/README.md#3-durability-what-11-nines-actually-means):
+71% or 85% are missing, depending on the machine, and for some repair times it is even negative. The rule of the ladder,
+$(n - i) \lambda T_i = 1 + i \mu T_{i-1}$, only adds, multiplies and divides positive numbers, so almost no digits are lost.
+`system-design/blob_storage/durability.hpp` works this way.
 [Rounding errors that grow](../numerics/README.md#rounding-errors-that-grow) explains the trap.
 
-**Careful.** *"The MTTDL is 5.5 billion years, so my data is safe for billions of years."* This number (three copies, repair in
-one day) belongs to *one* group of three disks. With a billion groups you lose one every 5.5 years. Real disks also get old, and a
+**Careful.** *"The MTTDL is 5.6 billion years, so my data is safe for billions of years."* This number (three copies, repair in
+one day) belongs to *one* group of three disks. With a billion groups you lose one every 5.6 years. Real disks also get old, and a
 repair has a fixed length, while our clocks have no memory. Use the formula to compare designs, not to predict the future. (The
 title of a [well-known paper](https://www.usenix.org/legacy/events/hotstorage10/tech/full_papers/Greenan.pdf) calls it "mean time
 to meaningless".)
@@ -741,8 +747,8 @@ percent. So the chain is up … % of the time and down … hours a year.
 
 </details>
 
-**3.** A video service needs 100 servers at peak. It runs in 4 regions and must survive the loss of one. How many servers do you
-buy? How busy are they at a normal peak?
+**3.** A video service needs 100 servers at peak. It runs in 4 regions of the same size and must survive the loss of one. How many
+servers do you buy? How busy are they at a normal peak?
 
 <details><summary>Answer</summary>
 
@@ -882,16 +888,17 @@ whose client has left.
 
 Data is lost only if two more disks die before the repairs are done. The rate is about
 $3\lambda \cdot \frac{2\lambda}{\mu} \cdot \frac{\lambda}{2\mu} = 3\lambda^3/\mu^2$. With $\lambda = 0.02$ per year and a repair
-in 6 hours ($\mu = 1460$ per year) it is $1.1 \times 10^{-11}$ per year. All of this assumes that disks die independently.
+in 6 hours ($\mu = 1460$ per year) it is $1.1 \times 10^{-11}$ per year, almost eleven nines. All of this assumes that disks die
+independently.
 
 </details>
 
 <details><summary>8. Would you add a fourth copy or make the repair faster?</summary>
 
-First ask what really destroys data here. If it is disks: a fourth copy brings a factor of about $\mu / \lambda$, many thousands,
-and costs a third more storage. With three copies, a repair that is 10 times faster brings a factor of 100 and costs only network
-and planning. If it is bugs, people or a whole building, neither helps: use another region, versions, delayed deletes and tested
-backups.
+First ask what really destroys data here. If it is disks: a fourth copy brings a factor of $\frac{3}{4} \cdot \mu / \lambda$, many
+thousands, and costs a third more storage. With three copies, a repair that is 10 times faster brings a factor of 100 and costs
+only network and planning. If it is bugs, people or a whole building, neither helps: use another region, versions, delayed
+deletes and tested backups.
 
 </details>
 
