@@ -404,7 +404,7 @@ How does the work grow when the input grows? (Θ and Ω, two relatives of the bi
 |---|---|---|---|
 | $O(n)$ | O of n, order n | at most proportional to n, for large n | [Big-O](complexity/README.md#big-o) |
 | $O(1)$ | O of 1 | the same work, however large the input is | [Big-O](complexity/README.md#big-o) |
-| $O(\log n)$ | O of log n | one step more when n doubles | [Halving: logarithmic time](complexity/README.md#halving-logarithmic-time) |
+| $O(\log n)$ | O of log n | one or a few steps more when n doubles | [Halving: logarithmic time](complexity/README.md#halving-logarithmic-time) |
 | $O(n \log n)$ | O of n log n | sorting | [Sorting and merging](complexity/README.md#sorting-and-merging) |
 | $O(n^2)$ | O of n squared | every pair is touched | [Counting steps](complexity/README.md#counting-steps) |
 | amortized | amortized | the average cost per step, when a few steps are expensive | [Amortized cost](complexity/README.md#amortized-cost) |

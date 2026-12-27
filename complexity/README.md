@@ -72,7 +72,7 @@ decides: about **140 tokens per second**. The arithmetic units wait more than 99
 ![Seven squares in a row, a rectangle of 12 squares, and a staircase of 10 squares](images/loops.svg)
 
 **What to look at:** every square is one run of the innermost line. Two loops after each other make one longer row. A loop inside a loop makes a
-rectangle.
+rectangle, or a staircase if the inner loop grows.
 
 **In symbols.** Let $n_s$ be the number of times that step $s$ runs, and let $c_s$ be the cost of one run. The whole cost is
 
@@ -121,13 +121,13 @@ this kind, large or small, needs 2 operations per weight.
 - **Bytes in the network.** 4 GPUs have a list of numbers each, and in the end every GPU needs the sum of all 4 lists. They stand in a **ring**
   and send only to the next neighbour. Each cuts its list into 4 pieces. 3 rounds add the pieces up, 3 more rounds hand out the results, and in
   every round every GPU sends one piece. That is 6 quarters, or 1.5 lists. With $W$ GPUs it is $2 (W - 1) / W$ lists: 1.998 for a thousand GPUs,
-  and never 2. So more GPUs do not mean more traffic for each one.
+  and never 2. So from 4 to a thousand GPUs, the traffic of each one grows only by a third.
 
 **Careful.** *"Fewer weights, less work."* Not if a weight is used many times. In one small image network, the first layer has only 72 weights.
 But it uses each of them at 256 places of the image: $72 \cdot 256 = 18{,}432$ multiplications. The last layer has 1,536 weights, uses each one
 once, and needs 1,536 multiplications. And read the unit: some papers count a multiplication together with its addition as *one* operation (a
-MAC, "multiply-accumulate"). Speeds are given in **FLOP/s**, single additions and multiplications per second. So double the MACs first, or you
-will buy half of the machines that you need.
+MAC, "multiply-accumulate"). Speeds are given in **FLOP/s**: floating-point operations, that is, single additions and multiplications, per
+second. So double the MACs first, or you will buy half of the machines that you need.
 
 **Your turn.** A layer has 1,000 inputs and 500 outputs, and each weight has 2 bytes. (a) How many operations does one list of inputs need, and
 how many bytes of weights does the GPU read? (b) 64 users ask at the same time, and their 64 lists go through the layer together. How many
@@ -186,14 +186,15 @@ f(n) \le C \cdot g(n) \quad \text{for every } n \ge n_0
 ```
 
 In words: "from the size $n_0$ on, $f$ is never more than $C$ times $g$". For plan B, $f(n) = 100n$ and $g(n) = n$, so $C = 100$ and $n_0 = 1$ do
-it. Take the search pattern that once stopped a large part of the internet, with $n^2 + 7n + 15$ steps for a text of $n$ letters
+it. Take the search pattern that stopped Cloudflare's network for 27 minutes in 2019, with $n^2 + 7n + 15$ steps for a text of $n$ letters
 ([Quadratic and power-law growth](../functions/README.md#quadratic-and-power-law-growth)). It is $O(n^2)$, for example with $C = 2$ and
-$n_0 = 9$: there $81 + 63 + 15 = 159$ is below $2 \cdot 81 = 162$. (The "=" is only a habit. Read it as "is".)
+$n_0 = 9$: there $81 + 63 + 15 = 159$ is below $81 + 81 = 162$. It stays below, because each further letter adds 7 to $7n + 15$, but at least 19
+to $n^2$. (The "=" is only a habit. Read it as "is".)
 
 | Class | Name | Twice as many items mean | Example |
 |---|---|---|---|
 | $O(1)$ | constant | the same cost | look up a key in a hash table |
-| $O(\log n)$ | logarithmic | one step more | [halving](#halving-logarithmic-time) |
+| $O(\log n)$ | logarithmic | one or a few steps more | [halving](#halving-logarithmic-time) |
 | $O(n)$ | linear | 2 times the cost | read everything once |
 | $O(n \log n)$ | "n log n" | a little more than 2 times | [sorting](#sorting-and-merging) |
 | $O(n^2)$ | quadratic | 4 times | every item with every item |
@@ -203,10 +204,12 @@ $n_0 = 9$: there $81 + 63 + 15 = 159$ is below $2 \cdot 81 = 162$. (The "=" is o
 
 1. **Small parts.** For $n \ge 1$ we have $n \le n^2$ and $1 \le n^2$. So $n^2 + 7n + 15 \le n^2 + 7n^2 + 15n^2 = 23n^2$. That is the definition
    with $C = 23$ and $n_0 = 1$. The same works for every sum of powers: replace each power by the highest one, and add up the factors in front.
-   The part with the highest power is called the **dominant term**. It decides the class.
-2. **Factors.** Let the cost be $c \cdot n^2$. Double the data: $c \cdot (2n)^2 = 4 \cdot c \cdot n^2$. The 4 comes from the square, and $c$ is
-   still just $c$. A faster machine makes $c$ smaller, but it cannot change the 4. The factor belongs to the machine, the growth belongs to the
-   method.
+   (Leave out parts with a minus. They only make the cost smaller.) The part with the highest power is called the **dominant term**. It decides
+   the class.
+2. **Factors.** If $f(n) \le C \cdot g(n)$, then $3 f(n) \le 3C \cdot g(n)$. So a factor changes only the $C$ in the definition, not the class.
+   It does not change the growth either. Let the cost be $c \cdot n^2$. Double the data: $c \cdot (2n)^2 = 4 \cdot c \cdot n^2$. The 4 comes from
+   the square, and $c$ is still just $c$. A faster machine makes $c$ smaller, but it cannot change the 4. The factor belongs to the machine, the
+   growth belongs to the method.
 3. **The growth wins.** Plan A costs $a \cdot n^2$ and plan B costs $b \cdot n$. Plan B is better as soon as $a \cdot n^2 > b \cdot n$. Divide
    both sides by $a \cdot n$: $n > b / a$. Such a point always exists, however large $b$ is.
 
@@ -215,8 +218,8 @@ $n_0 = 9$: there $81 + 63 + 15 = 159$ is below $2 \cdot 81 = 162$. (The "=" is o
 - **Little data.** A search over 275 texts compares the question with all 275 of them in 5 µs. No index can save much there.
 - **A jump against a scan.** A hard disk needs about 10 ms to jump to another place. In the same time it reads 2 MB that lie side by side. So an
   index that needs 3 jumps is as slow as reading 6 MB.
-- **Databases know this.** PostgreSQL counts 1 for the next page of a table and 4 for a page somewhere else. An index finds $m$ rows on $m$
-  different pages. The whole table has 1,000 pages. So it compares $4m$ with 1,000, and from 250 rows on it reads everything.
+- **Databases know this.** PostgreSQL counts 1 for the next page of a table (a block of 8 KB) and 4 for a page somewhere else. An index finds $m$
+  rows on $m$ different pages. The whole table has 1,000 pages. So it compares $4m$ with 1,000, and from 250 rows on it reads everything.
 
 **Five more things you will read.**
 
@@ -224,14 +227,15 @@ $n_0 = 9$: there $81 + 63 + 15 = 159$ is below $2 \cdot 81 = 162$. (The "=" is o
   numbers each. You can't drop either part before you know which one is larger. They are equal at $T = 6d$. So write $O(T d^2 + T^2 d)$.
 - *On average.* A hash table with at least as many buckets as keys looks at 2 keys or fewer per search, on average. That is **expected** $O(1)$.
   In the worst case all keys share one bucket, and it is $O(n)$ ([Hashing as fair throwing](../sketches/README.md#hashing-as-fair-throwing)).
-- *The size of the answer.* A search index reads only the lists of the words in the question. Its cost follows the length of these lists, not the
-  number of documents. Such a method is called **output-sensitive**.
+- *The size of the answer.* A search index keeps a list for every word: the documents that contain it. It reads only the lists of the words in
+  the question. So its cost follows the number of hits, not the number of all documents. Such a method is called **output-sensitive**.
 - *Plus a constant.* $\log_2 n + O(1)$ means: $\log_2 n$ plus something that stays below a fixed number for every $n$.
-- *Equal in the end.* $f \sim g$ ("f is asymptotically equal to g") means that $f(n) / g(n)$ comes closer and closer to 1. Here the factor
-  counts: $n^2 + 7n + 15 \sim n^2$, but $2n^2$ is not.
+- *Equal in the end.* $f \sim g$ ("f is asymptotically equal to g") means that $f(n) / g(n)$ comes as close to 1 as you like, if $n$ is large
+  enough. Here the factor counts: $n^2 + 7n + 15 \sim n^2$, but $2n^2$ is not.
 
-**Careful.** *"This step is O(1), so it is fast."* It only means: the same for every $n$. A question to a server on another continent is $O(1)$,
-and takes 150 ms. And $O$ is an upper limit. It is true that $100n$ is $O(n^2)$, but useless. Give the smallest class that fits.
+**Careful.** *"This step is O(1), so it is fast."* It only means that the cost does not grow with $n$. A question to a server on another
+continent is $O(1)$, and takes 150 ms. And $O$ is an upper limit. It is true that $100n$ is $O(n^2)$, but useless. Give the smallest class that
+fits.
 
 **Your turn.** Every server of a fleet keeps one thread for each *other* server. (a) How many threads does one server of 1,000 have, and how many
 do all of them have together? (b) The fleet doubles. What happens to both numbers? Write them in Big-O.
@@ -245,7 +249,7 @@ added, and that pushed *every* server over its limit of threads.
 </details>
 
 **Where it is used.**
-[databases: three joins that grow in three ways](https://github.com/aman1117/system-design/blob/main/databases/README.md#3-query-execution-plans-statistics-and-joins) ·
+[databases: four joins, and how their work grows](https://github.com/aman1117/system-design/blob/main/databases/README.md#3-query-execution-plans-statistics-and-joins) ·
 [partitioning: find a server in O(1), O(log N) or O(N)](https://github.com/aman1117/system-design/blob/main/partitioning/README.md#54-choosing) ·
 [rag: 275 texts need no index](https://github.com/aman1117/ml/blob/main/rag/README.md#8-vector-indexes-exact-ivf-pq-hnsw) ·
 [transformer: when the square of the length takes over](https://github.com/aman1117/ml/blob/main/transformer/README.md#11-cost-why-long-context-is-expensive) ·
@@ -276,7 +280,7 @@ numbers, or "none of them". Then 8, 4, 2 and 1.
 
 **What to look at:** the coloured part is what we still don't know. Every look removes half of it, wherever the answer is.
 
-**In symbols.** For $n$ sorted entries:
+**In symbols.** For $n$ sorted entries, in the worst case:
 
 ```math
 \text{looks} = \lceil \log_2 (n + 1) \rceil
@@ -292,10 +296,11 @@ much data costs only 10 looks more.
 one half. So after $k$ looks at most $(n + 1) / 2^k$ places are left (rounded up, if a half is not a whole number). As soon as $2^k \ge n + 1$,
 one place is left, and the search is over.
 
-*Nobody can do it with fewer.* A look has two possible results, "too small" or "large enough". So 3 looks have at most $2 \cdot 2 \cdot 2 = 8$
-different results. But there are 16 possible places. At least two places give exactly the same results
+*No method that only compares can do it with fewer.* A look has two possible results, "too small" or "large enough". So 3 looks have at most
+$2 \cdot 2 \cdot 2 = 8$ different results. But there are 16 possible places. At least two places give exactly the same results
 ([The pigeonhole principle](../counting/README.md#the-pigeonhole-principle)), and no method can tell which of the two is right. In general you
-need $2^k \ge n + 1$.
+need $2^k \ge n + 1$. (If you know how the keys are spread, you can aim better than at the middle. Nobody opens a dictionary in the middle to
+find a word with W.)
 
 **When the constant wins.** A billion keys are in a file on a hard disk, 200 keys per page. That is 5 million pages. Halving jumps from page to
 page: 23 jumps of 10 ms make 0.23 s. A **B-tree** uses all 200 keys of a page. One jump tells it which of 200 parts is the right one, not only
@@ -321,7 +326,7 @@ Memory has jumps, too. This is one run of `./run complexity/race`:
 | Time of one look | 2 ns | 2 ns | 60 ns |
 
 From the second to the third list the looks double, but the time grows about 50 times. The long list does not fit into the caches of the
-processor, so most looks wait for the main memory. And in very short lists, up to about 30 numbers, reading from the front was faster than
+processor, so many looks wait for the main memory. And in very short lists, up to about 30 numbers, reading from the front was faster than
 halving.
 
 **The same idea in other places.** Wherever one question removes a fixed share of what is left, you will find a logarithm.
@@ -330,14 +335,14 @@ halving.
 |---|---|---|---|
 | Bisection | halves any range in which the answer to a question changes once, from "no" to "yes" | $\log_2$ of the number of candidates | the smallest pool that is large enough; the first bad change in a batch; a position written as bits; [solving equations](../numerics/README.md#solving-equations-by-search) |
 | Doubling search | tries 1, 2, 4, 8, ... until it is past the answer, then halves | about $2 \log_2$ of the distance | finding the ids of a short list in a long one; a search radius that is large enough |
-| B-tree | sorts you into one of 200 parts per page | $\log_{200} n$ jumps | database indexes ([Trees](../graphs/README.md#trees)) |
+| B-tree | each page tells which of 200 parts is the right one | $\log_{200} n$ jumps | database indexes ([Trees](../graphs/README.md#trees)) |
 | Merkle tree | compares two hashes per level and follows the one that differs | $2 \cdot 14 + 1 = 29$ hashes for 50,000 keys, if each block at the bottom has about 3 keys | finding the one key in which two copies differ |
-| Skip list | a sorted list with fast lanes: one entry in four, by chance, also stands in the next lane | about $4 \log_4 n$ on average: 53 for 100 million | leaderboards, LSM-trees |
-| Fenwick tree | keeps the sums of blocks of 1, 2, 4, 8, ... neighbours | at most $\log_2 (n + 1)$ additions for the sum of the first entries | how many players are better than me? |
-| Segment tree | keeps the largest value of each half, each quarter, each eighth, ... of the list | at most $2 \log_2 n$ blocks for any range | the best completion of a prefix |
+| Skip list | a sorted list with fast lanes: one entry in four, by chance, also stands in the next lane | about $4 \log_4 n$ on average: 53 for 100 million | leaderboards, the newest data of an [LSM-tree](#amortized-cost) |
+| Fenwick tree | keeps the sums of blocks of 1, 2, 4, 8, ... neighbours | at most $\log_2 (n + 1)$ additions for the sum of the first $k$ entries, for any $k$ | how many players are better than me? |
+| Segment tree | keeps the largest value of each half, each quarter, each eighth, ... of the list | at most $2 \log_2 n$ blocks for any range (if $n \ge 2$) | the best completion of a prefix |
 | Trie | one level per letter | the length of the word, whatever $n$ is | completing a word; prompts that start in the same way |
 | Adding in pairs | $W$ machines add their numbers in pairs, then the pairs in pairs, and send the sum back the same way | $2 \lceil \log_2 W \rceil$ rounds: 20 for 1,000 | adding up the gradients of many GPUs |
-| Two levels | $\sqrt{n}$ blocks with $\sqrt{n}$ entries each | $2\sqrt{n}$: 632 for 100,000 | vector indexes, skip pointers |
+| Two levels | finds the block, then the entry: $\sqrt{n}$ blocks with $\sqrt{n}$ entries each | $2\sqrt{n}$, no logarithm: 632 for 100,000 | vector indexes, skip pointers |
 
 **From a product to a sum.** A signature has 64 digits with 16 possible values each. That makes $16^{64}$ signatures, far too many to try. But
 suppose the checker compares digit by digit and stops at the first wrong one. Then the time of its answer tells you how many digits are right.
@@ -400,14 +405,15 @@ With rule 2 it is below 3 for every $n$. So an append is **amortized** $O(1)$. W
 
 **Why it is true.** Two proofs that the average stays below 3.
 
-*Add everything up.* The copies are $1 + 2 + 4 + \dots + 2^k$, where $2^k$ is the size of the last array that was full. So $2^k < n$. This sum is
-one less than its next term, $2^{k+1} - 1$ ([Geometric sums](../sequences_sums/README.md#geometric-sums)), so it is less than $2n$. The $n$ new
-records need $n$ writes. Together: less than $3n$ steps.
+*Add everything up.* The copies are $1 + 2 + 4 + \dots + 2^k$, where $2^k$ is the size of the last array that was copied. It was full, and then
+one more record came. So $2^k < n$. The sum is one less than its next term, $2^{k+1} - 1$
+([Geometric sums](../sequences_sums/README.md#geometric-sums)), so it is less than $2n$. The $n$ new records need $n$ writes. Together: less than
+$3n$ steps.
 
 *Save for later.* Every append pays 3 coins. One coin pays for its own write. Two go into a savings box. Now an array with 16 places is full.
 Since the last move, 8 new records came in, and they put $8 \cdot 2 = 16$ coins into the box. Copying 16 records costs 16 coins. It is the same
-for every size: half of the records in a full array are new, and each new one brings the coins for two copies. So the box always has enough, and
-3 coins per append pay for everything.
+for every size: at least half of the records in a full array are new, and each new one brings the coins for two copies. So the box always has
+enough, and 3 coins per append pay for everything.
 
 The second proof is the one to remember. It shows what is needed: **between two expensive steps there must be enough cheap ones, and the more
 expensive the step, the more of them.** Rule 1 fails here. Only 1,000 new records pay for the next move, but the number of copies grows each
@@ -416,8 +422,9 @@ time.
 **A database that cleans up.** Many databases never change a record in its place. They append the new version, and the old one becomes garbage.
 When a share $d$ of the files is garbage, they copy the living records into new files. Take 100 MB of living data and $d = 0.5$, half. A cleaning
 starts when there are 100 MB of garbage. By then 100 MB of new data have come in, and the cleaning copies 100 MB. So every new byte is written
-twice. For any $d$, the files with $L$ living bytes hold $L \cdot \frac{d}{1 - d}$ bytes of garbage when the cleaning starts. So the copies for
-each new byte are $\frac{1 - d}{d}$, and with the byte itself:
+twice. The same for any $d$: when the cleaning starts, the $L$ living bytes are the share $1 - d$ of the files. So the files have
+$\frac{L}{1 - d}$ bytes, and $L \cdot \frac{d}{1 - d}$ of them are garbage. As many new bytes have come in, and $L$ bytes are copied. That makes
+$\frac{1 - d}{d}$ copies for each new byte, and with the byte itself:
 
 ```math
 \text{bytes written for each new byte} = 1 + \frac{1 - d}{d} = \frac{1}{d}
@@ -432,23 +439,23 @@ times as large as the living data.
 **What to look at:** on the left, the files grow from 100 to 200 MB, again and again. Each drop copies the blue part. On the right, you can save
 writes or space, but not both.
 
-**Small pieces, merged.** An LSM-tree writes many small sorted files and merges them later: 4 small ones into a medium one, 4 medium ones into a
-large one, and so on. A record is copied only when its file is merged, and then its file becomes 4 times as large. With 500 small files that can
-happen at most 4 times, because $\log_4 500 \approx 4.5$. So each record is copied at most 4 times, not 500 times. Search indexes and vector
-indexes take in new data in the same way.
+**Small pieces, merged.** An **LSM-tree**, the storage of many databases, writes many small sorted files and merges them later: for example 4
+small ones into a medium one, 4 medium ones into a large one, and so on. A record is copied only when its file is merged, and then its file
+becomes 4 times as large. With 500 small files that can happen at most 4 times, because $\log_4 500 \approx 4.5$. So each record is copied at
+most 4 times, not 500 times. Search indexes and vector indexes take in new data in the same way.
 
 **Two more ways to share a cost.**
 
 - *One expensive step for a whole batch.* A disk needs 1 ms to make a write safe. If 50 transactions share this step, it costs 0.02 ms for each
-  ([Cost models](../units/README.md#cost-models)). Memory can be shared in the same way: if 64 weights of a model share one scale of 32 bits,
-  each of them pays half a bit.
+  ([Cost models](../units/README.md#cost-models)). Memory can be shared in the same way: if 64 weights of a model share one scale (a common
+  factor) of 32 bits, each of them pays half a bit.
 - *Count what can happen to one item.* You always want to know the largest of the last 100 values. Keep a list of candidates. A new value throws
-  out all smaller candidates before it, sometimes many at once. But every value comes in once and goes out at most once. So $n$ values need at
-  most $2n$ steps, however long the window is.
+  out all smaller candidates before it, sometimes many at once. (They are smaller and also older, so they can never be the largest again.) But
+  every value comes in once and goes out at most once. So $n$ values need at most $2n$ steps, however long the window is.
 
-**When the constant wins.** Every growth factor above 1 is amortized $O(1)$. But a factor of 1.1 makes about 10 copies per record, and a factor
-of 2 only one or two. Right after a move, 9% of the places are empty with the first, and 50% with the second. Big-O calls them equal. The choice
-between copies and memory is yours: `./run complexity/growing_array --factor 1.1`.
+**When the constant wins.** Every growth factor above 1 is amortized $O(1)$, because the copies are always a geometric sum. But a factor of 1.1
+makes about 10 copies per record, and a factor of 2 only one or two. Right after a move, 9% of the places are empty with the first, and 50% with
+the second. Big-O calls them equal. The choice between copies and memory is yours: `./run complexity/growing_array --factor 1.1`.
 
 **Careful.** *"An append is O(1), so no append is slow."* One of our million appends copies 524,288 records. The amortized cost is a promise
 about the sum, not about one step. If every single step must be fast, as in a stock exchange, make the array large enough before you start
@@ -479,7 +486,7 @@ the files become, compared with the living data?
 scores and to take the first 10. This needs almost 19 million comparisons. How few are enough, if you want only the best 10? Guess.
 
 **Small example.** Everything in this lesson is built from **merging**: two sorted lists become one. Take [2, 5, 9] and [3, 4, 10]. Compare the
-first numbers of what is left, and move the smaller one to the result.
+first numbers of what is left, and move the smaller one to the result. (If they are equal, take either one.)
 
 | Compare | Smaller one | Result so far |
 |---|---|---|
@@ -521,29 +528,31 @@ both in the same way. But they need different moves, so one of them ends up wron
 $n$ numbers you need $2^k \ge n!$. The larger half of the factors of $n!$ are at least $n/2$ each, so $n! \ge (n/2)^{n/2}$ and
 $k \ge \frac{n}{2} \log_2 \frac{n}{2}$. This grows like $n \log n$, too.
 
-**The best 10 without sorting.** A **heap** is a tree of numbers in which no number is larger than the two below it. So the smallest is always on
-top. If you replace the top, the new number sinks: as long as it is larger than one of the two below it, it changes places with the smaller of
-them. A tree with $k$ numbers has about $\log_2 k$ levels, so this takes $O(\log k)$ steps.
+**The best 10 without sorting.** A **heap** is a tree of numbers, filled level by level, in which no number is larger than the two below it. So
+the smallest is always on top. If you replace the top, the new number sinks: as long as it is larger than one of the two below it, it changes
+places with the smaller of them. A tree with $k$ numbers has about $\log_2 k$ levels, so this takes $O(\log k)$ steps.
 
 This merges many lists at once: keep the first number of every list in the heap, take the smallest one out, and put in the next number of the
 same list. And it finds the best 10. Keep the best 10 scores so far in a heap. The weakest of them is on top. Ask every new score one question:
-are you larger than the top? If not, forget it.
+are you larger than the top? If not, forget it. If yes, it replaces the top.
 
 ![Four sorted lists merged with a heap, and the comparisons per score for sorting and for a heap of ten](images/heap.svg)
 
 **What to look at:** on the left, the smallest number of all lists is always on top, so four numbers in the heap are enough. On the right,
 sorting needs more and more comparisons for each score. The heap of 10 needs about one.
 
-One run with a million random scores took 1,000,583 comparisons instead of 18.7 million. Only 131 scores ever entered the heap. Why so few? Score
-number $i$ is one of the best 10 *so far* with probability $10 / i$, if the order is random. Add this up for all scores, and you get about 125
-([Harmonic sums](../sequences_sums/README.md#harmonic-sums)). In the worst case every score is better than all before it. Then all of them enter,
-and the cost is $O(n \log k)$ for the best $k$. The top of the heap is the 10th largest score, so a heap finds the $k$-th largest number as well.
+One run with a million random scores took 1,000,583 comparisons instead of 18.7 million. (Fewer than 999,990 comparisons are impossible: every
+score that is not one of the best 10 must lose at least one comparison.) Only 131 scores ever entered the heap. Why so few? The first 10 always
+enter. After them, score number $i$ is one of the best 10 *so far* with probability $10 / i$, if the order is random. Add this up for all scores,
+and you get about 125 ([Harmonic sums](../sequences_sums/README.md#harmonic-sums)). In the worst case every score is better than all before it.
+Then all of them enter, and the cost is $O(n \log k)$ for the best $k$. The top of the heap is the 10th largest score, so a heap finds the $k$-th
+largest number as well.
 
 | Task | Idea | Cost |
 |---|---|---|
 | Merge $k$ sorted lists with $n$ items together | a heap with one item of each list | $O(n \log k)$ |
 | Sort more data than fits into memory (*external sort*) | sort pieces that fit, write them to disk, merge the pieces | every item is written and read twice |
-| The next page from 64 sorted shards | take only the first $L$ items after the last page from each, and merge | $64 L$ items, however deep the page is |
+| The next page from 64 sorted shards (parts of the data on different servers) | take only the first $L$ items after the last page from each, and merge | $64 L$ items, however deep the page is |
 | The newest 1,000 lines that match | the data is sorted by time, so read from the newest and stop early | only the part that you read |
 | Data that is almost sorted: no item is more than $k$ places away from its right place | a heap with $k + 1$ items | $O(n \log k)$ |
 | The most frequent pair, while the counts change | a heap; an entry that comes out with an old count is thrown away (*lazy deletion*) | $O(\log n)$ for each change |
@@ -552,9 +561,10 @@ What you sort *by* is your own decision. An ad system does not sort by the price
 expects from one view.
 
 **When the constant wins.** Sorting functions switch to a "bad" method for small pieces. The `std::sort` of GCC leaves pieces of up to 16 numbers
-to insertion sort, which is $O(n^2)$ but has very cheap steps. And jumps decide again: a web crawler has 1.8 million new addresses and wants to
-know which of them are among the 1.6 billion known ones, a sorted file of 12.5 GB. One jump of 10 ms for each address takes 5 hours. Sorting the
-new ones and reading the whole file once next to them takes about a minute. The second way reads almost 900 times as many entries.
+to insertion sort (move each number to the left until it fits), which is $O(n^2)$ but has very cheap steps. And jumps decide again: a web crawler
+has 1.8 million new addresses and wants to know which of them are among the 1.6 billion known ones. For each known address, a sorted file of 12.5
+GB contains a hash of 8 bytes. One jump of 10 ms for each address takes 5 hours. Sorting the new ones and reading the whole file once next to
+them takes about a minute. The second way reads almost 900 times as many entries.
 
 **Careful.** *"To find the best of all, take the best of each part."* For documents this is right. If a document is one of the best 10 of all, at
 most 9 beat it, so at most 9 beat it in its own part, and its part sends it. But it is wrong for *sums*. Server 1 counted 10 clicks for x and 9
@@ -608,7 +618,7 @@ The numbers that the model keeps are called the *key* and the *value* of a token
 ```
 
 Without the memory, every repeated question costs its time again. In the example there are 10 questions, but only 4 different ones. The price is
-the memory. A model with 7 billion weights keeps half a megabyte for one token. A text of 1,000 tokens needs half a gigabyte, for each user.
+the memory. LLaMA-2 with 7 billion weights keeps half a megabyte for one token. A text of 1,000 tokens needs half a gigabyte, for each user.
 Keeping the answers of a function is called **memoization**.
 
 **Why it is true** that a stored answer is as good as a new one. A stored answer stays right as long as nothing changes that it depends on. In
@@ -635,8 +645,8 @@ Let $D(i, j)$ be the distance between the first $i$ letters of the first word $a
 D(i, j) = \min \bigl( D(i - 1, j) + 1, \quad D(i, j - 1) + 1, \quad D(i - 1, j - 1) + [a_i \ne b_j] \bigr)
 ```
 
-The bracket is 1 if the two letters are different, and 0 if they are equal. At the edges, $D(i, 0) = i$ (delete everything) and $D(0, j) = j$
-(insert everything). A function that calls itself with smaller inputs is called **recursive**.
+The bracket is 1 if the last letters $a_i$ and $b_j$ are different, and 0 if they are equal. At the edges, $D(i, 0) = i$ (delete everything) and
+$D(0, j) = j$ (insert everything). A function that calls itself with smaller inputs is called **recursive**.
 
 Written directly as a function, this formula makes 5,479 calls for our two short words. But there are only $6 \cdot 7 = 42$ *different*
 questions: 0 to 5 letters of one word, 0 to 6 of the other. So write the answers into a table, small ones first. For two words with 20 letters it
@@ -658,12 +668,12 @@ cheaper, too. But it was the cheapest already. So the rest is always solved in t
 |---|---|
 | for every word, the list of documents that contain it (*inverted index*) | a search reads 2 or 3 lists, not all documents |
 | a table of partial products for one question | a vector score becomes 16 look-ups instead of 128 multiplications |
-| the count of every pair of neighbours | after a merge a tokenizer corrects the few counts that changed and does not count the whole text again |
+| the count of every pair of neighbours | a tokenizer glues the most frequent pair together, again and again: it corrects the few counts that change and does not count the whole text again |
 | the next and the previous item of each item (*linked list*) | two neighbours are glued together without moving all others |
 | every state that a search has already seen | the search never enters a state twice: 10 operations have $10!$ orders, but only $2^{10}$ sets of finished ones |
 | the gradients of the later layers | one backward pass is enough for all weights ([Jacobians and why reverse mode is cheap](../backprop/README.md#jacobians-and-why-reverse-mode-is-cheap)) |
-| for every access, the number of different keys since the last use of this key, itself included (*stack distance*) | one pass over the log gives the hit rate of an LRU cache of *any* size: a hit is an access whose distance is at most the size |
-| for every road, the best path that ends there (*Viterbi algorithm*) | 100 points with 5 possible roads each: $100 \cdot 5 \cdot 5$ steps, not $5^{100}$ paths |
+| for every access, the number of different keys since the last use of this key, itself included (*stack distance*) | one pass over the log gives the hit rate of an LRU cache ("least recently used" goes out first) of *any* size: a hit is an access whose distance is at most the size |
+| for every road, the best path that ends there (*Viterbi algorithm*) | 100 GPS points with 5 possible roads each: $100 \cdot 5 \cdot 5$ steps, not $5^{100}$ paths |
 
 **When the constant wins.** Memory is not free.
 
@@ -735,7 +745,8 @@ harm is $\sum_i h_i \cdot F_i$. It is smallest if you take the posts in the orde
 
 In words: "harm per minute, divided by the minutes of work". This is **Smith's rule** from 1956.
 
-**Why it is true.** The proof is an **exchange argument**: take any plan that breaks the rule, and show that one small swap makes it better.
+**Why it is true.** The proof is an **exchange argument**: take any plan that breaks the rule, and show that one small swap makes it better. (A
+plan is an order of the posts. A break between two reviews would only make everything later.)
 
 1. If a plan breaks the rule, then somewhere two posts stand directly after each other, first $x$, then $y$, with $h_x / t_x < h_y / t_y$. (If
    this happened nowhere, the numbers would never go up from one post to the next. That is the order of the rule.)
@@ -768,7 +779,7 @@ best number, and $b$ is at most twice the best number.
 | Greedy rule | Always the best? |
 |---|---|
 | Cache: throw out the key whose next use is farthest away (*Belady*) | Yes, another swap proves it. But the rule must know the future, so real caches can only be compared with it. |
-| One worker, tasks with deadlines: the earliest deadline first | Yes. If any order meets all deadlines, this one does. The same swap of two neighbours proves it. |
+| One worker, waiting tasks with deadlines: the earliest deadline first | Yes. If any order meets all deadlines, this one does. The same swap of two neighbours proves it. |
 | 10 parts of the data on 4 servers: two servers get 3 parts, two get 2. Give the third part to those that hold the most already. | Yes, it moves the fewest parts. |
 | Fill a piece of text with whole sentences until the next one does not fit | Yes, it gives the fewest pieces. |
 | An idle worker takes the next task, or the least loaded server takes the next customer | No: for the tasks 1, 1, 2 two workers need 3 minutes instead of 2. But it is never worse than twice the best time. All workers are busy until the task that ends last begins, so it begins no later than the best time. And alone it takes no longer than the best time. |
@@ -789,8 +800,8 @@ moving takes 6, start before month 8 is over. With several steps, go backwards f
 **Careful.** *"The rule was right for my examples, so it is right."* For A, B and C the rule "shortest review first" also gives B, C, A. Now take
 post D with 100 people per minute and 3 minutes, and E with 1 person per minute and 2 minutes. Shortest first: $1 \cdot 2 + 100 \cdot 5 = 502$
 people. D first: $100 \cdot 3 + 1 \cdot 5 = 305$. If you have no proof, compare your rule with *all* orders of small random examples. A wrong
-rule fails quickly. And check if you need a rule at all: finding the best pairs for 150 riders and drivers takes about $150^3 \approx 3.4$
-million steps, a few milliseconds.
+rule usually fails quickly. And check if you need a rule at all: finding the best pairs for 150 riders and drivers takes about
+$150^3 \approx 3.4$ million steps, a few milliseconds.
 
 **Your turn.** Three posts: X (10 people per minute, 5 minutes), Y (1 person, 1 minute), Z (12 people, 8 minutes). (a) Which order is the best?
 (b) How many people is that? (c) What happens with "most people first" and with "shortest first"?
@@ -828,10 +839,10 @@ times?
 | 1,000 | 0.095 min | 5 min | 5.095 min | 19.6 |
 
 The 5 minutes stay, whatever you do. So the job can never be more than $100 / 5 = 20$ times as fast. 100 machines already give 16.8, and the next
-900 add almost nothing.
+900 add only 2.8.
 
-**In symbols.** The **speed-up** is the old time divided by the new time. Let $s$ be the share of the work that cannot be divided, here
-$s = 0.05$. With $n$ workers:
+**In symbols.** The **speed-up** is the old time divided by the new time. Let $s$ be the share of the work that cannot be divided, a number
+between 0 and 1, here $s = 0.05$. With $n$ workers:
 
 ```math
 S(n) = \frac{1}{s + \frac{1 - s}{n}} < \frac{1}{s}
@@ -862,8 +873,8 @@ worker. Then the job takes
 ```
 
 The second part falls with $n$, but the third part rises. With 8 workers the job is 5.7 times as fast, with 32 it is 9.0 times, with 64 only 7.8
-times, and with 128 only 5.4 times. In general, let $\sigma$ ("sigma") be the share that is not divided, and $\kappa$ ("kappa") the share of the
-old time that one talk takes. Divide the old time by the new time, and multiply top and bottom by $n$:
+times, and with 128 only 5.4 times. In general, let $\sigma$ ("sigma") be the share that is not divided, our $s$ from above, and $\kappa$
+("kappa") the share of the old time that one talk takes. Divide the old time by the new time, and multiply top and bottom by $n$:
 
 ```math
 X(n) = \frac{n}{1 + \sigma (n - 1) + \kappa \thinspace n (n - 1)}
@@ -893,8 +904,9 @@ for many. The arithmetic takes 0.045 ms for each user. Both run at the same time
 ![Time of one step against the number of tokens in it: flat up to 156 tokens, then rising](images/two_limits.svg)
 
 **What to look at:** up to 156 users, one more user costs no extra time. After that the arithmetic decides, and the time grows with every user.
-(We left out the KV cache of each user, which must be read as well. So the real limit is lower.) If you draw speed instead of time, the picture
-looks like a roof. That is why it is called the **roofline model**.
+(We left out the [KV cache](#remember-instead-of-recompute) of each user, which must be read as well. For a text of 1,000 tokens that is half a
+gigabyte, or 0.26 ms, more than the arithmetic. So in a real server every user costs some time from the start, and with long texts the memory
+always decides.) If you draw speed instead of time, the picture looks like a roof. That is why it is called the **roofline model**.
 
 **When the constant wins.** Starting 100 machines takes time, too. A job that needs 10 seconds on one laptop does not need a cluster. And no
 number of machines replaces a better method. Suppose you compare the fingerprint of every image with 10 million known ones. Cut the fingerprints
@@ -1027,7 +1039,7 @@ divided? And how fast can the program become with any number of threads?
 <details><summary>Answer</summary>
 
 The new time is a quarter: $s + (1 - s)/8 = \frac{1}{4}$. Multiply by 8: $8s + 1 - s = 2$, so $s = \frac{1}{7}$, about 14%. The limit is
-$1/s = 7$ times. More than 8 threads are hardly worth it.
+$1/s = 7$ times. Even 16 threads would make it only 5.1 times as fast.
 
 </details>
 
@@ -1064,9 +1076,9 @@ is what the user feels. The upper pages are usually in memory, and then only one
 
 <details><summary>3. Why is appending to a std::vector cheap, although it sometimes copies everything? When do you still call reserve?</summary>
 
-The array grows by a factor, for example 2. Then, after a copy of $n$ records, there is room for about $n$ more, so the next copy is far away.
-All copies together are fewer than $2n$, and each append costs less than 3 steps on average. With "1,000 places more" this would not work. Call
-`reserve` when you know the size, or when no single append may be slow.
+The array grows by a factor, for example 2. Then, after a copy of 1,000 records, there is room for about 1,000 more, so the next copy is far
+away. For $n$ appends, all copies together are fewer than $2n$, and each append costs less than 3 steps on average. With "1,000 places more" this
+would not work. Call `reserve` when you know the size, or when no single append may be slow.
 
 </details>
 
@@ -1081,8 +1093,8 @@ that are spread over the machines, like clicks per address. First bring all coun
 <details><summary>5. What does a KV cache save, and what does it cost?</summary>
 
 Without it, all old tokens go through the model again for every new one: $n(n+1)/2$ tokens instead of $n$. The keys and values of old tokens
-never change, because a token looks only backwards. It costs memory, about half a megabyte per token for a model with 7 billion weights, for each
-user. And it does not make a new token free: it is still compared with all keys, so the time of a step grows slowly with the text.
+never change, because a token looks only backwards. It costs memory for each user, for example half a megabyte per token in LLaMA-2 with 7
+billion weights. And it does not make a new token free: it is still compared with all keys, so the time of a step grows slowly with the text.
 
 </details>
 
@@ -1097,16 +1109,17 @@ use the exact method if it is cheap enough.
 <details><summary>7. You doubled the number of servers, and the cluster became slower. How is that possible?</summary>
 
 Every server talks to all others, for example to hold locks, to pass on changes or to check who is alive. This work grows with the square of the
-number of servers, while the useful work only gets divided. After $\sqrt{(1 - \sigma)/\kappa}$ servers the talking wins. Use fewer and larger
-servers, or cut the cluster into cells that don't talk to each other.
+number of servers, while the useful work only gets divided. After $\sqrt{(1 - \sigma)/\kappa}$ servers the talking wins ($\sigma$ is the share
+that cannot be divided, $\kappa$ the share of the time for one talk). Use fewer and larger servers, or cut the cluster into cells that don't talk
+to each other.
 
 </details>
 
 <details><summary>8. A GPU does 312 trillion operations per second, and a token needs 14 billion. Why do you not get 22,000 tokens per second?</summary>
 
 All weights must be read for every token: 14 GB at 2 TB per second take 7 ms, so one user gets at most about 140 tokens per second. The
-arithmetic waits. Put many users into one step: the weights are read once for all of them, and up to about 150 users the step takes the same
-time.
+arithmetic waits. Put many users into one step: the weights are read once for all of them. Only with about 150 users does the arithmetic take as
+long as this reading. (The KV cache of each user must be read, too. So every user costs a little time.)
 
 </details>
 

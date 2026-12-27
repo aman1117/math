@@ -74,7 +74,7 @@ void join_race(int most_rows, Random& rng) {
         print("  {:>8,d} {:>14,.0f} {:>12,.0f} {:>16.2f} {:>16.1f}   {}", n, pairs, hash, pairs / n / n, hash / 2 / n, hash < pairs ? green("the hash table wins") : blue("all pairs win"));
     }
     if (first_win) print("\n   The clever plan wins from about n = {} on. Below that its expensive steps don't pay.\n", first_win);
-    else print("\n   Here the simple plan wins at every size. Try more rows: --rows 16384\n");
+    else print("\n   Even at the last size the simple plan wins. Try more rows: --rows 16384\n");
 }
 
 void search_race(int longest, Random& rng) {
@@ -106,7 +106,7 @@ void search_race(int longest, Random& rng) {
         last = halving;
         print("  {:>12,d} {:>10,.0f} {:>10s} {:>8d} {:>10.1f} {:>10.1f}{}", n, n * 4 / 1024.0, front, looks_needed(n), halving, halving / looks_needed(n), scan < halving ? blue("   the front wins") : "");
     }
-    if (longest > 13) print("\n   From 8,191 numbers to the last line: {} looks instead of 13, but {:.0f} times the time.", longest, last / at_8k);
+    if (last > 3 * at_8k && at_8k > 0) print("\n   From 8,191 numbers to the last line: {} looks instead of 13, but {:.0f} times the time.", longest, last / at_8k);
     print("   O(log n) counts the looks. It says nothing about how long the memory needs for one of them.");
 }
 
@@ -114,7 +114,7 @@ void search_race(int longest, Random& rng) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Simple method against clever method, with a stopwatch.");
-    const int rows = static_cast<int>(args.integer("--rows", 4096, "largest table of the join"));
+    const int rows = static_cast<int>(std::clamp<i64>(args.integer("--rows", 4096, "largest table of the join (4 to 65,536)"), 4, 65536));
     const int longest = static_cast<int>(std::clamp<i64>(args.integer("--longest", 25, "the longest list has 2^this numbers (2 to 28)"), 2, 28));
     args.done();
     Random rng(1);

@@ -63,8 +63,8 @@ void two_plans() {
     print("  A costs 4 times as much, B only 2 times. That is what O(n²) and O(n) say, and all they say.");
 }
 
-void halving(int x) {
-    const std::vector<int> sorted = {2, 3, 5, 8, 12, 17, 21, 23, 30, 34, 41, 47, 53, 60, 71};
+void halving(i64 x) {
+    const std::vector<i64> sorted = {2, 3, 5, 8, 12, 17, 21, 23, 30, 34, 41, 47, 53, 60, 71};
     print("STEP 3: find the first number that is at least {}. (Another one: --find 50)\n", bold(f("{}", x)));
     std::vector<Look> looks;
     const int at = first_at_least(sorted, x, &looks);
@@ -146,7 +146,7 @@ void remembering(const std::string& a, const std::string& b) {
         out("  {:>3s}", i ? std::string(1, a[static_cast<std::size_t>(i - 1)]) : "");
         for (int j = 0; j <= static_cast<int>(b.size()); ++j) {
             const bool on_path = std::find(path.begin(), path.end(), std::pair{i, j}) != path.end();
-            out("{}", on_path ? green(f(" [{}]", d[i][j])) : f("  {} ", d[i][j]));
+            out("{}", on_path ? green(rjust(f("[{}]", d[i][j]), 4)) : f(" {:>2d} ", d[i][j]));
         }
         print("");
     }
@@ -181,21 +181,27 @@ void workers(double alone) {
     print("  {:>8s} {:>12s} {:>9s}   {:>30s}", "workers", "minutes", "speed-up", "if each talks to all others");
     for (const int n : {1, 2, 4, 8, 16, 32, 64, 128, 1024}) {
         const double s = speed_up(n, alone), t = speed_up_with_talk(n, alone, 0.001);
-        print("  {:>8,d} {:>12.1f} {:>8.1f}x   {:>6.1f}x {}", n, 100 / s, s, t, t >= 1 ? bar(t, 20, 30) : red("slower than one worker"));
+        print("  {:>8,d} {:>12.1f} {:>8.1f}x   {:>6.1f}x {}", n, 100 * alone + (100 - 100 * alone) / n, s, t, t >= 1 ? bar(t, 20, 30) : red("slower than one worker"));
     }
-    if (alone > 0) print("\n  The {:g} minutes never shrink. So no number of workers makes the job more than {:.0f} times faster.", 100 * alone, 1 / alone);
-    print("  And if each worker must talk to every other one (6 seconds each time), then more than {:.0f} workers", std::sqrt((1 - alone) / 0.001));
-    print("  make the job slower again.");
+    if (alone > 0) print("\n  The {:g} minutes never shrink. So no number of workers makes the job more than {:g} times faster.", 100 * alone, 1 / alone);
+    const double best = std::sqrt((1 - alone) / 0.001);
+    if (best >= 2) print("  And if each worker must talk to every other one (6 seconds each time), then more than {:.0f} workers\n  make the job slower again.", best);
+    else print("  And if each worker must talk to every other one (6 seconds each time), then one worker alone is the fastest.");
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Counting work, one step for each lesson.");
-    const int find = static_cast<int>(args.integer("--find", 34, "the number to look for in step 3"));
+    const i64 find = args.integer("--find", 34, "the number to look for in step 3");
     const std::string a = args.str("--from", "sytem", "first word of step 6"), b = args.str("--to", "system", "second word of step 6");
     const double alone = std::clamp(args.real("--alone", 0.05, "share of the job in step 8 that cannot be divided (0 to 1)"), 0.0, 1.0);
     args.done();
+    for (const std::string& word : {a, b})
+        if (word.size() > 30 || std::any_of(word.begin(), word.end(), [](unsigned char c) { return c < ' ' || c > '~'; })) {
+            eprint("--from and --to: please use at most 30 plain letters (a to z)");  // step 6 prints one column per byte
+            return 2;
+        }
     Random rng(1);
 
     loops();

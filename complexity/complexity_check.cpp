@@ -400,6 +400,7 @@ int main() {
         ring &= right && near(sent, 2.0 * (w - 1) / w);
     }
     checks.report("the ring adds correctly and sends 2(W − 1)/W lists: 1.5 for 4, 1.998 for 1,000", ring && near(2.0 * 3 / 4, 1.5) && near(2.0 * 999 / 1000, 1.998));
+    checks.report("from 4 to 1,000 GPUs the traffic of each one grows by a third", near(1.998 / 1.5, 4 / 3.0, 0.002));
     checks.report("72 weights at 256 places: 18,432 multiplications, more than 1,536", 72 * 256 == 18'432 && 18'432 > 1536);
     checks.report("your turn: 500,000 weights, 1 million operations, 1 MB; 64 users: 64 million operations", 500 * 1000 == 500'000 && 2 * 500'000 * 64 == 64'000'000);
 
@@ -411,6 +412,16 @@ int main() {
     bool below2 = true, below23 = true;
     for (int n = 1; n <= 100'000; ++n) below2 &= n < 9 || pattern(n) <= 2.0 * n * n, below23 &= pattern(n) <= 23.0 * n * n;
     checks.report("n² + 7n + 15 ≤ 2n² from n = 9 on (159 and 162), not at 8, and ≤ 23n² from 1 on", below2 && below23 && pattern(9) == 159 && 2 * 81 == 162 && pattern(8) > 2 * 64);
+    bool slower = true, highest_power = true;
+    for (int n = 9; n <= 10'000; ++n) slower &= pattern(n + 1) - (n + 1.0) * (n + 1) - (pattern(n) - 1.0 * n * n) == 7 && (n + 1.0) * (n + 1) - 1.0 * n * n >= 19;
+    for (int run = 0; run < 300; ++run) {
+        const std::vector<int> factor = numbers(rng, 4, -20, 20);  // of 1, n, n², n³
+        double positive = 0;
+        for (const int c : factor) positive += std::max(c, 0);
+        for (double n = 1; n <= 100; ++n) highest_power &= factor[0] + factor[1] * n + factor[2] * n * n + factor[3] * n * n * n <= positive * n * n * n;
+    }
+    checks.report("from 9 on, each letter adds 7 to 7n + 15 and at least 19 to n²", slower);
+    checks.report("a sum of powers is at most (the positive factors together) · (the highest power)", highest_power);
     checks.report("twice the items: + 1, × 2, a little more than × 2, × 4, squared",
                   near(std::log2(2000.0) - std::log2(1000.0), 1) && near(2000 * std::log2(2000.0) / (1000 * std::log2(1000.0)), 2.2, 0.01) && compare_all(2000) / compare_all(1000) == 4 &&
                       near(std::exp2(40.0), std::exp2(20.0) * std::exp2(20.0)));
@@ -525,6 +536,12 @@ int main() {
         below_3 &= total < 3 * static_cast<i64>(i + 1), never_empty &= box >= 0;
     }
     checks.report("after every single append the average is below 3, and the savings box is never empty", below_3 && never_empty);
+    bool all_sizes = true;
+    for (i64 n = 1, last = 0; n <= 5000; ++n) {  // last: the size of the last array that was copied
+        if (n >= 2 && std::has_single_bit(static_cast<unsigned long long>(n - 1))) last = n - 1;
+        all_sizes &= append_all(n, twice).copied == (last ? 2 * last - 1 : 0) && last < n;
+    }
+    checks.report("the copies are 1 + 2 + 4 + ... + 2^k with 2^k < n, for every n up to 5,000", all_sizes);
     bool parabola = true;
     for (const i64 n : {100'000, 200'000, 400'000}) parabola &= near(static_cast<double>(append_all(n, [](i64 room) { return room + 1000; }).copied) / static_cast<double>(n) / (static_cast<double>(n) / 2000), 1, 0.02);
     checks.report("1,000 places more: about n / 2000 copies for each record", parabola);
@@ -595,6 +612,15 @@ int main() {
     double harmonic = 0;
     for (int i = 11; i <= 1'000'000; ++i) harmonic += 1.0 / i;
     checks.report("131 scores entered the heap; about 125 are expected", best.entered == 131 && near(10 + 10 * harmonic, 125, 1), f("{:.1f}", 10 + 10 * harmonic));
+    checks.report("each of the other 999,990 scores must lose once, so the heap is close to the least possible", best.comparisons >= 999'990 && static_cast<double>(best.comparisons) / 999'990 < 1.001);
+    bool insertion = true;
+    for (int n = 0; n <= 16; ++n) {
+        std::vector<int> x = numbers(rng, n, 0, 99), y = x, falling(static_cast<std::size_t>(n));
+        std::sort(y.begin(), y.end());
+        std::iota(falling.rbegin(), falling.rend(), 0);
+        insertion &= insertion_sort(x) <= n * (n - 1) / 2 && x == y && insertion_sort(falling) == n * (n - 1) / 2;
+    }
+    checks.report("insertion sort is right, and needs up to n(n − 1)/2 comparisons: 120 for 16 numbers", insertion && 16 * 15 / 2 == 120);
     std::vector<double> rising(10'000);
     std::iota(rising.begin(), rising.end(), 0.0);
     const Best all_enter = best_k(rising, 10);
@@ -856,7 +882,7 @@ int main() {
     const auto minutes = [](double n) { return 5 + 95 / n; };
     checks.report("100, 52.5, 14.5, 5.95 and 5.095 minutes: 1, 1.9, 6.9, 16.8 and 19.6 times as fast",
                   minutes(1) == 100 && minutes(2) == 52.5 && near(minutes(10), 14.5) && near(minutes(100), 5.95) && near(minutes(1000), 5.095) && near(100 / minutes(2), 1.9, 0.05) && near(100 / minutes(10), 6.9, 0.05) &&
-                      near(100 / minutes(100), 16.8, 0.05) && near(100 / minutes(1000), 19.6, 0.05));
+                      near(100 / minutes(100), 16.8, 0.05) && near(100 / minutes(1000), 19.6, 0.05) && near(100 / minutes(1000) - 100 / minutes(100), 2.8, 0.05));
     bool amdahl = true;
     for (int run = 0; run < 1000; ++run) {
         const double s = rng.uniform(0.001, 1), n = pick(rng, 1, 10'000);
@@ -880,6 +906,9 @@ int main() {
     }
     checks.report("the best number of workers is 31, and √((1 − σ)/κ) in general", peak == 31 && near(std::sqrt(950.0), 31, 0.2) && root);
     checks.report("the arithmetic catches up with the reading at 156 users", near(reading / arithmetic, 156, 0.01));
+    const double cache_of_a_token = 2.0 * 32 * 4096 * 2 / 2e12;  // seconds to read the keys and values of one token (LLaMA-2, 7 billion weights)
+    checks.report("the KV cache of 1,000 tokens: 0.26 ms, more than the arithmetic; the memory decides from 172 tokens per user on", near(1000 * cache_of_a_token * 1000, 0.26, 0.005) && 1000 * cache_of_a_token > arithmetic &&
+                                                                                                                                       172 * cache_of_a_token > arithmetic && 171 * cache_of_a_token < arithmetic);
     checks.report("272 look-ups with 153 fingerprints: 42,000 comparisons, 240 times fewer than 10 million", near(272 * 153, 42'000, 400) && near(10e6 / (272 * 153), 240, 1) && near(10e6 / 65'536, 153, 0.5) && 16 * 17 == 272);
     checks.report("1,000 machines with their own data: 95,005 minutes in 100, 950 times", 1000 * 95 + 5 == 95'005 && near(95'005 / 100.0, 950, 0.1));
     checks.report("your turn: 1.25 and 1.67 times", near(1 / 0.8, 1.25) && near(1 / (0.2 + 0.4), 1.67, 0.004));
@@ -907,7 +936,7 @@ int main() {
         coins.push_back(fewest);
     }
     checks.report("8: coins for 1 to 6 cents: 1, 2, 1, 1, 2, 2; the largest coin first needs 3", coins == std::vector<int>{0, 1, 2, 1, 1, 2, 2} && 4 + 1 + 1 == 6);
-    checks.report("9: 4 times as fast with 8 threads: 1/7 cannot be divided", near(speed_up(8, 1.0 / 7), 4, 1e-12));
+    checks.report("9: 4 times as fast with 8 threads: 1/7 cannot be divided; 5.1 times with 16", near(speed_up(8, 1.0 / 7), 4, 1e-12) && near(speed_up(16, 1.0 / 7), 5.1, 0.02));
     checks.report("a tree with 200 keys per page: log200 of a billion = 3.9", near(std::log(1e9) / std::log(200.0), 3.9, 0.02));
 
     return checks.finish();

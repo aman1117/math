@@ -67,18 +67,19 @@ inline Problem more_data(Random& rng) {
 }
 
 inline Problem where_they_cross(Random& rng) {
-    const int price = number(rng, 5, 100) * 2, cheap = number(rng, 1, 4);
-    const double x = 2.0 * price / cheap;
-    return {f("Plan A compares all pairs: n² steps of {} ns. Plan B uses a hash table: 2n steps of {} ns. From how many rows n on is plan B faster?", cheap, price), x, "rows",
-            f("Plan B is faster when {} n² > 2 × {} n. Divide by n:\nn > {} / {} = {:.4g}\nBelow that the \"bad\" plan is the better one.", cheap, price, 2 * price, cheap, x)};
+    const int cheap = number(rng, 1, 4), half = number(rng, 5, 60), price = cheap * half;  // so the plans meet at a whole number
+    return {f("Plan A compares all pairs: n² steps of {} ns. Plan B uses a hash table: 2n steps of {} ns. For how many rows n do both plans take the same time?", cheap, price), 2.0 * half, "rows",
+            f("They are equal when {} n² = 2 × {} n. Divide by n:\nn = {} / {} = {}\nWith more rows plan B is faster. With fewer rows the \"bad\" plan is the better one.", cheap, price, 2 * price, cheap, 2 * half),
+            EXACT};
 }
 
 inline Problem scan_or_jump(Random& rng) {
     const int jump = number(rng, 4, 12), mb = number(rng, 10, 30) * 10, jumps = number(rng, 2, 8);
     const double x = jump * jumps * mb / 1000.0;
-    return {f("A hard disk needs {} ms to jump to another place, and then reads {} MB per second. An index finds a record with {} jumps. Up to which file size (in MB) is it faster to read the whole file?",
+    return {f("A hard disk needs {} ms to jump to another place, and then reads {} MB per second. An index finds a record with {} jumps. Up to which file size (in MB) is it faster to read the whole file? (Leave out "
+              "the jump to the start of the file.)",
               jump, mb, jumps), x, "MB",
-            f("The jumps take {} × {} ms = {} ms.\nIn this time the disk reads {} MB/s × {:.3f} s = {:.4g} MB.\n(We leave out the first jump to the start of the file.)", jumps, jump, jumps * jump, mb,
+            f("The jumps take {} × {} ms = {} ms.\nIn this time the disk reads {} MB/s × {:.3f} s = {:.4g} MB.", jumps, jump, jumps * jump, mb,
               jumps * jump / 1000.0, x)};
 }
 
@@ -121,8 +122,8 @@ inline Problem pages_of_a_tree(Random& rng) {
 inline Problem load_tests(Random& rng) {
     const int k = number(rng, 4, 11), minutes = number(rng, 3, 30), n = 1 << k;
     const double x = k * minutes;
-    return {f("You look for the smallest number of servers, from 1 to {:,}, that passes a load test. More servers never make it worse. One test takes {} minutes. How many minutes do you need with "
-              "halving?", n, minutes), x, "min",
+    return {f("You look for the smallest number of servers that passes a load test. {:,} are certainly enough, and more servers never make it worse. One test takes {} minutes. How many minutes do you "
+              "need with halving?", n, minutes), x, "min",
             f("{:,} candidates, and every test removes half of them: log2({:,}) = {} tests.\n{} × {} min = {:g} min\n(One after the other: up to {:,} min.)", n, n, k, k, minutes, x, (n - 1) * minutes), EXACT};
 }
 
@@ -131,8 +132,8 @@ inline Problem load_tests(Random& rng) {
 inline Problem copies_while_growing(Random& rng) {
     const int n = number(rng, 10, 5000);
     const double x = static_cast<double>(append_all(n, twice).copied);
-    return {f("An array starts with room for 1 record and doubles whenever it is full. You append {:,} records. How many copies does it make in total?", n), x, "copies",
-            f("It is full with 1, 2, 4, ..., {:,.0f} records, and copies all of them each time.\nThe sum is one less than the next power of two: {:,.0f} - 1 = {:,.0f}\nFewer than 2 copies per record.", (x + 1) / 2, x + 1, x),
+    return {f("An array starts with room for 1 record. When a new record does not fit, all records are copied into an array of twice the size. You append {:,} records. How many copies is that in total?", n), x, "copies",
+            f("The array is too small when it holds 1, 2, 4, ..., {:,.0f} records. Each time all of them are copied.\nThe sum is one less than the next power of two: {:,.0f} - 1 = {:,.0f}\nFewer than 2 copies per record.", (x + 1) / 2, x + 1, x),
             EXACT};
 }
 
@@ -165,7 +166,7 @@ inline Problem merge_the_files(Random& rng) {
 inline Problem deep_page(Random& rng) {
     const int shards = number(rng, 4, 64), page = number(rng, 2, 200), size = one_of(rng, {10, 20, 50});
     const double x = static_cast<double>(shards) * page * size;
-    return {f("Search results are spread over {} shards. A page shows {} results. For page {}, how many results must the shards send together to the server that merges them?", shards, size, page), x, "results",
+    return {f("Search results are spread over {} shards. A page shows {} results. A user jumps straight to page {}. How many results must the shards send together to the server that merges them?", shards, size, page), x, "results",
             f("The page ends with result number {} × {} = {:,}. All of them could come from one shard.\nSo every shard sends its best {:,}: {} × {:,} = {:,.0f}", page, size, page * size, page * size, shards,
               page * size, x)};
 }

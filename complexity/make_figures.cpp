@@ -19,9 +19,9 @@ const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED =
 
 void save(Figure& fig, const std::string& name) { fig.save("complexity/images/" + name + ".svg"); }
 
-/// One small square with an optional number in it.
+/// One small square with an optional number in it. A coloured border lies above the grey ones of its neighbours.
 void cell(Axes& a, double x, double y, const std::string& fill, const std::string& edge, const std::string& text = "", double size = 11) {
-    a.rect(x, y, 1, 1, fc(fill), ec(edge), lw(1.2), zorder(2));
+    a.rect(x, y, 1, 1, fc(fill), ec(edge), lw(1.2), zorder(edge == EDGE_GREY ? 2 : 2.5));
     if (!text.empty()) a.text(x + 0.5, y + 0.5, text, ha("center"), va("center"), fontsize(size), zorder(3));
 }
 
@@ -139,7 +139,7 @@ void fig_jumps() {
         const double bytes = std::pow(10, e), pages = std::ceil(bytes / page), one = jump_ms + page / bytes_per_ms;
         size.push_back(bytes);
         scan.push_back(jump_ms + bytes / bytes_per_ms);
-        halves.push_back(one * std::max(1, levels(pages, 2)));
+        halves.push_back(one * looks_needed(pages));
         tree.push_back(one * (1 + levels(pages, per_page)));
     }
     Figure fig(9.6, 4.9);

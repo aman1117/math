@@ -26,6 +26,7 @@ void row(const std::string& rule, const Growth& g, i64 items) {
 /// What std::vector of this compiler does: watch its capacity while it grows.
 Growth real_vector(i64 items) {
     Growth g;
+    g.worst = 1;
     std::vector<char> v;
     for (i64 i = 0; i < items; ++i) {
         const auto room = v.capacity();
@@ -56,9 +57,9 @@ Cleaning clean_at(double dead_share, i64 living, i64 writes) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Rare expensive steps: growing an array, cleaning a log.");
-    const i64 items = std::max<i64>(1, args.integer("--items", 1000000, "records that are appended"));
-    const double factor = std::max(1.01, args.real("--factor", 1.1, "your own growth factor (more than 1)"));
-    const double dead = std::clamp(args.real("--dead", 0.25, "your own share of garbage that starts a cleaning"), 0.01, 0.99);
+    const i64 items = std::clamp<i64>(args.integer("--items", 1000000, "records that are appended (1 to 100 million)"), 1, 100'000'000);
+    const double factor = std::clamp(args.real("--factor", 1.1, "your own growth factor (1.01 to 1000)"), 1.01, 1000.0);
+    const double dead = std::clamp(args.real("--dead", 0.25, "your own share of garbage that starts a cleaning (0.01 to 0.99)"), 0.01, 0.99);
     args.done();
 
     print("1. Append {:,} records one by one. A full array moves to a larger one.\n", items);
@@ -69,9 +70,9 @@ int main(int argc, char** argv) {
     row("2 times", append_all(items, twice), items);
     row("4 times", append_all(items, [](i64 room) { return 4 * room; }), items);
     row("std::vector here", real_vector(items), items);
-    print("\n   A fixed number of places: twice the records, four times the copies. A fixed FACTOR: a few");
-    print("   copies per record, however many records you append. A larger factor copies less and leaves");
-    print("   more memory empty. And look at the worst append: the one that meets a full array copies");
+    print("\n   A fixed number of places: twice the records, four times the copies. A fixed FACTOR: the");
+    print("   copies per record stay below a fixed number, however many records you append. A larger");
+    print("   factor copies less and leaves more memory empty. And look at the worst append: it copies");
     print("   all the records there are. The average is small, this one step is not.\n");
 
     print("2. A log with 10,000 living records, overwritten 1,000,000 times.\n");
