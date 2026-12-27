@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 794 182" width="1058.67" height="242.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="782" height="170"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="794" height="182" fill="#ffffff"/>
+<path d="M214 82L278 82" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M331 82L458 82" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M512 82L600 82" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="111" y="87.13" font-size="19" fill="#1a1a1a" text-anchor="end">300 · 10<tspan dy="-7.22" font-size="13.68">9</tspan></text>
+<text x="117" y="87.13" font-size="19" fill="#1f5fbf" font-weight="bold">B</text>
+<text x="233" y="63.13" font-size="19" fill="#1a1a1a" text-anchor="end">8</text>
+<text x="239" y="63.13" font-size="19" fill="#d9730d" font-weight="bold">bit</text>
+<text x="239" y="111.13" font-size="19" fill="#1a1a1a" text-anchor="end">1</text>
+<text x="245" y="111.13" font-size="19" fill="#1f5fbf" font-weight="bold">B</text>
+<text x="387.5" y="63.13" font-size="19" fill="#1a1a1a" text-anchor="end">1</text>
+<text x="393.5" y="63.13" font-size="19" fill="#7b3fa0" font-weight="bold">s</text>
+<text x="405" y="111.13" font-size="19" fill="#1a1a1a" text-anchor="end">60 · 10<tspan dy="-7.22" font-size="13.68">6</tspan></text>
+<text x="411" y="111.13" font-size="19" fill="#d9730d" font-weight="bold">bit</text>
+<text x="552" y="63.13" font-size="19" fill="#1a1a1a" text-anchor="end">1</text>
+<text x="558" y="63.13" font-size="19" fill="#2e7d32" font-weight="bold">h</text>
+<text x="565.5" y="111.13" font-size="19" fill="#1a1a1a" text-anchor="end">3,600</text>
+<text x="571.5" y="111.13" font-size="19" fill="#7b3fa0" font-weight="bold">s</text>
+<text x="172" y="87.13" font-size="19" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="304" y="87.13" font-size="19" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="485" y="87.13" font-size="19" fill="#1a1a1a" text-anchor="middle">×</text>
+<text x="626" y="87.13" font-size="19" fill="#1a1a1a" text-anchor="middle">=</text>
+<text x="682" y="88.21" font-size="23" fill="#1a1a1a" text-anchor="end" font-weight="bold">11.1</text>
+<text x="688" y="88.21" font-size="23" fill="#2e7d32" font-weight="bold">h</text>
+<text x="106" y="150.97" font-size="11" fill="#777777" text-anchor="middle">what must be copied</text>
+<text x="246" y="150.97" font-size="11" fill="#777777" text-anchor="middle">bytes to bits</text>
+<text x="394" y="150.97" font-size="11" fill="#777777" text-anchor="middle">the link, upside down</text>
+<text x="556" y="150.97" font-size="11" fill="#777777" text-anchor="middle">seconds to hours</text>
+<text x="678" y="150.97" font-size="11" fill="#777777" text-anchor="middle">only hours are left</text>
+<path d="M113 91L135 73" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M235 67L269 49" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M241 115L263 97" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M389.5 67L408.5 49" fill="none" stroke="#7b3fa0" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M407 115L441 97" fill="none" stroke="#d9730d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M567.5 115L586.5 97" fill="none" stroke="#7b3fa0" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

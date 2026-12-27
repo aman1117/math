@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866.45 282.8" width="1155.27" height="377.07" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="43.74" y="23.48" width="248.3" height="236.22"/></clipPath>
+<clipPath id="c1"><rect x="327.22" y="23.48" width="248.3" height="236.22"/></clipPath>
+<clipPath id="c2"><rect x="610.7" y="23.48" width="248.3" height="236.22"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866.45" height="282.8" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="59.4" y="241.35" width="41.05" height="17.35" fill="#1f5fbf"/>
+<rect x="118.04" y="224" width="41.05" height="34.7" fill="#1f5fbf"/>
+<rect x="176.69" y="154.6" width="41.05" height="104.1" fill="#1f5fbf"/>
+<rect x="235.33" y="206.65" width="41.05" height="52.05" fill="#1f5fbf"/>
+</g>
+<path d="M44.74 24.48L44.74 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M44.74 258.7L291.04 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M79.93 258.7L79.93 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="79.93" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">0–6 h</text>
+<path d="M138.57 258.7L138.57 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="138.57" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">6–12 h</text>
+<path d="M197.21 258.7L197.21 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="197.21" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">12–18 h</text>
+<path d="M255.85 258.7L255.85 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="255.85" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">18–24 h</text>
+<path d="M44.74 258.7L41.24 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="261.4" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M44.74 224L41.24 224" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="226.7" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M44.74 189.3L41.24 189.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="192" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M44.74 154.6L41.24 154.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="157.3" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M44.74 119.9L41.24 119.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="122.6" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M44.74 85.2L41.24 85.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="87.9" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M44.74 50.5L41.24 50.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="38.24" y="53.2" font-size="10" fill="#1a1a1a" text-anchor="end">120</text>
+<text x="11.28" y="144.56" font-size="11" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 11.28 141.59)">requests per second</text>
+<g clip-path="url(#c0)">
+<path d="M44.74 206.65L291.04 206.65" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<text x="288.11" y="201.45" font-size="10" fill="#777777" text-anchor="end">average</text>
+<text x="167.89" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Region A: peak 60, average 30, ratio 2</text>
+<g clip-path="url(#c1)">
+<rect x="342.88" y="154.6" width="41.05" height="104.1" fill="#d9730d"/>
+<rect x="401.52" y="206.65" width="41.05" height="52.05" fill="#d9730d"/>
+<rect x="460.17" y="241.35" width="41.05" height="17.35" fill="#d9730d"/>
+<rect x="518.81" y="224" width="41.05" height="34.7" fill="#d9730d"/>
+</g>
+<path d="M328.22 24.48L328.22 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M328.22 258.7L574.52 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M363.41 258.7L363.41 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="363.41" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">0–6 h</text>
+<path d="M422.05 258.7L422.05 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="422.05" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">6–12 h</text>
+<path d="M480.69 258.7L480.69 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="480.69" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">12–18 h</text>
+<path d="M539.33 258.7L539.33 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="539.33" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">18–24 h</text>
+<path d="M328.22 258.7L324.72 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="261.4" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M328.22 224L324.72 224" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="226.7" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M328.22 189.3L324.72 189.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="192" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M328.22 154.6L324.72 154.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="157.3" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M328.22 119.9L324.72 119.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="122.6" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M328.22 85.2L324.72 85.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="87.9" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M328.22 50.5L324.72 50.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="321.72" y="53.2" font-size="10" fill="#1a1a1a" text-anchor="end">120</text>
+<g clip-path="url(#c1)">
+<path d="M328.22 206.65L574.52 206.65" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<text x="571.59" y="201.45" font-size="10" fill="#777777" text-anchor="end">average</text>
+<text x="451.37" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Region B: peak 60, average 30, ratio 2</text>
+<g clip-path="url(#c2)">
+<rect x="626.36" y="241.35" width="41.05" height="17.35" fill="#1f5fbf"/>
+<rect x="685" y="224" width="41.05" height="34.7" fill="#1f5fbf"/>
+<rect x="743.65" y="154.6" width="41.05" height="104.1" fill="#1f5fbf"/>
+<rect x="802.29" y="206.65" width="41.05" height="52.05" fill="#1f5fbf"/>
+<rect x="626.36" y="137.25" width="41.05" height="104.1" fill="#d9730d"/>
+<rect x="685" y="171.95" width="41.05" height="52.05" fill="#d9730d"/>
+<rect x="743.65" y="137.25" width="41.05" height="17.35" fill="#d9730d"/>
+<rect x="802.29" y="171.95" width="41.05" height="34.7" fill="#d9730d"/>
+<path d="M611.7 50.5L858 50.5" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<path d="M611.7 24.48L611.7 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M611.7 258.7L858 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M646.89 258.7L646.89 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="646.89" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">0–6 h</text>
+<path d="M705.53 258.7L705.53 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="705.53" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">6–12 h</text>
+<path d="M764.17 258.7L764.17 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="764.17" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">12–18 h</text>
+<path d="M822.81 258.7L822.81 262.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="822.81" y="272.7" font-size="10" fill="#1a1a1a" text-anchor="middle">18–24 h</text>
+<path d="M611.7 258.7L608.2 258.7" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="261.4" font-size="10" fill="#1a1a1a" text-anchor="end">0</text>
+<path d="M611.7 224L608.2 224" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="226.7" font-size="10" fill="#1a1a1a" text-anchor="end">20</text>
+<path d="M611.7 189.3L608.2 189.3" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="192" font-size="10" fill="#1a1a1a" text-anchor="end">40</text>
+<path d="M611.7 154.6L608.2 154.6" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="157.3" font-size="10" fill="#1a1a1a" text-anchor="end">60</text>
+<path d="M611.7 119.9L608.2 119.9" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="122.6" font-size="10" fill="#1a1a1a" text-anchor="end">80</text>
+<path d="M611.7 85.2L608.2 85.2" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="87.9" font-size="10" fill="#1a1a1a" text-anchor="end">100</text>
+<path d="M611.7 50.5L608.2 50.5" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="605.2" y="53.2" font-size="10" fill="#1a1a1a" text-anchor="end">120</text>
+<g clip-path="url(#c2)">
+<path d="M611.7 154.6L858 154.6" fill="none" stroke="#777777" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5.18 2.24"/>
+</g>
+<text x="855.07" y="149.4" font-size="10" fill="#777777" text-anchor="end">average</text>
+<text x="734.85" y="43.56" font-size="10.5" fill="#c62828" text-anchor="middle" font-weight="bold">both peaks at the same time: 120</text>
+<text x="734.85" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle">Together: peak 70, average 60, ratio 1.17</text>
+</svg>

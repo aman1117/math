@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 794.45 333.2" width="1059.27" height="444.27" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="115.44" y="23.48" width="671.56" height="272.06"/></clipPath>
+<pattern id="h1" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h2" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h3" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h4" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h5" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h6" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h7" width="7" height="7" patternUnits="userSpaceOnUse"></pattern>
+<pattern id="h8" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#777777" stroke-width="0.8"/></pattern>
+</defs>
+<rect x="-1" y="-1" width="794.45" height="333.2" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="116.44" y="30.37" width="32.82" height="18.75" fill="#1f5fbf"/>
+<rect x="116.44" y="30.37" width="32.82" height="18.75" fill="url(#h1)"/>
+<path d="M149.26 49.13L149.26 55.02" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="149.26" y="55.02" width="16.41" height="18.75" fill="#1f5fbf"/>
+<rect x="149.26" y="55.02" width="16.41" height="18.75" fill="url(#h2)"/>
+<path d="M165.67 73.78L165.67 79.67" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="165.67" y="81.01" width="39.39" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="86.9" width="98.46" height="4.55" fill="#d9730d"/>
+<rect x="165.67" y="92.8" width="59.08" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="98.69" width="29.54" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="104.59" width="72.21" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="110.48" width="85.34" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="116.38" width="45.95" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="122.27" width="65.64" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="128.16" width="36.1" height="4.55" fill="#f3b27a"/>
+<rect x="165.67" y="134.06" width="78.77" height="4.55" fill="#f3b27a"/>
+<path d="M264.14 91.46L264.14 144.51" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="264.14" y="144.51" width="16.41" height="18.75" fill="#1f5fbf"/>
+<rect x="264.14" y="144.51" width="16.41" height="18.75" fill="url(#h3)"/>
+<path d="M280.55 163.26L280.55 169.16" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="280.55" y="169.16" width="65.64" height="18.75" fill="#1f5fbf"/>
+<rect x="280.55" y="169.16" width="65.64" height="18.75" fill="url(#h4)"/>
+<path d="M346.19 187.91L346.19 193.8" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="346.19" y="193.8" width="196.93" height="18.75" fill="#1f5fbf"/>
+<rect x="346.19" y="193.8" width="196.93" height="18.75" fill="url(#h5)"/>
+<path d="M543.12 212.56L543.12 218.45" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="543.12" y="218.45" width="32.82" height="18.75" fill="#1f5fbf"/>
+<rect x="543.12" y="218.45" width="32.82" height="18.75" fill="url(#h6)"/>
+<path d="M575.94 237.21L575.94 243.1" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="575.94" y="243.1" width="65.64" height="18.75" fill="#1f5fbf"/>
+<rect x="575.94" y="243.1" width="65.64" height="18.75" fill="url(#h7)"/>
+<path d="M641.59 261.85L641.59 267.75" fill="none" stroke="#777777" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="1.2 1.98"/>
+<rect x="641.59" y="267.75" width="131.29" height="18.75" fill="#eeeeee" stroke="#777777" stroke-width="1"/>
+<rect x="641.59" y="267.75" width="131.29" height="18.75" fill="url(#h8)"/>
+<path d="M772.87 24.48L772.87 294.54" fill="none" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<path d="M116.44 24.48L116.44 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M116.44 294.54L786 294.54" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M116.44 294.54L116.44 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="116.44" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">0</text>
+<path d="M280.55 294.54L280.55 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="280.55" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">50</text>
+<path d="M444.66 294.54L444.66 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="444.66" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">100</text>
+<path d="M608.76 294.54L608.76 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="608.76" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">150</text>
+<path d="M772.87 294.54L772.87 298.04" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="772.87" y="308.54" font-size="10" fill="#1a1a1a" text-anchor="middle">200</text>
+<text x="451.22" y="322.89" font-size="11" fill="#1a1a1a" text-anchor="middle">milliseconds since the request arrived</text>
+<path d="M116.44 39.75L112.94 39.75" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="42.45" font-size="10" fill="#1a1a1a" text-anchor="end">user features</text>
+<path d="M116.44 64.4L112.94 64.4" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="67.1" font-size="10" fill="#1a1a1a" text-anchor="end">user vector</text>
+<path d="M116.44 109.14L112.94 109.14" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="111.84" font-size="10" fill="#1a1a1a" text-anchor="end">ten sources at once</text>
+<path d="M116.44 153.88L112.94 153.88" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="156.58" font-size="10" fill="#1a1a1a" text-anchor="end">filters</text>
+<path d="M116.44 178.53L112.94 178.53" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="181.23" font-size="10" fill="#1a1a1a" text-anchor="end">light ranking</text>
+<path d="M116.44 203.18L112.94 203.18" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="205.88" font-size="10" fill="#1a1a1a" text-anchor="end">features, heavy ranking</text>
+<path d="M116.44 227.83L112.94 227.83" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="230.53" font-size="10" fill="#1a1a1a" text-anchor="end">re-ranking</text>
+<path d="M116.44 252.48L112.94 252.48" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="255.18" font-size="10" fill="#1a1a1a" text-anchor="end">network</text>
+<path d="M116.44 277.13L112.94 277.13" fill="none" stroke="#444444" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="109.94" y="279.83" font-size="10" fill="#1a1a1a" text-anchor="end">slack</text>
+<text x="154.18" y="42.59" font-size="10.5" fill="#1a1a1a">10 ms</text>
+<text x="170.6" y="67.23" font-size="10.5" fill="#1a1a1a">5 ms</text>
+<text x="269.06" y="111.98" font-size="10.5" fill="#d9730d">30 ms: you wait for the slowest, not for the sum</text>
+<text x="285.47" y="156.72" font-size="10.5" fill="#1a1a1a">5 ms</text>
+<text x="351.11" y="181.37" font-size="10.5" fill="#1a1a1a">20 ms</text>
+<text x="548.04" y="206.02" font-size="10.5" fill="#1a1a1a">60 ms</text>
+<text x="580.87" y="230.66" font-size="10.5" fill="#1a1a1a">10 ms</text>
+<text x="646.51" y="255.31" font-size="10.5" fill="#1a1a1a">20 ms</text>
+<text x="636.66" y="279.96" font-size="10.5" fill="#777777" text-anchor="end">40 ms</text>
+<text x="451.22" y="15.75" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Where the 200 ms of a page go</text>
+</svg>
