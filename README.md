@@ -119,7 +119,7 @@ sections. These 36 lessons (of 262) cover 43% of them:
 Language and numbers ──> Discrete structures ──> Linear algebra ──> Change (derivatives) ──> Chance ──> Data ──> Computers, space, decisions
 ```
 
-For machine learning the shortest way is: vectors, matrices, derivatives, backprop, optimization, then expectation, information and metrics.
+For machine learning the shortest way is: vectors, matrices, derivatives, backprop, expectation, optimization, information, metrics.
 For system design: units, exponents_logs, counting, probability, expectation, distributions, queueing, reliability.
 
 ## How to learn from it
