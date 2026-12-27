@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -1 936 266.4" width="1248" height="355.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="7" y="23" width="173.6" height="236.4"/></clipPath>
+<clipPath id="c1"><rect x="194.6" y="23" width="173.6" height="236.4"/></clipPath>
+<clipPath id="c2"><rect x="382.2" y="23" width="173.6" height="236.4"/></clipPath>
+<clipPath id="c3"><rect x="569.8" y="23" width="173.6" height="236.4"/></clipPath>
+<clipPath id="c4"><rect x="757.4" y="23" width="173.6" height="236.4"/></clipPath>
+</defs>
+<rect x="1" y="-1" width="936" height="266.4" fill="#ffffff"/>
+<g clip-path="url(#c0)">
+<rect x="19.85" y="110.36" width="25.33" height="74.02" fill="#1f5fbf"/>
+<rect x="60.71" y="110.36" width="25.33" height="74.02" fill="#1f5fbf"/>
+<rect x="101.56" y="110.36" width="25.33" height="74.02" fill="#1f5fbf"/>
+<rect x="142.42" y="110.36" width="25.33" height="74.02" fill="#1f5fbf"/>
+<path d="M16.17 110.36L171.43 110.36" fill="none" stroke="#c3c9d3" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M8 184.38L179.6 184.38" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="32.51" y="103.73" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="73.37" y="103.73" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="114.23" y="103.73" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="155.09" y="103.73" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">6</text>
+<text x="93.8" y="49.91" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">6 times</text>
+<text x="193.9" y="152.23" font-size="18" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="93.8" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">flat</text>
+<g clip-path="url(#c1)">
+<rect x="207.45" y="184.38" width="25.33" height="49.35" fill="#d9730d"/>
+<rect x="248.31" y="184.38" width="25.33" height="0" fill="#1f5fbf"/>
+<rect x="289.16" y="135.03" width="25.33" height="49.35" fill="#1f5fbf"/>
+<rect x="330.02" y="184.38" width="25.33" height="0" fill="#1f5fbf"/>
+<path d="M203.77 224.3L207.65 228.17 211.15 230.82 215.03 232.79 218.52 233.63 222.01 233.59 223.95 233.19 225.9 232.51 229.39 230.62 233.27 227.55 236.38 224.39 239.87 220.17 243.36 215.29 246.86 209.86 253.84 197.74 271.31 165.28 276.35 156.87 281.01 150.01 286.06 143.83 288.77 141.12 291.1 139.17 293.82 137.35 296.15 136.2 298.48 135.44 300.81 135.07 303.14 135.09 305.85 135.62 308.57 136.68 311.29 138.26 314 140.34 316.72 142.9 319.44 145.92 322.15 149.35 326.81 156.1 331.86 164.43 336.9 173.5 350.88 199.66 355.15 207.13 359.03 213.38" fill="none" stroke="#c3c9d3" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M195.6 184.38L367.2 184.38" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="220.11" y="248.14" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">−4</text>
+<text x="260.97" y="177.75" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="301.83" y="128.4" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">4</text>
+<text x="342.69" y="177.75" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="281.4" y="49.91" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">−4 times</text>
+<text x="381.5" y="152.23" font-size="18" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="281.4" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">a slow wave</text>
+<g clip-path="url(#c2)">
+<rect x="395.05" y="184.38" width="25.33" height="0" fill="#1f5fbf"/>
+<rect x="435.91" y="184.38" width="25.33" height="24.67" fill="#d9730d"/>
+<rect x="476.76" y="184.38" width="25.33" height="0" fill="#1f5fbf"/>
+<rect x="517.62" y="159.71" width="25.33" height="24.67" fill="#1f5fbf"/>
+<path d="M391.37 169.88L399.52 176.74 418.54 194.36 423.59 198.52 428.25 201.89 433.68 205.12 439.11 207.44 441.83 208.23 444.55 208.76 449.59 209.03 454.25 208.47 459.3 206.98 464.34 204.65 469.39 201.56 474.05 198.14 479.09 193.93 496.56 177.7 503.54 171.64 510.53 166.49 514.02 164.37 517.13 162.79 521.01 161.26 524.5 160.31 528.39 159.77 531.88 159.75 535.37 160.18 539.25 161.16 542.75 162.48 546.63 164.42" fill="none" stroke="#c3c9d3" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M383.2 184.38L554.8 184.38" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="407.71" y="177.75" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="448.57" y="223.47" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">−2</text>
+<text x="489.43" y="177.75" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">0</text>
+<text x="530.29" y="153.08" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">2</text>
+<text x="469" y="49.91" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">−2 times</text>
+<text x="569.1" y="152.23" font-size="18" fill="#1a1a1a" text-anchor="middle">+</text>
+<text x="469" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">a quarter later</text>
+<g clip-path="url(#c3)">
+<rect x="582.65" y="172.04" width="25.33" height="12.34" fill="#1f5fbf"/>
+<rect x="623.51" y="184.38" width="25.33" height="12.34" fill="#d9730d"/>
+<rect x="664.36" y="172.04" width="25.33" height="12.34" fill="#1f5fbf"/>
+<rect x="705.22" y="184.38" width="25.33" height="12.34" fill="#d9730d"/>
+<path d="M578.97 180.57L582.08 177.9 584.79 175.86 587.51 174.2 589.84 173.12 592.17 172.4 594.5 172.07 596.83 172.13 599.15 172.58 603.04 174.15 607.31 176.93 611.58 180.49 621.28 189.47 624 191.69 626.71 193.59 629.43 195.1 632.15 196.13 634.86 196.65 637.19 196.68 639.52 196.31 642.24 195.4 644.57 194.23 647.28 192.48 651.94 188.7 662.42 179.04 665.14 176.85 667.86 174.99 670.57 173.53 672.9 172.66 675.23 172.16 677.56 172.05 679.89 172.34 682.22 173.01 684.55 174.05 686.88 175.41 691.92 179.28 701.62 188.26 705.51 191.54 709.78 194.39 712.1 195.52 714.05 196.18 716.37 196.63 718.7 196.69 721.03 196.36 723.36 195.64 725.69 194.56 728.41 192.89 731.12 190.86 734.23 188.19" fill="none" stroke="#c3c9d3" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M570.8 184.38L742.4 184.38" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="595.31" y="165.41" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="636.17" y="211.13" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">−1</text>
+<text x="677.03" y="165.41" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">1</text>
+<text x="717.89" y="211.13" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">−1</text>
+<text x="656.6" y="49.91" font-size="12" fill="#777777" text-anchor="middle" font-weight="bold">1 times</text>
+<text x="656.6" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">the fastest wave</text>
+<g clip-path="url(#c4)">
+<rect x="770.25" y="147.37" width="25.33" height="37.01" fill="#2e7d32"/>
+<rect x="811.11" y="147.37" width="25.33" height="37.01" fill="#2e7d32"/>
+<rect x="851.96" y="48.67" width="25.33" height="135.71" fill="#2e7d32"/>
+<rect x="892.82" y="98.02" width="25.33" height="86.36" fill="#2e7d32"/>
+<path d="M758.4 184.38L930 184.38" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<text x="782.91" y="140.74" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="823.77" y="140.74" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">3</text>
+<text x="864.63" y="42.05" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">11</text>
+<text x="905.49" y="91.39" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">7</text>
+<text x="844.2" y="15.38" font-size="12.5" fill="#1a1a1a" text-anchor="middle">= the four pixels</text>
+</svg>

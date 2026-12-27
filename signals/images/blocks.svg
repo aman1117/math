@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 866 290" width="1154.67" height="386.67" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<style>.m{font-family:Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}</style>
+<defs>
+<clipPath id="c0"><rect x="5" y="5" width="854" height="278"/></clipPath>
+</defs>
+<rect x="-1" y="-1" width="866" height="290" fill="#ffffff"/>
+<rect x="184.65" y="44.03" width="114.06" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="310.73" y="44.03" width="114.06" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="436.81" y="44.03" width="114.06" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="184.65" y="86.96" width="114.06" height="34.35" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="310.73" y="86.96" width="114.06" height="34.35" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="436.81" y="86.96" width="114.06" height="34.35" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="562.89" y="86.96" width="33.67" height="34.35" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="184.65" y="183.05" width="87.26" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="283.93" y="183.05" width="60.46" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="356.42" y="183.05" width="114.06" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="482.5" y="183.05" width="87.26" height="34.35" fill="#efefef" stroke="#777777" stroke-width="1.6"/>
+<rect x="184.65" y="225.98" width="114.06" height="34.35" fill="#f7c1c1" stroke="#c62828" stroke-width="1.6"/>
+<rect x="310.73" y="225.98" width="60.46" height="34.35" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="383.22" y="225.98" width="114.06" height="34.35" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<rect x="509.3" y="225.98" width="87.26" height="34.35" fill="#cfe8cf" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="9.44" y="27.64" font-size="12" fill="#1a1a1a" font-weight="bold">cut after every 4 letters</text>
+<text x="201.48" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">b</text>
+<text x="228.28" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">c</text>
+<text x="255.07" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">a</text>
+<text x="281.87" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">d</text>
+<text x="327.56" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">e</text>
+<text x="354.36" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">f</text>
+<text x="381.15" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">g</text>
+<text x="407.95" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">h</text>
+<text x="453.64" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">i</text>
+<text x="480.44" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">j</text>
+<text x="507.24" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">k</text>
+<text x="534.03" y="64.71" font-size="13" fill="#222222" text-anchor="middle" class="m">l</text>
+<text x="170.9" y="64.31" font-size="11.5" fill="#1a1a1a" text-anchor="end">before</text>
+<text x="201.48" y="107.64" font-size="13" fill="#c62828" text-anchor="middle" class="m">x</text>
+<text x="228.28" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">b</text>
+<text x="255.07" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">c</text>
+<text x="281.87" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">a</text>
+<text x="327.56" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">d</text>
+<text x="354.36" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">e</text>
+<text x="381.15" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">f</text>
+<text x="407.95" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">g</text>
+<text x="453.64" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">h</text>
+<text x="480.44" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">i</text>
+<text x="507.24" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">j</text>
+<text x="534.03" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">k</text>
+<text x="579.73" y="107.64" font-size="13" fill="#222222" text-anchor="middle" class="m">l</text>
+<text x="170.9" y="107.24" font-size="11.5" fill="#1a1a1a" text-anchor="end">after</text>
+<text x="641.56" y="107.24" font-size="11.5" fill="#c62828" font-weight="bold">0 of 3 old blocks are still there</text>
+<text x="9.44" y="166.66" font-size="12" fill="#1a1a1a" font-weight="bold">cut after every vowel</text>
+<text x="201.48" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">b</text>
+<text x="228.28" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">c</text>
+<text x="255.07" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">a</text>
+<text x="300.76" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">d</text>
+<text x="327.56" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">e</text>
+<text x="373.25" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">f</text>
+<text x="400.05" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">g</text>
+<text x="426.85" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">h</text>
+<text x="453.64" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">i</text>
+<text x="499.34" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">j</text>
+<text x="526.13" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">k</text>
+<text x="552.93" y="203.73" font-size="13" fill="#222222" text-anchor="middle" class="m">l</text>
+<text x="170.9" y="203.33" font-size="11.5" fill="#1a1a1a" text-anchor="end">before</text>
+<text x="201.48" y="246.67" font-size="13" fill="#c62828" text-anchor="middle" class="m">x</text>
+<text x="228.28" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">b</text>
+<text x="255.07" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">c</text>
+<text x="281.87" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">a</text>
+<text x="327.56" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">d</text>
+<text x="354.36" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">e</text>
+<text x="400.05" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">f</text>
+<text x="426.85" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">g</text>
+<text x="453.64" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">h</text>
+<text x="480.44" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">i</text>
+<text x="526.13" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">j</text>
+<text x="552.93" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">k</text>
+<text x="579.73" y="246.67" font-size="13" fill="#222222" text-anchor="middle" class="m">l</text>
+<text x="170.9" y="246.26" font-size="11.5" fill="#1a1a1a" text-anchor="end">after</text>
+<text x="641.56" y="246.26" font-size="11.5" fill="#2e7d32" font-weight="bold">3 of 4 old blocks are still there</text>
+</svg>

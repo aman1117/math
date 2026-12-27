@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 25.3 902 273.4" width="1202.67" height="364.54" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif">
+<defs>
+<clipPath id="c0"><rect x="5" y="49.3" width="288.67" height="243.4"/></clipPath>
+<clipPath id="c1"><rect x="305.67" y="49.3" width="288.67" height="243.4"/></clipPath>
+<clipPath id="c2"><rect x="606.33" y="49.3" width="288.67" height="243.4"/></clipPath>
+</defs>
+<rect x="-1" y="25.3" width="902" height="273.4" fill="#ffffff"/>
+<path d="M13.54 235.12L285.12 235.12" fill="none" stroke="#777777" stroke-width="1" stroke-linejoin="round"/>
+<path d="M119.16 235.12L91.23 170.59" fill="none" stroke="#a9c3ea" stroke-width="2.6"/>
+<path d="M89.2 165.89L94.68 170.49 88.8 173.03Z" fill="#a9c3ea" stroke="#a9c3ea" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M89.2 165.89L131.12 109.44" fill="none" stroke="#f0c79d" stroke-width="2.6"/>
+<path d="M134.18 105.33L132.93 112.37 127.79 108.56Z" fill="#f0c79d" stroke="#f0c79d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M119.16 235.12L133.59 110.41" fill="none" stroke="#a9d0ab" stroke-width="2.6"/>
+<path d="M134.18 105.33L136.62 112.05 130.26 111.32Z" fill="#a9d0ab" stroke="#a9d0ab" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M134.18 235.12L134.18 105.33" fill="none" stroke="#a9d0ab" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="1.6 2.64"/>
+<path d="M119.16 239.65L134.18 239.65" fill="none" stroke="#a9d0ab" stroke-width="4" stroke-linejoin="round"/>
+<path d="M119.16 235.12L167.29 183.86" fill="none" stroke="#1f5fbf" stroke-width="2.6"/>
+<path d="M170.8 180.13L168.75 186.99 164.09 182.61Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M170.8 180.13L239.26 196.19" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M244.24 197.36L237.28 199.01 238.74 192.78Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M119.16 235.12L239.34 198.84" fill="none" stroke="#2e7d32" stroke-width="2.6"/>
+<path d="M244.24 197.36L239.04 202.27 237.19 196.14Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M244.24 235.12L244.24 197.36" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="1.6 2.64"/>
+<path d="M119.16 239.65L244.24 239.65" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<text x="126.63" y="96.27" font-size="11" fill="#777777" text-anchor="middle">a little later</text>
+<text x="250.28" y="188.3" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">now</text>
+<text x="160.65" y="262.1" font-size="10.5" fill="#2e7d32" text-anchor="middle">shadow = value of the wave</text>
+<text x="149.33" y="41.67" font-size="12.5" fill="#1a1a1a" text-anchor="middle">The figure turns in one piece</text>
+<path d="M443.56 102.41L523.86 171 443.56 239.59" fill="none" stroke="#cccccc" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5.92 2.56"/>
+<path d="M363.25 171L518.74 171" fill="none" stroke="#2e7d32" stroke-width="2.8"/>
+<path d="M523.86 171L517.46 174.2 517.46 167.8Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M363.25 171L439.66 105.73" fill="none" stroke="#1f5fbf" stroke-width="2.6"/>
+<path d="M443.56 102.41L440.77 109 436.61 104.13Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M363.25 171L439.66 236.27" fill="none" stroke="#d9730d" stroke-width="2.6"/>
+<path d="M443.56 239.59L436.61 237.87 440.77 233Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M443.56 102.41L443.56 171" fill="none" stroke="#777777" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.47"/>
+<path d="M397.19 171L397.17 169.8 397.11 168.6 397 167.41 396.85 166.22 396.66 165.03 396.43 163.86 396.16 162.69 395.85 161.53 395.49 160.38 395.09 159.25 394.66 158.13 394.19 157.03 393.67 155.95 393.12 154.88 392.53 153.83 391.91 152.81 391.25 151.81 390.55 150.83 389.82 149.88 389.06 148.95" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M363.25 260.02L443.56 260.02" fill="none" stroke="black" stroke-width="1.2"/>
+<path d="M437.16 263.22L443.56 260.02 437.16 256.82" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M369.65 256.82L363.25 260.02 369.65 263.22" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M443.56 260.02L523.86 260.02" fill="none" stroke="black" stroke-width="1.2"/>
+<path d="M517.46 263.22L523.86 260.02 517.46 256.82" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M449.96 256.82L443.56 260.02 449.96 263.22" fill="none" stroke="black" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="410.02" y="159.15" font-size="12" fill="#1a1a1a" text-anchor="middle">δ/2</text>
+<text x="391.33" y="128.01" font-size="12.5" fill="#1f5fbf" text-anchor="middle" font-weight="bold">A</text>
+<text x="391.33" y="220.74" font-size="12.5" fill="#d9730d" text-anchor="middle" font-weight="bold">A</text>
+<text x="403.4" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">A cos(δ/2)</text>
+<text x="483.71" y="279.58" font-size="11" fill="#1a1a1a" text-anchor="middle">A cos(δ/2)</text>
+<text x="450" y="41.67" font-size="12.5" fill="#1a1a1a" text-anchor="middle">The sum points into the middle</text>
+<path d="M750.67 174.77L750.67 100.68" fill="none" stroke="#1f5fbf" stroke-width="2.8"/>
+<path d="M750.67 95.56L753.87 101.96 747.47 101.96Z" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M719.11 88.32Q660.9 122.95 660.08 185.55" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M660.01 190.67L656.9 184.23 663.3 184.31Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M750.67 174.77L686.5 211.82" fill="none" stroke="#d9730d" stroke-width="2.8"/>
+<path d="M682.07 214.38L686.01 208.41 689.21 213.95Z" fill="#d9730d" stroke="#d9730d" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M691.57 245.33Q750.67 278.42 805.29 247.83" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M809.76 245.33L805.74 251.25 802.61 245.67Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M750.67 174.77L814.83 211.82" fill="none" stroke="#6a3fb5" stroke-width="2.8"/>
+<path d="M819.26 214.38L812.12 213.95 815.32 208.41Z" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M841.32 190.67Q840.43 122.95 786.63 90.93" fill="none" stroke="#777777" stroke-width="1.4"/>
+<path d="M782.23 88.32L789.36 88.84 786.09 94.34Z" fill="#777777" stroke="#777777" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="750.67" y="284.73" font-size="10.5" fill="#777777" text-anchor="middle">turn by one step: the same picture</text>
+<text x="750.67" y="41.67" font-size="12.5" fill="#1a1a1a" text-anchor="middle">Evenly around the clock: the sum is 0</text>
+</svg>
