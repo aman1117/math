@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <optional>
+#include <regex>
 #include <string>
 #include <vector>
 
@@ -48,10 +49,14 @@ class Calculator {
 
   private:
     explicit Calculator(const std::string& typed) {
-        for (std::size_t i = 0; i < typed.size(); ++i) {  // drop the commas of 86,400
-            const bool between = i > 0 && i + 1 < typed.size() && digit(typed[i - 1]) && digit(typed[i + 1]);
-            if (typed[i] != ',' || !between) s_ += typed[i];
+        // Drop the commas of 86,400 and 1,000,000. "0,5" stays unreadable, because it could mean 0.5.
+        static const std::regex grouped(R"(\b[1-9][0-9]{0,2}(,[0-9]{3})+\b)");
+        std::size_t from = 0;
+        for (std::sregex_iterator it(typed.begin(), typed.end(), grouped), end; it != end; ++it) {
+            s_ += typed.substr(from, static_cast<std::size_t>(it->position()) - from) + replace_all(it->str(), ",", "");
+            from = static_cast<std::size_t>(it->position() + it->length());
         }
+        s_ += typed.substr(from);
     }
     static bool digit(char c) { return c >= '0' && c <= '9'; }
     void skip() { while (at_ < s_.size() && s_[at_] == ' ') ++at_; }

@@ -13,7 +13,7 @@ int main() {
     Checks checks("Review");
 
     checks.section("1. Reading a typed answer");
-    const std::vector<std::pair<std::string, double>> typed = {{"0.25", 0.25}, {" 1/4 ", 0.25}, {"25%", 0.25}, {"86,400", 86400}, {"3.2e6", 3.2e6}, {"1e-9", 1e-9},
+    const std::vector<std::pair<std::string, double>> typed = {{"0.25", 0.25}, {" 1/4 ", 0.25}, {"25%", 0.25}, {"86,400", 86400}, {"1,000,000 / 4", 250000}, {"3.2e6", 3.2e6}, {"1e-9", 1e-9},
         {"2^10", 1024}, {"sqrt(2600)", std::sqrt(2600)}, {"-3 + 5 * 2", 7}, {"2*(3+4)", 14}, {"ln(2)*3", 3 * std::log(2)}, {"2^3^2", 512}, {"log2(8)", 3}, {"10 - 2 - 3", 5}, {"-2^2", -4}, {"exp(1)", std::exp(1)}, {"e^2", std::exp(2)}};
     int ok = 0;
     for (const auto& [t, x] : typed) {
@@ -23,8 +23,8 @@ int main() {
     }
     checks.report("numbers, fractions, percent, powers, roots, logarithms", ok == static_cast<int>(typed.size()), f("{} forms", ok));
     ok = 0;
-    for (const char* t : {"", "abc", "1/", "(2", "2)", "1 2", "--", "1/0", "sqrt(-1)"}) ok += !Calculator::value(t);
-    checks.report("refuses what is not a number", ok == 9);
+    for (const char* t : {"", "abc", "1/", "(2", "2)", "1 2", "--", "1/0", "sqrt(-1)", "0,5", "12,34", "1,0000"}) ok += !Calculator::value(t);
+    checks.report("refuses what is not a number, and 0,5, which could mean 0.5 or 5", ok == 12);
     const Problem percent{"", 25, "%", "", 0.02}, plain{"", 0.25, "", "", 0.02}, ms{"", 120, "ms", "", 0.02};
     checks.report("'25' and '25%' both answer a question in percent", is_right(percent, *typed_answer(percent, "25")) && is_right(percent, *typed_answer(percent, "25%")));
     checks.report("'25%' answers 0.25, and '120 ms' answers 120 ms", is_right(plain, *typed_answer(plain, "25%")) && is_right(ms, *typed_answer(ms, "120 ms")));

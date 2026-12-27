@@ -59,7 +59,7 @@ Result pose(const Entry& e, Random& rng, int number, int total) {
         while (!x) {
             if (!ask(f("\n  your answer{}: ", p.unit.empty() ? "" : " in " + p.unit), line) || strip(line) == "q") return Result::quit;
             x = typed_answer(p, line);
-            if (!x) print("  I can't read that as a number. Examples: 0.25, 1/4, 25%, 2^10, sqrt(2600). ('q' stops.)");
+            if (!x) print("  I can't read that as a number. Examples: 0.25 (with a point), 1/4, 25%, 86,400, 2^10, sqrt(2600). ('q' stops.)");
         }
         right = is_right(p, *x);
     } else {
