@@ -273,7 +273,7 @@ void overflow(Checks& checks) {
     const double zero = std::abs(std::sin(0.0)), minus = -1;  // not constants, so that the compiler calculates them at run time
     checks.report("0/0, inf - inf, 0 * inf, inf / inf, sqrt(-1), ln(-1) are NaN", std::isnan(zero / zero) && std::isnan(inf - inf) && std::isnan(zero * inf) && std::isnan(inf / inf) && std::isnan(std::sqrt(minus)) && std::isnan(std::log(minus)));
     checks.report("1/0 is inf, ln 0 is -inf", std::isinf(1 / zero) && std::log(zero) == -inf);
-    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double nan = zero / zero;
     checks.report("NaN spreads, and <, >, == with it are false", std::isnan(nan + 1) && std::isnan(1 - nan) && std::isnan(nan * 0) && std::isnan(nan / 2) && !(nan > 100) && !(nan < 100) && !(nan == nan) && nan != nan);
     checks.report("log1p and expm1 for 1e-17: 1 + 1e-17 is stored as 1", 1 + 1e-17 == 1 && std::log(1 + 1e-17) == 0 && close(std::log1p(1e-17), 1e-17, 1e-12) && close(std::expm1(1e-17), 1e-17, 1e-12));
     checks.report("1 - (1 - p)^n for p = 1e-17, n = 1e10: 0 without the trick, 1e-7 with it", 1 - std::pow(1 - 1e-17, 1e10) == 0 && close(-std::expm1(1e10 * std::log1p(-1e-17)), 1e-7, 1e-3));

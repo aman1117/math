@@ -292,8 +292,8 @@ void fig_avalanche() {
     auto ax = fig.subplots(1, 3);
     const std::vector<std::pair<std::string, u64 (*)(u64)>> hashes = {
         {"The key itself: nothing is mixed", [](u64 x) { return x; }},
-        {"Times a large odd number:\nonly higher bits change", [](u64 x) { return x * 0x9e3779b97f4a7c15ULL; }},
-        {"SplitMix64: every bit changes\nwith chance 1/2", [](u64 x) { return splitmix64(x); }}};
+        {"Times a large odd number:\nonly higher bits change", [](u64 x) -> u64 { return x * 0x9e3779b97f4a7c15ULL; }},
+        {"SplitMix64: every bit changes\nwith chance 1/2", [](u64 x) -> u64 { return splitmix64(x); }}};
     const int keys = 3000;
     for (std::size_t k = 0; k < 3; ++k) {
         ArrD chance({64, 64});
