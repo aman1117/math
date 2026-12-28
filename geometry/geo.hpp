@@ -48,9 +48,9 @@ inline Vec2 turned(Vec2 p, double angle) {
 
 // ---------------------------------------------------------------- 3. places on the globe
 
-constexpr double EARTH_KM = 6371.0088;                    // mean radius; the real Earth is slightly flattened
-constexpr double EQUATOR_KM = 40075.017;                  // once around the equator
-constexpr double KM_PER_DEGREE = EARTH_KM * PI / 180;     // one degree of latitude: 111.2 km
+constexpr double EARTH_KM = 6371.0088;                 // mean radius; the real Earth is slightly flattened
+constexpr double EQUATOR_KM = 40075.017;               // once around the equator
+constexpr double KM_PER_DEGREE = EARTH_KM * PI / 180;  // one degree of latitude: 111.2 km
 
 struct City {
     std::string name;
@@ -59,12 +59,14 @@ struct City {
 /// City centres with the coordinates that Wikipedia gives.
 inline const std::vector<City>& cities() {
     static const std::vector<City> list = {
-        {"Amsterdam", 52.3728, 4.8936},     {"Bengaluru", 12.9789, 77.5917},  {"Berlin", 52.5200, 13.4050},    {"Cairo", 30.0444, 31.2358},
-        {"Cape Town", -33.9253, 18.4239},   {"Helsinki", 60.1708, 24.9375},   {"London", 51.5072, -0.1275},    {"Los Angeles", 34.0500, -118.2500},
-        {"Mumbai", 19.0761, 72.8775},       {"Nairobi", -1.2864, 36.8172},    {"New Delhi", 28.6139, 77.2089}, {"New York", 40.7128, -74.0061},
-        {"Paris", 48.8567, 2.3522},         {"Quito", -0.2200, -78.5125},     {"Reykjavik", 64.1458, -21.9425}, {"Rome", 41.8933, 12.4828},
-        {"San Francisco", 37.7775, -122.4164}, {"Sao Paulo", -23.5500, -46.6333}, {"Singapore", 1.2833, 103.8333}, {"Sydney", -33.8678, 151.2100},
-        {"Tokyo", 35.6897, 139.6922},       {"Tromso", 69.6517, 18.9556},     {"Vancouver", 49.2608, -123.1139}};
+        {"Amsterdam", 52.3728, 4.8936},  {"Bengaluru", 12.9789, 77.5917},       {"Berlin", 52.5200, 13.4050},
+        {"Cairo", 30.0444, 31.2358},     {"Cape Town", -33.9253, 18.4239},      {"Helsinki", 60.1708, 24.9375},
+        {"London", 51.5072, -0.1275},    {"Los Angeles", 34.0500, -118.2500},   {"Mumbai", 19.0761, 72.8775},
+        {"Nairobi", -1.2864, 36.8172},   {"New Delhi", 28.6139, 77.2089},       {"New York", 40.7128, -74.0061},
+        {"Paris", 48.8567, 2.3522},      {"Quito", -0.2200, -78.5125},          {"Reykjavik", 64.1458, -21.9425},
+        {"Rome", 41.8933, 12.4828},      {"San Francisco", 37.7775, -122.4164}, {"Sao Paulo", -23.5500, -46.6333},
+        {"Singapore", 1.2833, 103.8333}, {"Sydney", -33.8678, 151.2100},        {"Tokyo", 35.6897, 139.6922},
+        {"Tromso", 69.6517, 18.9556},    {"Vancouver", 49.2608, -123.1139}};
     return list;
 }
 inline const City& city(const std::string& name) {
@@ -91,7 +93,9 @@ inline double haversine(const City& a, const City& b) {
     return p * p + std::cos(radians(a.lat)) * std::cos(radians(b.lat)) * l * l;
 }
 /// The shortest way along the surface, for any two places.
-inline double great_circle_km(const City& a, const City& b) { return 2 * EARTH_KM * std::asin(std::min(1.0, std::sqrt(haversine(a, b)))); }
+inline double great_circle_km(const City& a, const City& b) {
+    return 2 * EARTH_KM * std::asin(std::min(1.0, std::sqrt(haversine(a, b))));
+}
 
 // ---------------------------------------------------------------- 4. one key for a cell of a map
 
@@ -113,7 +117,10 @@ inline i64 z_key(Cell c, int bits) {
 
 inline Cell z_cell(i64 key, int bits) {
     Cell c;
-    for (int b = 0; b < bits; ++b) c.x |= static_cast<int>(key >> (2 * b) & 1) << b, c.y |= static_cast<int>(key >> (2 * b + 1) & 1) << b;
+    for (int b = 0; b < bits; ++b) {
+        c.x |= static_cast<int>(key >> (2 * b) & 1) << b;
+        c.y |= static_cast<int>(key >> (2 * b + 1) & 1) << b;
+    }
     return c;
 }
 
@@ -121,14 +128,18 @@ inline Cell z_cell(i64 key, int bits) {
 /// right, bottom right. The first and the last are mirrored, so that each ends next to the next start.
 inline Cell hilbert_cell(i64 key, int bits) {
     if (bits == 0) return {0, 0};
-    const int h = 1 << (bits - 1);                 // the side of a quarter
-    const i64 keys = i64{1} << (2 * (bits - 1));   // the keys in a quarter
+    const int h = 1 << (bits - 1);                // the side of a quarter
+    const i64 keys = i64{1} << (2 * (bits - 1));  // the keys in a quarter
     const Cell c = hilbert_cell(key % keys, bits - 1);
     switch (key / keys) {
-        case 0: return {c.y, c.x};
-        case 1: return {c.x, c.y + h};
-        case 2: return {c.x + h, c.y + h};
-        default: return {2 * h - 1 - c.y, h - 1 - c.x};
+        case 0:
+            return {c.y, c.x};
+        case 1:
+            return {c.x, c.y + h};
+        case 2:
+            return {c.x + h, c.y + h};
+        default:
+            return {2 * h - 1 - c.y, h - 1 - c.x};
     }
 }
 /// The same construction backwards: find the quarter, undo its mirror, look into the smaller curve.
@@ -146,12 +157,15 @@ using Range = std::pair<i64, i64>;  // first and last key
 /// The unbroken ranges of keys that cover a box of width x height cells: one seek for each.
 inline std::vector<Range> key_ranges(Curve key, Cell corner, int width, int height, int bits) {
     std::vector<i64> keys;
-    for (int x = 0; x < width; ++x) for (int y = 0; y < height; ++y) keys.push_back(key({corner.x + x, corner.y + y}, bits));
+    for (int x = 0; x < width; ++x)
+        for (int y = 0; y < height; ++y) keys.push_back(key({corner.x + x, corner.y + y}, bits));
     std::sort(keys.begin(), keys.end());
     std::vector<Range> out;
     for (const i64 k : keys) {
-        if (out.empty() || out.back().second != k - 1) out.push_back({k, k});
-        else out.back().second = k;
+        if (out.empty() || out.back().second != k - 1)
+            out.push_back({k, k});
+        else
+            out.back().second = k;
     }
     return out;
 }
@@ -160,13 +174,17 @@ inline std::vector<Range> key_ranges(Curve key, Cell corner, int width, int heig
 /// cell before it.
 inline double average_ranges(Cell (*cell_of)(i64 key, int bits), int side, int bits) {
     const int last = (1 << bits) - side;  // the box can start at 0, 1, ..., last
-    const auto places = [&](int from, int to) { return std::max(0, std::min(from, last) - std::max(0, to - side + 1) + 1); };  // starts that cover from..to
+    const auto places = [&](int from, int to) {
+        return std::max(0, std::min(from, last) - std::max(0, to - side + 1) + 1);
+    };  // starts that cover from..to
     double total = 0;
     Cell before;
     for (i64 key = 0; key < i64{1} << (2 * bits); ++key) {
         const Cell c = cell_of(key, bits);
         total += places(c.x, c.x) * static_cast<double>(places(c.y, c.y));
-        if (key > 0) total -= places(std::min(c.x, before.x), std::max(c.x, before.x)) * static_cast<double>(places(std::min(c.y, before.y), std::max(c.y, before.y)));
+        if (key > 0)
+            total -= places(std::min(c.x, before.x), std::max(c.x, before.x)) *
+                     static_cast<double>(places(std::min(c.y, before.y), std::max(c.y, before.y)));
         before = c;
     }
     return total / (last + 1) / (last + 1);
@@ -198,7 +216,10 @@ inline std::string geohash(double lat, double lng, int characters) {
     int value = 0, count = 0;
     for (const Halving& h : halve_the_map(lat, lng, 5 * characters)) {
         value = 2 * value + h.bit;
-        if (++count % 5 == 0) out += letters[static_cast<std::size_t>(value)], value = 0;
+        if (++count % 5 == 0) {
+            out += letters[static_cast<std::size_t>(value)];
+            value = 0;
+        }
     }
     return out;
 }
@@ -211,19 +232,24 @@ struct Box {
 inline bool inside(const Box& b, Vec2 p) { return b.x0 <= p.x && p.x <= b.x1 && b.y0 <= p.y && p.y <= b.y1; }
 inline bool overlap(const Box& a, const Box& b) { return a.x0 <= b.x1 && b.x0 <= a.x1 && a.y0 <= b.y1 && b.y0 <= a.y1; }
 /// How far is a point from a box? 0 if it is inside.
-inline double distance(const Box& b, Vec2 p) { return std::hypot(std::max({b.x0 - p.x, 0.0, p.x - b.x1}), std::max({b.y0 - p.y, 0.0, p.y - b.y1})); }
+inline double distance(const Box& b, Vec2 p) {
+    return std::hypot(std::max({b.x0 - p.x, 0.0, p.x - b.x1}), std::max({b.y0 - p.y, 0.0, p.y - b.y1}));
+}
 
 /// A quadtree: split a square into four quarters while it holds more than `most` points. Returns the
 /// squares that are left at the end.
 inline std::vector<Box> quadtree(const std::vector<Vec2>& points, const Box& square, std::size_t most) {
-    if (points.size() <= most || square.x1 - square.x0 < 1e-9) return {square};  // the second test: many points at one place
+    if (points.size() <= most || square.x1 - square.x0 < 1e-9)
+        return {square};  // the second test: many points at one place
     const double mx = (square.x0 + square.x1) / 2, my = (square.y0 + square.y1) / 2;
     std::vector<Box> leaves;
     for (const bool top : {false, true})
         for (const bool right : {false, true}) {
             std::vector<Vec2> part;
-            for (const Vec2 p : points) if ((p.x >= mx) == right && (p.y >= my) == top) part.push_back(p);
-            const Box quarter{right ? mx : square.x0, top ? my : square.y0, right ? square.x1 : mx, top ? square.y1 : my};
+            for (const Vec2 p : points)
+                if ((p.x >= mx) == right && (p.y >= my) == top) part.push_back(p);
+            const Box quarter{right ? mx : square.x0, top ? my : square.y0, right ? square.x1 : mx,
+                              top ? square.y1 : my};
             for (const Box& leaf : quadtree(part, quarter, most)) leaves.push_back(leaf);
         }
     return leaves;
@@ -267,7 +293,10 @@ inline std::size_t closest(const Points& points, const List& q) {
     std::size_t best = 0;
     double least = std::numeric_limits<double>::infinity();
     for (std::size_t i = 0; i < points.size(); ++i)
-        if (const double d = squared_distance(points[i], q); d < least) least = d, best = i;
+        if (const double d = squared_distance(points[i], q); d < least) {
+            least = d;
+            best = i;
+        }
     return best;
 }
 
@@ -294,8 +323,10 @@ inline Points average_of_each(const Points& points, const Groups& g) {
         for (std::size_t d = 0; d < points[i].size(); ++d) sum[g.owner[i]][d] += points[i][d];
     }
     for (std::size_t c = 0; c < sum.size(); ++c) {
-        if (count[c] == 0) sum[c] = g.centres[c];
-        else for (double& x : sum[c]) x /= count[c];
+        if (count[c] == 0)
+            sum[c] = g.centres[c];
+        else
+            for (double& x : sum[c]) x /= count[c];
     }
     return sum;
 }
@@ -318,11 +349,14 @@ struct Tree {
     std::vector<std::size_t> points;  // only at the end of a branch
     std::vector<Tree> halves;         // two of them, or none at the end of a branch
 };
-inline Tree k_d_tree(const Points& all, std::vector<std::size_t> part, List lo, List hi, std::size_t most, std::size_t axis = 0) {
+inline Tree k_d_tree(const Points& all, std::vector<std::size_t> part, List lo, List hi, std::size_t most,
+                     std::size_t axis = 0) {
     Tree t{std::move(lo), std::move(hi), {}, {}};
     if (part.size() <= most) return t.points = std::move(part), t;
     const auto middle = part.begin() + static_cast<std::ptrdiff_t>(part.size() / 2);
-    std::nth_element(part.begin(), middle, part.end(), [&](std::size_t a, std::size_t b) { return std::pair(all[a][axis], a) < std::pair(all[b][axis], b); });
+    std::nth_element(part.begin(), middle, part.end(), [&](std::size_t a, std::size_t b) {
+        return std::pair(all[a][axis], a) < std::pair(all[b][axis], b);
+    });
     const double cut = all[*middle][axis];
     List left_hi = t.hi, right_lo = t.lo;
     left_hi[axis] = right_lo[axis] = cut;
@@ -333,7 +367,11 @@ inline Tree k_d_tree(const Points& all, std::vector<std::size_t> part, List lo, 
 }
 inline Tree k_d_tree(const Points& all, std::size_t most) {
     List lo = all[0], hi = all[0];
-    for (const List& p : all) for (std::size_t d = 0; d < p.size(); ++d) lo[d] = std::min(lo[d], p[d]), hi[d] = std::max(hi[d], p[d]);
+    for (const List& p : all)
+        for (std::size_t d = 0; d < p.size(); ++d) {
+            lo[d] = std::min(lo[d], p[d]);
+            hi[d] = std::max(hi[d], p[d]);
+        }
     std::vector<std::size_t> everybody(all.size());
     std::iota(everybody.begin(), everybody.end(), std::size_t{0});
     return k_d_tree(all, everybody, lo, hi, most);
@@ -349,10 +387,10 @@ inline double squared_distance(const Tree& box, const List& q) {
 }
 
 struct Found {
-    std::size_t best = 0;                            // the number of the nearest point
+    std::size_t best = 0;  // the number of the nearest point
     double squared = std::numeric_limits<double>::infinity();
-    std::size_t compared = 0;                        // how many points were measured
-    std::vector<const Tree*> opened;                 // the boxes that were opened, in this order
+    std::size_t compared = 0;         // how many points were measured
+    std::vector<const Tree*> opened;  // the boxes that were opened, in this order
 };
 /// Open the closest box first. Stop when even the closest unopened box is farther away than the best point.
 inline Found nearest_in(const Tree& tree, const Points& all, const List& q) {
@@ -360,7 +398,9 @@ inline Found nearest_in(const Tree& tree, const Points& all, const List& q) {
         double squared;
         std::size_t order;  // for equal distances: first come, first served
         const Tree* box;
-        bool operator<(const Waiting& other) const { return std::pair(other.squared, other.order) < std::pair(squared, order); }  // the smallest on top
+        bool operator<(const Waiting& other) const {
+            return std::pair(other.squared, other.order) < std::pair(squared, order);
+        }  // the smallest on top
     };
     std::priority_queue<Waiting> queue;
     std::size_t count = 0;
@@ -373,7 +413,10 @@ inline Found nearest_in(const Tree& tree, const Points& all, const List& q) {
         if (!box.halves.empty()) continue;
         f.opened.push_back(&box);
         for (const std::size_t i : box.points)
-            if (++f.compared; squared_distance(all[i], q) < f.squared) f.squared = squared_distance(all[i], q), f.best = i;
+            if (++f.compared; squared_distance(all[i], q) < f.squared) {
+                f.squared = squared_distance(all[i], q);
+                f.best = i;
+            }
     }
     return f;
 }
@@ -389,10 +432,13 @@ inline VoronoiCell voronoi_cell(const std::vector<Vec2>& sites, std::size_t i, c
         Vec2 at;
         std::size_t edge;  // the site behind the edge that starts here; i itself means the frame of the box
     };
-    std::vector<Corner> shape = {{{box.x0, box.y0}, i}, {{box.x1, box.y0}, i}, {{box.x1, box.y1}, i}, {{box.x0, box.y1}, i}};
+    std::vector<Corner> shape = {
+        {{box.x0, box.y0}, i}, {{box.x1, box.y0}, i}, {{box.x1, box.y1}, i}, {{box.x0, box.y1}, i}};
     for (std::size_t j = 0; j < sites.size(); ++j) {
         if (j == i) continue;
-        const auto ours = [&](Vec2 p) { return dot(p - sites[j], p - sites[j]) - dot(p - sites[i], p - sites[i]); };  // > 0: closer to site i
+        const auto ours = [&](Vec2 p) {
+            return dot(p - sites[j], p - sites[j]) - dot(p - sites[i], p - sites[i]);
+        };  // > 0: closer to site i
         std::vector<Corner> kept;
         for (std::size_t k = 0; k < shape.size(); ++k) {
             const Corner a = shape[k], b = shape[(k + 1) % shape.size()];
@@ -410,7 +456,9 @@ inline VoronoiCell voronoi_cell(const std::vector<Vec2>& sites, std::size_t i, c
     return cell;
 }
 /// Go from site to site, always to the neighbour that is closest to q, until no neighbour is closer.
-inline std::vector<std::size_t> walk(const std::vector<Vec2>& sites, const std::vector<std::vector<std::size_t>>& neighbours, std::size_t start, Vec2 q) {
+inline std::vector<std::size_t> walk(const std::vector<Vec2>& sites,
+                                     const std::vector<std::vector<std::size_t>>& neighbours, std::size_t start,
+                                     Vec2 q) {
     std::vector<std::size_t> path = {start};
     while (true) {
         std::size_t best = path.back();

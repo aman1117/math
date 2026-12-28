@@ -61,7 +61,10 @@ sockaddr_in address(const std::string& host, int port) {
 
 #if defined(_WIN32)
 SOCKET raw(std::intptr_t fd) { return static_cast<SOCKET>(fd); }
-bool would_block() { const int e = WSAGetLastError(); return e == WSAETIMEDOUT || e == WSAEWOULDBLOCK; }
+bool would_block() {
+    const int e = WSAGetLastError();
+    return e == WSAETIMEDOUT || e == WSAEWOULDBLOCK;
+}
 #else
 int raw(std::intptr_t fd) { return static_cast<int>(fd); }
 bool would_block() { return errno == EAGAIN || errno == EWOULDBLOCK; }
@@ -70,7 +73,12 @@ bool would_block() { return errno == EAGAIN || errno == EWOULDBLOCK; }
 }  // namespace
 
 Socket& Socket::operator=(Socket&& o) noexcept {
-    if (this != &o) close(), fd_ = o.fd_, o.fd_ = -1, timed_out_ = o.timed_out_;
+    if (this != &o) {
+        close();
+        fd_ = o.fd_;
+        o.fd_ = -1;
+        timed_out_ = o.timed_out_;
+    }
     return *this;
 }
 
@@ -108,7 +116,8 @@ bool Socket::receive_exact(void* out, std::size_t n) {
     while (n > 0) {
         const auto got = ::recv(raw(fd_), p, static_cast<int>(std::min<std::size_t>(n, 1 << 20)), 0);
         if (got <= 0) return false;
-        p += got, n -= static_cast<std::size_t>(got);
+        p += got;
+        n -= static_cast<std::size_t>(got);
     }
     return true;
 }
@@ -172,11 +181,25 @@ void Listener::close() {
 // ---------------------------------------------------------------- HTTP
 
 std::string http_reason(int s) {
-    static const std::map<int, std::string> r = {
-        {200, "OK"}, {201, "Created"}, {202, "Accepted"}, {204, "No Content"}, {400, "Bad Request"}, {401, "Unauthorized"},
-        {403, "Forbidden"}, {404, "Not Found"}, {405, "Method Not Allowed"}, {408, "Request Timeout"}, {411, "Length Required"},
-        {413, "Content Too Large"}, {422, "Unprocessable Content"}, {429, "Too Many Requests"}, {431, "Request Header Fields Too Large"},
-        {500, "Internal Server Error"}, {502, "Bad Gateway"}, {503, "Service Unavailable"}, {504, "Gateway Timeout"}};
+    static const std::map<int, std::string> r = {{200, "OK"},
+                                                 {201, "Created"},
+                                                 {202, "Accepted"},
+                                                 {204, "No Content"},
+                                                 {400, "Bad Request"},
+                                                 {401, "Unauthorized"},
+                                                 {403, "Forbidden"},
+                                                 {404, "Not Found"},
+                                                 {405, "Method Not Allowed"},
+                                                 {408, "Request Timeout"},
+                                                 {411, "Length Required"},
+                                                 {413, "Content Too Large"},
+                                                 {422, "Unprocessable Content"},
+                                                 {429, "Too Many Requests"},
+                                                 {431, "Request Header Fields Too Large"},
+                                                 {500, "Internal Server Error"},
+                                                 {502, "Bad Gateway"},
+                                                 {503, "Service Unavailable"},
+                                                 {504, "Gateway Timeout"}};
     const auto it = r.find(s);
     return it == r.end() ? "Status" : it->second;
 }
@@ -198,15 +221,19 @@ std::map<std::string, std::string> HttpRequest::query() const {
 
 bool HttpWriter::send(const HttpResponse& r) {
     started_ = true;
-    std::string h = f("HTTP/1.1 {} {}\r\nContent-Length: {}\r\nConnection: {}\r\n", r.status, http_reason(r.status), r.body.size(), keep_alive ? "keep-alive" : "close");
+    std::string h = f("HTTP/1.1 {} {}\r\nContent-Length: {}\r\nConnection: {}\r\n", r.status, http_reason(r.status),
+                      r.body.size(), keep_alive ? "keep-alive" : "close");
     for (const auto& [k, v] : r.headers) h += k + ": " + v + "\r\n";
     return s_.send_all(h + "\r\n" + r.body);
 }
-bool HttpWriter::send(int status, const std::string& body, const std::string& type) { return send({status, {{"Content-Type", type}}, body}); }
+bool HttpWriter::send(int status, const std::string& body, const std::string& type) {
+    return send({status, {{"Content-Type", type}}, body});
+}
 bool HttpWriter::begin_stream(int status, const std::string& type) {
     started_ = true;
     s_.no_delay();
-    return s_.send_all(f("HTTP/1.1 {} {}\r\nContent-Type: {}\r\nTransfer-Encoding: chunked\r\nConnection: {}\r\n\r\n", status, http_reason(status), type, keep_alive ? "keep-alive" : "close"));
+    return s_.send_all(f("HTTP/1.1 {} {}\r\nContent-Type: {}\r\nTransfer-Encoding: chunked\r\nConnection: {}\r\n\r\n",
+                         status, http_reason(status), type, keep_alive ? "keep-alive" : "close"));
 }
 bool HttpWriter::write(std::string_view piece) {
     if (piece.empty()) return true;
@@ -217,7 +244,9 @@ bool HttpWriter::end_stream() { return s_.send_all("0\r\n\r\n"); }
 HttpServer::HttpServer(int port, Handler handler, HttpLimits limits, const std::string& host)
     : listener_(port, host), handler_(std::move(handler)), limits_(limits) {}
 
-void HttpServer::start() { thread_ = std::thread([this] { accept_loop(); }); }
+void HttpServer::start() {
+    thread_ = std::thread([this] { accept_loop(); });
+}
 
 void HttpServer::stop() {
     if (stopping_.exchange(true)) return;
@@ -270,8 +299,11 @@ void HttpServer::serve(Socket s) {
         HttpRequest q;
         const auto lines = split(std::string_view(buf).substr(0, end), "\r\n");
         const auto first = split(lines[0]);
-        if (first.size() != 3 || !first[2].starts_with("HTTP/")) return void(w.send(400, "{\"error\": \"malformed request line\"}"));
-        q.method = first[0], q.target = first[1], q.version = first[2];
+        if (first.size() != 3 || !first[2].starts_with("HTTP/"))
+            return void(w.send(400, "{\"error\": \"malformed request line\"}"));
+        q.method = first[0];
+        q.target = first[1];
+        q.version = first[2];
         for (std::size_t i = 1; i < lines.size(); ++i) {
             const auto c = lines[i].find(':');
             if (c == std::string::npos) return void(w.send(400, "{\"error\": \"malformed header\"}"));
@@ -280,7 +312,8 @@ void HttpServer::serve(Socket s) {
         buf.erase(0, end + 4);
         const std::string len = q.header("content-length");
         if (!len.empty()) {
-            if (len.find_first_not_of("0123456789") != std::string::npos || len.size() > 12) return void(w.send(400, "{\"error\": \"bad Content-Length\"}"));
+            if (len.find_first_not_of("0123456789") != std::string::npos || len.size() > 12)
+                return void(w.send(400, "{\"error\": \"bad Content-Length\"}"));
             const std::size_t n = std::stoull(len);
             if (n > limits_.max_body) return void(w.send(413, "{\"error\": \"body too large\"}"));
             while (buf.size() < n) {
@@ -312,10 +345,18 @@ void HttpServer::serve(Socket s) {
 Url Url::parse(const std::string& url) {
     Url u;
     std::string s = url;
-    if (s.starts_with("http://")) s.erase(0, 7);
-    else if (s.find("://") != std::string::npos) throw std::runtime_error("only http:// is supported: " + url);
-    if (const auto p = s.find('/'); p != std::string::npos) u.path = s.substr(p), s.resize(p);
-    if (const auto c = s.find(':'); c != std::string::npos) u.port = std::stoi(s.substr(c + 1)), s.resize(c);
+    if (s.starts_with("http://"))
+        s.erase(0, 7);
+    else if (s.find("://") != std::string::npos)
+        throw std::runtime_error("only http:// is supported: " + url);
+    if (const auto p = s.find('/'); p != std::string::npos) {
+        u.path = s.substr(p);
+        s.resize(p);
+    }
+    if (const auto c = s.find(':'); c != std::string::npos) {
+        u.port = std::stoi(s.substr(c + 1));
+        s.resize(c);
+    }
     u.host = s;
     return u;
 }
@@ -344,7 +385,8 @@ HttpResponse http_request(const std::string& method, const std::string& url, con
     const auto lines = split(std::string_view(buf).substr(0, end), "\r\n");
     r.status = std::stoi(split(lines[0]).at(1));
     for (std::size_t i = 1; i < lines.size(); ++i)
-        if (const auto c = lines[i].find(':'); c != std::string::npos) r.headers[lower(lines[i].substr(0, c))] = strip(lines[i].substr(c + 1));
+        if (const auto c = lines[i].find(':'); c != std::string::npos)
+            r.headers[lower(lines[i].substr(0, c))] = strip(lines[i].substr(c + 1));
     buf.erase(0, end + 4);
     const auto deliver = [&](std::string_view p) {
         r.body += p;
@@ -353,19 +395,23 @@ HttpResponse http_request(const std::string& method, const std::string& url, con
     if (lower(r.headers["transfer-encoding"]) == "chunked") {
         for (;;) {
             std::size_t e;
-            while ((e = buf.find("\r\n")) == std::string::npos) if (!fill()) throw std::runtime_error("stream ended early");
+            while ((e = buf.find("\r\n")) == std::string::npos)
+                if (!fill()) throw std::runtime_error("stream ended early");
             const std::size_t n = std::stoull(buf.substr(0, e), nullptr, 16);
-            while (buf.size() < e + 2 + n + 2) if (!fill()) throw std::runtime_error("stream ended early");
+            while (buf.size() < e + 2 + n + 2)
+                if (!fill()) throw std::runtime_error("stream ended early");
             if (n == 0) break;
             deliver(std::string_view(buf).substr(e + 2, n));
             buf.erase(0, e + 2 + n + 2);
         }
     } else if (r.headers.count("content-length")) {
         const std::size_t n = std::stoull(r.headers["content-length"]);
-        while (buf.size() < n) if (!fill()) throw std::runtime_error("response body was cut short");
+        while (buf.size() < n)
+            if (!fill()) throw std::runtime_error("response body was cut short");
         deliver(std::string_view(buf).substr(0, n));
     } else {
-        while (fill()) {}
+        while (fill()) {
+        }
         deliver(buf);
     }
     return r;

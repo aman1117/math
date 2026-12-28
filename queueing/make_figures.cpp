@@ -12,8 +12,8 @@ using namespace lab::plot;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf",
-                  PALE_RED = "#f7c1c1";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1";
 
 void save(Figure& fig, const std::string& name) { fig.save("queueing/images/" + name + ".svg"); }
 
@@ -23,13 +23,24 @@ const std::vector<double> ARRIVE = {0, 1, 4, 5, 7}, LEAVE = {3, 5, 6, 10, 8};
 /// The seconds of work that are still to be done, as a line over the time (it jumps up at each arrival).
 void unfinished_work(const Traffic& t, double until, std::vector<double>& x, std::vector<double>& y) {
     double now = 0, work = 0;
-    x = {0}, y = {0};
+    x = {0};
+    y = {0};
     const auto run_to = [&](double next) {
-        if (work > 0 && work < next - now) x.push_back(now + work), y.push_back(0);
-        work = std::max(0.0, work - (next - now)), now = next;
-        x.push_back(now), y.push_back(work);
+        if (work > 0 && work < next - now) {
+            x.push_back(now + work);
+            y.push_back(0);
+        }
+        work = std::max(0.0, work - (next - now));
+        now = next;
+        x.push_back(now);
+        y.push_back(work);
     };
-    for (std::size_t i = 0; i < t.size() && t.arrive[i] < until; ++i) run_to(t.arrive[i]), work += t.service[i], x.push_back(now), y.push_back(work);
+    for (std::size_t i = 0; i < t.size() && t.arrive[i] < until; ++i) {
+        run_to(t.arrive[i]);
+        work += t.service[i];
+        x.push_back(now);
+        y.push_back(work);
+    }
     run_to(until);
 }
 
@@ -41,9 +52,15 @@ void fig_work_and_time() {
     Axes& a = *ax[0];
     a.set_xlim(-0.4, 13.4);
     a.set_ylim(0, 3.3);
-    for (int i = 0; i < 4; ++i) a.rect(2.5 * i, 1.9, 2, 0.6, fc(PALE), ec(BLUE), lw(1.4)), a.text(2.5 * i + 1, 2.2, "2 s", ha("center"), va("center"), fontsize(10.5));
+    for (int i = 0; i < 4; ++i) {
+        a.rect(2.5 * i, 1.9, 2, 0.6, fc(PALE), ec(BLUE), lw(1.4));
+        a.text(2.5 * i + 1, 2.2, "2 s", ha("center"), va("center"), fontsize(10.5));
+    }
     a.text(0, 2.66, "4 requests in 10 s: busy for 8 of the 10 s", fontsize(11), color(BLUE), bold());
-    for (int i = 0; i < 6; ++i) a.rect(2.0 * i, 0.5, 2, 0.6, fc(i < 5 ? PALE_ORANGE : PALE_RED), ec(i < 5 ? ORANGE : RED), lw(1.4)), a.text(2.0 * i + 1, 0.8, "2 s", ha("center"), va("center"), fontsize(10.5));
+    for (int i = 0; i < 6; ++i) {
+        a.rect(2.0 * i, 0.5, 2, 0.6, fc(i < 5 ? PALE_ORANGE : PALE_RED), ec(i < 5 ? ORANGE : RED), lw(1.4));
+        a.text(2.0 * i + 1, 0.8, "2 s", ha("center"), va("center"), fontsize(10.5));
+    }
     a.text(0, 1.26, "6 requests in 10 s: 2 s of work are left over", fontsize(11), color(RED), bold());
     a.plot({10, 10}, {0.15, 3.1}, color(GREY), ls("--"), lw(1.4));
     a.set_yticks({});
@@ -52,7 +69,8 @@ void fig_work_and_time() {
     a.set_title("One server has 10 s of time in 10 s");
     Axes& b = *ax[1];
     const double until = 1000;
-    for (const auto& [load, c, name] : {std::tuple<double, std::string, std::string>{1.2, RED, "load 120%"}, {0.8, BLUE, "load 80%"}}) {
+    for (const auto& [load, c, name] :
+         {std::tuple<double, std::string, std::string>{1.2, RED, "load 120%"}, {0.8, BLUE, "load 80%"}}) {
         std::vector<double> x, y;
         unfinished_work(make_traffic(load, 1, 1, 1500, 2), until, x, y);
         b.plot(x, y, color(c), lw(1.4), label(name));
@@ -78,12 +96,18 @@ void fig_little_squares() {
     std::vector<int> inside(10, 0);
     for (std::size_t i = 0; i < ARRIVE.size(); ++i) {
         const double y = 4.0 - static_cast<double>(i);
-        for (int s = static_cast<int>(ARRIVE[i]); s < LEAVE[i]; ++s) a.rect(s, y, 1, 0.82, fc(PALE), ec(BLUE), lw(1.2)), ++inside[static_cast<std::size_t>(s)];
+        for (int s = static_cast<int>(ARRIVE[i]); s < LEAVE[i]; ++s) {
+            a.rect(s, y, 1, 0.82, fc(PALE), ec(BLUE), lw(1.2));
+            ++inside[static_cast<std::size_t>(s)];
+        }
         a.text(-0.25, y + 0.41, f("request {}", static_cast<char>('A' + i)), ha("right"), va("center"), fontsize(10.5));
-        a.text(LEAVE[i] < 10 ? LEAVE[i] + 0.2 : ARRIVE[i] - 0.2, y + 0.41, f("{:g} s", LEAVE[i] - ARRIVE[i]), ha(LEAVE[i] < 10 ? "left" : "right"), va("center"), fontsize(11), color(BLUE), bold());
+        a.text(LEAVE[i] < 10 ? LEAVE[i] + 0.2 : ARRIVE[i] - 0.2, y + 0.41, f("{:g} s", LEAVE[i] - ARRIVE[i]),
+               ha(LEAVE[i] < 10 ? "left" : "right"), va("center"), fontsize(11), color(BLUE), bold());
     }
     a.text(-0.25, -0.6, "inside", ha("right"), va("center"), fontsize(10.5));
-    for (int s = 0; s < 10; ++s) a.text(s + 0.5, -0.6, std::to_string(inside[static_cast<std::size_t>(s)]), ha("center"), va("center"), fontsize(12), color(GREEN), bold());
+    for (int s = 0; s < 10; ++s)
+        a.text(s + 0.5, -0.6, std::to_string(inside[static_cast<std::size_t>(s)]), ha("center"), va("center"),
+               fontsize(12), color(GREEN), bold());
     a.set_yticks({});
     a.set_xticks({0, 2, 4, 6, 8, 10});
     a.set_xlabel("seconds");
@@ -92,9 +116,12 @@ void fig_little_squares() {
     std::vector<double> left = LEAVE;
     std::sort(left.begin(), left.end());
     for (std::size_t n = 0; n < left.size(); ++n)
-        for (int s = static_cast<int>(ARRIVE[n]); s < left[n]; ++s) b.rect(s, static_cast<double>(n), 1, 1, fc(PALE), ec("#9dbbe6"), lw(1));
-    b.step(std::vector<double>{0, 0, 1, 4, 5, 7, 11}, std::vector<double>{0, 1, 2, 3, 4, 5, 5}, where("post"), color(BLUE), lw(2.6), label("arrived so far"));
-    b.step(std::vector<double>{0, 3, 5, 6, 8, 10, 11}, std::vector<double>{0, 1, 2, 3, 4, 5, 5}, where("post"), color(ORANGE), lw(2.6), label("left so far"));
+        for (int s = static_cast<int>(ARRIVE[n]); s < left[n]; ++s)
+            b.rect(s, static_cast<double>(n), 1, 1, fc(PALE), ec("#9dbbe6"), lw(1));
+    b.step(std::vector<double>{0, 0, 1, 4, 5, 7, 11}, std::vector<double>{0, 1, 2, 3, 4, 5, 5}, where("post"),
+           color(BLUE), lw(2.6), label("arrived so far"));
+    b.step(std::vector<double>{0, 3, 5, 6, 8, 10, 11}, std::vector<double>{0, 1, 2, 3, 4, 5, 5}, where("post"),
+           color(ORANGE), lw(2.6), label("left so far"));
     b.arrow({5.5, 2.03}, {5.5, 3.97}, color(GREEN), arrowstyle("<->"), lw(2), shrink(0), zorder(4));
     b.text(5.32, 2.72, "height:\n2 inside", ha("right"), va("center"), fontsize(10.5), color(GREEN), bold(), zorder(5));
     b.arrow({7.03, 4.5}, {9.97, 4.5}, color(RED), arrowstyle("<->"), lw(2), shrink(0), zorder(4));
@@ -116,12 +143,16 @@ void fig_little_long() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     Traffic batch;  // 100 jobs of 0.5 s at the start of every minute
-    for (int i = 0; i < 400; ++i) batch.arrive.push_back(60.0 * (i / 100)), batch.service.push_back(0.5);
+    for (int i = 0; i < 400; ++i) {
+        batch.arrive.push_back(60.0 * (i / 100));
+        batch.service.push_back(0.5);
+    }
     const std::vector<double> gone = departures(batch, fifo_waits(batch));
     std::vector<double> x, arrived, left;
     for (double t = 0; t <= 240; t += 0.5) {
         x.push_back(t);
-        arrived.push_back(static_cast<double>(std::upper_bound(batch.arrive.begin(), batch.arrive.end(), t) - batch.arrive.begin()));
+        arrived.push_back(
+            static_cast<double>(std::upper_bound(batch.arrive.begin(), batch.arrive.end(), t) - batch.arrive.begin()));
         left.push_back(static_cast<double>(std::upper_bound(gone.begin(), gone.end(), t) - gone.begin()));
     }
     a.fill_between(x, left, arrived, color(PALE));
@@ -149,13 +180,16 @@ void fig_little_long() {
         for (int k = 0; k < windows; ++k) {
             const double from = 1000 + k * std::max(37.0, (t.arrive.back() - 2000 - span) / windows), to = from + span;
             double area = 0, stay = 0;
-            for (auto i = static_cast<std::size_t>(std::lower_bound(t.arrive.begin(), t.arrive.end(), from - 400) - t.arrive.begin()); i < t.size() && t.arrive[i] < to; ++i) {
+            for (auto i = static_cast<std::size_t>(std::lower_bound(t.arrive.begin(), t.arrive.end(), from - 400) -
+                                                   t.arrive.begin());
+                 i < t.size() && t.arrive[i] < to; ++i) {
                 area += std::max(0.0, std::min(leave[i], to) - std::max(t.arrive[i], from));
                 if (t.arrive[i] >= from) stay += leave[i] - t.arrive[i];
             }
             sum += std::abs(area - stay) / span / 4;
         }
-        spans.push_back(span), gap.push_back(sum / windows);
+        spans.push_back(span);
+        gap.push_back(sum / windows);
     }
     b.plot({20, 200000}, {0.8, 0.00008}, color(GREY), ls("--"), lw(1.4));
     b.text(2600, 0.0135, "10 times longer,\n10 times smaller", fontsize(10.5), color(GREY));
@@ -175,7 +209,8 @@ std::vector<double> random_backlog(double rate, double capacity, double outage, 
     Generator rng(static_cast<u64>(seed));
     std::vector<double> level = {0};
     for (int s = 0; s < seconds; ++s) {
-        const double in = static_cast<double>(rng.poisson(rate)), out = s < outage ? 0 : static_cast<double>(rng.poisson(capacity));
+        const double in = static_cast<double>(rng.poisson(rate)),
+                     out = s < outage ? 0 : static_cast<double>(rng.poisson(capacity));
         level.push_back(std::max(0.0, level.back() + in - out));
     }
     return level;
@@ -189,16 +224,22 @@ void fig_backlog() {
     a.fill_between(std::vector<double>{0, 60}, std::vector<double>{6600, 6600}, 0, color("#eeeeee"));
     a.text(30, 6330, "outage", ha("center"), va("center"), fontsize(10.5), color(GREY));
     a.plot(arange(0, 1001).vec(), real, color("#9dbbe6"), lw(3.5));
-    a.annotate("with random arrivals", {250, 4240}, {330, 4900}, color("#5b8bd0"), fontsize(11), bold(), ha("left"), arrowstyle("-"), lw(1));
+    a.annotate("with random arrivals", {250, 4240}, {330, 4900}, color("#5b8bd0"), fontsize(11), bold(), ha("left"),
+               arrowstyle("-"), lw(1));
     a.plot({0, 60}, {0, 6000}, color("black"), lw(2));
-    for (const auto& [spare, c, name] : {std::tuple<double, std::string, std::string>{10, BLUE, "10% spare: 600 s"}, {25, GREEN, "25% spare: 240 s"}, {50, ORANGE, "50% spare: 120 s"}, {100, RED, "100%: 60 s"}}) {
+    for (const auto& [spare, c, name] : {std::tuple<double, std::string, std::string>{10, BLUE, "10% spare: 600 s"},
+                                         {25, GREEN, "25% spare: 240 s"},
+                                         {50, ORANGE, "50% spare: 120 s"},
+                                         {100, RED, "100%: 60 s"}}) {
         const double done = 60 + 6000 / spare;
         a.plot({60, done}, {6000, 0}, color(c), lw(2));
         const double at = spare == 10 ? 360 : spare == 25 ? 213 : 0;
         if (at > 0) a.text(at, 6000 - spare * (at - 60) + 130, name, fontsize(11), color(c), bold());
     }
-    a.annotate("50% spare: 120 s", {137, 2150}, {300, 1100}, color(ORANGE), fontsize(11), bold(), ha("left"), arrowstyle("-"), lw(1));
-    a.annotate("100% spare: 60 s", {112, 800}, {300, 420}, color(RED), fontsize(11), bold(), ha("left"), arrowstyle("-"), lw(1));
+    a.annotate("50% spare: 120 s", {137, 2150}, {300, 1100}, color(ORANGE), fontsize(11), bold(), ha("left"),
+               arrowstyle("-"), lw(1));
+    a.annotate("100% spare: 60 s", {112, 800}, {300, 420}, color(RED), fontsize(11), bold(), ha("left"),
+               arrowstyle("-"), lw(1));
     a.set_xlim(0, 700);
     a.set_ylim(0, 6600);
     a.set_xticks({0, 60, 180, 300, 420, 540, 660});
@@ -235,13 +276,20 @@ void fig_up_and_down() {
         const double at = arrival ? t.arrive[in] : out[gone];
         const double n = static_cast<double>(in - gone);
         if (at > until) {
-            x.push_back(until - from), y.push_back(n);
+            x.push_back(until - from);
+            y.push_back(n);
             break;
         }
         const double next = n + (arrival ? 1 : -1);
         if (at >= from) {
-            if (x.empty()) x.push_back(0), y.push_back(n);
-            x.push_back(at - from), y.push_back(n), x.push_back(at - from), y.push_back(next);
+            if (x.empty()) {
+                x.push_back(0);
+                y.push_back(n);
+            }
+            x.push_back(at - from);
+            y.push_back(n);
+            x.push_back(at - from);
+            y.push_back(next);
             if (std::max(n, next) == 3 && std::min(n, next) == 2) {
                 a.arrow({at - from, n}, {at - from, next}, color(arrival ? RED : GREEN), lw(2.4), shrink(0), zorder(4));
                 ++(arrival ? up : down);
@@ -259,7 +307,11 @@ void fig_up_and_down() {
     Axes& b = *ax[1];
     const Diary d = watch(t.arrive, leave);
     std::vector<double> level, share, formula;
-    for (int n = 0; n <= 10; ++n) level.push_back(n), share.push_back(100 * d.share(static_cast<std::size_t>(n))), formula.push_back(100 * 0.2 * std::pow(0.8, n));
+    for (int n = 0; n <= 10; ++n) {
+        level.push_back(n);
+        share.push_back(100 * d.share(static_cast<std::size_t>(n)));
+        formula.push_back(100 * 0.2 * std::pow(0.8, n));
+    }
     b.bar(level, share, 0.72, color("#9dbbe6"), label("simulated"));
     b.plot(level, formula, "o", color(ORANGE), ms(6), label("(1 − ρ) ρⁿ"));
     b.text(1.2, 18.9, "each bar is 0.8 times\nthe bar before it", fontsize(10.5), va("center"));
@@ -279,7 +331,11 @@ void fig_hockey_stick() {
     Figure fig(10, 4.8);
     Axes& ax = fig.axes();
     std::vector<double> load, mean_time, tail;
-    for (double r = 0; r <= 0.965; r += 0.005) load.push_back(100 * r), mean_time.push_back(mm1_time(r)), tail.push_back(std::log(100) * mm1_time(r));
+    for (double r = 0; r <= 0.965; r += 0.005) {
+        load.push_back(100 * r);
+        mean_time.push_back(mm1_time(r));
+        tail.push_back(std::log(100) * mm1_time(r));
+    }
     ax.plot(load, tail, color(ORANGE), lw(2), ls("--"));
     ax.plot(load, mean_time, color(BLUE), lw(2.6));
     std::vector<double> at, sim, sim_tail;
@@ -287,13 +343,16 @@ void fig_hockey_stick() {
         const Traffic t = make_traffic(r, 1, 1, r < 0.75 ? 1000000 : 4000000, 1);
         std::vector<double> stay = fifo_waits(t);
         for (std::size_t i = 0; i < stay.size(); ++i) stay[i] += t.service[i];
-        at.push_back(100 * r), sim.push_back(average(stay)), sim_tail.push_back(percentile(stay, 99));
+        at.push_back(100 * r);
+        sim.push_back(average(stay));
+        sim_tail.push_back(percentile(stay, 99));
     }
     ax.plot(at, sim, "o", color(BLUE), ms(7), zorder(3));
     ax.plot(at, sim_tail, "o", color(ORANGE), ms(6), zorder(3));
     for (const auto& [r, dx] : {std::pair<double, double>{0.5, 0}, {0.8, -1.2}, {0.9, -1.2}, {0.95, -1.2}}) {
         const std::string words = f("{:.0f}×", mm1_time(r));
-        ax.text(100 * r + dx, mm1_time(r) + (dx == 0 ? 0.8 : 0.35), words, ha(dx == 0 ? "center" : "right"), fontsize(12), color(BLUE), bold());
+        ax.text(100 * r + dx, mm1_time(r) + (dx == 0 ? 0.8 : 0.35), words, ha(dx == 0 ? "center" : "right"),
+                fontsize(12), color(BLUE), bold());
     }
     ax.text(57, 13.4, "99% are faster than this (p99)", ha("right"), fontsize(11), color(ORANGE), bold());
     ax.text(22, 2.3, "average time inside: 1 / (1 − ρ)", ha("center"), fontsize(11), color(BLUE), bold());
@@ -319,12 +378,17 @@ void fig_rest_of_a_job() {
         for (const double s : rows[k]) {
             const bool big = s > 2;
             a.polygon({{at, 0}, {at, s}, {at + s, 0}}, fc(big ? PALE_ORANGE : PALE), ec(big ? ORANGE : BLUE), lw(1.8));
-            if (s >= 2) a.text(at + s / 3, big ? 0.85 : 0.5, f("area\n{:g}", s * s / 2), ha("center"), va("center"), fontsize(10.5));
-            else a.text(at + 0.62, 0.98, f("{:g}", s * s / 2), ha("center"), va("center"), fontsize(10.5));
-            at += s, area += s * s / 2;
+            if (s >= 2)
+                a.text(at + s / 3, big ? 0.85 : 0.5, f("area\n{:g}", s * s / 2), ha("center"), va("center"),
+                       fontsize(10.5));
+            else
+                a.text(at + 0.62, 0.98, f("{:g}", s * s / 2), ha("center"), va("center"), fontsize(10.5));
+            at += s;
+            area += s * s / 2;
         }
         a.axhline(area / at, color(GREEN), ls("--"), lw(2));
-        a.text(7.95, k == 0 ? 2.2 : 2.05, f("average height:\n{:g} / 8 = {:g} ms", area, area / at), ha("right"), fontsize(11), color(GREEN), bold());
+        a.text(7.95, k == 0 ? 2.2 : 2.05, f("average height:\n{:g} / 8 = {:g} ms", area, area / at), ha("right"),
+               fontsize(11), color(GREEN), bold());
         a.set_xlim(0, 8);
         a.set_ylim(0, 5.4);
         a.set_xlabel("the moment at which you arrive (ms)");
@@ -340,13 +404,23 @@ void fig_variability() {
     Figure fig(12, 4.6);
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
-    for (const auto& [cv, c, name, at] : {std::tuple<double, std::string, std::string, double>{2, RED, "a few long ones (cv 2)", 74}, {1, BLUE, "", 0}, {0, GREEN, "", 0}}) {
+    for (const auto& [cv, c, name, at] :
+         {std::tuple<double, std::string, std::string, double>{2, RED, "a few long ones (cv 2)", 74},
+          {1, BLUE, "", 0},
+          {0, GREEN, "", 0}}) {
         std::vector<double> x, y, sx, sy;
-        for (double r = 0; r <= 0.951; r += 0.005) x.push_back(100 * r), y.push_back(kingman_wait(r, 1, cv));
+        for (double r = 0; r <= 0.951; r += 0.005) {
+            x.push_back(100 * r);
+            y.push_back(kingman_wait(r, 1, cv));
+        }
         a.plot(x, y, color(c), lw(2.2));
-        for (const double r : {0.2, 0.4, 0.6, 0.7, 0.8, 0.9}) sx.push_back(100 * r), sy.push_back(average(fifo_waits(make_traffic(r, 1, cv, 1000000, 3))));
+        for (const double r : {0.2, 0.4, 0.6, 0.7, 0.8, 0.9}) {
+            sx.push_back(100 * r);
+            sy.push_back(average(fifo_waits(make_traffic(r, 1, cv, 1000000, 3))));
+        }
         a.plot(sx, sy, "o", color(c), ms(6), zorder(3));
-        if (at > 0) a.text(at - 1.5, kingman_wait(at / 100, 1, cv) + 0.2, name, ha("right"), fontsize(11), color(c), bold());
+        if (at > 0)
+            a.text(at - 1.5, kingman_wait(at / 100, 1, cv) + 0.2, name, ha("right"), fontsize(11), color(c), bold());
     }
     a.text(95.5, 12.6, "exponential\n(cv 1)", ha("left"), va("center"), fontsize(11), color(BLUE), bold());
     a.text(95.5, 5.2, "all equal\n(cv 0)", ha("left"), va("center"), fontsize(11), color(GREEN), bold());
@@ -359,11 +433,16 @@ void fig_variability() {
     a.set_title("Random arrivals: the formula is exact");
     Axes& b = *ax[1];
     b.axhline(1, color(GREY), ls(":"), lw(1.5));
-    for (const auto& [ca, cs, c, name] : {std::tuple<double, double, std::string, std::string>{1, 1, BLUE, "random arrivals (exact)"}, {0.5, 0.5, GREEN, "both fairly regular (cv 0.5)"}, {2, 1, RED, "bursts of arrivals (cv 2)"}, {0, 1, ORANGE, "arrivals like clockwork (cv 0)"}}) {
+    for (const auto& [ca, cs, c, name] :
+         {std::tuple<double, double, std::string, std::string>{1, 1, BLUE, "random arrivals (exact)"},
+          {0.5, 0.5, GREEN, "both fairly regular (cv 0.5)"},
+          {2, 1, RED, "bursts of arrivals (cv 2)"},
+          {0, 1, ORANGE, "arrivals like clockwork (cv 0)"}}) {
         std::vector<double> x, y;
         for (const double r : {0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95}) {
             x.push_back(100 * r);
-            y.push_back(average(fifo_waits(make_traffic(r, ca, cs, r < 0.85 ? 1000000 : 8000000, 8))) / kingman_wait(r, ca, cs));
+            y.push_back(average(fifo_waits(make_traffic(r, ca, cs, r < 0.85 ? 1000000 : 8000000, 8))) /
+                        kingman_wait(r, ca, cs));
         }
         b.plot(x, y, "o-", color(c), lw(2), ms(5), label(name));
     }
@@ -387,30 +466,39 @@ void fig_pooling() {
     std::vector<double> size, chance;
     std::vector<std::string> cs;
     for (int c = 11; c <= 20; ++c) {
-        size.push_back(c), chance.push_back(100 * erlang_c(c, 10));
+        size.push_back(c);
+        chance.push_back(100 * erlang_c(c, 10));
         cs.push_back(erlang_c(c, 10) <= 0.01 ? GREEN : BLUE);
-        a.text(c, chance.back() + 1.2, f(chance.back() < 1.95 ? "{:.1f}%" : "{:.0f}%", chance.back()), ha("center"), fontsize(10.5));
+        a.text(c, chance.back() + 1.2, f(chance.back() < 1.95 ? "{:.1f}%" : "{:.0f}%", chance.back()), ha("center"),
+               fontsize(10.5));
     }
     a.bar(size, chance, 0.72, colors(cs));
-    a.text(20.4, 56, "2,000 requests per second × 5 ms:\n10 connections busy on average", ha("right"), va("center"), fontsize(11));
+    a.text(20.4, 56, "2,000 requests per second × 5 ms:\n10 connections busy on average", ha("right"), va("center"),
+           fontsize(11));
     a.set_xticks(size);
     a.set_ylim(0, 78);
     a.set_xlabel("connections in the pool");
     a.set_ylabel("% of the requests that must wait");
     a.set_title("A few spare connections do the work");
     Axes& b = *ax[1];
-    for (const auto& [busy, c, m] : {std::tuple<double, std::string, std::string>{10, ORANGE, "o"}, {100, BLUE, "s"}, {1000, GREEN, "^"}}) {
+    for (const auto& [busy, c, m] :
+         {std::tuple<double, std::string, std::string>{10, ORANGE, "o"}, {100, BLUE, "s"}, {1000, GREEN, "^"}}) {
         std::vector<double> x, y;
         double last = -1;
         for (int n = static_cast<int>(busy) + 1; n <= busy + 3.05 * std::sqrt(busy); ++n) {
             const double beta = (n - busy) / std::sqrt(busy);
             if (beta - last < 0.19) continue;
-            last = beta, x.push_back(beta), y.push_back(100 * erlang_c(n, busy));
+            last = beta;
+            x.push_back(beta);
+            y.push_back(100 * erlang_c(n, busy));
         }
         b.plot(x, y, m, color(c), ms(7), label(f("{:,.0f} busy on average", busy)));
     }
     std::vector<double> x, y;
-    for (double beta = 0.02; beta <= 3.05; beta += 0.02) x.push_back(beta), y.push_back(100 / (1 + beta * normal_cdf(beta) * std::sqrt(2 * std::acos(-1.0)) * std::exp(beta * beta / 2)));
+    for (double beta = 0.02; beta <= 3.05; beta += 0.02) {
+        x.push_back(beta);
+        y.push_back(100 / (1 + beta * normal_cdf(beta) * std::sqrt(2 * std::acos(-1.0)) * std::exp(beta * beta / 2)));
+    }
     b.plot(x, y, color(GREY), lw(1.6), zorder(1), label("limit for very large pools"));
     b.set_xlim(0, 3.1);
     b.set_ylim(0, 100);
@@ -452,8 +540,12 @@ void fig_token_bucket() {
         Random rng(seed);
         std::vector<double> at = {0}, total = {0};
         for (double now = 0; now < 3; now += regular ? 1 / rate : rng.expovariate(rate))
-            if (bucket.allow(now)) at.push_back(now), total.push_back(total.back() + 1);
-        at.push_back(3), total.push_back(total.back());
+            if (bucket.allow(now)) {
+                at.push_back(now);
+                total.push_back(total.back() + 1);
+            }
+        at.push_back(3);
+        total.push_back(total.back());
         return std::pair(at, total);
     };
     const auto greedy = accepted(400, 1, true), normal = accepted(6, 3, false);
@@ -479,11 +571,18 @@ void fig_order() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const Traffic t = make_traffic(0.8, 1, 1, 1000000, 1);
-    for (const auto& [name, c, wait] : {std::tuple<std::string, std::string, std::vector<double>>{"oldest first", BLUE, fifo_waits(t)}, {"newest first", ORANGE, newest_first(t)}}) {
+    for (const auto& [name, c, wait] :
+         {std::tuple<std::string, std::string, std::vector<double>>{"oldest first", BLUE, fifo_waits(t)},
+          {"newest first", ORANGE, newest_first(t)}}) {
         std::vector<double> w = wait, x, y;
         std::sort(w.begin(), w.end());
-        for (double at = 0; at <= 80; at += 0.5) x.push_back(at), y.push_back(100 * static_cast<double>(w.end() - std::upper_bound(w.begin(), w.end(), at)) / static_cast<double>(w.size()));
-        a.plot(x, y, color(c), lw(2.2), label(f("{}: average {:.1f}, p99 {:.0f}", name, average(wait), percentile(wait, 99))));
+        for (double at = 0; at <= 80; at += 0.5) {
+            x.push_back(at);
+            y.push_back(100 * static_cast<double>(w.end() - std::upper_bound(w.begin(), w.end(), at)) /
+                        static_cast<double>(w.size()));
+        }
+        a.plot(x, y, color(c), lw(2.2),
+               label(f("{}: average {:.1f}, p99 {:.0f}", name, average(wait), percentile(wait, 99))));
     }
     a.axhline(1, color(GREY), ls(":"), lw(1.4));
     a.set_yscale("log");
@@ -498,10 +597,17 @@ void fig_order() {
     std::vector<double> at, ms_open, at_closed = {}, ms_closed = {};
     for (int i = 0; i < 300; ++i) {
         const double send = i * 0.01;
-        at.push_back(send), ms_open.push_back(send >= 0.995 && send < 1.995 ? 1000 * (2 - send) : 1);
+        at.push_back(send);
+        ms_open.push_back(send >= 0.995 && send < 1.995 ? 1000 * (2 - send) : 1);
     }
-    for (int i = 0; i <= 100; ++i) at_closed.push_back(i * 0.01), ms_closed.push_back(i == 100 ? 1000 : 1);
-    for (int i = 200; i < 300; ++i) at_closed.push_back(i * 0.01), ms_closed.push_back(1);
+    for (int i = 0; i <= 100; ++i) {
+        at_closed.push_back(i * 0.01);
+        ms_closed.push_back(i == 100 ? 1000 : 1);
+    }
+    for (int i = 200; i < 300; ++i) {
+        at_closed.push_back(i * 0.01);
+        ms_closed.push_back(1);
+    }
     b.axvspan(1, 2, color("#eeeeee"));
     b.text(1.5, 1105, "the server freezes for 1 s", ha("center"), fontsize(10.5), color(GREY));
     b.plot(at, ms_open, "o", color(ORANGE), ms(4), label("requests on a schedule: 100 slow ones"));
@@ -521,13 +627,15 @@ void fig_order() {
 void fig_fair_shares() {
     Figure fig(11, 3.9);
     auto ax = fig.subplots(1, 2);
-    const auto draw = [](Axes& a, double capacity, const std::vector<double>& demand, const std::vector<double>& weight, const std::string& title) {
+    const auto draw = [](Axes& a, double capacity, const std::vector<double>& demand, const std::vector<double>& weight,
+                         const std::string& title) {
         const std::vector<double> share = fair_shares(capacity, demand, weight);
         for (std::size_t i = 0; i < demand.size(); ++i) {
             const double x = static_cast<double>(i);
             a.rect(x - 0.32, 0, 0.64, demand[i], fc("white"), ec(GREY), lw(1.4), ls("--"));
             a.rect(x - 0.32, 0, 0.64, share[i], fc(PALE_GREEN), ec(GREEN), lw(1.8));
-            a.text(x, share[i] / 2, f("gets {:g}", share[i]), ha("center"), va("center"), fontsize(11), color(GREEN), bold());
+            a.text(x, share[i] / 2, f("gets {:g}", share[i]), ha("center"), va("center"), fontsize(11), color(GREEN),
+                   bold());
             a.text(x, demand[i] + 0.15, f("wants {:g}", demand[i]), ha("center"), fontsize(10.5), color(GREY));
         }
         a.set_xlim(-0.6, 2.75);

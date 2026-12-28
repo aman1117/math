@@ -33,7 +33,12 @@ void draw(const City& c, const Route& r, int from, int to) {
         std::string line;
         for (int x = 0; x < c.width; ++x) {
             const int v = c.at(x, y);
-            line += v == from ? bold("S") : v == to ? bold("T") : c.water[v] ? blue("≈") : way[v] ? green("●") : seen[v] ? yellow("·") : " ";
+            line += v == from    ? bold("S")
+                    : v == to    ? bold("T")
+                    : c.water[v] ? blue("≈")
+                    : way[v]     ? green("●")
+                    : seen[v]    ? yellow("·")
+                                 : " ";
         }
         print("   │{}│", line);
     }
@@ -43,7 +48,8 @@ void draw(const City& c, const Route& r, int from, int to) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Dijkstra and A* on a made-up city.");
-    const double factor = args.real("--guess", 1, "the guess is this number times (|dx| + |dy|) minutes; 0 is Dijkstra");
+    const double factor =
+        args.real("--guess", 1, "the guess is this number times (|dx| + |dy|) minutes; 0 is Dijkstra");
     const double slowest = args.real("--slowest", 1.5, "every road takes between 1 and this many minutes");
     const int bridges = static_cast<int>(args.integer("--bridges", 2, "how many bridges cross the river"));
     const int width = static_cast<int>(args.integer("--width", 70, "crossings from left to right (20 to 200)"));
@@ -60,19 +66,24 @@ int main(int argc, char** argv) {
     const Route plain = fastest(c.roads, from, to);
     print("1. No guess (Dijkstra): always take the crossing that is nearest to S.\n");
     draw(c, plain, from, to);
-    print("\n   {} looked at, {} river, {} fastest route: {} crossings, {:.1f} minutes.", yellow("·"), blue("≈"), green("●"), plain.taken.size(), plain.cost);
+    print("\n   {} looked at, {} river, {} fastest route: {} crossings, {:.1f} minutes.", yellow("·"), blue("≈"),
+          green("●"), plain.taken.size(), plain.cost);
 
     const Route a = fastest(c.roads, from, to, c.guess(to, factor));
-    print("\n2. With a guess: take the crossing with the smallest \"minutes so far + {:g} × (|dx| + |dy|)\".\n", factor);
+    print("\n2. With a guess: take the crossing with the smallest \"minutes so far + {:g} × (|dx| + |dy|)\".\n",
+          factor);
     draw(c, a, from, to);
     print("\n   {} crossings, {:.1f} minutes. {}", a.taken.size(), a.cost,
-          a.cost > plain.cost + 1e-9 ? red(f("This route is {:.1%} too slow: the guess promised too much.", a.cost / plain.cost - 1)) : green("The same time as Dijkstra."));
+          a.cost > plain.cost + 1e-9
+              ? red(f("This route is {:.1%} too slow: the guess promised too much.", a.cost / plain.cost - 1))
+              : green("The same time as Dijkstra."));
 
     print("\n3. The same city, other factors:\n");
     print("   {:>8s} {:>12s} {:>10s}", "factor", "crossings", "minutes");
     for (const double k : {0.0, 0.5, 1.0, 1.5, 2.0, 3.0}) {
         const Route r = fastest(c.roads, from, to, c.guess(to, k));
-        print("   {:>8.1f} {:>12,} {:>10.2f}   {}", k, r.taken.size(), r.cost, r.cost > plain.cost + 1e-9 ? red("too slow") : green("right"));
+        print("   {:>8.1f} {:>12,} {:>10.2f}   {}", k, r.taken.size(), r.cost,
+              r.cost > plain.cost + 1e-9 ? red("too slow") : green("right"));
     }
     print("\n   Up to 1 the guess is never too large, so the answer is certainly right, and every bit of");
     print("   honest knowledge saves work. Above 1 the search is often even faster, but nobody guarantees");

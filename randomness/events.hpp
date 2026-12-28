@@ -46,7 +46,8 @@ class EventQueue {
         return true;
     }
     void run() {
-        while (step()) {}
+        while (step()) {
+        }
     }
 
   private:
@@ -95,13 +96,17 @@ inline ServerRun one_server(const std::vector<Request>& requests, bool keep_log 
         run.log.push_back({world.now, arrival, i + 1, {}, inside});
         for (const int q : queue) run.log.back().waiting.push_back(q + 1);
     };
-    const auto time_passed = [&] { run.area += inside * (world.now - last), last = world.now; };
+    const auto time_passed = [&] {
+        run.area += inside * (world.now - last);
+        last = world.now;
+    };
     std::function<void(int)> start = [&](int i) {
         busy = true;
         run.wait[static_cast<std::size_t>(i)] = world.now - requests[static_cast<std::size_t>(i)].arrive;
         world.after(requests[static_cast<std::size_t>(i)].service, [&, i] {  // the end of the service is a new event
             time_passed();
-            --inside, busy = false;
+            --inside;
+            busy = false;
             if (!queue.empty()) {
                 const int next = queue.front();
                 queue.pop_front();
@@ -113,15 +118,18 @@ inline ServerRun one_server(const std::vector<Request>& requests, bool keep_log 
     std::function<void(int)> arrive = [&](int i) {
         time_passed();
         ++inside;
-        if (busy) queue.push_back(i);
-        else start(i);
+        if (busy)
+            queue.push_back(i);
+        else
+            start(i);
         const auto next = static_cast<std::size_t>(i) + 1;
         if (next < requests.size()) world.at(requests[next].arrive, [&, i] { arrive(i + 1); });
         note(true, i);
     };
     if (!requests.empty()) world.at(requests[0].arrive, [&] { arrive(0); });
     world.run();
-    run.end = world.now, run.events = world.handled;
+    run.end = world.now;
+    run.events = world.handled;
     return run;
 }
 
@@ -146,23 +154,31 @@ enum class Rule {
     Equal,     ///< half of D, plus a random part of the other half
     Full       ///< a random time between 0 and D
 };
-inline const std::vector<std::pair<Rule, std::string>> RULES = {
-    {Rule::Fixed, "fixed"}, {Rule::Doubling, "doubling"}, {Rule::Percent, "doubling, ±10%"}, {Rule::Equal, "equal jitter"}, {Rule::Full, "full jitter"}};
+inline const std::vector<std::pair<Rule, std::string>> RULES = {{Rule::Fixed, "fixed"},
+                                                                {Rule::Doubling, "doubling"},
+                                                                {Rule::Percent, "doubling, ±10%"},
+                                                                {Rule::Equal, "equal jitter"},
+                                                                {Rule::Full, "full jitter"}};
 
 struct Crowd {
     int clients = 1000;
-    int per_tick = 10;    ///< how many the server lets in per tick; it refuses the others at once
-    double tick = 0.1;    ///< seconds
-    double base = 1;      ///< seconds
-    double cap = 60;      ///< the longest wait
+    int per_tick = 10;  ///< how many the server lets in per tick; it refuses the others at once
+    double tick = 0.1;  ///< seconds
+    double base = 1;    ///< seconds
+    double cap = 60;    ///< the longest wait
 };
 inline double wait_after(int failures, Rule rule, const Crowd& c, Random& rng) {
-    const double D = rule == Rule::Fixed ? c.base : std::min(c.cap, c.base * std::ldexp(1.0, std::min(failures - 1, 60)));
+    const double D =
+        rule == Rule::Fixed ? c.base : std::min(c.cap, c.base * std::ldexp(1.0, std::min(failures - 1, 60)));
     switch (rule) {
-        case Rule::Percent: return D * rng.uniform(0.9, 1.1);
-        case Rule::Equal: return D / 2 + rng.uniform(0, D / 2);
-        case Rule::Full: return rng.uniform(0, D);
-        default: return D;
+        case Rule::Percent:
+            return D * rng.uniform(0.9, 1.1);
+        case Rule::Equal:
+            return D / 2 + rng.uniform(0, D / 2);
+        case Rule::Full:
+            return rng.uniform(0, D);
+        default:
+            return D;
     }
 }
 
@@ -178,7 +194,9 @@ struct CrowdRun {
     std::vector<double> in_at;  ///< when each client got in, in order
     std::vector<Try> log;
     /// The time at which this share of the clients is back.
-    double when(double share) const { return in_at[static_cast<std::size_t>(std::ceil(share * static_cast<double>(in_at.size()))) - 1]; }
+    double when(double share) const {
+        return in_at[static_cast<std::size_t>(std::ceil(share * static_cast<double>(in_at.size()))) - 1];
+    }
 };
 inline constexpr double WATCHED = 1000;  ///< long waits make very many ticks, and almost all of them are empty
 
@@ -190,7 +208,10 @@ inline CrowdRun crowd(const Crowd& c, Rule rule, Random& rng, bool keep_log = fa
     int let_in = 0;
     std::function<void(int, int)> knock = [&](int client, int failures) {
         const double now = std::floor(world.now / c.tick + 1e-9);  // 0.3 / 0.1 is a little less than 3
-        if (now != tick) tick = now, let_in = 0;
+        if (now != tick) {
+            tick = now;
+            let_in = 0;
+        }
         ++run.tries;
         if (tick < WATCHED) {
             const auto i = static_cast<std::size_t>(tick);

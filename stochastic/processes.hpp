@@ -88,8 +88,10 @@ inline Answers lru_cache(const std::vector<int>& keys, std::size_t room, std::si
         const auto it = std::find(kept.begin(), kept.end(), keys[i]);
         const bool hit = it != kept.end();
         if (i >= warm_up) ++(hit ? a.hits : a.misses);
-        if (hit) kept.erase(it);
-        else if (kept.size() == room) kept.erase(kept.begin());
+        if (hit)
+            kept.erase(it);
+        else if (kept.size() == room)
+            kept.erase(kept.begin());
         kept.push_back(keys[i]);
     }
     return a;
@@ -154,8 +156,12 @@ struct Alert {
     bool on = false;
     i64 fired = 0;
     void see(int value) {
-        if (on) on = value > off_at;
-        else if (value >= on_at) on = true, ++fired;
+        if (on)
+            on = value > off_at;
+        else if (value >= on_at) {
+            on = true;
+            ++fired;
+        }
     }
 };
 
@@ -206,7 +212,8 @@ inline Table surfer(const std::vector<std::vector<int>>& links, double follow = 
     for (std::size_t i = 0; i < n; ++i) {
         const double click = links[i].empty() ? 0 : follow;
         for (double& p : table[i]) p = (1 - click) / static_cast<double>(n);
-        for (const int j : links[i]) table[i][static_cast<std::size_t>(j)] += click / static_cast<double>(links[i].size());
+        for (const int j : links[i])
+            table[i][static_cast<std::size_t>(j)] += click / static_cast<double>(links[i].size());
     }
     return table;
 }
@@ -221,7 +228,8 @@ inline std::vector<double> climb_times(int copies, double fail, double repair) {
 /// The mean number of checks until `k` checks in a row have failed, if each fails with probability p by chance.
 inline double checks_until_row(int k, double p) {
     double mean = 0;
-    for (int j = 1; j <= k; ++j) mean = (mean + 1) / p;  // first a row of j - 1, then one more failure or all over again
+    for (int j = 1; j <= k; ++j)
+        mean = (mean + 1) / p;  // first a row of j - 1, then one more failure or all over again
     return mean;
 }
 
@@ -270,7 +278,10 @@ inline std::vector<int> rumour(Random& rng, int n) {
         for (std::size_t i = 0; i < callers; ++i) {
             auto other = static_cast<int>(rng.below(n - 1));
             if (other >= informed[i]) ++other;  // nobody calls himself
-            if (!knows[static_cast<std::size_t>(other)]) knows[static_cast<std::size_t>(other)] = 1, informed.push_back(other);
+            if (!knows[static_cast<std::size_t>(other)]) {
+                knows[static_cast<std::size_t>(other)] = 1;
+                informed.push_back(other);
+            }
         }
         count.push_back(static_cast<int>(informed.size()));
     }
@@ -297,7 +308,8 @@ class Pages {
     /// How full each page is, from 0 to 1.
     std::vector<double> fills() const {
         std::vector<double> out;
-        for (const auto& [first, page] : pages_) out.push_back(static_cast<double>(page.size()) / static_cast<double>(room_));
+        for (const auto& [first, page] : pages_)
+            out.push_back(static_cast<double>(page.size()) / static_cast<double>(room_));
         return out;
     }
 
@@ -321,7 +333,10 @@ struct RetryLoop {
     /// How many calls per second are sent then, new ones and retries together?
     double created(double calls, double new_calls) const {
         double sent = 1, again = 1;
-        for (int k = 1; k < attempts; ++k) again *= too_late(calls), sent += again;
+        for (int k = 1; k < attempts; ++k) {
+            again *= too_late(calls);
+            sent += again;
+        }
         if (budget >= 0) sent = std::min(sent, 1 + budget);
         return new_calls * sent;
     }
@@ -357,7 +372,10 @@ struct RetryLoop {
             const auto [now, attempt] = calls.top();
             calls.pop();
             if (now >= seconds) break;
-            if (!stopped && now >= stop_at) stopped = true, free_at = std::max(free_at, stop_at) + stop_for;
+            if (!stopped && now >= stop_at) {
+                stopped = true;
+                free_at = std::max(free_at, stop_at) + stop_for;
+            }
             if (attempt == 1) {
                 allowed += std::max(budget, 0.0);
             } else if (budget >= 0) {

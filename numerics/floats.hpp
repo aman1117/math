@@ -44,7 +44,7 @@ struct Format {
     /// last bit is 0 wins ("ties to even"). Too large numbers become infinity.
     double round(double x) const {
         if (x == 0 || !std::isfinite(x)) return x;
-        const double step = gap(x);                     // a power of 2, so x / step loses nothing
+        const double step = gap(x);                        // a power of 2, so x / step loses nothing
         const double y = std::nearbyint(x / step) * step;  // nearbyint: ties to even
         return std::abs(y) > largest() ? std::copysign(std::numeric_limits<double>::infinity(), x) : y;
     }
@@ -59,7 +59,8 @@ struct Format {
     }
 };
 
-inline const Format TINY{"tiny", 3, 2}, FP16{"fp16", 5, 10}, BF16{"bf16", 8, 7}, FP32{"fp32", 8, 23}, FP64{"fp64", 11, 52};
+inline const Format TINY{"tiny", 3, 2}, FP16{"fp16", 5, 10}, BF16{"bf16", 8, 7}, FP32{"fp32", 8, 23},
+    FP64{"fp64", 11, 52};
 
 /// The bits of a number that the format can hold, as text.
 struct Bits {
@@ -74,7 +75,8 @@ inline Bits bits_of(const Format& f, double x) {
     const double a = std::abs(x);
     std::uint64_t code = 0, k = 0;
     if (std::isinf(x) || std::isnan(x)) {
-        code = (1u << f.exponent_bits) - 1, k = std::isnan(x) ? 1ull << (f.mantissa_bits - 1) : 0;
+        code = (1u << f.exponent_bits) - 1;
+        k = std::isnan(x) ? 1ull << (f.mantissa_bits - 1) : 0;
     } else if (a < f.smallest_normal()) {
         k = static_cast<std::uint64_t>(a / f.smallest());
     } else {

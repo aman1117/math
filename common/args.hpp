@@ -28,7 +28,8 @@ class Args {
                        const std::string& help = "");
     /// Any number of values after the option: --hidden 64 64 (or none).
     std::vector<i64> integers(const std::string& name, const std::vector<i64>& fallback, const std::string& help = "");
-    std::vector<double> reals(const std::string& name, const std::vector<double>& fallback, const std::string& help = "");
+    std::vector<double> reals(const std::string& name, const std::vector<double>& fallback,
+                              const std::string& help = "");
     /// Words that belong to no option, in order. Call after the options are declared.
     std::vector<std::string> positional(const std::string& name = "args", const std::string& help = "");
     /// Was this option given on the command line?

@@ -46,7 +46,9 @@ inline double angle_range(const std::vector<double>& cosines) {
 inline std::vector<double> typical_distances(u64 seed, i64 n, i64 count, i64 groups = 0, double noise = 0) {
     Generator rng({seed, static_cast<u64>(n), static_cast<u64>(groups)});
     const ArrD centres = randn(rng, {std::max<i64>(groups, 1), n});
-    const auto draw = [&] { return groups ? centres.row(rng.integers(groups)) + noise * random_arrow(rng, n) : random_arrow(rng, n); };
+    const auto draw = [&] {
+        return groups ? centres.row(rng.integers(groups)) + noise * random_arrow(rng, n) : random_arrow(rng, n);
+    };
     ArrD points({count, n});
     for (i64 i = 0; i < count; ++i) points.set_row(i, draw());
 
@@ -67,14 +69,19 @@ inline std::vector<double> typical_distances(u64 seed, i64 n, i64 count, i64 gro
 }
 
 /// Replace every row of X by k dot products with random arrows, divided by √k.
-inline ArrD random_projection(Generator& rng, const ArrD& X, i64 k) { return matmul(X, randn(rng, {X.dim(1), k})) / std::sqrt(static_cast<double>(k)); }
+inline ArrD random_projection(Generator& rng, const ArrD& X, i64 k) {
+    return matmul(X, randn(rng, {X.dim(1), k})) / std::sqrt(static_cast<double>(k));
+}
 
 /// How wrong the distances between the rows of Y are, compared with X: the root of the average
 /// squared relative error.
 inline double distance_error(const ArrD& X, const ArrD& Y) {
     double square = 0, pairs = 0;
     for (i64 i = 0; i < X.dim(0); ++i)
-        for (i64 j = 0; j < i; ++j) square += std::pow(norm(Y.row(i) - Y.row(j)) / norm(X.row(i) - X.row(j)) - 1, 2), ++pairs;
+        for (i64 j = 0; j < i; ++j) {
+            square += std::pow(norm(Y.row(i) - Y.row(j)) / norm(X.row(i) - X.row(j)) - 1, 2);
+            ++pairs;
+        }
     return std::sqrt(square / pairs);
 }
 

@@ -25,12 +25,14 @@ double typical_error(const std::vector<double>& estimates, double truth) {
 
 void one_group(i64 visitors) {
     print("1. ONE group: the smallest of n random numbers is about 1/n\n");
-    print("  {:>14s} {:>16s} {:>14s} {:>22s} {:>8s}", "hash function", "smallest number", "1 / smallest", "first 1 at place M", "2^M");
+    print("  {:>14s} {:>16s} {:>14s} {:>22s} {:>8s}", "hash function", "smallest number", "1 / smallest",
+          "first 1 at place M", "2^M");
     for (u64 seed = 1; seed <= 6; ++seed) {
         double least = 1;
         for (i64 v = 0; v < visitors; ++v) least = std::min(least, spot(static_cast<u64>(v), seed));
         const double below = Distinct::power_of_two_below(least);
-        print("  {:>14d} {:>16.8f} {:>14,.0f} {:>22.0f} {:>8,.0f}", seed, least, 1 / least, -std::log2(below), 1 / below);
+        print("  {:>14d} {:>16.8f} {:>14,.0f} {:>22.0f} {:>8,.0f}", seed, least, 1 / least, -std::log2(below),
+              1 / below);
     }
     print("\n  The true number is {:,}. One smallest number is not reliable: in one third of all cases the", visitors);
     print("  answer is wrong by more than a factor of 3 (probability 1 − (e^(−1/3) − e^(−3)) = 0.33).\n");
@@ -38,16 +40,19 @@ void one_group(i64 visitors) {
 
 void many_groups(i64 visitors, int runs) {
     print("2. MANY groups: {:,} visitors, {} runs with different hash functions\n", visitors, runs);
-    print("  {:>8s} | {:>21s} {:>8s} | {:>20s} {:>9s} {:>10s}", "groups m", "exact smallest number", "1/√m", "leading zeros only", "1.04/√m", "memory");
+    print("  {:>8s} | {:>21s} {:>8s} | {:>20s} {:>9s} {:>10s}", "groups m", "exact smallest number", "1/√m",
+          "leading zeros only", "1.04/√m", "memory");
     for (int m = 16; m <= 1024; m *= 4) {
         std::vector<double> exact, zeros;
         for (int run = 0; run < runs; ++run) {
             Distinct d(m);
             for (i64 v = 0; v < visitors; ++v) d.see(spot(static_cast<u64>(v), static_cast<u64>(run)));
-            exact.push_back(d.from_exact()), zeros.push_back(d.from_zeros());
+            exact.push_back(d.from_exact());
+            zeros.push_back(d.from_zeros());
         }
         const double root = std::sqrt(static_cast<double>(m)), n = static_cast<double>(visitors);
-        print("  {:>8d} | {:>21.2%} {:>8.2%} | {:>20.2%} {:>9.2%} {:>4d} bytes", m, typical_error(exact, n), 1 / root, typical_error(zeros, n), 1.04 / root, m * 6 / 8);
+        print("  {:>8d} | {:>21.2%} {:>8.2%} | {:>20.2%} {:>9.2%} {:>4d} bytes", m, typical_error(exact, n), 1 / root,
+              typical_error(zeros, n), 1.04 / root, m * 6 / 8);
     }
     if (visitors < 5 * 1024) {
         print("\n  Careful: a row with fewer than about 5 visitors per group shows a formula that fails, because");
@@ -65,7 +70,9 @@ void where_1_04_comes_from() {
     double p_sum = 0, mean = 0, square = 0;
     for (int k = 5; k >= -40; --k) {
         const double t = std::exp2(k), p = std::exp(-t) - std::exp(-2 * t);
-        p_sum += p, mean += t * p, square += t * t * p;
+        p_sum += p;
+        mean += t * p;
+        square += t * t * p;
         if (k >= -5 && k <= 3) print("  {:>8g} {:>13.4f} {:>18.4f} {:>20.4f}", t, p, t * p, t * t * p);
         if (k == -5) print("  {:>8s}", "...");
     }
@@ -73,8 +80,10 @@ void where_1_04_comes_from() {
     print("  {:>8s} {:>13.4f} {:>18.4f} {:>20.4f}\n", "sum", p_sum, mean, square);
     print("  average of t:        {:.4f}   (the exact smallest number: 1). HyperLogLog multiplies by it.", mean);
     print("  standard deviation:  √({:.4f} − {:.4f}²) = {:.4f}", square, mean, sd);
-    print("  relative to average: {:.4f} / {:.4f} = {}   (the exact smallest number: 1)", sd, mean, green(f("{:.3f}", sd / mean)));
-    print("  Exact value: √(3 ln 2 − 1) = {:.5f}. Averaging m groups divides it by √m.", std::sqrt(3 * std::log(2) - 1));
+    print("  relative to average: {:.4f} / {:.4f} = {}   (the exact smallest number: 1)", sd, mean,
+          green(f("{:.3f}", sd / mean)));
+    print("  Exact value: √(3 ln 2 − 1) = {:.5f}. Averaging m groups divides it by √m.",
+          std::sqrt(3 * std::log(2) - 1));
 }
 
 }  // namespace

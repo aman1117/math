@@ -40,8 +40,10 @@ inline std::string unit_text(const Unit& unit) {
     for (const auto& [name, exponent] : unit) {
         const int n = std::abs(exponent);
         const std::string power = n == 1 ? "" : n == 2 ? "²" : n == 3 ? "³" : "^" + std::to_string(n);
-        if (exponent > 0) above += (above.empty() ? "" : "·") + name + power;
-        else below += "/" + name + power;
+        if (exponent > 0)
+            above += (above.empty() ? "" : "·") + name + power;
+        else
+            below += "/" + name + power;
     }
     return above.empty() && !below.empty() ? "1" + below : above + below;
 }
@@ -163,7 +165,9 @@ inline std::string shown(const Quantity& q) {
         if (!unit.count(name) || unit.at(name) != 1) continue;
         for (const auto& [size, prefix] : prefixes)
             if (std::abs(value) >= size) {
-                value /= size, unit.erase(name), unit[(prefix == "k" && name == "B" ? "K" : prefix) + name] = 1;
+                value /= size;
+                unit.erase(name);
+                unit[(prefix == "k" && name == "B" ? "K" : prefix) + name] = 1;
                 break;
             }
         break;
@@ -220,7 +224,8 @@ inline std::string picture(const Chain& c, const std::string& indent = "    ") {
         for (const std::string& name : names) {
             const bool strike = to_strike[basic(name).second]-- > 0;
             const std::string plain = strike && !colors ? "[" + name + "]" : name;
-            text += " " + (strike ? ansi("2;9", plain) : green(plain)), width += 1 + utf8_len(plain);
+            text += " " + (strike ? ansi("2;9", plain) : green(plain));
+            width += 1 + utf8_len(plain);
         }
         return std::pair{text, width};
     };

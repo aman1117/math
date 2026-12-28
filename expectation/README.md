@@ -16,7 +16,7 @@ $\sum_{i=1}^{3} i^2 = 14$ makes sense to you, you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [Expected value](#expected-value) | What does a random quantity cost, take or bring on average? |
+| ★ [Expected value](#expected-value) | What does a random quantity cost, take or bring on average? |
 | [Linearity of expectation](#linearity-of-expectation) | Can I add averages, even if the parts depend on each other? |
 | [Variance](#variance) | How do I turn "spread out" into a number? |
 | [Standard deviation](#standard-deviation) | How far is a typical value from the average, and what does that guarantee? |
@@ -26,6 +26,8 @@ $\sum_{i=1}^{3} i^2 = 14$ makes sense to you, you are ready.
 | [Standardising](#standardising) | Is 250 ms more unusual than 14 errors? |
 | [Jensen's inequality](#jensens-inequality) | Why is planning with the average load too optimistic? |
 | [Averages of averages: total expectation](#averages-of-averages-total-expectation) | How do I combine the averages of several groups? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

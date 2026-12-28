@@ -33,7 +33,10 @@ inline PairCounts ask(const Pair& truth, int n, lab::Generator& rng) {
     PairCounts out;
     for (int i = 0; i < n; ++i) {
         const double u = rng.random();
-        ++(u < truth.both ? out.both : u < truth.right_a() ? out.only_a : u < truth.right_a() + truth.only_b ? out.only_b : out.neither);
+        ++(u < truth.both                       ? out.both
+           : u < truth.right_a()                ? out.only_a
+           : u < truth.right_a() + truth.only_b ? out.only_b
+                                                : out.neither);
     }
     return out;
 }
@@ -45,7 +48,8 @@ inline Found how_often_found(const Pair& truth, int n, int tests, lab::Generator
     int groups = 0, pairs = 0;
     for (int t = 0; t < tests; ++t) {
         const PairCounts c = ask(truth, n, rng);
-        groups += c.p_as_groups() < 0.05, pairs += c.p_as_pairs() < 0.05;
+        groups += c.p_as_groups() < 0.05;
+        pairs += c.p_as_pairs() < 0.05;
     }
     return {static_cast<double>(groups) / tests, static_cast<double>(pairs) / tests};
 }
@@ -78,7 +82,9 @@ inline Quality judge(const Scorecard& world, Rule rule, int cards, lab::Generato
         q.false_share += wrong > 0 ? wrong / (wrong + real) : 0;
         q.found += world.moved ? real / world.moved : 0;
     }
-    q.any_false /= cards, q.false_share /= cards, q.found /= cards;
+    q.any_false /= cards;
+    q.false_share /= cards;
+    q.found /= cards;
     return q;
 }
 
@@ -90,7 +96,8 @@ inline Values watch(int looks, double effect, lab::Generator& rng) {
     const double step = effect / std::sqrt(static_cast<double>(looks));
     Values z;
     double sum = 0;
-    for (int k = 1; k <= looks; ++k) z.push_back((sum += rng.standard_normal() + step) / std::sqrt(static_cast<double>(k)));
+    for (int k = 1; k <= looks; ++k)
+        z.push_back((sum += rng.standard_normal() + step) / std::sqrt(static_cast<double>(k)));
     return z;
 }
 /// The first look at which |z| passes its limit, counted from 1; 0 if it never does. The test ends with
@@ -110,9 +117,12 @@ struct Restaurants {
 
     Restaurants(int count, lab::Generator& rng) {
         for (int i = 0; i < count; ++i) {
-            const double q = std::clamp(rng.normal(3.8, 0.2), 1.0, 5.0), n = std::floor(std::exp(rng.uniform(std::log(2.0), std::log(501.0))));
-            quality.push_back(q), reviews.push_back(n);
-            raw.push_back(1 + static_cast<double>(rng.binomial(static_cast<std::int64_t>(4 * n), (q - 1) / 4)) / n);  // stars above 1: each of 4 comes with the same probability
+            const double q = std::clamp(rng.normal(3.8, 0.2), 1.0, 5.0),
+                         n = std::floor(std::exp(rng.uniform(std::log(2.0), std::log(501.0))));
+            quality.push_back(q);
+            reviews.push_back(n);
+            raw.push_back(1 + static_cast<double>(rng.binomial(static_cast<std::int64_t>(4 * n), (q - 1) / 4)) /
+                                  n);  // stars above 1: each of 4 comes with the same probability
         }
     }
     double score(std::size_t i, bool pulled) const { return pulled ? shrunk(raw[i], reviews[i], 3.8, 20) : raw[i]; }
@@ -120,7 +130,8 @@ struct Restaurants {
     std::vector<std::size_t> ranking(bool pulled) const {
         std::vector<std::size_t> order(raw.size());
         std::iota(order.begin(), order.end(), std::size_t{0});
-        std::stable_sort(order.begin(), order.end(), [&](std::size_t a, std::size_t b) { return score(a, pulled) > score(b, pulled); });
+        std::stable_sort(order.begin(), order.end(),
+                         [&](std::size_t a, std::size_t b) { return score(a, pulled) > score(b, pulled); });
         return order;
     }
     /// Typical distance between the score and the true quality.

@@ -24,7 +24,10 @@ Numbers read_numbers(const std::string& text) {
     Numbers out;
     for (const std::string& part : split(replace_all(text, ",", " "))) {
         const auto sides = split(part, "=");
-        if (sides.size() != 2 || sides[1].empty() || sides[1].find_first_not_of("0123456789") != std::string::npos || sides[1].size() > 9 || std::stoll(sides[1]) == 0) throw std::invalid_argument("--sizes needs a list of sizes from 1 to 999,999,999 such as \"B=16 T=32\", got: " + part);
+        if (sides.size() != 2 || sides[1].empty() || sides[1].find_first_not_of("0123456789") != std::string::npos ||
+            sides[1].size() > 9 || std::stoll(sides[1]) == 0)
+            throw std::invalid_argument(
+                "--sizes needs a list of sizes from 1 to 999,999,999 such as \"B=16 T=32\", got: " + part);
         out[sides[0]] = std::stoll(sides[1]);
     }
     return out;
@@ -34,7 +37,9 @@ Numbers read_numbers(const std::string& text) {
 /// and a forgotten axis of size 1.
 std::vector<std::string> repairs(const Step& s) {
     std::vector<std::string> out;
-    const auto offer = [&](const std::string& text, const Verdict& v) { if (v.fits) out.push_back(text + " = " + show(v.shape)); };
+    const auto offer = [&](const std::string& text, const Verdict& v) {
+        if (v.fits) out.push_back(text + " = " + show(v.shape));
+    };
     if (s.op == '@') {
         const Verdict a = swap_axes(s.a, -1, -2), b = swap_axes(s.b, -1, -2);
         if (b.fits) offer(show(s.a) + " @ " + show(s.b) + "^T", product(s.a, b.shape));
@@ -55,11 +60,16 @@ std::vector<std::string> repairs(const Step& s) {
 std::string in_numbers(const Step& s, const Numbers& numbers) {
     Sizes shape;
     double work = static_cast<double>(value(s.a.empty() ? Size() : s.a.back(), numbers));
-    for (const Size& x : s.result.shape) shape.push_back(Size(value(x, numbers))), work *= static_cast<double>(shape.back().top);
+    for (const Size& x : s.result.shape) {
+        shape.push_back(Size(value(x, numbers)));
+        work *= static_cast<double>(shape.back().top);
+    }
     if (work > 9e18) throw std::invalid_argument("these sizes are too large to count the values");
     const Size values = count(shape);
     std::string out = f("{}, that is {:,} values", show(shape), values.top);
-    if (s.op == '@') out += f(", computed with {:,} multiplications", values.top * value(s.a.back(), numbers));  // each value adds up one product per inner index
+    if (s.op == '@')
+        out += f(", computed with {:,} multiplications",
+                 values.top * value(s.a.back(), numbers));  // each value adds up one product per inner index
     return out;
 }
 
@@ -85,8 +95,10 @@ void run(const std::string& text, const Numbers& numbers) {
 void tour(const Numbers& numbers) {
     const std::vector<std::pair<std::string, std::string>> lines = {
         {"One matrix makes the queries, keys and values of all heads: x @ W_qkv.", "(B, T, C) @ (C, 3C)"},
-        {"The queries are the first C numbers of each token. Cut them into nh pieces.", "(B, T, C) -> (B, T, nh, C/nh)"},
-        {"Every head shall see all tokens, so the axes of heads and tokens change places.", "(B, T, nh, C/nh).swap(1, 2)"},
+        {"The queries are the first C numbers of each token. Cut them into nh pieces.",
+         "(B, T, C) -> (B, T, nh, C/nh)"},
+        {"Every head shall see all tokens, so the axes of heads and tokens change places.",
+         "(B, T, nh, C/nh).swap(1, 2)"},
         {"Each query against each key: q @ kᵀ.", "(B, nh, T, C/nh) @ (B, nh, T, C/nh)^T"},
         {"The causal mask is one table for all heads and all texts.", "(B, nh, T, T) + (T, T)"},
         {"After the softmax: mix the values with these weights.", "(B, nh, T, T) @ (B, nh, T, C/nh)"},
@@ -113,7 +125,8 @@ void tour(const Numbers& numbers) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Check an expression by its shapes: \"(B, T, C) @ (C, 3C) + (3C,)\".");
     const std::string sizes = args.str("--sizes", "", "numbers for the names, for example \"B=16 T=32 C=64\"");
-    const std::vector<std::string> lines = args.positional("expression ...", "what to check (default: the attention layer)");
+    const std::vector<std::string> lines =
+        args.positional("expression ...", "what to check (default: the attention layer)");
     args.done();
     try {
         const Numbers numbers = read_numbers(sizes);

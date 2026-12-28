@@ -25,7 +25,9 @@ std::vector<File> cut(const std::vector<double>& rows, int files) {
     const i64 n = std::ssize(rows);
     for (i64 k = 0; k < files; ++k) {
         const std::vector<double> part(rows.begin() + n * k / files, rows.begin() + n * (k + 1) / files);
-        if (!part.empty()) out.push_back({*std::min_element(part.begin(), part.end()), *std::max_element(part.begin(), part.end()), part});
+        if (!part.empty())
+            out.push_back(
+                {*std::min_element(part.begin(), part.end()), *std::max_element(part.begin(), part.end()), part});
     }
     return out;
 }
@@ -54,8 +56,11 @@ int main(int argc, char** argv) {
     const double mess = args.real("--mess", 10, "how far a value may be from its place in the second layout");
     const i64 queries = args.integer("--queries", 300, "random queries per layout");
     args.done();
-    if (n_rows < 1 || n_rows > 5000000 || files_wanted < 1 || !(width >= 0 && width <= 1000) || !(mess >= 0) || queries < 1) {
-        print("--rows must be from 1 to 5,000,000, --files and --queries at least 1, --width from 0 to 1000, and --mess at least 0");
+    if (n_rows < 1 || n_rows > 5000000 || files_wanted < 1 || !(width >= 0 && width <= 1000) || !(mess >= 0) ||
+        queries < 1) {
+        print(
+            "--rows must be from 1 to 5,000,000, --files and --queries at least 1, --width from 0 to 1000, and --mess "
+            "at least 0");
         return 2;
     }
     const int n_files = static_cast<int>(std::min(files_wanted, n_rows));
@@ -63,10 +68,13 @@ int main(int argc, char** argv) {
     std::vector<double> rows(static_cast<std::size_t>(n_rows));
     for (double& x : rows) x = rng.uniform(0, 1000);
 
-    print("{:,} rows with values from 0 to 1000 in {} files. A query asks for a range {:g} wide.\n", n_rows, n_files, width);
+    print("{:,} rows with values from 0 to 1000 in {} files. A query asks for a range {:g} wide.\n", n_rows, n_files,
+          width);
     print("  {:<34s} {:>14s} {:>8s} {:>12s}", "layout", "files opened", "share", "rows missed");
     const std::vector<std::pair<std::string, std::vector<double>>> layouts = {
-        {"sorted", almost_sorted(rows, 0, rng)}, {f("almost sorted (off by up to {:g})", mess), almost_sorted(rows, mess, rng)}, {"in order of arrival (random)", rows}};
+        {"sorted", almost_sorted(rows, 0, rng)},
+        {f("almost sorted (off by up to {:g})", mess), almost_sorted(rows, mess, rng)},
+        {"in order of arrival (random)", rows}};
     for (const auto& [name, order] : layouts) {
         const std::vector<File> files = cut(order, n_files);
         double opened = 0;
@@ -76,7 +84,8 @@ int main(int argc, char** argv) {
             i64 found = 0;
             for (const File& file : files) {
                 if (file.max < lo || hi < file.min) continue;  // no overlap: nothing in here can match
-                ++opened, found += matches(file.rows, lo, hi);
+                ++opened;
+                found += matches(file.rows, lo, hi);
             }
             missed += matches(rows, lo, hi) - found;
         }
@@ -85,13 +94,16 @@ int main(int argc, char** argv) {
         print("  {:<34s} {:>14.1f} {} {:>12d}", name, opened, opened * 2 < n_files ? green(share) : red(share), missed);
     }
     if (n_rows < 20 * n_files) {
-        print("\n  Rows per file: {:.2g}. The fewer rows a file has, the shorter is its interval, so here even a", static_cast<double>(n_rows) / n_files);
+        print("\n  Rows per file: {:.2g}. The fewer rows a file has, the shorter is its interval, so here even a",
+              static_cast<double>(n_rows) / n_files);
         print("  random order skips files. Real files hold thousands of rows. Try fewer files.");
         return 0;
     }
     const double each = 1000.0 / n_files;
-    print("\n  Sorted: a file covers {:g} of the values. The query covers {:g} / {:g} = {:g} files, and it usually", each, width, each, width / each);
-    print("  begins in the middle of one, so it touches about one more: {:g}.", std::min<double>(n_files, width / each + 1));
+    print("\n  Sorted: a file covers {:g} of the values. The query covers {:g} / {:g} = {:g} files, and it usually",
+          each, width, each, width / each);
+    print("  begins in the middle of one, so it touches about one more: {:g}.",
+          std::min<double>(n_files, width / each + 1));
     print("  Random: every file holds small and large values, so its interval is almost everything.");
     print("  The overlap test is correct in all three cases. Only the first two let it say no.");
 }

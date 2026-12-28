@@ -51,7 +51,8 @@ inline void adagrad(Numbers& w, const Numbers& g, Memory& s, double lr) {
 
 /// A running mean of the gradient, divided by the root of a running mean of its square. Both start at
 /// 0 and are corrected for that.
-inline void adam(Numbers& w, const Numbers& g, Memory& s, double lr, double b1 = 0.9, double b2 = 0.999, double eps = 1e-8) {
+inline void adam(Numbers& w, const Numbers& g, Memory& s, double lr, double b1 = 0.9, double b2 = 0.999,
+                 double eps = 1e-8) {
     s.make_room(w.size());
     ++s.t;
     for (std::size_t i = 0; i < w.size(); ++i) {
@@ -87,7 +88,9 @@ struct Valley {
     double c() const { return std::cos(angle * std::numbers::pi / 180); }
     double s() const { return std::sin(angle * std::numbers::pi / 180); }
     /// The point `along` the valley and `across` it, as (w1, w2).
-    Numbers point(double along, double across) const { return {c() * along - s() * across, s() * along + c() * across}; }
+    Numbers point(double along, double across) const {
+        return {c() * along - s() * across, s() * along + c() * across};
+    }
     double along(const Numbers& w) const { return c() * w[0] + s() * w[1]; }
     double across(const Numbers& w) const { return -s() * w[0] + c() * w[1]; }
     double loss(const Numbers& w) const { return 0.5 * (along(w) * along(w) + ratio * across(w) * across(w)); }
@@ -119,11 +122,14 @@ inline std::vector<Numbers> path(const Optimizer& o, const Valley& valley, Numbe
 
 /// The first step after which the loss stays below `goal` times its first value for 100 steps, so that
 /// a lucky jump through the minimum does not count. limit + 1 means: not within `limit` steps.
-inline int steps_needed(const Optimizer& o, const Valley& valley, const Numbers& start, double lr, double goal = 1e-3, int limit = 2000) {
+inline int steps_needed(const Optimizer& o, const Valley& valley, const Numbers& start, double lr, double goal = 1e-3,
+                        int limit = 2000) {
     const std::vector<Numbers> points = path(o, valley, start, lr, limit + 100);
     int below = 0;
     for (int t = 0; t <= limit + 100; ++t) {
-        below = valley.loss(points[static_cast<std::size_t>(t)]) <= goal * valley.loss(start) ? below + 1 : 0;  // NaN counts as above
+        below = valley.loss(points[static_cast<std::size_t>(t)]) <= goal * valley.loss(start)
+                    ? below + 1
+                    : 0;  // NaN counts as above
         if (below == 100) return t - 99;
     }
     return limit + 1;
@@ -134,7 +140,8 @@ struct Best {
     int steps = 0;
 };
 /// Grid search: try 51 learning rates from 0.0001 to 10, each 1.26 times the one before.
-inline Best best_rate(const Optimizer& o, const Valley& valley, const Numbers& start, double goal = 1e-3, int limit = 2000) {
+inline Best best_rate(const Optimizer& o, const Valley& valley, const Numbers& start, double goal = 1e-3,
+                      int limit = 2000) {
     Best best;
     for (int k = -40; k <= 10; ++k) {
         const double lr = std::pow(10.0, k / 10.0);
@@ -151,7 +158,8 @@ inline Best best_rate(const Optimizer& o, const Valley& valley, const Numbers& s
 inline const Numbers DATA = {1, 3, 5, 7};
 
 /// The typical distance of w from 4 after each step (root of the mean square over many runs).
-inline Numbers typical_distance(const std::function<double(int)>& lr, double start, int steps, int runs, std::uint64_t seed) {
+inline Numbers typical_distance(const std::function<double(int)>& lr, double start, int steps, int runs,
+                                std::uint64_t seed) {
     lab::Generator rng(seed);
     Numbers squares(static_cast<std::size_t>(steps) + 1);
     for (int r = 0; r < runs; ++r) {

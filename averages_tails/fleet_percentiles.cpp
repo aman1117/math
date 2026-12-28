@@ -80,10 +80,14 @@ int main(int argc, char** argv) {
             const double traffic = slow ? share : (1 - share) / (servers - 1);
             std::vector<double> ms(static_cast<std::size_t>(std::llround(traffic * real(requests))));
             Buckets own;  // this is what the server sends instead of its percentile
-            for (double& x : ms) x = rng.lognormal(std::log(slow ? 300.0 : 40.0), 0.6), own.add(x);
+            for (double& x : ms) {
+                x = rng.lognormal(std::log(slow ? 300.0 : 40.0), 0.6);
+                own.add(x);
+            }
             added.add(own);
             const double p = percentile_by_count(ms, q);
-            plain += p / servers, weighted += traffic * p;
+            plain += p / servers;
+            weighted += traffic * p;
             all = together(std::move(all), ms);
         }
         print("  {:>17g}% | {:>11.0f} ms {:>13.0f} ms | {:>11.0f} ms {:>15.0f} ms", 100 * share, plain, weighted,
@@ -104,7 +108,8 @@ int main(int argc, char** argv) {
             const bool all_stall = rng.random() < stall;
             for (auto& step : ms) {
                 const bool slow = same_time ? all_stall : rng.random() < stall;
-                step.push_back(rng.uniform(5, 15) + (slow ? 300 : 0)), t += step.back();
+                step.push_back(rng.uniform(5, 15) + (slow ? 300 : 0));
+                t += step.back();
             }
             total.push_back(t);
         }

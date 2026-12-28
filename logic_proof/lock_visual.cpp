@@ -39,7 +39,8 @@ std::string shown(const LockState& s) {
 }
 
 Reached<LockState> all_states(Lock lock, int threads) {
-    return explore(LockState{std::string(static_cast<std::size_t>(threads), '.')}, [lock](const LockState& s) { return lock_steps(lock, s); });
+    return explore(LockState{std::string(static_cast<std::size_t>(threads), '.')},
+                   [lock](const LockState& s) { return lock_steps(lock, s); });
 }
 
 /// The shortest run that ends with two threads inside.
@@ -55,10 +56,14 @@ int run_order(const std::vector<int>& order, std::string& text) {
     for (const int p : order) {
         const std::string name = p == 0 ? "A" : "B";
         if (!looked[p]) {
-            looked[p] = true, saw_free[p] = !busy;
+            looked[p] = true;
+            saw_free[p] = !busy;
             text += ljust(name + " looks: " + (busy ? "busy" : "free"), 16);
         } else {
-            if (saw_free[p]) busy = true, ++inside;
+            if (saw_free[p]) {
+                busy = true;
+                ++inside;
+            }
             text += ljust(name + (saw_free[p] ? " goes in" : " waits"), 11);
         }
     }
@@ -75,7 +80,8 @@ int main(int argc, char** argv) {
     const i64 seed = args.integer("--seed", 0, "another seed gives other test runs");
     args.done();
     if (threads < 2 || threads > 8 || tests < 1 || tests > 1000000000 || !(gap > 0 && gap <= 10000)) {
-        print("--threads must be from 2 to 8, --tests from 1 to 1,000,000,000, and --gap more than 0 and at most 10,000");
+        print(
+            "--threads must be from 2 to 8, --tests from 1 to 1,000,000,000, and --gap more than 0 and at most 10,000");
         return 2;
     }
 
@@ -96,10 +102,13 @@ int main(int argc, char** argv) {
     i64 failures = 0;
     for (i64 i = 0; i < tests; ++i) failures += std::abs(rng.uniform(0, 1e6) - rng.uniform(0, 1e6)) < gap;
     print("  tests: {:,}   failures: {}\n", tests, failures == 0 ? green("0") : red(f("{:,}", failures)));
-    print("  {}\n", failures == 0 ? "Would you ship it? Think before you go on." : "This time the tests were lucky and hit the bug.");
+    print("  {}\n", failures == 0 ? "Would you ship it? Think before you go on."
+                                  : "This time the tests were lucky and hit the bug.");
     const double p = 2 * gap / 1e6, all_clean = std::pow(1 - p, static_cast<double>(tests));
     print("  In this model both threads go in when they start less than {:g} ns apart. The chance is", gap);
-    const std::string share = all_clean < 0.005 ? "hardly any" : all_clean > 0.995 ? "almost all" : f("{:.0%} of all", all_clean);
+    const std::string share = all_clean < 0.005   ? "hardly any"
+                              : all_clean > 0.995 ? "almost all"
+                                                  : f("{:.0%} of all", all_clean);
     print("  about 2 × {:g} / 1,000,000 = {:.2g} per test. So {} test series of this size find", gap, p, share);
     print("  nothing. In a service where threads meet like this 1,000 times per second, it happens");
     print("  86.4 million times per day: about {} failures {}.", red(f("{:,.0f}", p * 86.4e6)), bold("every day"));
@@ -133,10 +142,12 @@ int main(int argc, char** argv) {
     for (const LockState& s : good.states) print("    {}   threads inside: {}", shown(s), s.inside());
     int most = 0;
     for (const LockState& s : good.states) most = std::max(most, s.inside());
-    print("\n  {} states, and never more than {} thread inside. That is a proof for {} threads and", good.states.size(), most, threads);
+    print("\n  {} states, and never more than {} thread inside. That is a proof for {} threads and", good.states.size(),
+          most, threads);
     print("  runs of any length. A program that does this is called a {}.", bold("model checker"));
     const auto broken = all_states(Lock::look_then_set, threads);
-    print("  The lock of step 1 with {} threads has {:,} states. The first bad one is found after:", threads, broken.states.size());
+    print("  The lock of step 1 with {} threads has {:,} states. The first bad one is found after:", threads,
+          broken.states.size());
     print("    {}", join(path_to_bad(broken), "  →  "));
     next_step();
 

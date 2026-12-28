@@ -18,7 +18,8 @@ namespace graphs {
 class HashTree {
   public:
     explicit HashTree(const std::vector<std::string>& values) {
-        if (values.empty() || (values.size() & (values.size() - 1)) != 0) throw std::invalid_argument("a HashTree needs 1, 2, 4, 8, ... values");
+        if (values.empty() || (values.size() & (values.size() - 1)) != 0)
+            throw std::invalid_argument("a HashTree needs 1, 2, 4, 8, ... values");
         std::vector<std::string> level;
         for (const std::string& v : values) level.push_back(leaf(v));
         levels_.push_back(level);
@@ -32,7 +33,9 @@ class HashTree {
 
     /// The first byte is 0 for a leaf and 1 for a parent, as in RFC 9162. So nobody can pass off a parent as a value.
     static std::string leaf(const std::string& value) { return lab::sha256(std::string(1, '\0') + value); }
-    static std::string parent(const std::string& left, const std::string& right) { return lab::sha256(std::string(1, '\1') + left + right); }
+    static std::string parent(const std::string& left, const std::string& right) {
+        return lab::sha256(std::string(1, '\1') + left + right);
+    }
 
     int depth() const { return static_cast<int>(levels_.size()) - 1; }
     const std::string& at(int level, int i) const { return levels_[level][i]; }
@@ -53,7 +56,10 @@ class HashTree {
 /// The root that follows from one value and its proof. Compare it with the published root.
 inline std::string root_from(const std::string& value, int i, const std::vector<std::string>& siblings) {
     std::string h = HashTree::leaf(value);
-    for (const std::string& s : siblings) h = i % 2 ? HashTree::parent(s, h) : HashTree::parent(h, s), i /= 2;
+    for (const std::string& s : siblings) {
+        h = i % 2 ? HashTree::parent(s, h) : HashTree::parent(h, s);
+        i /= 2;
+    }
     return h;
 }
 
@@ -73,8 +79,12 @@ inline Comparison compare(const HashTree& a, const HashTree& b) {
         std::vector<int> below;
         for (const int i : ask) {
             if (a.at(level, i) == b.at(level, i)) continue;  // equal hashes: everything below is equal
-            if (level == a.depth()) c.leaves.push_back(i);
-            else below.push_back(2 * i), below.push_back(2 * i + 1);
+            if (level == a.depth())
+                c.leaves.push_back(i);
+            else {
+                below.push_back(2 * i);
+                below.push_back(2 * i + 1);
+            }
         }
         ask = below;
     }
@@ -94,7 +104,7 @@ inline int proof_length(long long i, long long n) {
 class PrefixTree {
   public:
     struct Node {
-        std::string text;               ///< the letters on the way from the root
+        std::string text;  ///< the letters on the way from the root
         std::map<char, int> children;
         bool is_word = false;
     };
@@ -143,7 +153,8 @@ class PrefixTree {
     /// and the forks.
     int compressed_size() const {
         int n = 0;
-        for (std::size_t v = 0; v < nodes_.size(); ++v) n += v == 0 || nodes_[v].is_word || nodes_[v].children.size() > 1;
+        for (std::size_t v = 0; v < nodes_.size(); ++v)
+            n += v == 0 || nodes_[v].is_word || nodes_[v].children.size() > 1;
         return n;
     }
 

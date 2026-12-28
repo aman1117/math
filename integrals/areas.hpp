@@ -33,10 +33,14 @@ inline double left_edge(const Fn& fn, double a, double b, i64 n) { return add_st
 inline double right_edge(const Fn& fn, double a, double b, i64 n) { return add_strips(fn, a, b, n, 1); }
 inline double midpoint(const Fn& fn, double a, double b, i64 n) { return add_strips(fn, a, b, n, 0.5); }
 /// A straight line across the top of each strip: the average of its two edges.
-inline double trapezoid(const Fn& fn, double a, double b, i64 n) { return (left_edge(fn, a, b, n) + right_edge(fn, a, b, n)) / 2; }
+inline double trapezoid(const Fn& fn, double a, double b, i64 n) {
+    return (left_edge(fn, a, b, n) + right_edge(fn, a, b, n)) / 2;
+}
 /// The error of the trapezoid is twice the error of the midpoint, with the opposite sign. So two parts
 /// midpoint and one part trapezoid cancel it.
-inline double simpson(const Fn& fn, double a, double b, i64 n) { return (2 * midpoint(fn, a, b, n) + trapezoid(fn, a, b, n)) / 3; }
+inline double simpson(const Fn& fn, double a, double b, i64 n) {
+    return (2 * midpoint(fn, a, b, n) + trapezoid(fn, a, b, n)) / 3;
+}
 
 // ---------------------------------------------------------------- lesson 1: a day of requests
 
@@ -69,7 +73,8 @@ inline std::vector<Moment> queue_over_day(double capacity, double from, double t
     const i64 steps = std::llround((to - from) * steps_per_hour);
     for (i64 i = 0; i < steps; ++i) {
         const double middle = from + (static_cast<double>(i) + 0.5) * step;
-        out.push_back({from + static_cast<double>(i + 1) * step, std::max(0.0, out.back().queue + (requests_per_second(middle) - capacity) * 3600 * step)});
+        out.push_back({from + static_cast<double>(i + 1) * step,
+                       std::max(0.0, out.back().queue + (requests_per_second(middle) - capacity) * 3600 * step)});
     }
     return out;
 }
@@ -86,7 +91,9 @@ struct EarlyRefresh {
     double fade() const { return recompute * beta; }  ///< δβ: every so many seconds, the rate changes by a factor of e
     double starts_per_second(double left) const { return rate * std::exp(-left / fade()); }
     /// The area under that rate while the time left goes from `more` down to `less` seconds.
-    double starts_between(double more, double less) const { return rate * fade() * (std::exp(-less / fade()) - std::exp(-more / fade())); }
+    double starts_between(double more, double less) const {
+        return rate * fade() * (std::exp(-less / fade()) - std::exp(-more / fade()));
+    }
     /// How many others start while the first refresh is running, on average.
     double others() const { return std::exp(1 / beta) - 1; }
     /// Seconds that are left when the first refresh starts, on average.
@@ -103,7 +110,8 @@ struct EarlyRefresh {
 inline double next_start(const EarlyRefresh& x, double left, Random& rng) {
     const double piece = x.fade() / 2;
     while (left > 0) {
-        const double highest = std::min(1.0, std::exp(-(left - piece) / x.fade())), wait = rng.expovariate(x.rate * highest);
+        const double highest = std::min(1.0, std::exp(-(left - piece) / x.fade())),
+                     wait = rng.expovariate(x.rate * highest);
         left -= std::min(wait, piece);
         if (wait < piece && rng.random() * highest < std::exp(-std::max(left, 0.0) / x.fade())) return left;
     }
@@ -120,7 +128,8 @@ inline Refresh simulate_refresh(const EarlyRefresh& x, Random& rng) {
     // Begin to watch so early that a start before this moment has a chance of only e^(-8), 1 in 3,000.
     r.left = next_start(x, x.fade() * (std::max(0.0, std::log(x.rate * x.fade())) + 8), rng);
     r.too_late = r.left <= 0;
-    for (double left = next_start(x, r.left, rng); left > r.left - x.recompute; left = next_start(x, left, rng)) ++r.others;
+    for (double left = next_start(x, r.left, rng); left > r.left - x.recompute; left = next_start(x, left, rng))
+        ++r.others;
     return r;
 }
 
@@ -154,13 +163,20 @@ struct Curve {
 };
 inline const std::vector<Curve>& curves() {
     static const std::vector<Curve> all = {
-        {"morning", "100 + 25·t²", "requests per second, t hours after 8:00", morning, [](double t) { return 100 * t + 25 * t * t * t / 3; }, 0, 4},
-        {"decay", "e^(−t)", "chance that a copy is still fresh after t days", [](double t) { return std::exp(-t); }, [](double t) { return -std::exp(-t); }, 0, 1},
-        {"refresh", "500·e^(−5u)", "refreshes started per second when u seconds are left", [](double u) { return 500 * std::exp(-5 * u); }, [](double u) { return -100 * std::exp(-5 * u); }, 0.8, 1},
-        {"hyperbola", "1/x", "popularity of the key with the rank x", [](double x) { return 1 / x; }, [](double x) { return std::log(x); }, 1, 10},
-        {"bell", "e^(−z²/2) / √(2π)", "the normal distribution", bell, [](double z) { return -bell_tail(z); }, 0, 1},  // not 1 - tail: far out that would lose all digits
-        {"root", "√x", "infinitely steep at 0", [](double x) { return std::sqrt(x); }, [](double x) { return 2 * x * std::sqrt(x) / 3; }, 0, 1},
-        {"jump", "0 below 0.3, then 1", "a curve with a step", [](double x) { return x < 0.3 ? 0.0 : 1.0; }, [](double x) { return std::max(0.0, x - 0.3); }, 0, 1}};
+        {"morning", "100 + 25·t²", "requests per second, t hours after 8:00", morning,
+         [](double t) { return 100 * t + 25 * t * t * t / 3; }, 0, 4},
+        {"decay", "e^(−t)", "chance that a copy is still fresh after t days", [](double t) { return std::exp(-t); },
+         [](double t) { return -std::exp(-t); }, 0, 1},
+        {"refresh", "500·e^(−5u)", "refreshes started per second when u seconds are left",
+         [](double u) { return 500 * std::exp(-5 * u); }, [](double u) { return -100 * std::exp(-5 * u); }, 0.8, 1},
+        {"hyperbola", "1/x", "popularity of the key with the rank x", [](double x) { return 1 / x; },
+         [](double x) { return std::log(x); }, 1, 10},
+        {"bell", "e^(−z²/2) / √(2π)", "the normal distribution", bell, [](double z) { return -bell_tail(z); }, 0,
+         1},  // not 1 - tail: far out that would lose all digits
+        {"root", "√x", "infinitely steep at 0", [](double x) { return std::sqrt(x); },
+         [](double x) { return 2 * x * std::sqrt(x) / 3; }, 0, 1},
+        {"jump", "0 below 0.3, then 1", "a curve with a step", [](double x) { return x < 0.3 ? 0.0 : 1.0; },
+         [](double x) { return std::max(0.0, x - 0.3); }, 0, 1}};
     return all;
 }
 inline const Curve& curve(const std::string& name) {

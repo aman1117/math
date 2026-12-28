@@ -16,7 +16,8 @@ void shape_error(const std::string& what, const Shape& a, const Shape& b) {
 
 int norm_axis(int axis, int ndim) {
     const int a = axis < 0 ? axis + ndim : axis;
-    if (a < 0 || a >= ndim) throw std::invalid_argument("axis " + std::to_string(axis) + " of a " + std::to_string(ndim) + "-D array");
+    if (a < 0 || a >= ndim)
+        throw std::invalid_argument("axis " + std::to_string(axis) + " of a " + std::to_string(ndim) + "-D array");
     return a;
 }
 
@@ -49,7 +50,8 @@ namespace {
 
 /// The innermost block: C[0..MR) x [0..NR) += A-strip * B-strip. Keeping MR x NR running sums in
 /// registers means each number of C is loaded and stored once, not once per term of the sum.
-template <class T, int MR, int NR> void micro(i64 k, const T* a, const T* b, T* c, i64 ldc) {
+template <class T, int MR, int NR>
+void micro(i64 k, const T* a, const T* b, T* c, i64 ldc) {
 #if defined(__GNUC__) || defined(__clang__)
     // V holds 16 bytes (NEON, SSE) or 32 (AVX2): 4 or 8 floats that are multiplied at once.
 #if defined(__AVX2__)
@@ -84,7 +86,8 @@ template <class T, int MR, int NR> void micro(i64 k, const T* a, const T* b, T* 
 
 /// a[0] b[0] + ... + a[n-1] b[n-1], as eight running sums so that the compiler can use all of its
 /// vector registers.
-template <class T> T dot_product(const T* a, const T* b, i64 n) {
+template <class T>
+T dot_product(const T* a, const T* b, i64 n) {
     T s[8] = {};
     i64 i = 0;
     for (; i + 8 <= n; i += 8)
@@ -96,7 +99,8 @@ template <class T> T dot_product(const T* a, const T* b, i64 n) {
 
 }  // namespace
 
-template <class T> void gemm(i64 n, i64 m, i64 k, const T* A, const T* B, T* C) {
+template <class T>
+void gemm(i64 n, i64 m, i64 k, const T* A, const T* B, T* C) {
     if (m == 1) {  // matrix times column: one dot product per row
         for (i64 i = 0; i < n; ++i) C[i] += dot_product(A + i * k, B, k);
         return;
@@ -141,8 +145,10 @@ template <class T> void gemm(i64 n, i64 m, i64 k, const T* A, const T* B, T* C) 
                     T* dst = ap.data() + r * MR * kc;
                     for (int i = 0; i < MR; ++i) {
                         const i64 row = i0 + r * MR + i;
-                        if (row < i0 + mc) for (i64 p = 0; p < kc; ++p) dst[p * MR + i] = A[row * k + p0 + p];
-                        else for (i64 p = 0; p < kc; ++p) dst[p * MR + i] = 0;
+                        if (row < i0 + mc)
+                            for (i64 p = 0; p < kc; ++p) dst[p * MR + i] = A[row * k + p0 + p];
+                        else
+                            for (i64 p = 0; p < kc; ++p) dst[p * MR + i] = 0;
                     }
                 }
                 for (i64 s = 0; s < strips; ++s) {
@@ -168,16 +174,19 @@ template <class T> void gemm(i64 n, i64 m, i64 k, const T* A, const T* B, T* C) 
 template void gemm(i64, i64, i64, const double*, const double*, double*);
 template void gemm(i64, i64, i64, const float*, const float*, float*);
 
-template <class T> Array<T> matmul(const Array<T>& a0, const Array<T>& b0) {
+template <class T>
+Array<T> matmul(const Array<T>& a0, const Array<T>& b0) {
     const bool row = a0.ndim() == 1, col = b0.ndim() == 1;
-    const Array<T> ar = row ? a0.reshape({1, a0.size()}) : Array<T>(), bc = col ? b0.reshape({b0.size(), 1}) : Array<T>();
+    const Array<T> ar = row ? a0.reshape({1, a0.size()}) : Array<T>(),
+                   bc = col ? b0.reshape({b0.size(), 1}) : Array<T>();
     const Array<T>&a = row ? ar : a0, &b = col ? bc : b0;
     if (a.ndim() < 2 || b.ndim() < 2 || a.dim(-1) != b.dim(-2)) shape_error("matmul", a0.shape(), b0.shape());
     const i64 n = a.dim(-2), k = a.dim(-1), m = b.dim(-1);
     const Shape ba(a.shape().begin(), a.shape().end() - 2), bb(b.shape().begin(), b.shape().end() - 2);
     const Shape batch = broadcast_shape(ba, bb);
     Shape s = batch;
-    s.push_back(n), s.push_back(m);
+    s.push_back(n);
+    s.push_back(m);
     Array<T> out(s);
     const i64 pairs = count(batch);
     if (pairs == 1) {
@@ -191,7 +200,9 @@ template <class T> Array<T> matmul(const Array<T>& a0, const Array<T>& b0) {
                 i64 rest = q, ia = 0, ib = 0;
                 for (int d = static_cast<int>(batch.size()) - 1; d >= 0; --d) {
                     const i64 at = rest % batch[d];
-                    ia += at * sa[d], ib += at * sb[d], rest /= batch[d];
+                    ia += at * sa[d];
+                    ib += at * sb[d];
+                    rest /= batch[d];
                 }
                 gemm(n, m, k, a.data() + ia * n * k, b.data() + ib * k * m, out.data() + q * n * m);
             }

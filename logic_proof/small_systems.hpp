@@ -24,7 +24,8 @@ using lab::i64;
 /// {3, 2} gives the 10 different orders of 0 0 0 1 1.
 inline std::vector<std::vector<int>> all_orders(const std::vector<int>& steps) {
     std::vector<int> turn;
-    for (std::size_t p = 0; p < steps.size(); ++p) turn.insert(turn.end(), static_cast<std::size_t>(steps[p]), static_cast<int>(p));
+    for (std::size_t p = 0; p < steps.size(); ++p)
+        turn.insert(turn.end(), static_cast<std::size_t>(steps[p]), static_cast<int>(p));
     std::vector<std::vector<int>> out;
     do out.push_back(turn);
     while (std::next_permutation(turn.begin(), turn.end()));
@@ -50,8 +51,11 @@ inline Cached race(const std::vector<int>& order, bool tickets, bool delete_firs
             if (reader == 2 && (ticket || !tickets)) cache = read_new ? Cached::new_value : Cached::old_value;
             ++reader;
         } else {
-            if ((writer == 0) == delete_first) cache = Cached::nothing, ticket = false;
-            else database_new = true;
+            if ((writer == 0) == delete_first) {
+                cache = Cached::nothing;
+                ticket = false;
+            } else
+                database_new = true;
             ++writer;
         }
     }
@@ -113,7 +117,8 @@ inline Search search_all_traces(Policy policy, int slots, int length) {
             }
             for (int k = 1; k <= known + 1; ++k) {
                 Cache s = small, l = large;
-                s.access(k), l.access(k);
+                s.access(k);
+                l.access(k);
                 trace.push_back(k);
                 go(s, l, std::max(known, k));
                 trace.pop_back();
@@ -128,7 +133,8 @@ inline Search search_all_traces(Policy policy, int slots, int length) {
 // ---------------------------------------------------------------- a model checker
 
 /// All states that can be reached, in the order in which they were found, and how to get there.
-template <class State> struct Reached {
+template <class State>
+struct Reached {
     std::vector<State> states;
     std::map<State, std::pair<State, std::string>> came_from;
 
@@ -146,7 +152,8 @@ template <class State> struct Reached {
 /// Visit every state that can be reached from `start`, nearest first. next(s) lists what can happen in
 /// state s as (description, new state). A state is never continued twice: its future is the same,
 /// whatever happened before.
-template <class State, class Next> Reached<State> explore(const State& start, Next next) {
+template <class State, class Next>
+Reached<State> explore(const State& start, Next next) {
     Reached<State> r;
     r.states = {start};
     r.came_from[start] = {start, ""};
@@ -173,7 +180,9 @@ struct LockState {
     bool busy = false;
 
     int inside() const { return static_cast<int>(std::count(at.begin(), at.end(), 'I')); }
-    friend bool operator<(const LockState& a, const LockState& b) { return std::tie(a.at, a.busy) < std::tie(b.at, b.busy); }
+    friend bool operator<(const LockState& a, const LockState& b) {
+        return std::tie(a.at, a.busy) < std::tie(b.at, b.busy);
+    }
 };
 
 /// Everything that can happen next. Threads that have to wait change nothing, so they are left out.
@@ -183,14 +192,16 @@ inline std::vector<std::pair<std::string, LockState>> lock_steps(Lock lock, cons
         const std::string name(1, static_cast<char>('A' + i));
         const auto then = [&](const std::string& what, char at, bool busy) {
             LockState t = s;
-            t.at[i] = at, t.busy = busy;
+            t.at[i] = at;
+            t.busy = busy;
             out.push_back({name + what, t});
         };
         if (s.at[i] == '.' && !s.busy && lock == Lock::look_then_set) then(" looks: free", 's', s.busy);
         if (s.at[i] == '.' && !s.busy && lock != Lock::look_then_set) then(" takes the lock", 'I', true);
         if (s.at[i] == 's') then(" takes the lock", 'I', true);
         if (s.at[i] == 'I') then(" leaves", '.', false);
-        if (s.at[i] == 'I' && s.busy && lock == Lock::lease) then(" is still inside, but its lease runs out", 'I', false);
+        if (s.at[i] == 'I' && s.busy && lock == Lock::lease)
+            then(" is still inside, but its lease runs out", 'I', false);
     }
     return out;
 }
@@ -203,15 +214,21 @@ struct CountState {
     std::vector<int> held;
     int x = 0;
 
-    friend bool operator<(const CountState& a, const CountState& b) { return std::tie(a.held, a.x) < std::tie(b.held, b.x); }
+    friend bool operator<(const CountState& a, const CountState& b) {
+        return std::tie(a.held, a.x) < std::tie(b.held, b.x);
+    }
 };
 inline std::vector<std::pair<std::string, CountState>> count_steps(const CountState& s) {
     std::vector<std::pair<std::string, CountState>> out;
     for (std::size_t i = 0; i < s.held.size(); ++i) {
         CountState t = s;
-        if (s.held[i] == -1) t.held[i] = s.x;
-        else if (s.held[i] >= 0) t.x = s.held[i] + 1, t.held[i] = -2;
-        else continue;
+        if (s.held[i] == -1)
+            t.held[i] = s.x;
+        else if (s.held[i] >= 0) {
+            t.x = s.held[i] + 1;
+            t.held[i] = -2;
+        } else
+            continue;
         out.push_back({std::string(1, static_cast<char>('A' + i)) + (s.held[i] == -1 ? " reads" : " writes"), t});
     }
     return out;
@@ -227,7 +244,8 @@ struct TokenBucket {
     bool allow(double now) {
         tokens = std::min(size, tokens + (now - last) * rate);
         last = now;
-        if (tokens < 1 - 1e-9) return false;  // the small margin forgives rounding, or 1/3 + 1/3 + 1/3 could be too little
+        if (tokens < 1 - 1e-9)
+            return false;  // the small margin forgives rounding, or 1/3 + 1/3 + 1/3 could be too little
         tokens -= 1;
         return true;
     }
@@ -260,7 +278,8 @@ inline std::map<int, int> space_saving(const std::vector<int>& stream, int k) {
     std::map<int, int> count;
     for (const int x : stream) {
         if (!count.contains(x) && static_cast<int>(count.size()) == k) {
-            const auto least = std::min_element(count.begin(), count.end(), [](const auto& a, const auto& b) { return a.second < b.second; });
+            const auto least = std::min_element(count.begin(), count.end(),
+                                                [](const auto& a, const auto& b) { return a.second < b.second; });
             const int n = least->second;
             count.erase(least);
             count[x] = n;

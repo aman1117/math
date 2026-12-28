@@ -64,12 +64,17 @@ inline double squared_error(const ArrD& S, const ArrD& y) { return 0.5 * sum(squ
 inline ArrD squared_error_grad(const ArrD& S, const ArrD& y) { return S - y; }
 
 /// Softmax and cross-entropy, averaged over the examples. Its gradient for the scores is (P - Y) / N.
-inline double cross_entropy(const ArrD& S, const ArrD& y) { return -sum(y * log(softmax(S))) / static_cast<double>(S.dim(0)); }
-inline ArrD cross_entropy_grad(const ArrD& S, const ArrD& y) { return (softmax(S) - y) / static_cast<double>(S.dim(0)); }
+inline double cross_entropy(const ArrD& S, const ArrD& y) {
+    return -sum(y * log(softmax(S))) / static_cast<double>(S.dim(0));
+}
+inline ArrD cross_entropy_grad(const ArrD& S, const ArrD& y) {
+    return (softmax(S) - y) / static_cast<double>(S.dim(0));
+}
 
 /// The cross-entropy as a function of one weight, w21, with all others fixed. A template, because the
 /// lesson on checking compares the rounding errors of float and double.
-template <class T> T loss_of_w21(T w21) {
+template <class T>
+T loss_of_w21(T w21) {
     const Net net;
     Array<T> W = net.W.as<T>();
     W(1, 0) = w21;
@@ -139,7 +144,8 @@ inline ArrD clip_by_length(const ArrD& g, double limit) { return g * std::min(1.
 // ---------------------------------------------------------------- checking
 
 /// Measure a gradient: nudge every number of `at` both ways and see how much loss() changes.
-template <class Loss> ArrD measured(const Loss& loss, ArrD& at, double step = 1e-5) {
+template <class Loss>
+ArrD measured(const Loss& loss, ArrD& at, double step = 1e-5) {
     ArrD g(at.shape());
     for (i64 i = 0; i < at.size(); ++i) {
         const double old = at[i];

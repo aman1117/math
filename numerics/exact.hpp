@@ -28,7 +28,8 @@ class BigInt {
   public:
     BigInt(i64 v = 0) {  // NOLINT: whole numbers convert on purpose
         negative_ = v < 0;
-        for (u64 m = negative_ ? 0 - static_cast<u64>(v) : static_cast<u64>(v); m; m >>= 32) d_.push_back(static_cast<u32>(m));
+        for (u64 m = negative_ ? 0 - static_cast<u64>(v) : static_cast<u64>(v); m; m >>= 32)
+            d_.push_back(static_cast<u32>(m));
     }
 
     bool is_zero() const { return d_.empty(); }
@@ -107,7 +108,8 @@ class BigInt {
             parts.push_back(std::to_string(r));
         }
         std::string s = negative_ ? "-" : "";
-        for (std::size_t i = parts.size(); i-- > 0;) s += i + 1 == parts.size() ? parts[i] : std::string(9 - parts[i].size(), '0') + parts[i];
+        for (std::size_t i = parts.size(); i-- > 0;)
+            s += i + 1 == parts.size() ? parts[i] : std::string(9 - parts[i].size(), '0') + parts[i];
         return s;
     }
 
@@ -156,7 +158,10 @@ struct Fraction {
     explicit Fraction(BigInt whole) : n(std::move(whole)), d(1) {}
     Fraction(BigInt top, BigInt bottom) : n(std::move(top)), d(std::move(bottom)) {
         if (d.is_zero()) throw std::domain_error("a fraction with the bottom 0");
-        if (d.is_negative()) n = -n, d = -d;
+        if (d.is_negative()) {
+            n = -n;
+            d = -d;
+        }
     }
     /// Exactly the number that a double holds: a whole number times a power of 2.
     static Fraction of(double x) {
@@ -181,12 +186,17 @@ struct Fraction {
         // Scale so that the quotient has 63 or 64 bits, then divide bit by bit.
         const int shift = 63 - (n.bit_length() - d.bit_length());
         BigInt rest = n.is_negative() ? -n : n, bottom = d;
-        if (shift > 0) rest = rest.shifted_left(shift);
-        else bottom = bottom.shifted_left(-shift);
+        if (shift > 0)
+            rest = rest.shifted_left(shift);
+        else
+            bottom = bottom.shifted_left(-shift);
         u64 q = 0;
         for (int i = 63; i >= 0; --i) {
             const BigInt part = bottom.shifted_left(i);
-            if (BigInt::compare_size(part, rest) <= 0) rest = rest - part, q |= 1ull << i;
+            if (BigInt::compare_size(part, rest) <= 0) {
+                rest = rest - part;
+                q |= 1ull << i;
+            }
         }
         if (!rest.is_zero()) q |= 1;  // "a little more than q": decides between two neighbours in the middle
         const double x = std::ldexp(static_cast<double>(q), -shift);

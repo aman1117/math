@@ -22,13 +22,14 @@ RunResult run_program(const std::vector<std::string>& command, const std::string
 /// A program running in the background; its output goes where ours goes.
 class Child {
   public:
-    explicit Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env = {}, bool quiet = false);
+    explicit Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env = {},
+                   bool quiet = false);
     Child(Child&& o) noexcept : handle_(o.handle_) { o.handle_ = -1; }
     ~Child();
     Child(const Child&) = delete;
     int wait();
-    void stop();   ///< ask it to end (SIGTERM on Linux and macOS) and wait for it
-    void kill();   ///< end it at once, like a power cut: it cannot clean up
+    void stop();  ///< ask it to end (SIGTERM on Linux and macOS) and wait for it
+    void kill();  ///< end it at once, like a power cut: it cannot clean up
 
   private:
     std::intptr_t handle_ = -1;

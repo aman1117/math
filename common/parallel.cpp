@@ -46,10 +46,13 @@ class Pool {
 
     void run(std::int64_t chunks, const std::function<void(std::int64_t)>& job) {
         const std::lock_guard one_at_a_time(submit_);
-        const int helpers = static_cast<int>(std::min<std::int64_t>(chunks - 1, static_cast<std::int64_t>(threads_.size())));
+        const int helpers =
+            static_cast<int>(std::min<std::int64_t>(chunks - 1, static_cast<std::int64_t>(threads_.size())));
         {
             const std::lock_guard lock(m_);
-            job_ = &job, chunks_ = chunks, next_ = 0;
+            job_ = &job;
+            chunks_ = chunks;
+            next_ = 0;
             running_ = 0;
             open_.store(helpers, std::memory_order_release);
         }
@@ -79,7 +82,8 @@ class Pool {
                 if (stop_) return;
                 open_.fetch_sub(1);
                 ++running_;
-                job = job_, chunks = chunks_;
+                job = job_;
+                chunks = chunks_;
             }
             work(*job, chunks);
             {
@@ -118,7 +122,8 @@ void set_num_threads(int n) { wanted = std::max(1, n); }
 
 void parallel_for(std::int64_t n, std::int64_t grain, const std::function<void(std::int64_t, std::int64_t)>& body) {
     if (n <= 0) return;
-    const std::int64_t pieces = std::min<std::int64_t>(num_threads(), (n + grain - 1) / std::max<std::int64_t>(1, grain));
+    const std::int64_t pieces =
+        std::min<std::int64_t>(num_threads(), (n + grain - 1) / std::max<std::int64_t>(1, grain));
     if (pieces <= 1 || inside) {
         body(0, n);
         return;

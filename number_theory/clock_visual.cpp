@@ -44,8 +44,12 @@ void division() {
     print("STEP 1: walk 17 steps around a clock with 5 hours.\n");
     std::string steps = "  steps  ", hours = "  hour   ";
     for (int i = 0; i <= 17; ++i) {
-        if (i > 0 && i % 5 == 0) steps += "│", hours += "│";
-        steps += f("{:>3d}", i), hours += i == 17 ? green(f("{:>3d}", i % 5)) : f("{:>3d}", i % 5);
+        if (i > 0 && i % 5 == 0) {
+            steps += "│";
+            hours += "│";
+        }
+        steps += f("{:>3d}", i);
+        hours += i == 17 ? green(f("{:>3d}", i % 5)) : f("{:>3d}", i % 5);
     }
     print("{}\n{}\n", steps, hours);
     print("  You pass 3 full rounds and stop at hour 2:  17 = 3 · 5 + {}.", green("2"));
@@ -56,12 +60,17 @@ void division() {
 void servers(i64 n) {
     print("STEP 2: {} servers. A key with the hash value h lives on server h % {}.\n", n, n);
     print("  Now you add one server and write h % {}. The new server should take over a share of", n + 1);
-    print("  1/{} of the keys. Guess first: how many of the first {} hash values change their server?", n + 1, n * (n + 1));
+    print("  1/{} of the keys. Guess first: how many of the first {} hash values change their server?", n + 1,
+          n * (n + 1));
     pause("\n  [Enter] show me ");
     print("\n  {:>4s}   {:<10s}   {:<10s}", "h", f("h % {}", n), f("h % {}", n + 1));
-    for (i64 h = 0; h < n * (n + 1); ++h) print("  {:>4d}   {}  →  {}   {}", h, server(h % n), server(h % (n + 1)), h % n == h % (n + 1) ? green("stays") : red("moves"));
-    print("\n  Only {} of {} stay. {} of the keys move, although 1/{} would be enough.", n, n * (n + 1), bold(f("{:.0f}%", 100.0 * static_cast<double>(n) / static_cast<double>(n + 1))), n + 1);
-    print("  At h = {} the whole table starts again, because {} is a multiple of {} and of {}.", n * (n + 1), n * (n + 1), n, n + 1);
+    for (i64 h = 0; h < n * (n + 1); ++h)
+        print("  {:>4d}   {}  →  {}   {}", h, server(h % n), server(h % (n + 1)),
+              h % n == h % (n + 1) ? green("stays") : red("moves"));
+    print("\n  Only {} of {} stay. {} of the keys move, although 1/{} would be enough.", n, n * (n + 1),
+          bold(f("{:.0f}%", 100.0 * static_cast<double>(n) / static_cast<double>(n + 1))), n + 1);
+    print("  At h = {} the whole table starts again, because {} is a multiple of {} and of {}.", n * (n + 1),
+          n * (n + 1), n, n + 1);
 }
 
 void two_clocks(i64 n) {
@@ -79,8 +88,10 @@ void two_clocks(i64 n) {
         }
         print();
     }
-    print("\n  {} numbers, {} cells, and every cell gets exactly one of them. A key stays only in a cell", n * (n + 1), n * (n + 1));
-    print("  where both clocks show the same hour (green). That is {} cells of {}, a share of 1/{}.", n, n * (n + 1), n + 1);
+    print("\n  {} numbers, {} cells, and every cell gets exactly one of them. A key stays only in a cell", n * (n + 1),
+          n * (n + 1));
+    print("  where both clocks show the same hour (green). That is {} cells of {}, a share of 1/{}.", n, n * (n + 1),
+          n + 1);
     print("  In general 1/(n+1) stay and n/(n+1) move: the more servers you have, the worse it gets.");
 }
 
@@ -89,7 +100,8 @@ void jumps() {
     for (const i64 skip : {4, 5}) {
         const std::vector<i64> seen = walk(12, skip);
         std::string dial;
-        for (i64 h = 0; h < 12; ++h) dial += std::find(seen.begin(), seen.end(), h) != seen.end() ? green(" ●") : dim(" ·");
+        for (i64 h = 0; h < 12; ++h)
+            dial += std::find(seen.begin(), seen.end(), h) != seen.end() ? green(" ●") : dim(" ·");
         print("  jump by {}:  {}   {:>2d} of 12 hours: {}", skip, dial, seen.size(), row(seen));
     }
     print("\n  4 divides 4 and 12, so the walk only sees multiples of 4. Only 1 divides both 5 and 12, and");
@@ -97,7 +109,9 @@ void jumps() {
     std::string a = "  jump                   ", b = "  largest common divisor ", c = "  hours visited          ";
     for (i64 skip = 1; skip < 12; ++skip) {
         const i64 g = std::gcd(skip, i64{12});
-        a += f("{:>5d}", skip), b += f("{:>5d}", g), c += g == 1 ? green(f("{:>5d}", 12 / g)) : f("{:>5d}", 12 / g);
+        a += f("{:>5d}", skip);
+        b += f("{:>5d}", g);
+        c += g == 1 ? green(f("{:>5d}", 12 / g)) : f("{:>5d}", 12 / g);
     }
     print("{}\n{}\n{}\n", a, b, c);
     print("  A table with a prime number of slots, such as 7, has no such trap: every jump visits all of it.");
@@ -107,7 +121,10 @@ void jumps() {
 void multiply() {
     print("STEP 5: 7 hours, and now multiply every hour from 1 to 6 by 3.\n");
     std::vector<i64> x, y;
-    for (i64 i = 1; i < 7; ++i) x.push_back(i), y.push_back(3 * i % 7);
+    for (i64 i = 1; i < 7; ++i) {
+        x.push_back(i);
+        y.push_back(3 * i % 7);
+    }
     print("  x            {}", row(x));
     print("  3x mod 7     {}", row(y));
     print("\n  The same six numbers in another order! (They are the stops of the walk you just saw.)");
@@ -125,12 +142,16 @@ void agree_on_a_secret() {
     const u64 A = pow_mod(g, a, p), B = pow_mod(g, b, p);
     print("STEP 6: Alice and Bob need a common secret, but everybody can read their messages.\n");
     print("  Public, for everybody:   p = {}, g = {}\n", p, g);
-    print("  Alice picks a = {}         {}      sends  5^{} mod 23 = {}", red(std::to_string(a)), dim("(tells nobody)"), a, bold(std::to_string(A)));
-    print("  Bob picks   b = {}        {}      sends  5^{} mod 23 = {}\n", red(std::to_string(b)), dim("(tells nobody)"), b, bold(std::to_string(B)));
+    print("  Alice picks a = {}         {}      sends  5^{} mod 23 = {}", red(std::to_string(a)), dim("(tells nobody)"),
+          a, bold(std::to_string(A)));
+    print("  Bob picks   b = {}        {}      sends  5^{} mod 23 = {}\n", red(std::to_string(b)),
+          dim("(tells nobody)"), b, bold(std::to_string(B)));
     print("  Alice computes  {}^{}  mod 23 = {}", B, a, green(std::to_string(pow_mod(B, a, p))));
-    print("  Bob computes     {}^{} mod 23 = {}      the same number: both are 5^(6·15)\n", A, b, green(std::to_string(pow_mod(A, b, p))));
+    print("  Bob computes     {}^{} mod 23 = {}      the same number: both are 5^(6·15)\n", A, b,
+          green(std::to_string(pow_mod(A, b, p))));
     print("  Nobody has to calculate 5^15 = 30,517,578,125. Square again and again, and keep remainders:");
-    print("      5² = 25 → {}    5⁴ → {}² → {}    5⁸ → {}² → {}", pow_mod(g, 2, p), pow_mod(g, 2, p), pow_mod(g, 4, p), pow_mod(g, 4, p), pow_mod(g, 8, p));
+    print("      5² = 25 → {}    5⁴ → {}² → {}    5⁸ → {}² → {}", pow_mod(g, 2, p), pow_mod(g, 2, p), pow_mod(g, 4, p),
+          pow_mod(g, 4, p), pow_mod(g, 8, p));
     print("      15 = 8 + 4 + 2 + 1, so 5^15 → 16 · 4 · 2 · 5 = 640 → {}\n", B);
     std::string listener = "  A listener knows 23, 5, 8 and 19 and tries every exponent:  ";
     for (u64 x = 1; x <= a; ++x) listener += f("{}→{} ", x, pow_mod(g, x, p));
@@ -144,10 +165,13 @@ void two_keys(u64 message) {
     constexpr u64 d = static_cast<u64>(inverse_mod(e, (p - 1) * (q - 1)));
     print("STEP 7: a lock with two keys. Take two primes, 3 and 11.\n");
     print("  Public:   n = 3 · 11 = {}   and   e = {}", n, e);
-    print("  Secret:   d = {}, because e · d = {} leaves the remainder 1 when divided by (3-1) · (11-1) = {}\n", red(std::to_string(d)), e * d, (p - 1) * (q - 1));
+    print("  Secret:   d = {}, because e · d = {} leaves the remainder 1 when divided by (3-1) · (11-1) = {}\n",
+          red(std::to_string(d)), e * d, (p - 1) * (q - 1));
     const u64 c = pow_mod(message, e, n);
-    print("  Message {}.   Lock it with e:   {}^{} mod {} = {}", bold(std::to_string(message)), message, e, n, yellow(std::to_string(c)));
-    print("  {}            Open it with d:   {}^{} mod {} = {}\n", repeat(" ", std::to_string(message).size()), c, d, n, green(std::to_string(pow_mod(c, d, n))));
+    print("  Message {}.   Lock it with e:   {}^{} mod {} = {}", bold(std::to_string(message)), message, e, n,
+          yellow(std::to_string(c)));
+    print("  {}            Open it with d:   {}^{} mod {} = {}\n", repeat(" ", std::to_string(message).size()), c, d, n,
+          green(std::to_string(pow_mod(c, d, n))));
     print("  Does it work for every message? All 33 of them:\n");
     int back = 0;
     for (const u64 first : {0, 11, 22}) {
@@ -155,7 +179,9 @@ void two_keys(u64 message) {
         for (u64 x = first; x < first + 11; ++x) {
             const u64 y = pow_mod(x, e, n), z = pow_mod(y, d, n);
             back += z == x;
-            m += f("{:>4d}", x), locked += yellow(f("{:>4d}", y)), opened += green(f("{:>4d}", z));
+            m += f("{:>4d}", x);
+            locked += yellow(f("{:>4d}", y));
+            opened += green(f("{:>4d}", z));
         }
         print("{}\n{}\n{}\n", m, locked, opened);
     }

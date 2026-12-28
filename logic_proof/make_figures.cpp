@@ -17,7 +17,8 @@ using namespace logic_proof;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d9efd9", PALE_RED = "#fbd5d5", PALE_GREY = "#f1f1f1";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d9efd9", PALE_RED = "#fbd5d5",
+                  PALE_GREY = "#f1f1f1";
 
 void save(Figure& fig, const std::string& name) { fig.save("logic_proof/images/" + name + ".svg"); }
 
@@ -36,16 +37,19 @@ void fig_if_then() {
         std::vector<int> bits;
         double x;
     };
-    const std::vector<Key> added = {{"cat", {1, 4, 6}, 2.4}, {"dog", {2, 4, 7}, 5.6}}, asked = {{"cow", {1, 2, 5}, 2.4}, {"hen", {1, 2, 7}, 5.6}};
+    const std::vector<Key> added = {{"cat", {1, 4, 6}, 2.4}, {"dog", {2, 4, 7}, 5.6}},
+                           asked = {{"cow", {1, 2, 5}, 2.4}, {"hen", {1, 2, 7}, 5.6}};
     std::vector<int> bit(8, 0);
-    for (const Key& k : added) for (const int b : k.bits) bit[static_cast<std::size_t>(b)] = 1;
+    for (const Key& k : added)
+        for (const int b : k.bits) bit[static_cast<std::size_t>(b)] = 1;
     Figure fig(12.5, 4.8);
     auto ax = fig.subplots(1, 2, {.width_ratios = {1.05, 1}});
     Axes& a = *ax[0];
     canvas(a, -0.2, 8.2, -3.5, 4.1);
     for (int b = 0; b < 8; ++b) {
         a.rect(b, 0, 1, 1, fc(bit[static_cast<std::size_t>(b)] ? PALE : "white"), ec("#555555"), lw(1.2));
-        a.text(b + 0.5, 0.5, f("{}", bit[static_cast<std::size_t>(b)]), ha("center"), va("center"), fontsize(13), bold());
+        a.text(b + 0.5, 0.5, f("{}", bit[static_cast<std::size_t>(b)]), ha("center"), va("center"), fontsize(13),
+               bold());
         a.text(b + 0.94, 0.09, f("{}", b), ha("right"), va("bottom"), fontsize(9), color(GREY));
     }
     for (const Key& k : added) {
@@ -85,7 +89,8 @@ void fig_if_then() {
     save(fig, "if_then");
 }
 
-// ---------------------------------------------------------------- 2. for every write a machine, or one machine for every write
+// ---------------------------------------------------------------- 2. for every write a machine, or one machine for
+// every write
 
 void fig_every_some() {
     Figure fig(12, 3.4);
@@ -104,21 +109,29 @@ void fig_every_some() {
             a.text(w - 0.5, 3.15, f("write {}", w), ha("center"), fontsize(10), color(copies >= 2 ? "black" : GREY));
             for (std::size_t m = 0; m < 3; ++m) {
                 const double y = 2 - static_cast<double>(m);
-                if (has[m].count(w)) a.rect(w - 0.95, y + 0.08, 0.9, 0.84, fc(copies >= 2 ? PALE : PALE_GREY), ec(copies >= 2 ? BLUE : GREY), lw(1.4));
-                else if (panel == 0) a.rect(w - 0.95, y + 0.08, 0.9, 0.84, fc("white"), ec(RED), ls("--"), lw(1.4));
+                if (has[m].count(w))
+                    a.rect(w - 0.95, y + 0.08, 0.9, 0.84, fc(copies >= 2 ? PALE : PALE_GREY),
+                           ec(copies >= 2 ? BLUE : GREY), lw(1.4));
+                else if (panel == 0)
+                    a.rect(w - 0.95, y + 0.08, 0.9, 0.84, fc("white"), ec(RED), ls("--"), lw(1.4));
             }
         }
         for (std::size_t m = 0; m < 3; ++m) {
             const double y = 2.5 - static_cast<double>(m);
             a.text(-0.15, y, "machine " + machine[m], ha("right"), va("center"), fontsize(10.5), bold());
             std::vector<int> missing;
-            for (int w = 1; w <= (panel == 0 ? 3 : 4); ++w) if (!has[m].count(w)) missing.push_back(w);
+            for (int w = 1; w <= (panel == 0 ? 3 : 4); ++w)
+                if (!has[m].count(w)) missing.push_back(w);
             const bool all = missing.empty();
-            std::string note = all ? "has every acknowledged write" : f("misses {} {}", missing.size() == 1 ? "write" : "writes", missing[0]);
+            std::string note = all ? "has every acknowledged write"
+                                   : f("misses {} {}", missing.size() == 1 ? "write" : "writes", missing[0]);
             if (missing.size() > 1) note += f(" and {}", missing[1]);
             a.text(writes + 0.25, y, note, va("center"), fontsize(10), color(all ? GREEN : RED));
         }
-        a.text(-1.7, -0.4, panel == 0 ? "Every column has two machines. No row is complete." : "Write 5 is on one machine only, so it is not acknowledged yet.", fontsize(10.5), va("center"));
+        a.text(-1.7, -0.4,
+               panel == 0 ? "Every column has two machines. No row is complete."
+                          : "Write 5 is on one machine only, so it is not acknowledged yet.",
+               fontsize(10.5), va("center"));
         a.set_title(panel == 0 ? "Any two machines store a write" : "Every machine stores the writes in order", bold());
     }
     save(fig, "every_some");
@@ -138,18 +151,27 @@ void fig_more_memory() {
         for (std::size_t i = 0; i < trace.size(); ++i) {
             const double x = static_cast<double>(i);
             const bool hit = c.access(trace[i]);
-            a.text(x + 0.5, slots + 0.5, f("{}", trace[i]), ha("center"), va("center"), fontsize(12), bold(), color(hit ? GREEN : RED));
+            a.text(x + 0.5, slots + 0.5, f("{}", trace[i]), ha("center"), va("center"), fontsize(12), bold(),
+                   color(hit ? GREEN : RED));
             for (int s = 0; s < slots; ++s) {
                 const bool full = s < c.used, fresh = !hit && s == c.used - 1;
-                a.rect(x + 0.06, s, 0.88, 0.92, fc(fresh ? PALE_RED : full ? PALE : "white"), ec(full ? "#8899bb" : "#cccccc"), lw(1));
-                if (full) a.text(x + 0.5, s + 0.46, f("{}", c.key[static_cast<std::size_t>(s)]), ha("center"), va("center"), fontsize(11));
+                a.rect(x + 0.06, s, 0.88, 0.92,
+                       fc(fresh  ? PALE_RED
+                          : full ? PALE
+                                 : "white"),
+                       ec(full ? "#8899bb" : "#cccccc"), lw(1));
+                if (full)
+                    a.text(x + 0.5, s + 0.46, f("{}", c.key[static_cast<std::size_t>(s)]), ha("center"), va("center"),
+                           fontsize(11));
             }
         }
         a.text(-0.2, slots + 0.5, "request", ha("right"), va("center"), fontsize(10.5));
         a.text(-0.2, 0.46, "goes next", ha("right"), va("center"), fontsize(10.5), color(GREY));
-        a.text(12.35, slots / 2.0, f("{} slots:\n{} misses", slots, c.misses), va("center"), fontsize(12.5), bold(), color(panel ? RED : "black"));
+        a.text(12.35, slots / 2.0, f("{} slots:\n{} misses", slots, c.misses), va("center"), fontsize(12.5), bold(),
+               color(panel ? RED : "black"));
     }
-    ax[0]->set_title("The same 12 requests (red: miss, green: hit). FIFO throws out the key that came in first", bold());
+    ax[0]->set_title("The same 12 requests (red: miss, green: hit). FIFO throws out the key that came in first",
+                     bold());
     save(fig, "more_memory");
 }
 
@@ -170,15 +192,23 @@ void fig_ten_orders() {
         a.text(-0.12, y + 0.48, f("{}", i + 1), ha("right"), va("center"), fontsize(10.5), color(GREY));
         for (std::size_t k = 0; k < orders[i].size(); ++k) {
             const auto p = static_cast<std::size_t>(orders[i][k]);
-            a.rect(static_cast<double>(k) * 1.25 + 0.05, y + 0.1, 1.15, 0.76, fc(p == 0 ? PALE : PALE_ORANGE), ec(p == 0 ? BLUE : ORANGE), lw(1.1));
-            a.text(static_cast<double>(k) * 1.25 + 0.625, y + 0.48, step[p][done[p]++], ha("center"), va("center"), fontsize(10.5));
+            a.rect(static_cast<double>(k) * 1.25 + 0.05, y + 0.1, 1.15, 0.76, fc(p == 0 ? PALE : PALE_ORANGE),
+                   ec(p == 0 ? BLUE : ORANGE), lw(1.1));
+            a.text(static_cast<double>(k) * 1.25 + 0.625, y + 0.48, step[p][done[p]++], ha("center"), va("center"),
+                   fontsize(10.5));
         }
-        a.text(6.55, y + 0.48, end == Cached::nothing ? "nothing" : bad ? "the OLD value" : "the new value", va("center"), fontsize(10.5), color(bad ? RED : "black"), bad ? bold() : fontsize(10.5));
+        a.text(6.55, y + 0.48,
+               end == Cached::nothing ? "nothing"
+               : bad                  ? "the OLD value"
+                                      : "the new value",
+               va("center"), fontsize(10.5), color(bad ? RED : "black"), bad ? bold() : fontsize(10.5));
     }
     a.rect(0.05, 10.72, 0.3, 0.36, fc(PALE), ec(BLUE), lw(1.1));
-    a.text(0.45, 10.9, "reader: look in the cache, read the database, store in the cache", va("center"), fontsize(10.5), color(BLUE));
+    a.text(0.45, 10.9, "reader: look in the cache, read the database, store in the cache", va("center"), fontsize(10.5),
+           color(BLUE));
     a.rect(0.05, 10.12, 0.3, 0.36, fc(PALE_ORANGE), ec(ORANGE), lw(1.1));
-    a.text(0.45, 10.3, "writer: change the database, delete from the cache", va("center"), fontsize(10.5), color(ORANGE));
+    a.text(0.45, 10.3, "writer: change the database, delete from the cache", va("center"), fontsize(10.5),
+           color(ORANGE));
     a.text(6.55, 10.3, "the cache then holds", va("center"), fontsize(10.5), color(GREY));
     save(fig, "ten_orders");
 }
@@ -192,9 +222,18 @@ void fig_six_votes() {
     for (int i = 0; i < 6; ++i) {
         const double x = i * 1.55 + (i >= 3 ? 0.55 : 0);
         const bool exists = i < 5, first = i < 3;
-        a.rect(x, 0, 1.3, 1.1, fc(!exists ? "white" : first ? PALE : PALE_ORANGE), ec(!exists ? RED : first ? BLUE : ORANGE), ls(exists ? "-" : "--"), lw(1.8));
-        a.text(x + 0.65, 0.55, exists ? f("vote {}", i + 1) : "vote 6 ?", ha("center"), va("center"), fontsize(11.5), color(exists ? "black" : RED), bold());
-        a.text(x + 0.65, -0.3, exists ? f("server {}", i + 1) : "nobody left", ha("center"), va("top"), fontsize(10.5), color(exists ? GREY : RED));
+        a.rect(x, 0, 1.3, 1.1,
+               fc(!exists ? "white"
+                  : first ? PALE
+                          : PALE_ORANGE),
+               ec(!exists ? RED
+                  : first ? BLUE
+                          : ORANGE),
+               ls(exists ? "-" : "--"), lw(1.8));
+        a.text(x + 0.65, 0.55, exists ? f("vote {}", i + 1) : "vote 6 ?", ha("center"), va("center"), fontsize(11.5),
+               color(exists ? "black" : RED), bold());
+        a.text(x + 0.65, -0.3, exists ? f("server {}", i + 1) : "nobody left", ha("center"), va("top"), fontsize(10.5),
+               color(exists ? GREY : RED));
     }
     a.text(2.2, 1.42, "3 votes for the first winner", ha("center"), fontsize(11), color(BLUE));
     a.text(7.4, 1.42, "3 votes for the second winner", ha("center"), fontsize(11), color(ORANGE));
@@ -231,8 +270,10 @@ void fig_same_view() {
         }
         a.text(-3, -0.75, "If it sends again:", va("center"), fontsize(11));
         a.text(-3, -1.75, "If it gives up:", va("center"), fontsize(11));
-        a.text(2.1, -0.75, world == 0 ? "the message arrives once" : "it can arrive TWICE", va("center"), fontsize(11), color(world == 0 ? GREEN : RED), bold());
-        a.text(2.1, -1.75, world == 0 ? "it NEVER arrives" : "the message arrived once", va("center"), fontsize(11), color(world == 0 ? RED : GREEN), bold());
+        a.text(2.1, -0.75, world == 0 ? "the message arrives once" : "it can arrive TWICE", va("center"), fontsize(11),
+               color(world == 0 ? GREEN : RED), bold());
+        a.text(2.1, -1.75, world == 0 ? "it NEVER arrives" : "the message arrived once", va("center"), fontsize(11),
+               color(world == 0 ? RED : GREEN), bold());
         a.set_title(world == 0 ? "World 1: the message is lost" : "World 2: the reply is lost", bold());
     }
     save(fig, "same_view");
@@ -261,10 +302,13 @@ void fig_growing() {
             const double x = static_cast<double>(s) * 1.25;
             const bool fresh = n > 1 && s == n - 1;
             for (std::size_t k = 0; k < server[s].size(); ++k) {
-                a.rect(x, static_cast<double>(k), 1, 0.9, fc(fresh ? PALE_ORANGE : PALE), ec(fresh ? ORANGE : BLUE), lw(1));
-                a.text(x + 0.5, static_cast<double>(k) + 0.43, f("{}", server[s][k]), ha("center"), va("center"), fontsize(9.5));
+                a.rect(x, static_cast<double>(k), 1, 0.9, fc(fresh ? PALE_ORANGE : PALE), ec(fresh ? ORANGE : BLUE),
+                       lw(1));
+                a.text(x + 0.5, static_cast<double>(k) + 0.43, f("{}", server[s][k]), ha("center"), va("center"),
+                       fontsize(9.5));
             }
-            a.text(x + 0.5, static_cast<double>(server[s].size()) + 0.35, f("{}", server[s].size()), ha("center"), fontsize(12.5), bold(), color(fresh ? ORANGE : BLUE));
+            a.text(x + 0.5, static_cast<double>(server[s].size()) + 0.35, f("{}", server[s].size()), ha("center"),
+                   fontsize(12.5), bold(), color(fresh ? ORANGE : BLUE));
             a.text(x + 0.5, -0.35, f("S{}", s + 1), ha("center"), va("top"), fontsize(10.5));
         }
         a.set_title(n == 1 ? "1 server" : f("{} servers", n), bold());
@@ -280,24 +324,34 @@ void fig_lock_states() {
         bool busy;
         double x, y;
     };
-    const std::vector<Place> places = {{"..", false, 1.7, 3}, {"I.", true, 5.1, 4.7}, {".I", true, 5.1, 1.3}, {"I.", false, 10.7, 4.7}, {".I", false, 10.7, 1.3}, {"..", true, 10.7, 3}, {"II", true, 15.8, 3.9}, {"II", false, 15.8, 2.1}};
+    const std::vector<Place> places = {{"..", false, 1.7, 3},    {"I.", true, 5.1, 4.7},   {".I", true, 5.1, 1.3},
+                                       {"I.", false, 10.7, 4.7}, {".I", false, 10.7, 1.3}, {"..", true, 10.7, 3},
+                                       {"II", true, 15.8, 3.9},  {"II", false, 15.8, 2.1}};
     Figure fig(12.5, 5.2);
     Axes& a = fig.axes();
     canvas(a, -0.2, 17.9, -0.2, 7);
-    const auto zone = [&](double x, double w, const std::string& face, const std::string& edge, const std::string& title) {
+    const auto zone = [&](double x, double w, const std::string& face, const std::string& edge,
+                          const std::string& title) {
         a.rect(x, 0.1, w, 5.75, fc(face), ec(edge), lw(1.4), rounding(0.25), zorder(0.5));
         a.text(x + w / 2, 6.05, title, ha("center"), fontsize(11), color(edge), bold());
     };
     zone(0, 6.9, "#eef8ee", GREEN, "threads inside = busy");
     zone(8.85, 3.7, PALE_GREY, GREY, "at most one inside,\nbut not equal to busy");
     zone(14.1, 3.4, "#fdecec", RED, "two inside");
-    const auto find = [&](const LockState& s) { return *std::find_if(places.begin(), places.end(), [&](const Place& p) { return p.at == s.at && p.busy == s.busy; }); };
+    const auto find = [&](const LockState& s) {
+        return *std::find_if(places.begin(), places.end(),
+                             [&](const Place& p) { return p.at == s.at && p.busy == s.busy; });
+    };
     for (const Place& p : places) {
         const LockState s{p.at, p.busy};
         const int in = s.inside();
-        const std::string who = in == 0 ? "nobody inside" : in == 2 ? "A and B inside" : p.at[0] == 'I' ? "A inside" : "B inside";
+        const std::string who = in == 0          ? "nobody inside"
+                                : in == 2        ? "A and B inside"
+                                : p.at[0] == 'I' ? "A inside"
+                                                 : "B inside";
         const std::string edge = in == 2 ? RED : in == (p.busy ? 1 : 0) ? GREEN : GREY;
-        a.box(p.x, p.y, 2.75, 1.0, who + f("\nbusy = {}", p.busy ? 1 : 0), fc("white"), ec(edge), fontsize(10.5), lw(1.6));
+        a.box(p.x, p.y, 2.75, 1.0, who + f("\nbusy = {}", p.busy ? 1 : 0), fc("white"), ec(edge), fontsize(10.5),
+              lw(1.6));
         // The steps of the lock that start here: draw those that stay in the green zone or lead to two inside.
         for (const auto& [what, t] : lock_steps(Lock::exchange, s)) {
             const Place q = find(t);
@@ -306,8 +360,11 @@ void fig_lock_states() {
             const bool enters = t.inside() > in;
             if (stays && !enters) continue;  // drawn as the other end of the double arrow
             const double right = p.x + 1.42, left = q.x - 1.42;
-            if (stays) a.arrow({p.x + 0.4, p.y + (q.y > p.y ? 0.55 : -0.55)}, {left, q.y}, color(GREEN), arrowstyle("<->"), lw(1.8), shrink(0));
-            else a.arrow({right, p.y}, {left, q.y + (p.y > q.y ? 0.25 : -0.25)}, color(RED), lw(1.8), shrink(0));
+            if (stays)
+                a.arrow({p.x + 0.4, p.y + (q.y > p.y ? 0.55 : -0.55)}, {left, q.y}, color(GREEN), arrowstyle("<->"),
+                        lw(1.8), shrink(0));
+            else
+                a.arrow({right, p.y}, {left, q.y + (p.y > q.y ? 0.25 : -0.25)}, color(RED), lw(1.8), shrink(0));
         }
     }
     a.text(1.35, 4.45, "A enters\nor leaves", ha("center"), va("center"), fontsize(10), color(GREEN));
@@ -316,7 +373,8 @@ void fig_lock_states() {
     a.text(13.4, 1.75, "A enters", ha("center"), va("center"), fontsize(10), color(RED));
     for (const double y : {4.7, 1.3}) {
         a.arrow({6.5, y}, {9.3, y}, color(ORANGE), ls("--"), lw(2.2), shrink(0));
-        a.text(7.88, y + (y > 3 ? 0.38 : -0.38), "lease ends", ha("center"), va("center"), fontsize(10), color(ORANGE), bold());
+        a.text(7.88, y + (y > 3 ? 0.38 : -0.38), "lease ends", ha("center"), va("center"), fontsize(10), color(ORANGE),
+               bold());
     }
     save(fig, "lock_states");
 }
@@ -339,8 +397,12 @@ void fig_token_bucket() {
         TokenBucket b = bucket;
         Vec x = {0}, y = {0};
         for (const double t : sent)
-            if (b.allow(t)) x.insert(x.end(), {t, t}), y.insert(y.end(), {y.back(), y.back() + 1});
-        x.push_back(end), y.push_back(y.back());
+            if (b.allow(t)) {
+                x.insert(x.end(), {t, t});
+                y.insert(y.end(), {y.back(), y.back() + 1});
+            }
+        x.push_back(end);
+        y.push_back(y.back());
         a.plot(x, y, color(c), lw(width));
         return y.back();
     };
@@ -368,13 +430,17 @@ void fig_sandwich() {
     Random rng(2);
     std::vector<int> keys;
     std::vector<double> weight;
-    for (int i = 1; i <= 40; ++i) keys.push_back(i), weight.push_back(1.0 / i);
+    for (int i = 1; i <= 40; ++i) {
+        keys.push_back(i);
+        weight.push_back(1.0 / i);
+    }
     const std::vector<int> stream = rng.choices(keys, weight, N);
     std::map<int, int> truth, count = misra_gries(stream, k);
     for (const int x : stream) ++truth[x];
     std::vector<int> order;
     for (const auto& [key, n] : truth) order.push_back(key);
-    std::sort(order.begin(), order.end(), [&](int a, int b) { return std::pair(-truth[a], a) < std::pair(-truth[b], b); });
+    std::sort(order.begin(), order.end(),
+              [&](int a, int b) { return std::pair(-truth[a], a) < std::pair(-truth[b], b); });
     order.resize(14);
     Figure fig(10.5, 4.6);
     Axes& a = fig.axes();
@@ -387,13 +453,16 @@ void fig_sandwich() {
         a.rect(x - 0.3, low, 0.6, slack, fc(PALE), ec(BLUE), lw(1.1), zorder(2));
         a.plot({x - 0.3, x + 0.3}, {low, low}, color(BLUE), lw(3.2), zorder(3));
         a.plot({x}, {static_cast<double>(truth[order[i]])}, "o", color("black"), ms(7), zorder(4));
-        at.push_back(x), names.push_back(std::string(1, static_cast<char>('a' + i)));
+        at.push_back(x);
+        names.push_back(std::string(1, static_cast<char>('a' + i)));
     }
     const double top = truth[order[0]], low = count[order[0]];
-    a.annotate(f("counter + {:g}: never too low", slack), {0.33, low + slack}, {2.9, low + slack}, fontsize(10.5), color(BLUE));
+    a.annotate(f("counter + {:g}: never too low", slack), {0.33, low + slack}, {2.9, low + slack}, fontsize(10.5),
+               color(BLUE));
     a.annotate("the truth", {0.12, top}, {1.99, (2 * low + slack) / 2}, fontsize(10.5));
     a.annotate("the counter: never too high", {0.33, low}, {2.87, low}, fontsize(10.5), color(BLUE));
-    a.text(13.5, slack + 3, f("N/k = {:g}: every key above this line has a counter", slack), ha("right"), va("bottom"), fontsize(10.5), color(GREEN));
+    a.text(13.5, slack + 3, f("N/k = {:g}: every key above this line has a counter", slack), ha("right"), va("bottom"),
+           fontsize(10.5), color(GREEN));
     a.set_xticks(at, names);
     a.set_xlim(-0.7, 13.7);
     a.set_ylim(0, low + slack + 14);
@@ -411,7 +480,10 @@ void fig_top_k() {
     std::vector<int> scores = {}, all = {};
     for (int s = 10; s <= 99; ++s) scores.push_back(s);
     scores = rng.sample(scores, 18);
-    for (std::size_t i = 0; i < scores.size(); ++i) shard[i % 3].push_back(scores[i]), all.push_back(scores[i]);
+    for (std::size_t i = 0; i < scores.size(); ++i) {
+        shard[i % 3].push_back(scores[i]);
+        all.push_back(scores[i]);
+    }
     std::sort(all.rbegin(), all.rend());
     const std::set<int> best(all.begin(), all.begin() + 3);
     Figure fig(11, 4.6);
@@ -424,8 +496,10 @@ void fig_top_k() {
         a.text(x + 0.9, 6.95, f("shard {}", s + 1), ha("center"), fontsize(11.5), bold());
         for (std::size_t i = 0; i < 6; ++i) {
             const bool top = best.contains(shard[s][i]);
-            a.rect(x, 5.05 - static_cast<double>(i), 1.8, 0.86, fc(top ? PALE_ORANGE : "white"), ec(top ? ORANGE : "#aaaaaa"), lw(top ? 1.8 : 1), zorder(2));
-            a.text(x + 0.9, 5.48 - static_cast<double>(i), f("{}", shard[s][i]), ha("center"), va("center"), fontsize(11), zorder(3), color(i < 3 ? "black" : GREY));
+            a.rect(x, 5.05 - static_cast<double>(i), 1.8, 0.86, fc(top ? PALE_ORANGE : "white"),
+                   ec(top ? ORANGE : "#aaaaaa"), lw(top ? 1.8 : 1), zorder(2));
+            a.text(x + 0.9, 5.48 - static_cast<double>(i), f("{}", shard[s][i]), ha("center"), va("center"),
+                   fontsize(11), zorder(3), color(i < 3 ? "black" : GREY));
         }
     }
     a.text(3.6, 6.32, "each shard returns its own best 3", ha("center"), fontsize(10.5), color(BLUE));
@@ -435,7 +509,10 @@ void fig_top_k() {
         a.rect(11.3, 5.05 - static_cast<double>(i), 1.8, 0.86, fc(PALE_ORANGE), ec(ORANGE), lw(1.8));
         a.text(12.2, 5.48 - static_cast<double>(i), f("{}", all[i]), ha("center"), va("center"), fontsize(11));
     }
-    a.text(12.2, 2.45, "a document of the true top 3 has at most\n2 better ones anywhere, so at most 2\non its own shard: it is always returned", ha("center"), va("top"), fontsize(10.5));
+    a.text(12.2, 2.45,
+           "a document of the true top 3 has at most\n2 better ones anywhere, so at most 2\non its own shard: it is "
+           "always returned",
+           ha("center"), va("top"), fontsize(10.5));
     save(fig, "top_k");
 }
 
@@ -447,7 +524,10 @@ void fig_clean_runs() {
     const std::vector<std::pair<int, std::string>> runs = {{300, BLUE}, {3000, GREEN}, {30000, ORANGE}};
     for (const auto& [N, c] : runs) {
         Vec x, y;
-        for (double e = -5; e <= -0.7; e += 0.02) x.push_back(std::pow(10, e)), y.push_back(100 * std::pow(1 - x.back(), N));
+        for (double e = -5; e <= -0.7; e += 0.02) {
+            x.push_back(std::pow(10, e));
+            y.push_back(100 * std::pow(1 - x.back(), N));
+        }
         a.plot(x, y, color(c), lw(2.2));
         const double half = 1 - std::pow(0.5, 1.0 / N);
         a.text(half * 1.12, 52, f("{:,} runs", N), fontsize(10.5), color(c), bold());
@@ -456,7 +536,8 @@ void fig_clean_runs() {
     a.text(1.15e-5, 6.5, "5%", fontsize(10.5), color(RED), va("bottom"));
     const double seen = 100 * std::pow(0.99, 300), missed = 100 * std::pow(0.999, 300);
     a.plot({0.01, 0.001}, {seen, missed}, "o", color(BLUE), ms(9), zorder(4));
-    a.annotate(f("a bug in 1 of 1,000 runs:\n300 runs miss it with a chance of {:.0f}%", missed), {0.001, missed}, {0.012, 84}, fontsize(10.5));
+    a.annotate(f("a bug in 1 of 1,000 runs:\n300 runs miss it with a chance of {:.0f}%", missed), {0.001, missed},
+               {0.012, 84}, fontsize(10.5));
     a.annotate(f("a bug in 1 of 100 runs:\nonly {:.0f}%", seen), {0.01, seen}, {0.033, 27}, fontsize(10.5));
     a.set_xscale("log");
     a.set_xlim(1e-5, 0.1);

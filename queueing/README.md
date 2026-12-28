@@ -15,14 +15,16 @@ requests per second for 3 seconds are 600 requests" and $1 + \frac{1}{2} + \frac
 
 | Lesson | The question it answers |
 |---|---|
-| [Load, service time and utilisation](#load-service-time-and-utilisation) | How many servers does this traffic keep busy? |
-| [Little's law](#littles-law) | How many requests are inside at the same moment? |
+| ★ [Load, service time and utilisation](#load-service-time-and-utilisation) | How many servers does this traffic keep busy? |
+| ★ [Little's law](#littles-law) | How many requests are inside at the same moment? |
 | [Backlogs: queues as water tanks](#backlogs-queues-as-water-tanks) | The consumer was down for a minute. When has it caught up? |
 | [Why waiting explodes near full load](#why-waiting-explodes-near-full-load) | Why is a server at 95% so much slower than one at 80%? |
 | [Variability costs time](#variability-costs-time) | Same average, same load: why does one service wait 5 times longer? |
 | [Many servers and pooling](#many-servers-and-pooling) | How many connections does the pool need? |
 | [Rate limits and bursts](#rate-limits-and-bursts) | What does "100 per second with a burst of 20" let through? |
 | [Order, priority and fairness](#order-priority-and-fairness) | Who should go next, and what does it change? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

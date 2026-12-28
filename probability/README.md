@@ -16,13 +16,15 @@ $0.9^2 = 0.81$ and "23 people form $23 \cdot 22 / 2 = 253$ pairs" make sense to 
 | Lesson | The question it answers |
 |---|---|
 | [Counting equally likely outcomes](#counting-equally-likely-outcomes) | What does "a chance of 20%" mean, and how do I find the number? |
-| [Not, or, and](#not-or-and) | Two services have bad hours. How often is at least one of them down? |
+| ★ [Not, or, and](#not-or-and) | Two services have bad hours. How often is at least one of them down? |
 | [At least one](#at-least-one) | One server answer in 100 is slow. Why are most pages slow? |
-| [Independence and when it fails](#independence-and-when-it-fails) | Three copies, each up 99% of the time: is that really one failure in a million? |
+| ★ [Independence and when it fails](#independence-and-when-it-fails) | Three copies, each up 99% of the time: is that really one failure in a million? |
 | [Conditional probability](#conditional-probability) | Why does a cache look worse when I put another cache in front of it? |
 | [Bayes' rule with counts](#bayes-rule-with-counts) | The pager rings. How likely is it that something is really broken? |
 | [The birthday problem](#the-birthday-problem) | How many random ids can I hand out before two are equal? |
 | [Balls into bins](#balls-into-bins) | 1,000 random rows on 1,000 pages: how many pages does the database read? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

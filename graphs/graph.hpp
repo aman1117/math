@@ -46,7 +46,10 @@ class Graph {
     const std::vector<Arrow>& from(int v) const { return out_[v]; }
     void arrow(int a, int b, double cost = 1) { out_[a].push_back({b, cost}); }
     /// A road can be used in both directions, so it is two arrows.
-    void road(int a, int b, double cost = 1) { arrow(a, b, cost), arrow(b, a, cost); }
+    void road(int a, int b, double cost = 1) {
+        arrow(a, b, cost);
+        arrow(b, a, cost);
+    }
     i64 arrows() const {
         i64 n = 0;
         for (const auto& list : out_) n += static_cast<i64>(list.size());
@@ -56,7 +59,10 @@ class Graph {
     /// The number of a node with this name. A new name gets the next free number.
     int node(const std::string& name) {
         const auto [it, is_new] = numbers_.try_emplace(name, size());
-        if (is_new) names_.push_back(name), out_.emplace_back();
+        if (is_new) {
+            names_.push_back(name);
+            out_.emplace_back();
+        }
         return it->second;
     }
     std::string name(int v) const { return v < static_cast<int>(names_.size()) ? names_[v] : std::to_string(v); }
@@ -84,13 +90,16 @@ inline Graph read_graph(const std::string& text) {
             continue;
         }
         if (sign == 0 || sign + 1 >= std::min(word.size(), colon)) throw std::invalid_argument("not an edge: " + word);
-        const int a = g.node(word.substr(0, sign)), b = g.node(word.substr(sign + 1, colon == std::string::npos ? colon : colon - sign - 1));
+        const int a = g.node(word.substr(0, sign)),
+                  b = g.node(word.substr(sign + 1, colon == std::string::npos ? colon : colon - sign - 1));
         const std::string number = colon == std::string::npos ? "1" : word.substr(colon + 1);
         std::size_t used = 0;
         const double cost = std::stod(number, &used);
         if (used != number.size()) throw std::invalid_argument("not a number: " + number);
-        if (word[sign] == '>') g.arrow(a, b, cost);
-        else g.road(a, b, cost);
+        if (word[sign] == '>')
+            g.arrow(a, b, cost);
+        else
+            g.road(a, b, cost);
     }
     return g;
 }
@@ -104,7 +113,9 @@ inline std::vector<double> straight_line_to_t() { return {8, 6, 7, 3, 3, 10, 0};
 /// Seven blocks of memory. An arrow means "holds a pointer to". Only A is used by the program itself.
 inline Graph memory_blocks() { return read_graph("A B C D E F G A>B A>C B>D C>D D>E E>B F>G G>F"); }
 /// Seven transactions. An arrow means "waits for a lock of".
-inline Graph waiting_transactions() { return read_graph("T1 T2 T3 T4 T5 T6 T7 T1>T2 T1>T3 T2>T4 T3>T4 T3>T5 T5>T6 T6>T3 T7>T6"); }
+inline Graph waiting_transactions() {
+    return read_graph("T1 T2 T3 T4 T5 T6 T7 T1>T2 T1>T3 T2>T4 T3>T4 T3>T5 T5>T6 T6>T3 T7>T6");
+}
 
 /// The same nodes, with every arrow turned around.
 inline Graph turned_around(const Graph& g) {
@@ -124,11 +135,18 @@ struct Waves {
 };
 inline Waves breadth_first(const Graph& g, const std::vector<int>& starts) {
     Waves w{{}, std::vector<int>(g.size(), -1), std::vector<int>(g.size(), -1)};
-    for (const int s : starts) w.steps[s] = 0, w.order.push_back(s);
+    for (const int s : starts) {
+        w.steps[s] = 0;
+        w.order.push_back(s);
+    }
     for (std::size_t i = 0; i < w.order.size(); ++i) {  // the list grows while we walk along it: it is the queue
         const int v = w.order[i];
         for (const Arrow& a : g.from(v))
-            if (w.steps[a.to] < 0) w.steps[a.to] = w.steps[v] + 1, w.parent[a.to] = v, w.order.push_back(a.to);
+            if (w.steps[a.to] < 0) {
+                w.steps[a.to] = w.steps[v] + 1;
+                w.parent[a.to] = v;
+                w.order.push_back(a.to);
+            }
     }
     return w;
 }
@@ -154,17 +172,23 @@ inline Dive depth_first(const Graph& g) {
     std::vector<int> path;
     Dive d;
     const std::function<bool(int, int)> visit = [&](int v, int from) {
-        colour[v] = Grey, path.push_back(v), d.moves.push_back({Move::Enter, from, v});
+        colour[v] = Grey;
+        path.push_back(v);
+        d.moves.push_back({Move::Enter, from, v});
         for (const Arrow& a : g.from(v)) {
             if (colour[a.to] == Grey) {
                 d.moves.push_back({Move::Circle, v, a.to});
                 d.circle.assign(std::find(path.begin(), path.end(), a.to), path.end());
                 return true;
             }
-            if (colour[a.to] == Black) d.moves.push_back({Move::Finished, v, a.to});
-            else if (visit(a.to, v)) return true;
+            if (colour[a.to] == Black)
+                d.moves.push_back({Move::Finished, v, a.to});
+            else if (visit(a.to, v))
+                return true;
         }
-        colour[v] = Black, path.pop_back(), d.moves.push_back({Move::Leave, v, from});
+        colour[v] = Black;
+        path.pop_back();
+        d.moves.push_back({Move::Leave, v, from});
         return false;
     };
     for (int v = 0; v < g.size(); ++v)
@@ -199,7 +223,7 @@ struct Plan {
     std::vector<double> start, finish;
     std::vector<int> last_input;  ///< the input that was ready last, -1 if the job has none
     double total = 0;
-    std::vector<int> critical;    ///< the critical path, from the first job to the last
+    std::vector<int> critical;  ///< the critical path, from the first job to the last
 };
 inline Plan earliest(const Graph& g, const std::vector<double>& minutes) {
     const auto n = static_cast<std::size_t>(g.size());
@@ -209,9 +233,15 @@ inline Plan earliest(const Graph& g, const std::vector<double>& minutes) {
     if (order.size() != n) throw std::invalid_argument("jobs that wait for each other in a circle can't be planned");
     for (const int v : order) {
         p.finish[v] = p.start[v] + minutes[v];
-        if (last < 0 || p.finish[v] > p.total) last = v, p.total = p.finish[v];
+        if (last < 0 || p.finish[v] > p.total) {
+            last = v;
+            p.total = p.finish[v];
+        }
         for (const Arrow& a : g.from(v))
-            if (p.last_input[a.to] < 0 || p.finish[v] > p.start[a.to]) p.start[a.to] = p.finish[v], p.last_input[a.to] = v;
+            if (p.last_input[a.to] < 0 || p.finish[v] > p.start[a.to]) {
+                p.start[a.to] = p.finish[v];
+                p.last_input[a.to] = v;
+            }
     }
     for (int v = last; v >= 0; v = p.last_input[v]) p.critical.push_back(v);
     std::reverse(p.critical.begin(), p.critical.end());
@@ -219,7 +249,11 @@ inline Plan earliest(const Graph& g, const std::vector<double>& minutes) {
 }
 
 /// The jobs of the README (a build on a CI server) and their minutes.
-inline Graph build_jobs() { return read_graph("checkout lint compile test package deploy checkout>lint checkout>compile compile>test compile>package lint>deploy test>deploy package>deploy"); }
+inline Graph build_jobs() {
+    return read_graph(
+        "checkout lint compile test package deploy checkout>lint checkout>compile compile>test compile>package "
+        "lint>deploy test>deploy package>deploy");
+}
 inline std::vector<double> build_minutes() { return {2, 3, 5, 6, 4, 1}; }
 
 // ---------------------------------------------------------------- shortest: the nearest node next
@@ -229,7 +263,11 @@ inline std::vector<double> build_minutes() { return {2, 3, 5, 6, 4, 1}; }
 class RouteSearch {
   public:
     RouteSearch(const Graph& g, int from, std::vector<double> at_least = {})
-        : g_(g), at_least_(std::move(at_least)), best_(g.size(), NO_WAY), parent_(g.size(), -1), done_(g.size(), false) {
+        : g_(g),
+          at_least_(std::move(at_least)),
+          best_(g.size(), NO_WAY),
+          parent_(g.size(), -1),
+          done_(g.size(), false) {
         if (at_least_.empty()) at_least_.assign(best_.size(), 0);
         best_[from] = 0;
         queue_.push({at_least_[from], from});
@@ -246,7 +284,9 @@ class RouteSearch {
             for (const Arrow& a : g_.from(v)) {
                 const double way = best_[v] + a.cost;
                 if (way >= best_[a.to]) continue;
-                best_[a.to] = way, parent_[a.to] = v, done_[a.to] = false;
+                best_[a.to] = way;
+                parent_[a.to] = v;
+                done_[a.to] = false;
                 queue_.push({way + at_least_[a.to], a.to});
             }
             return v;
@@ -283,7 +323,8 @@ inline Route fastest(const Graph& g, int from, int to, const std::vector<double>
     for (int v = search.step(); v >= 0; v = search.step()) {
         r.taken.push_back(v);
         if (v == to) {
-            r.cost = search.best(to), r.path = search.path(to);
+            r.cost = search.best(to);
+            r.path = search.path(to);
             break;
         }
     }
@@ -317,7 +358,8 @@ struct City {
     /// guess worse (below 1) or too bold (above 1).
     std::vector<double> guess(int to, double factor) const {
         std::vector<double> h(roads.size(), 0);
-        for (int v = 0; v < roads.size(); ++v) h[v] = factor * (std::abs(v % width - to % width) + std::abs(v / width - to / width));
+        for (int v = 0; v < roads.size(); ++v)
+            h[v] = factor * (std::abs(v % width - to % width) + std::abs(v / width - to / width));
         return h;
     }
 };
@@ -329,7 +371,8 @@ inline City made_up_city(int width, int height, int bridges, double slowest, i64
     rng.shuffle(rows);
     int x = width / 2;
     for (int y = 0; y < height; ++y) {
-        const bool bridge = std::find(rows.begin(), rows.begin() + std::min(bridges, height), y) != rows.begin() + std::min(bridges, height);
+        const bool bridge = std::find(rows.begin(), rows.begin() + std::min(bridges, height), y) !=
+                            rows.begin() + std::min(bridges, height);
         for (int k = 0; k < 2; ++k) c.water[c.at(x + k, y)] = !bridge;
         x = std::clamp(x + static_cast<int>(rng.randint(-1, 1)), 2, width - 4);
     }
@@ -337,7 +380,8 @@ inline City made_up_city(int width, int height, int bridges, double slowest, i64
         for (int i = 0; i < width; ++i) {
             const int v = c.at(i, y);
             if (i + 1 < width && !c.water[v] && !c.water[v + 1]) c.roads.road(v, v + 1, rng.uniform(1, slowest));
-            if (y + 1 < height && !c.water[v] && !c.water[v + width]) c.roads.road(v, v + width, rng.uniform(1, slowest));
+            if (y + 1 < height && !c.water[v] && !c.water[v + width])
+                c.roads.road(v, v + width, rng.uniform(1, slowest));
         }
     return c;
 }

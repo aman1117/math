@@ -64,7 +64,8 @@ int main() {
         md::fs::create_directories(cache);
         const std::string url = "https://cdn.jsdelivr.net/npm/mermaid@" + version + "/dist/mermaid.min.js";
         print("downloading mermaid {} ...", version);
-        const RunResult r = run_program({"curl", "--fail", "--silent", "--show-error", "--location", "--output", bundle, url});
+        const RunResult r =
+            run_program({"curl", "--fail", "--silent", "--show-error", "--location", "--output", bundle, url});
         if (r.exit_code != 0) {
             md::fs::remove(bundle);
             print("{}", std::string_view(r.output));
@@ -92,7 +93,11 @@ int main() {
     }
     const Json result = Json::parse(lines.back());
     const auto& errors = result["errs"].items();
-    checks.report(f("{} Mermaid diagrams in {} files parse with mermaid {}", result["n"].integer(), with_diagrams.size(), version), errors.empty(), f("{} errors", errors.size()));
-    for (const Json& e : errors) print("    - {}:{}: {}", e["file"].str(), e["line"].integer(), utf8_prefix(replace_all(e["err"].str(), "\n", " | "), 300));
+    checks.report(f("{} Mermaid diagrams in {} files parse with mermaid {}", result["n"].integer(),
+                    with_diagrams.size(), version),
+                  errors.empty(), f("{} errors", errors.size()));
+    for (const Json& e : errors)
+        print("    - {}:{}: {}", e["file"].str(), e["line"].integer(),
+              utf8_prefix(replace_all(e["err"].str(), "\n", " | "), 300));
     return checks.finish();
 }

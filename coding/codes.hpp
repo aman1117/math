@@ -158,8 +158,8 @@ struct Bits {
     constexpr int div(int a, int b) const { return mul(a, inverse(b)); }
 };
 
-inline constexpr Bits TINY{3, 0b1011};    // x^3 + x + 1, the divisor of the CRC example in number_theory
-inline constexpr Bits BYTES{8, 0x11D};    // x^8 + x^4 + x^3 + x^2 + 1: storage systems, RAID 6, QR codes
+inline constexpr Bits TINY{3, 0b1011};      // x^3 + x + 1, the divisor of the CRC example in number_theory
+inline constexpr Bits BYTES{8, 0x11D};      // x^8 + x^4 + x^3 + x^2 + 1: storage systems, RAID 6, QR codes
 inline constexpr Bits AES_BYTES{8, 0x11B};  // x^8 + x^4 + x^3 + x + 1: the cipher AES
 
 /// How many factors a, a, a, ... until the product is 1 again? Only for a field and a != 0.
@@ -184,7 +184,9 @@ struct Tables {
     }
     constexpr int add(int a, int b) const { return a ^ b; }
     constexpr int sub(int a, int b) const { return a ^ b; }
-    constexpr int mul(int a, int b) const { return a == 0 || b == 0 ? 0 : power[static_cast<std::size_t>(exponent(a) + exponent(b))]; }
+    constexpr int mul(int a, int b) const {
+        return a == 0 || b == 0 ? 0 : power[static_cast<std::size_t>(exponent(a) + exponent(b))];
+    }
     constexpr int div(int a, int b) const {
         if (b == 0) throw std::domain_error("division by 0");
         return a == 0 ? 0 : power[static_cast<std::size_t>(exponent(a) + 255 - exponent(b))];
@@ -199,7 +201,8 @@ inline constexpr Tables FAST{BYTES};
 /// depend only on the places of the points. Weight i is the value at x of a small curve that is 1 at
 /// place i and 0 at all other places (Lagrange's formula).
 template <class A>
-std::vector<typename A::Number> weights(const A& f, const std::vector<typename A::Number>& places, typename A::Number x) {
+std::vector<typename A::Number> weights(const A& f, const std::vector<typename A::Number>& places,
+                                        typename A::Number x) {
     using Number = typename A::Number;
     std::vector<Number> w;
     for (std::size_t i = 0; i < places.size(); ++i) {
@@ -215,7 +218,8 @@ std::vector<typename A::Number> weights(const A& f, const std::vector<typename A
 }
 
 template <class A>
-typename A::Number weighted_sum(const A& f, const std::vector<typename A::Number>& w, const std::vector<typename A::Number>& heights) {
+typename A::Number weighted_sum(const A& f, const std::vector<typename A::Number>& w,
+                                const std::vector<typename A::Number>& heights) {
     typename A::Number sum = 0;
     for (std::size_t i = 0; i < w.size(); ++i) sum = f.add(sum, f.mul(w[i], heights[i]));
     return sum;
@@ -223,7 +227,8 @@ typename A::Number weighted_sum(const A& f, const std::vector<typename A::Number
 
 /// The height at x of the one curve of degree below k through k points.
 template <class A>
-typename A::Number height(const A& f, const std::vector<typename A::Number>& places, const std::vector<typename A::Number>& heights, typename A::Number x) {
+typename A::Number height(const A& f, const std::vector<typename A::Number>& places,
+                          const std::vector<typename A::Number>& heights, typename A::Number x) {
     return weighted_sum(f, weights(f, places, x), heights);
 }
 
@@ -238,7 +243,8 @@ inline Matrix identity(int n) {
 }
 
 /// Gauss-Jordan elimination on the first `columns` columns; returns the number of pivots.
-template <class A> int eliminate(const A& f, Matrix& rows, std::size_t columns) {
+template <class A>
+int eliminate(const A& f, Matrix& rows, std::size_t columns) {
     std::size_t done = 0;
     for (std::size_t c = 0; c < columns && done < rows.size(); ++c) {
         std::size_t p = done;
@@ -250,7 +256,8 @@ template <class A> int eliminate(const A& f, Matrix& rows, std::size_t columns) 
         for (std::size_t r = 0; r < rows.size(); ++r) {
             const int factor = rows[r][c];
             if (r == done || factor == 0) continue;
-            for (std::size_t j = 0; j < rows[r].size(); ++j) rows[r][j] = f.sub(rows[r][j], f.mul(factor, rows[done][j]));
+            for (std::size_t j = 0; j < rows[r].size(); ++j)
+                rows[r][j] = f.sub(rows[r][j], f.mul(factor, rows[done][j]));
         }
         ++done;
     }
@@ -258,11 +265,18 @@ template <class A> int eliminate(const A& f, Matrix& rows, std::size_t columns) 
 }
 
 /// How many of the rows are independent?
-template <class A> int rank(const A& f, Matrix rows) { return eliminate(f, rows, rows.at(0).size()); }
+template <class A>
+int rank(const A& f, Matrix rows) {
+    return eliminate(f, rows, rows.at(0).size());
+}
 
-template <class A> Matrix inverse(const A& f, Matrix m) {
+template <class A>
+Matrix inverse(const A& f, Matrix m) {
     const std::size_t n = m.size();
-    for (std::size_t i = 0; i < n; ++i) m[i].resize(2 * n, 0), m[i][n + i] = 1;
+    for (std::size_t i = 0; i < n; ++i) {
+        m[i].resize(2 * n, 0);
+        m[i][n + i] = 1;
+    }
     if (eliminate(f, m, n) < static_cast<int>(n)) throw std::invalid_argument("this table can't be undone");
     for (auto& row : m) row.erase(row.begin(), row.begin() + static_cast<std::ptrdiff_t>(n));
     return m;
@@ -337,7 +351,8 @@ inline Matrix without(const Matrix& rows, const std::vector<int>& lost) {
 }
 
 /// All sets of `losses` lost shards after which the data can't be rebuilt.
-template <class A> std::vector<std::vector<int>> fatal_losses(const A& f, const Matrix& code, int losses) {
+template <class A>
+std::vector<std::vector<int>> fatal_losses(const A& f, const Matrix& code, int losses) {
     std::vector<std::vector<int>> out;
     for (const auto& lost : choices(static_cast<int>(code.size()), losses))
         if (rank(f, without(code, lost)) < static_cast<int>(code[0].size())) out.push_back(lost);

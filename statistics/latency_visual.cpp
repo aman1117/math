@@ -47,7 +47,8 @@ void step_mean_and_median() {
     print("\n  Eight of the ten requests are faster than the mean. Nobody had a 53 ms request.");
     Values worse = TEN;
     *std::max_element(worse.begin(), worse.end()) = 3000;
-    print("  Now let the slowest one take 3,000 ms: mean {}, median still {}.", red(f("{:.1f} ms", average(worse))), green(f("{:.1f} ms", median(worse))));
+    print("  Now let the slowest one take 3,000 ms: mean {}, median still {}.", red(f("{:.1f} ms", average(worse))),
+          green(f("{:.1f} ms", median(worse))));
     print("  The median says what a typical user sees. The mean says how much work there was in total.");
 }
 
@@ -56,8 +57,12 @@ void step_sort_and_count() {
     const Values s = sorted(TEN);
     print("  {:>5s} {:>8s} {:>22s}", "place", "value", "at or below this value");
     for (std::size_t i = 0; i < s.size(); ++i) {
-        const std::string mark = i == 4 ? green("  <- p50: half of the requests are done") : i == 8 ? yellow("  <- p90: nine of ten are done") : i == 9 ? red("  <- p99: 0.99 × 10 = 9.9, round up: place 10") : "";
-        print("  {:>5d} {:>5.0f} ms {:>21.0f}%  {}{}", i + 1, s[i], 10.0 * static_cast<double>(i + 1), bar(static_cast<double>(i + 1), 10, 20), mark);
+        const std::string mark = i == 4   ? green("  <- p50: half of the requests are done")
+                                 : i == 8 ? yellow("  <- p90: nine of ten are done")
+                                 : i == 9 ? red("  <- p99: 0.99 × 10 = 9.9, round up: place 10")
+                                          : "";
+        print("  {:>5d} {:>5.0f} ms {:>21.0f}%  {}{}", i + 1, s[i], 10.0 * static_cast<double>(i + 1),
+              bar(static_cast<double>(i + 1), 10, 20), mark);
     }
     print("\n  To find the percentile p90: multiply 0.90 by the number of values, round up, and take the");
     print("  value at that place. Nothing about the sizes was used, only the order.");
@@ -69,7 +74,8 @@ void step_three_rules(Generator& rng) {
     print("  {:<44s} | {:>8s} {:>8s} | {:>8s} {:>8s}", "", "10 requests", "", "10,000 requests", "");
     print("  {:<44s} | {:>8s} {:>8s} | {:>8s} {:>8s}", "rule for the place", "p50", "p90", "p50", "p90");
     const auto row = [&](const std::string& name, double (*rule)(const Values&, double)) {
-        print("  {:<44s} | {:>8.1f} {:>8.1f} | {:>8.2f} {:>8.2f}", name, rule(few, 0.5), rule(few, 0.9), rule(many, 0.5), rule(many, 0.9));
+        print("  {:<44s} | {:>8.1f} {:>8.1f} | {:>8.2f} {:>8.2f}", name, rule(few, 0.5), rule(few, 0.9),
+              rule(many, 0.5), rule(many, 0.9));
     };
     row("nearest rank: q·N, rounded up", nearest_rank);
     row("inclusive: 1 + q·(N − 1), then interpolate", linear_inclusive);
@@ -81,14 +87,16 @@ void step_three_rules(Generator& rng) {
 
 void step_how_many(Generator& rng) {
     const double truth = true_percentile(0.999);
-    print("STEP 4: the true p99.9 of this service is {} ms. Measure it with N requests, six times each.\n", green(f("{:.0f}", truth)));
+    print("STEP 4: the true p99.9 of this service is {} ms. Measure it with N requests, six times each.\n",
+          green(f("{:.0f}", truth)));
     for (const int n : {1000, 10000, 100000}) {
         print("  N = {:>7,}: about {:,} of them should be slower than the true p99.9", n, n / 1000);
         for (int run = 0; run < 6; ++run) {
             const Values v = requests(rng, n);
             const double seen = quick_percentile(v, 0.999);
             const auto above = std::count_if(v.begin(), v.end(), [&](double x) { return x > truth; });
-            print("     {:>4d} above, measured p99.9 = {:>5.0f} ms ({:>+4.0f}%)  {}", above, seen, 100 * (seen / truth - 1),
+            print("     {:>4d} above, measured p99.9 = {:>5.0f} ms ({:>+4.0f}%)  {}", above, seen,
+                  100 * (seen / truth - 1),
                   std::abs(seen / truth - 1) > 0.15 ? red(bar(seen, 1200, 40)) : green(bar(seen, 1200, 40)));
         }
         print();
@@ -109,13 +117,15 @@ void step_histogram(Generator& rng) {
     both.merge(hb);
     print("  {:>16s} {:>9s} {:>9s} {:>9s}", "bucket", "server A", "server B", "A + B");
     for (std::size_t i = 0; i < both.counts.size(); ++i)
-        print("  {:>16s} {:>9,.0f} {:>9,.0f} {:>9,.0f}  {}", f("{:g}–{:g} ms", edges[i], edges[i + 1]), ha.counts[i], hb.counts[i], both.counts[i], blue(bar(both.counts[i], both.total() / 2, 40)));
+        print("  {:>16s} {:>9,.0f} {:>9,.0f} {:>9,.0f}  {}", f("{:g}–{:g} ms", edges[i], edges[i + 1]), ha.counts[i],
+              hb.counts[i], both.counts[i], blue(bar(both.counts[i], both.total() / 2, 40)));
     Values all = a;
     all.insert(all.end(), b.begin(), b.end());
     print("\n  Nine numbers per server, and adding them gives the histogram of all 10,000 requests.");
     print("  Reading percentiles from it:\n");
     print("  {:>6s} {:>18s} {:>12s}", "", "from the buckets", "exact");
-    for (const double q : {0.5, 0.9, 0.99}) print("  {:>6s} {:>15.0f} ms {:>9.0f} ms", f("p{:g}", 100 * q), both.quantile(q), quick_percentile(all, q));
+    for (const double q : {0.5, 0.9, 0.99})
+        print("  {:>6s} {:>15.0f} ms {:>9.0f} ms", f("p{:g}", 100 * q), both.quantile(q), quick_percentile(all, q));
     print("\n  A bucket forgets where in it a value was, so an answer can be wrong by up to one bucket");
     print("  width. The p99 suffers most: its bucket is 250 ms wide.");
 }
@@ -125,7 +135,8 @@ void step_confidence(Generator& rng) {
     print("it on 100 random questions and report an interval. Twenty teams do the same:\n");
     const double truth = 0.70;
     const auto column = [](double share) { return static_cast<int>(std::lround((share - 0.5) * 150)); };
-    print("  {:>7s}  {:^17s}  50%{}70%{}90%", "right", "95% interval", repeat(" ", column(truth) - 4), repeat(" ", column(0.9) - column(truth) - 3));
+    print("  {:>7s}  {:^17s}  50%{}70%{}90%", "right", "95% interval", repeat(" ", column(truth) - 4),
+          repeat(" ", column(0.9) - column(truth) - 3));
     int missed = 0;
     for (int team = 0; team < 20; ++team) {
         const double right = static_cast<double>(rng.binomial(100, truth));
@@ -136,9 +147,11 @@ void step_confidence(Generator& rng) {
         const bool hit = i.contains(truth);
         missed += !hit;
         const std::string drawn = join(line, "");
-        print("  {:>3.0f}/100  {:>5.1f}% to {:>5.1f}%  {}{}", right, 100 * i.lo, 100 * i.hi, hit ? drawn : red(drawn), hit ? "" : red("misses"));
+        print("  {:>3.0f}/100  {:>5.1f}% to {:>5.1f}%  {}{}", right, 100 * i.lo, 100 * i.hi, hit ? drawn : red(drawn),
+              hit ? "" : red("misses"));
     }
-    print("\n  {} of these 20 intervals {} the truth. In the long run it is 1 in 20.", missed, missed == 1 ? "misses" : "miss");
+    print("\n  {} of these 20 intervals {} the truth. In the long run it is 1 in 20.", missed,
+          missed == 1 ? "misses" : "miss");
     print("  The truth stands still, the intervals jump. \"95%\" describes the recipe: it catches the truth");
     print("  in 95 of 100 repetitions. Your own interval either caught it or not, and you can't see which.");
 }
@@ -155,8 +168,10 @@ void step_bootstrap(Generator& rng) {
     const Values medians = bootstrap(TEN, [](const Values& v) { return median(v); }, 10000, rng);
     const Interval i = middle_95(medians);
     print("\n  Some values appear twice, others not at all. After 10,000 such resamples the middle 95% of");
-    print("  the medians go from {} to {} ms. That is the error bar.", green(f("{:.1f}", i.lo)), green(f("{:.1f}", i.hi)));
-    print("\n  An honest report of these ten requests: \"median {:.1f} ms, 95% interval {:.1f} to {:.1f} ms; ten", median(TEN), i.lo, i.hi);
+    print("  the medians go from {} to {} ms. That is the error bar.", green(f("{:.1f}", i.lo)),
+          green(f("{:.1f}", i.hi)));
+    print("\n  An honest report of these ten requests: \"median {:.1f} ms, 95% interval {:.1f} to {:.1f} ms; ten",
+          median(TEN), i.lo, i.hi);
     print("  requests are far too few for a p99\".");
     print("\nNow read \"Percentiles\" and \"Confidence intervals\" in statistics/README.md again and explain them");
     print("to someone.");

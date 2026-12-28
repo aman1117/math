@@ -33,12 +33,16 @@ void fig_settle() {
     for (double x = 10; x < questions * 1.01; x *= 1.05) {
         n.push_back(std::min<double>(x, questions));
         const double se = 0.5 / std::sqrt(n.back());
-        low.push_back(0.5 - 2 * se), high.push_back(0.5 + 2 * se);
+        low.push_back(0.5 - 2 * se);
+        high.push_back(0.5 + 2 * se);
     }
     ax[0]->fill_between(n, low, high, fc("#eeeeee"), ec("none"), zorder(0.5));
     std::vector<double> even;
-    for (double x = 0; x <= questions; x += 50)
-        even.push_back(x), up.push_back(std::sqrt(x)), down.push_back(-std::sqrt(x));  // two times 0.5 √n
+    for (double x = 0; x <= questions; x += 50) {
+        even.push_back(x);
+        up.push_back(std::sqrt(x));
+        down.push_back(-std::sqrt(x));
+    }  // two times 0.5 √n
     ax[1]->fill_between(even, down, up, fc("#eeeeee"), ec("none"), zorder(0.5));
     Generator rng(29);
     for (int r = 0; r < runs; ++r) {
@@ -46,8 +50,14 @@ void fig_settle() {
         i64 right = 0;
         for (int q = 1; q <= questions; ++q) {
             right += rng.random() < 0.5;
-            if (q >= 10 && (q < 300 || q % 20 == 0)) at.push_back(q), score.push_back(real(right) / q);
-            if (q % 20 == 0) extra_at.push_back(q), extra.push_back(real(right) - q / 2.0);
+            if (q >= 10 && (q < 300 || q % 20 == 0)) {
+                at.push_back(q);
+                score.push_back(real(right) / q);
+            }
+            if (q % 20 == 0) {
+                extra_at.push_back(q);
+                extra.push_back(real(right) - q / 2.0);
+            }
         }
         ax[0]->plot(at, score, color(tone[static_cast<std::size_t>(r)]), lw(1.4));
         ax[1]->plot(extra_at, extra, color(tone[static_cast<std::size_t>(r)]), lw(1.4));
@@ -84,8 +94,10 @@ void fig_four_times() {
                      top = 1.12 * exactly(n, p, std::llround(p * real(n))) * real(n);
         std::vector<double> x, height;
         for (i64 k = 0; k <= n; ++k)
-            if (std::abs(real(k) * step - p) < 0.2)
-                x.push_back(real(k) * step), height.push_back(exactly(n, p, k) * real(n));
+            if (std::abs(real(k) * step - p) < 0.2) {
+                x.push_back(real(k) * step);
+                height.push_back(exactly(n, p, k) * real(n));
+            }
         a.rect(p - se, 0, 2 * se, top * 1.25, fc(PALE_ORANGE), ec("none"), zorder(0.5));
         a.bar(x, height, step * (n > 500 ? 1.0 : 0.85), color(BLUE));
         a.arrow({p, top * 1.1}, {p + se, top * 1.1}, color(ORANGE), arrowstyle("<->"), lw(1.8), shrink(0));
@@ -117,11 +129,15 @@ void fig_how_many() {
                                      {0.01, ORANGE, "true share 1%"}};
     for (const auto& [p, tone, text] : lines) {
         std::vector<double> n, margin, at, seen;
-        for (double x = 25; x <= 1.01e6; x *= 1.2) n.push_back(x), margin.push_back(200 * std::sqrt(p * (1 - p) / x));
+        for (double x = 25; x <= 1.01e6; x *= 1.2) {
+            n.push_back(x);
+            margin.push_back(200 * std::sqrt(p * (1 - p) / x));
+        }
         for (const i64 size : {50, 200, 1000, 5000, 20000, 100000}) {
             std::vector<double> shares;
             for (int s = 0; s < 3000; ++s) shares.push_back(real(rng.binomial(size, p)) / real(size));
-            at.push_back(real(size)), seen.push_back(200 * std_dev(shares));
+            at.push_back(real(size));
+            seen.push_back(200 * std_dev(shares));
         }
         a.plot(n, margin, color(tone), lw(2), label(text));
         a.plot(at, seen, "o", color(tone), ms(5.5));
@@ -159,7 +175,10 @@ void fig_bell() {
     Figure fig(13, 5.6);
     auto ax = fig.subplots(2, 4);
     std::vector<double> z, curve;
-    for (double x = -4; x <= 4.001; x += 0.05) z.push_back(x), curve.push_back(bell(x));
+    for (double x = -4; x <= 4.001; x += 0.05) {
+        z.push_back(x);
+        curve.push_back(bell(x));
+    }
     const std::vector<std::vector<i64>> sizes = {{1, 2, 3, 10}, {1, 10, 100, 1000}};
     for (std::size_t kind = 0; kind < 2; ++kind)
         for (std::size_t c = 0; c < 4; ++c) {
@@ -170,7 +189,10 @@ void fig_bell() {
             std::vector<double> at, height;
             for (std::size_t x = 0; x < total.size(); ++x) {
                 const double where = (static_cast<double>(x) - s.mean) / s.sd;
-                if (std::abs(where) < 4 && total[x] > 0) at.push_back(where), height.push_back(total[x] * s.sd);
+                if (std::abs(where) < 4 && total[x] > 0) {
+                    at.push_back(where);
+                    height.push_back(total[x] * s.sd);
+                }
             }
             const double top = std::max(0.5, 1.12 * *std::max_element(height.begin(), height.end()));
             a.bar(at, height, 1 / s.sd * (s.sd > 12 ? 1.0 : 0.85), color(kind == 0 ? BLUE : GREEN));
@@ -224,12 +246,17 @@ void fig_budget() {
     const int rows = 5, sketches = 300;
     const std::vector<double> bad = count_min_failures(20000, 272, 0.01, rows, sketches, rng);
     std::vector<double> d, limit;
-    for (int r = 1; r <= rows; ++r) d.push_back(r), limit.push_back(std::exp(-r));
+    for (int r = 1; r <= rows; ++r) {
+        d.push_back(r);
+        limit.push_back(std::exp(-r));
+    }
     b.plot(d, limit, "o-", color(RED), lw(2.4), ms(7), label("the guarantee: (1/e) to the power of d"));
     std::vector<double> seen_at, seen;
     for (int r = 1; r <= rows; ++r)
-        if (bad[static_cast<std::size_t>(r - 1)] * 20000 * sketches >= 10)
-            seen_at.push_back(r), seen.push_back(bad[static_cast<std::size_t>(r - 1)]);
+        if (bad[static_cast<std::size_t>(r - 1)] * 20000 * sketches >= 10) {
+            seen_at.push_back(r);
+            seen.push_back(bad[static_cast<std::size_t>(r - 1)]);
+        }
     b.plot(seen_at, seen, "o-", color(BLUE), lw(2), ms(7), label(f("measured in {} sketches", sketches)));
     b.set_yscale("log");
     b.set_ylim(1e-6, 1);
@@ -251,8 +278,10 @@ void fig_tails() {
     const double margin = 0.1;
     std::vector<double> n, cheb, hoef, truth;
     for (i64 size = 20; size <= 1000; size += 20) {
-        n.push_back(real(size)), cheb.push_back(chebyshev(0.5, size, margin)), hoef.push_back(hoeffding(size, margin)),
-            truth.push_back(miss(size, 0.5, margin));
+        n.push_back(real(size));
+        cheb.push_back(chebyshev(0.5, size, margin));
+        hoef.push_back(hoeffding(size, margin));
+        truth.push_back(miss(size, 0.5, margin));
     }
     Axes& a = *ax[0];
     a.plot(n, cheb, color(RED), lw(2.4), label("Chebyshev guarantees"));
@@ -271,8 +300,10 @@ void fig_tails() {
     std::vector<double> points, cheb2, hoef2, truth2;
     for (int k = 1; k <= 40; ++k) {
         const double m = k / 100.0;
-        points.push_back(k), cheb2.push_back(chebyshev(0.5, 100, m)), hoef2.push_back(hoeffding(100, m)),
-            truth2.push_back(miss(100, 0.5, m));
+        points.push_back(k);
+        cheb2.push_back(chebyshev(0.5, 100, m));
+        hoef2.push_back(hoeffding(100, m));
+        truth2.push_back(miss(100, 0.5, m));
     }
     b.plot(points, cheb2, color(RED), lw(2.4));
     b.plot(points, hoef2, color(ORANGE), lw(2.4));
@@ -315,9 +346,12 @@ void fig_wrong_way() {
     auto ax = fig.subplots(1, 2);
     const Service fast{0.9, 40}, slow{0.1, 300};
     std::vector<double> time, f_fast, f_slow, f_all;
-    for (double x = 8; x <= 2500; x *= 1.02)
-        time.push_back(x), f_fast.push_back(below(fast, x)), f_slow.push_back(below(slow, x)),
-            f_all.push_back(fast.share * f_fast.back() + slow.share * f_slow.back());
+    for (double x = 8; x <= 2500; x *= 1.02) {
+        time.push_back(x);
+        f_fast.push_back(below(fast, x));
+        f_slow.push_back(below(slow, x));
+        f_all.push_back(fast.share * f_fast.back() + slow.share * f_slow.back());
+    }
     const double q = 0.9, a = quantile({{1, 40}}, q), b = quantile({{1, 300}}, q), all = quantile({fast, slow}, q);
     Axes& l = *ax[0];
     l.plot(time, f_fast, color(BLUE), lw(2.2));
@@ -346,9 +380,11 @@ void fig_wrong_way() {
     Axes& r = *ax[1];
     std::vector<double> share, truth, mean;
     const double p_fast = quantile({{1, 40}}, 0.99), p_slow = quantile({{1, 300}}, 0.99);
-    for (double s = 0.1; s <= 50; s *= 1.15)
-        share.push_back(s), truth.push_back(quantile({{1 - s / 100, 40}, {s / 100, 300}}, 0.99)),
-            mean.push_back((9 * p_fast + p_slow) / 10);
+    for (double s = 0.1; s <= 50; s *= 1.15) {
+        share.push_back(s);
+        truth.push_back(quantile({{1 - s / 100, 40}, {s / 100, 300}}, 0.99));
+        mean.push_back((9 * p_fast + p_slow) / 10);
+    }
     r.plot(share, truth, color("black"), lw(2.6));
     r.plot(share, mean, color(RED), lw(2.4), ls("--"));
     r.plot({10}, {quantile({{0.9, 40}, {0.1, 300}}, 0.99)}, "o", color("black"), ms(8), zorder(4));

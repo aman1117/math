@@ -17,13 +17,15 @@ using namespace optimization;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d5ecd5", PALE_RED = "#fbe0e0";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d5ecd5", PALE_RED = "#fbe0e0";
 
 void save(Figure& fig, const std::string& name) { fig.save("optimization/images/" + name + ".svg"); }
 
 std::vector<double> range(double lo, double hi, double step) { return arange(lo, hi + step / 2, step).vec(); }
 /// The height of a curve at every x.
-template <class F> std::vector<double> heights(const std::vector<double>& x, F fn) {
+template <class F>
+std::vector<double> heights(const std::vector<double>& x, F fn) {
     std::vector<double> y;
     for (const double v : x) y.push_back(fn(v));
     return y;
@@ -60,8 +62,10 @@ void fig_square_root_rule() {
     const auto saving = [](double g) { return 10000 / (g * g); };
     std::vector<double> left, right;
     for (const double g : z) (g <= 100 ? left : right).push_back(g);
-    b.fill_between(left, heights(left, saving), std::vector<double>(left.size(), 1.0), fc(PALE_GREEN), ec("none"), zorder(0.5));
-    b.fill_between(right, heights(right, saving), std::vector<double>(right.size(), 1.0), fc(PALE_RED), ec("none"), zorder(0.5));
+    b.fill_between(left, heights(left, saving), std::vector<double>(left.size(), 1.0), fc(PALE_GREEN), ec("none"),
+                   zorder(0.5));
+    b.fill_between(right, heights(right, saving), std::vector<double>(right.size(), 1.0), fc(PALE_RED), ec("none"),
+                   zorder(0.5));
     b.plot(z, heights(z, saving), color(BLUE), lw(2.2));
     b.axhline(1, color(ORANGE), lw(2.2));
     b.plot({100}, {1}, "o", color("black"), ms(8), zorder(3));
@@ -85,7 +89,10 @@ void fig_step_size() {
     fig.grid(2, 3, {.height_ratios = {3.2, 2.2}});
     const std::vector<double> w = range(-7.2, 7.2, 0.1);
     const auto loss = [](double v) { return v * v; };
-    const std::vector<std::tuple<double, std::string, std::string>> runs = {{0.25, "η = 0.25: arrives", GREEN}, {0.75, "η = 0.75: jumps, but arrives", ORANGE}, {1.25, "η = 1.25: explodes", RED}};
+    const std::vector<std::tuple<double, std::string, std::string>> runs = {
+        {0.25, "η = 0.25: arrives", GREEN},
+        {0.75, "η = 0.75: jumps, but arrives", ORANGE},
+        {1.25, "η = 1.25: explodes", RED}};
     int k = 0;
     for (const auto& [eta, name, tone] : runs) {
         Axes& a = fig.cell(0, k++);
@@ -97,9 +104,11 @@ void fig_step_size() {
             const double next = at - eta * 2 * at;
             if (t < 3 && (eta < 1 || t < 1)) {
                 const double dx = at > 0 ? 0.35 : -0.35;
-                a.text(at + dx, loss(at), f("{}", t), ha(at > 0 ? "left" : "right"), va(eta > 1 ? "center" : "top"), fontsize(10.5), color(tone), bold());
+                a.text(at + dx, loss(at), f("{}", t), ha(at > 0 ? "left" : "right"), va(eta > 1 ? "center" : "top"),
+                       fontsize(10.5), color(tone), bold());
             }
-            if (t < steps && std::abs(next) < 7.2) a.arrow({at, loss(at)}, {next, loss(next)}, color(tone), lw(1.6), shrink(5));
+            if (t < steps && std::abs(next) < 7.2)
+                a.arrow({at, loss(at)}, {next, loss(next)}, color(tone), lw(1.6), shrink(5));
             if (std::abs(next) >= 7.2) {
                 a.arrow({at, loss(at)}, {4.2, 47}, color(tone), lw(1.6), shrink(5));
                 a.text(at - 0.35, loss(at), "1", ha("right"), va("center"), fontsize(10.5), color(tone), bold());
@@ -121,7 +130,8 @@ void fig_step_size() {
     b.axvspan(1, 1.4, fc(PALE_RED), ec("none"), zorder(0.2));
     b.axhline(1, color(GREY), ls("--"), lw(1.3));
     b.plot(e, heights(e, [](double v) { return std::abs(1 - 2 * v); }), color("black"), lw(2.4));
-    for (const auto& [eta, name, tone] : runs) b.plot({eta}, {std::abs(1 - 2 * eta)}, "o", color(tone), ms(10), zorder(3));
+    for (const auto& [eta, name, tone] : runs)
+        b.plot({eta}, {std::abs(1 - 2 * eta)}, "o", color(tone), ms(10), zorder(3));
     b.text(0.13, 1.25, "same side", ha("center"), fontsize(10.5), color(GREEN));
     b.text(0.75, 1.25, "jumps over the minimum", ha("center"), fontsize(10.5), color(ORANGE));
     b.text(1.12, 1.55, "explodes", ha("center"), fontsize(10.5), color(RED));
@@ -144,8 +154,11 @@ void fig_saddle() {
         std::vector<double> as = {a}, bs = {b}, ls = {loss(a, b)};
         for (int t = 0; t < steps; ++t) {
             const double e = a * b - 1, da = e * b, db = e * a;
-            a -= 0.1 * da, b -= 0.1 * db;
-            as.push_back(a), bs.push_back(b), ls.push_back(loss(a, b));
+            a -= 0.1 * da;
+            b -= 0.1 * db;
+            as.push_back(a);
+            bs.push_back(b);
+            ls.push_back(loss(a, b));
         }
         return std::tuple(as, bs, ls);
     };
@@ -155,8 +168,11 @@ void fig_saddle() {
     const i64 cells = 51;  // an odd number, so that the axes A = 0 and B = 0 are grid lines
     const ArrD g = linspace(-1.9, 1.9, cells);
     ArrD z({cells, cells});
-    for (i64 r = 0; r < cells; ++r) for (i64 k = 0; k < cells; ++k) z(r, k) = loss(g[k], g[r]);
-    c.contourf(g.vec(), g.vec(), z, levels({0, 0.02, 0.08, 0.18, 0.32, 0.5, 0.75, 1.1, 1.7, 2.6, 4, 7, 11}), colors({"#e6f2e6", "#d8ead8", "#cbe1cf", "#c0d9cc", "#b7d0cf", "#d9dbe6", "#d0d2e0", "#c6c8d9", "#bcbfd2", "#b2b5cb", "#a8abc4", "#9ea1bd"}));
+    for (i64 r = 0; r < cells; ++r)
+        for (i64 k = 0; k < cells; ++k) z(r, k) = loss(g[k], g[r]);
+    c.contourf(g.vec(), g.vec(), z, levels({0, 0.02, 0.08, 0.18, 0.32, 0.5, 0.75, 1.1, 1.7, 2.6, 4, 7, 11}),
+               colors({"#e6f2e6", "#d8ead8", "#cbe1cf", "#c0d9cc", "#b7d0cf", "#d9dbe6", "#d0d2e0", "#c6c8d9",
+                       "#bcbfd2", "#b2b5cb", "#a8abc4", "#9ea1bd"}));
     c.contour(g.vec(), g.vec(), z, levels({0.5}), color("white"), lw(2));
     const std::vector<double> h = range(0.55, 1.9, 0.02);
     c.plot(h, heights(h, [](double a) { return 1 / a; }), color(GREEN), lw(2.4), ls("--"));
@@ -214,7 +230,9 @@ void fig_small_batches() {
     std::vector<double> at, low, high;
     for (double x = -0.45; x <= 5.46; x += 0.05) {
         const double B = std::pow(4.0, x);
-        at.push_back(x), low.push_back(exact - 2 * sigma / std::sqrt(B)), high.push_back(exact + 2 * sigma / std::sqrt(B));
+        at.push_back(x);
+        low.push_back(exact - 2 * sigma / std::sqrt(B));
+        high.push_back(exact + 2 * sigma / std::sqrt(B));
     }
     a.fill_between(at, low, high, fc(PALE), ec("none"), zorder(0.5));
     double farthest = 0;
@@ -222,8 +240,10 @@ void fig_small_batches() {
         std::vector<double> x, y;
         for (int r = 0; r < 150; ++r) {
             double g = 0;
-            for (i64 b = 0; b < sizes[s]; ++b) g += single[rng.integers(Regression::EXAMPLES)] / static_cast<double>(sizes[s]);
-            x.push_back(static_cast<double>(s) + rng.uniform(-0.28, 0.28)), y.push_back(g);
+            for (i64 b = 0; b < sizes[s]; ++b)
+                g += single[rng.integers(Regression::EXAMPLES)] / static_cast<double>(sizes[s]);
+            x.push_back(static_cast<double>(s) + rng.uniform(-0.28, 0.28));
+            y.push_back(g);
             farthest = worse(farthest, std::abs(g - exact));
         }
         a.plot(x, y, "o", color(BLUE), ms(2.6), alpha(0.65), zorder(2));
@@ -233,8 +253,10 @@ void fig_small_batches() {
     a.set_ylim(exact - 1.05 * farthest, exact + 1.05 * farthest);
     a.set_xticks({0, 1, 2, 3, 4, 5}, {"1", "4", "16", "64", "256", "1,024"});
     a.axhline(0, color(GREY), ls(":"), lw(1.2), zorder(0.6));
-    a.text(5.4, exact + 0.25 * farthest, "exact gradient\n(all 10,000 examples)", ha("right"), fontsize(10.5), color(GREEN), bold());
-    a.text(5.4, exact - 0.72 * farthest, "each dot: one random batch\nband: ±2σ/√B", ha("right"), fontsize(10), color(BLUE));
+    a.text(5.4, exact + 0.25 * farthest, "exact gradient\n(all 10,000 examples)", ha("right"), fontsize(10.5),
+           color(GREEN), bold());
+    a.text(5.4, exact - 0.72 * farthest, "each dot: one random batch\nband: ±2σ/√B", ha("right"), fontsize(10),
+           color(BLUE));
     a.set_xlabel("batch size B");
     a.set_ylabel("gradient of one weight");
     a.set_title("Right on average, and less noisy with √B");
@@ -245,16 +267,19 @@ void fig_small_batches() {
     std::vector<double> read_full = {1}, loss_full = {excess(start)};
     ArrD w = start;
     for (int t = 1; t <= 100; ++t) {
-        read_full.push_back(static_cast<double>(t - 1) * 10000 + 9999.9), loss_full.push_back(loss_full.back());  // nothing moves while the gradient is being calculated
+        read_full.push_back(static_cast<double>(t - 1) * 10000 + 9999.9);
+        loss_full.push_back(loss_full.back());  // nothing moves while the gradient is being calculated
         w -= data.gradient(w) * 1.0;
-        read_full.push_back(static_cast<double>(t) * 10000), loss_full.push_back(excess(w));
+        read_full.push_back(static_cast<double>(t) * 10000);
+        loss_full.push_back(excess(w));
     }
     std::vector<double> read_small = {1, 31.9}, loss_small = {excess(start), excess(start)};
     w = start;
     for (int t = 1, next = 1; t <= 31250; ++t) {
         w -= data.batch_gradient(w, rng.integers(0, Regression::EXAMPLES, 32)) * 0.1;
         if (t < next) continue;
-        read_small.push_back(32.0 * t), loss_small.push_back(excess(w));
+        read_small.push_back(32.0 * t);
+        loss_small.push_back(excess(w));
         next = std::max(t + 1, static_cast<int>(t * 1.04));
     }
     b.plot(read_full, loss_full, color(GREY), lw(2.4));
@@ -279,13 +304,15 @@ void fig_valley() {
     const Valley valley;
     const Numbers start = valley.point(-10, 1);
     const std::vector<Optimizer> all = optimizers();
-    const std::vector<std::tuple<int, std::string, std::string>> shown = {{0, "SGD", GREY}, {1, "SGD + momentum", ORANGE}, {3, "Adam", BLUE}};
+    const std::vector<std::tuple<int, std::string, std::string>> shown = {
+        {0, "SGD", GREY}, {1, "SGD + momentum", ORANGE}, {3, "Adam", BLUE}};
     Figure fig(12, 5);
     fig.grid(1, 2, {.width_ratios = {1.25, 1}});
     Axes& a = fig.cell(0, 0);
     const ArrD gx = linspace(-11, 3.4, 150), gy = linspace(-7.2, 2.8, 110);
     ArrD z({110, 150});
-    for (i64 r = 0; r < 110; ++r) for (i64 k = 0; k < 150; ++k) z(r, k) = valley.loss({gx[k], gy[r]});
+    for (i64 r = 0; r < 110; ++r)
+        for (i64 k = 0; k < 150; ++k) z(r, k) = valley.loss({gx[k], gy[r]});
     a.contour(gx.vec(), gy.vec(), z, levels({2, 10, 30, 80, 200, 500, 1000}), color("#c9c9c9"), lw(1));
     Axes& b = fig.cell(0, 1);
     for (const auto& [index, name, tone] : shown) {
@@ -294,8 +321,12 @@ void fig_valley() {
         const std::vector<Numbers> points = path(o, valley, start, best.lr, 220);
         std::vector<double> x, y, t, loss;
         for (std::size_t i = 0; i < points.size(); ++i) {
-            if (i <= 60) x.push_back(points[i][0]), y.push_back(points[i][1]);
-            t.push_back(static_cast<double>(i)), loss.push_back(valley.loss(points[i]) / valley.loss(start));
+            if (i <= 60) {
+                x.push_back(points[i][0]);
+                y.push_back(points[i][1]);
+            }
+            t.push_back(static_cast<double>(i));
+            loss.push_back(valley.loss(points[i]) / valley.loss(start));
         }
         a.plot(x, y, "o-", color(tone), ms(3), lw(1.5), zorder(name == "SGD" ? 2 : 2.5));
         a.plot({x.back()}, {y.back()}, "o", color(tone), ms(9), zorder(3));
@@ -368,7 +399,8 @@ void fig_schedule() {
     Axes& a = *ax[0];
     const std::vector<double> t = range(0, 1999, 1);
     a.axvspan(0, 100, fc(PALE_ORANGE), ec("none"), zorder(0.2));
-    a.plot(t, heights(t, [](double s) { return 1000 * lr_at(static_cast<int>(s), 0.003, 100, 2000); }), color(BLUE), lw(2.6));
+    a.plot(t, heights(t, [](double s) { return 1000 * lr_at(static_cast<int>(s), 0.003, 100, 2000); }), color(BLUE),
+           lw(2.6));
     a.plot({100, 1050, 1999}, {3, 1.65, 0.3}, "o", color(BLUE), ms(7), zorder(3));
     a.text(140, 3.06, "highest rate 0.003", fontsize(10.5), color(BLUE));
     a.text(1090, 1.7, "halfway: 0.00165", fontsize(10.5), color(BLUE));
@@ -383,14 +415,16 @@ void fig_schedule() {
     Axes& b = *ax[1];
     const int steps = 200, runs = 20000;
     const std::vector<double> s = range(0, steps, 1);
-    const Numbers large = typical_distance([](int) { return 0.1; }, 20, steps, runs, 0), small = typical_distance([](int) { return 0.02; }, 20, steps, runs, 1),
+    const Numbers large = typical_distance([](int) { return 0.1; }, 20, steps, runs, 0),
+                  small = typical_distance([](int) { return 0.02; }, 20, steps, runs, 1),
                   both = typical_distance([](int k) { return lr_at(k, 0.1, 10, 200); }, 20, steps, runs, 2);
     b.plot(s, large, color(ORANGE), lw(2.2));
     b.plot(s, small, color(GREY), lw(2.2));
     b.plot(s, both, color(BLUE), lw(2.6));
     b.text(56, 0.57, f("constant 0.1: stays at {:.2f}", large.back()), fontsize(10.5), color(ORANGE));
     b.text(76, 5.2, f("constant 0.02: {:.2f} at the end", small.back()), fontsize(10.5), color("#555555"));
-    b.text(100, 0.215, f("schedule: {:.2f} at the end", both.back()), ha("center"), fontsize(10.5), color(BLUE), bold());
+    b.text(100, 0.215, f("schedule: {:.2f} at the end", both.back()), ha("center"), fontsize(10.5), color(BLUE),
+           bold());
     b.set_yscale("log");
     b.set_ylim(0.13, 25);
     b.set_xlim(0, 200);
@@ -411,8 +445,10 @@ void fig_regularisation() {
     const std::vector<double> x = range(-1, 1, 0.005);
     const ArrD wild = sample.fit(0), calm = sample.fit(0.01);
     a.plot(x, heights(x, NoisyCurve::truth), color(GREY), lw(1.8), ls("--"), label("the truth"));
-    a.plot(x, heights(x, [&](double v) { return NoisyCurve::predict(wild, v); }), color(RED), lw(2.2), label("λ = 0: through every point"));
-    a.plot(x, heights(x, [&](double v) { return NoisyCurve::predict(calm, v); }), color(GREEN), lw(2.4), label("λ = 0.01"));
+    a.plot(x, heights(x, [&](double v) { return NoisyCurve::predict(wild, v); }), color(RED), lw(2.2),
+           label("λ = 0: through every point"));
+    a.plot(x, heights(x, [&](double v) { return NoisyCurve::predict(calm, v); }), color(GREEN), lw(2.4),
+           label("λ = 0.01"));
     a.plot(sample.x, sample.y, "o", color("black"), ms(8), zorder(4), label("ten noisy points"));
     a.set_ylim(-3.2, 3.6);
     a.set_xlim(-1.03, 1.03);
@@ -428,7 +464,8 @@ void fig_regularisation() {
         const NoisyCurve c(static_cast<u64>(1000 + s));
         for (std::size_t k = 0; k < lambdas.size(); ++k) {
             const ArrD w = c.fit(lambdas[k]);
-            training[k] += c.training_error(w) / samples, fresh[k] += NoisyCurve::new_error(w) / samples;
+            training[k] += c.training_error(w) / samples;
+            fresh[k] += NoisyCurve::new_error(w) / samples;
         }
     }
     const std::size_t best = static_cast<std::size_t>(std::min_element(fresh.begin(), fresh.end()) - fresh.begin());
@@ -458,7 +495,8 @@ void fig_sum_of_weights() {
     const std::vector<double> z = {-4, -2, 0, 2, 4}, ways = {1, 4, 6, 4, 1};
     a.axvspan(-2, 2, fc(PALE), ec("none"), zorder(0.3));
     a.bar(z, ways, 1.1, color(BLUE), zorder(1.5));
-    for (std::size_t i = 0; i < z.size(); ++i) a.text(z[i], ways[i] + 0.12, f("{:g} of 16", ways[i]), ha("center"), fontsize(10.5));
+    for (std::size_t i = 0; i < z.size(); ++i)
+        a.text(z[i], ways[i] + 0.12, f("{:g} of 16", ways[i]), ha("center"), fontsize(10.5));
     a.arrow({0, 7.35}, {2, 7.35}, color(ORANGE), arrowstyle("<->"), lw(2), shrink(0));
     a.text(2.12, 7.35, "typical size: √4 = 2", va("center"), fontsize(11), color(ORANGE), bold());
     a.set_xlim(-5, 5.6);
@@ -477,7 +515,9 @@ void fig_sum_of_weights() {
             for (int i = 0; i < k; ++i) s += draw(rng, "coin");
             squares += s * s / 4000;
         }
-        n.push_back(k), size.push_back(std::sqrt(squares)), scaled.push_back(std::sqrt(squares / k));
+        n.push_back(k);
+        size.push_back(std::sqrt(squares));
+        scaled.push_back(std::sqrt(squares / k));
     }
     const std::vector<double> t = range(0, 262, 1);
     b.plot(t, heights(t, [](double k) { return std::sqrt(k); }), color(ORANGE), lw(2.2));
@@ -499,7 +539,8 @@ void fig_sum_of_weights() {
 void fig_layers() {
     const i64 width = 200;
     const double right = 1 / std::sqrt(static_cast<double>(width));
-    const std::vector<std::tuple<std::string, double, std::string>> rows = {{"half of 1/√n", right / 2, GREY}, {"1/√n", right, GREEN}, {"4 times 1/√n", 4 * right, RED}};
+    const std::vector<std::tuple<std::string, double, std::string>> rows = {
+        {"half of 1/√n", right / 2, GREY}, {"1/√n", right, GREEN}, {"4 times 1/√n", 4 * right, RED}};
     const std::vector<int> layers = {1, 3, 6, 10};
     Figure fig(12, 6.6);
     auto ax = fig.subplots(3, 4);
@@ -528,7 +569,10 @@ void fig_depth() {
     const int layers = 50;
     const i64 width = 256;
     const std::vector<std::tuple<std::string, Rule, std::string>> rules = {
-        {"√(3/n): a little too large", [](double in, double) { return std::sqrt(3 / in); }, RED}, {"√(2/n): He", rule("he"), GREEN}, {"√(1/n): Xavier", rule("xavier"), ORANGE}, {"√(1/3n): evenly between ±1/√n", rule("default"), GREY}};
+        {"√(3/n): a little too large", [](double in, double) { return std::sqrt(3 / in); }, RED},
+        {"√(2/n): He", rule("he"), GREEN},
+        {"√(1/n): Xavier", rule("xavier"), ORANGE},
+        {"√(1/3n): evenly between ±1/√n", rule("default"), GREY}};
     Figure fig(12, 5);
     auto ax = fig.subplots(1, 2);
     const std::vector<double> l = range(0, layers, 1);
@@ -563,7 +607,8 @@ void fig_budget() {
     Axes& a = *ax[0];
     const ArrD g = linspace(0, 7.5, 120);
     ArrD z({120, 120});
-    for (i64 r = 0; r < 120; ++r) for (i64 k = 0; k < 120; ++k) z(r, k) = g[k] * g[k] + 2 * g[r] * g[r];
+    for (i64 r = 0; r < 120; ++r)
+        for (i64 k = 0; k < 120; ++k) z(r, k) = g[k] * g[k] + 2 * g[r] * g[r];
     a.contour(g.vec(), g.vec(), z, levels({6, 12, 36, 54, 80}), color("#c4c4c4"), lw(1.2));
     a.contour(g.vec(), g.vec(), z, levels({24}), color(GREEN), lw(2.6));
     a.plot({0, 6}, {6, 0}, color(BLUE), lw(2.6));
@@ -592,9 +637,11 @@ void fig_budget() {
     b.plot({9}, {average(9)}, "o", color(RED), ms(10), zorder(3));
     b.plot({5}, {average(5)}, "o", color(GREY), ms(10), zorder(3));
     b.plot({v[best]}, {y[best]}, "o", color(GREEN), ms(11), zorder(3));
-    b.text(8.85, average(9) - 0.012, "9 to 1, like the changes:\n0.632", ha("right"), va("top"), fontsize(10.5), color(RED), bold());
+    b.text(8.85, average(9) - 0.012, "9 to 1, like the changes:\n0.632", ha("right"), va("top"), fontsize(10.5),
+           color(RED), bold());
     b.text(4.85, average(5) + 0.006, "5 to 5: 0.685", ha("right"), fontsize(10.5), color("#555555"));
-    b.text(v[best], y[best] + 0.008, f("best: {:.1f} to {:.1f}, {:.3f}", v[best], 10 - v[best], y[best]), ha("center"), fontsize(10.5), color(GREEN), bold());
+    b.text(v[best], y[best] + 0.008, f("best: {:.1f} to {:.1f}, {:.3f}", v[best], 10 - v[best], y[best]), ha("center"),
+           fontsize(10.5), color(GREEN), bold());
     b.set_xlim(0, 10);
     b.set_ylim(0.48, 0.75);
     b.set_xlabel("visits per day to page 1 (page 2 gets the rest of 10)");

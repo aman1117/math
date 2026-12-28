@@ -45,11 +45,18 @@ inline Run run_copies(Rule rule, std::int64_t seed, int moments = 100) {
     int likes = 0;
     for (int t = 0; t < moments; ++t) {
         for (std::size_t me = 0; me < 3; ++me) {
-            if (t < 60 && rng.random() < 0.4) ++state[me][me], ++likes;
+            if (t < 60 && rng.random() < 0.4) {
+                ++state[me][me];
+                ++likes;
+            }
             if (rng.random() > 0.25) continue;  // now and then, tell somebody
             const std::size_t to = (me + 1 + static_cast<std::size_t>(rng.below(2))) % 3;
             Slots content = state[me];
-            if (rule == Rule::add) content = {}, content[me] = state[me][me] - told[me][to], told[me][to] = state[me][me];
+            if (rule == Rule::add) {
+                content = {};
+                content[me] = state[me][me] - told[me][to];
+                told[me][to] = state[me][me];
+            }
             const int copies = rng.random() < 0.25 ? 2 : rng.random() < 0.15 ? 0 : 1;
             for (int c = 0; c < 2; ++c) {
                 const int delay = static_cast<int>(rng.randint(1, 12));
@@ -59,11 +66,16 @@ inline Run run_copies(Rule rule, std::int64_t seed, int moments = 100) {
         for (const Message& m : network) {
             if (m.arrives != t) continue;
             Slots& mine = state[m.to];
-            if (rule == Rule::larger) mine = merge(mine, m.content);
-            else for (std::size_t s = 0; s < 3; ++s) mine[s] += m.content[s];
+            if (rule == Rule::larger)
+                mine = merge(mine, m.content);
+            else
+                for (std::size_t s = 0; s < 3; ++s) mine[s] += m.content[s];
         }
         run.truth.push_back(likes);
-        for (std::size_t me = 0; me < 3; ++me) run.shown[me].push_back(total(state[me])), run.states.push_back(state[me]);
+        for (std::size_t me = 0; me < 3; ++me) {
+            run.shown[me].push_back(total(state[me]));
+            run.states.push_back(state[me]);
+        }
     }
     return run;
 }

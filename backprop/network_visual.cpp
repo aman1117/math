@@ -91,10 +91,14 @@ void nudge_step(const Net& net) {
     after(0, 0) = 1.01;
     const Values a = forward(net, before), b = forward(net, after);
     print("            {:>8s} {:>9s} {:>9s} {:>12s}", "before", "after", "change", "per unit");
-    const auto line = [](const char* name, double from, double to) { print("    {:6s}  {:8.4f} {:9.4f} {:+9.4f} {:+12.2f}", name, from, to, to - from, (to - from) / 0.01); };
+    const auto line = [](const char* name, double from, double to) {
+        print("    {:6s}  {:8.4f} {:9.4f} {:+9.4f} {:+12.2f}", name, from, to, to - from, (to - from) / 0.01);
+    };
     line("x1", before(0, 0), after(0, 0));
-    line("h1", a.H(0, 0), b.H(0, 0)), line("h2", a.H(0, 1), b.H(0, 1));
-    line("s1", a.S(0, 0), b.S(0, 0)), line("s2", a.S(0, 1), b.S(0, 1));
+    line("h1", a.H(0, 0), b.H(0, 0));
+    line("h2", a.H(0, 1), b.H(0, 1));
+    line("s1", a.S(0, 0), b.S(0, 0));
+    line("s2", a.S(0, 1), b.S(0, 1));
     line("loss", squared_error(a.S, y), squared_error(b.S, y));
 
     print("\n  The change reached the loss on four paths. On each path, multiply the slopes:\n");
@@ -104,10 +108,12 @@ void nudge_step(const Net& net) {
         for (int k = 0; k < 2; ++k) {
             const double w = net.W(0, j), u = net.V(j, k), d = dS(0, k), effect = w * u * d;
             total += effect;
-            print("    x1 → h{} → s{} → loss     {:>4s} · {:>4s} · {:>4s}  = {:>3}", j + 1, k + 1, factor(w), factor(u), factor(d), rjust(f("{:g}", effect), 3));
+            print("    x1 → h{} → s{} → loss     {:>4s} · {:>4s} · {:>4s}  = {:>3}", j + 1, k + 1, factor(w), factor(u),
+                  factor(d), rjust(f("{:g}", effect), 3));
         }
     print("    {}\n    together{}{}", repeat("─", 48), repeat(" ", 38), grad(total));
-    print("\n  The nudge measured {:.2f}, the paths say {:g}. The small rest disappears for smaller nudges.", (squared_error(b.S, y) - squared_error(a.S, y)) / 0.01, total);
+    print("\n  The nudge measured {:.2f}, the paths say {:g}. The small rest disappears for smaller nudges.",
+          (squared_error(b.S, y) - squared_error(a.S, y)) / 0.01, total);
     print("  One path works against the others, and that is fine: effects are added, with their signs.");
 }
 
@@ -117,7 +123,8 @@ void backward_step(const Net& net) {
     const ArrD x = X.slice(0, 1);
     const Values v = forward(net, x);
     const Grads g = backward(net, x, v, squared_error_grad(v.S, Y.slice(0, 1)));
-    print("    ds1 = 3 - 0 = {}          ds2 = 0 - 1 = {}               (score minus target)", grad(g.S(0, 0)), grad(g.S(0, 1)));
+    print("    ds1 = 3 - 0 = {}          ds2 = 0 - 1 = {}               (score minus target)", grad(g.S(0, 0)),
+          grad(g.S(0, 1)));
     print("    dh1 = 1·3 + (-1)·(-1) = {}     both ways from h1 to the loss", grad(g.H(0, 0)));
     print("    dh2 = 1·3 + 2·(-1)    = {}     both ways from h2 to the loss", grad(g.H(0, 1)));
     print("    dx1 = 1·4 + 2·1       = {}     through h1 and through h2", grad(g.X(0, 0)));
@@ -138,7 +145,8 @@ void weight_step(const Net& net, const Values& v, const Grads& g, i64 row, i64 c
     for (i64 n = 0; n < 3; ++n) sum_text += (n ? " + " : "") + factor(X(n, row)) + "·" + factor(g.Z(n, col));
     print("    dw{}{} = {} = {}\n", row + 1, col + 1, std::string_view(sum_text), grad(g.W(row, col)));
     print("  A column times a column is what a matrix product does, if X is transposed. All at once:\n");
-    show({{"Xᵀ", X.t(), false, row}, {"dZ", g.Z, true, -1, col}, {"dW = Xᵀ dZ", g.W, true}, {"db = Σ rows", g.b, true}});
+    show(
+        {{"Xᵀ", X.t(), false, row}, {"dZ", g.Z, true, -1, col}, {"dW = Xᵀ dZ", g.W, true}, {"db = Σ rows", g.b, true}});
     print("\n  The bias is added to every example, too (times 1), so its gradient is the column sum of dZ.");
 }
 
@@ -169,10 +177,14 @@ void measure_step(Net& net, const Grads& g) {
             const double down = loss();
             p[i] = old;
             const std::string index = p.ndim() == 2 ? f("{}{}", i / 2 + 1, i % 2 + 1) : f("{}", i + 1);
-            print("    {:>9s} {:10.4f} {:10.4f} {:12.4f} {:12.4f}  {}", name + index, up, down, (up - down) / 0.02, dp[i], std::abs((up - down) / 0.02 - dp[i]) < 1e-9 ? green("equal") : red("DIFFERENT"));
+            print("    {:>9s} {:10.4f} {:10.4f} {:12.4f} {:12.4f}  {}", name + index, up, down, (up - down) / 0.02,
+                  dp[i], std::abs((up - down) / 0.02 - dp[i]) < 1e-9 ? green("equal") : red("DIFFERENT"));
         }
     };
-    rows("w", net.W, g.W), rows("b", net.b, g.b), rows("v", net.V, g.V), rows("c", net.c, g.c);
+    rows("w", net.W, g.W);
+    rows("b", net.b, g.b);
+    rows("v", net.V, g.V);
+    rows("c", net.c, g.c);
     print("\n  That took 24 runs for 12 numbers. Backpropagation needs one run and one walk back, for any");
     print("  number of weights.");
 }
@@ -181,13 +193,19 @@ void update_step(Net net, const Grads& g, double rate) {
     print("STEP 7: move every parameter a little against its gradient:  w = w - {} · dw\n", factor(rate));
     const double before = squared_error(forward(net, X).S, Y);
     show({{"W", net.W}, {"dW", g.W, true}, {"new W", net.W - g.W * rate}}, 2);
-    net.W -= g.W * rate, net.b -= g.b * rate, net.V -= g.V * rate, net.c -= g.c * rate;
+    net.W -= g.W * rate;
+    net.b -= g.b * rate;
+    net.V -= g.V * rate;
+    net.c -= g.c * rate;
     const Values v = forward(net, X);
     const double after = squared_error(v.S, Y);
     print();
     show({{"new S", v.S}, {"Y", Y}}, 2);
     print("\n  loss: {} → {}   {}", value(before), value(round_to(after, 3)),
-          after < before ? green("it went down") : after == before ? "nothing has moved" : red(rate < 0 ? "it went UP: a negative rate walks WITH the gradient" : "it went UP: the step was too large"));
+          after < before    ? green("it went down")
+          : after == before ? "nothing has moved"
+                            : red(rate < 0 ? "it went UP: a negative rate walks WITH the gradient"
+                                           : "it went UP: the step was too large"));
     if (rate == 0.02) print("  Try --rate 0.1. Why does a larger step make it worse? See the module optimization.");
     print("\nNow read \"Gradient of a matrix product\" in backprop/README.md again, and derive dV on paper.");
 }

@@ -37,7 +37,10 @@ inline Size times(Size a, const Size& b, int power = 1) {
     a.top *= power > 0 ? b.top : b.bottom;
     a.bottom *= power > 0 ? b.bottom : b.top;
     const i64 common = std::gcd(a.top, a.bottom);
-    if (common > 1) a.top /= common, a.bottom /= common;
+    if (common > 1) {
+        a.top /= common;
+        a.bottom /= common;
+    }
     for (const auto& [name, p] : b.names)
         if ((a.names[name] += power * p) == 0) a.names.erase(name);
     return a;
@@ -87,7 +90,10 @@ inline Verdict broadcast(const Sizes& a, const Sizes& b) {
     for (std::size_t i = 0; i < axes; ++i) {  // i counts from the right
         const Size x = i < a.size() ? a[a.size() - 1 - i] : one, y = i < b.size() ? b[b.size() - 1 - i] : one;
         if (x != y && x != one && y != one)
-            return {false, {}, f("counted from the right, axis {} is {} on one side and {} on the other", i + 1, show(x), show(y))};
+            return {
+                false,
+                {},
+                f("counted from the right, axis {} is {} on one side and {} on the other", i + 1, show(x), show(y))};
         out[axes - 1 - i] = x == one ? y : x;
         if (x != y) repeated = show(x == one ? y : x) + (repeated.empty() ? "" : ", ") + repeated;
     }
@@ -109,7 +115,9 @@ inline Verdict product(Sizes a, Sizes b) {
     Sizes out = stack.shape;
     if (!row) out.push_back(n);
     if (!column) out.push_back(m);
-    return {true, out, f("the inner sizes are both {}, and they disappear", show(inner)) + (stack.shape.empty() ? "" : f("; the stack is {}", show(stack.shape)))};
+    return {true, out,
+            f("the inner sizes are both {}, and they disappear", show(inner)) +
+                (stack.shape.empty() ? "" : f("; the stack is {}", show(stack.shape)))};
 }
 
 /// A new shape for the same numbers: how many there are must not change.
@@ -125,7 +133,8 @@ inline Verdict swap_axes(Sizes a, int i, int j) {
     const int axes = static_cast<int>(a.size());
     if (i < 0) i += axes;
     if (j < 0) j += axes;
-    if (std::min(i, j) < 0 || std::max(i, j) >= axes) return {false, {}, f("a shape with {} axes does not have both of these axes", axes)};
+    if (std::min(i, j) < 0 || std::max(i, j) >= axes)
+        return {false, {}, f("a shape with {} axes does not have both of these axes", axes)};
     std::swap(a[static_cast<std::size_t>(i)], a[static_cast<std::size_t>(j)]);
     return {true, a, f("axes {} and {} change places (counted from 0)", std::min(i, j), std::max(i, j))};
 }
@@ -189,18 +198,25 @@ class Reader {
         while (true) {
             skip();
             if (text_.compare(at_, 2, "->") == 0) return s;
-            if (take("+")) s = apply('+', s, term());
-            else if (take("-")) s = apply('-', s, term());
-            else return s;
+            if (take("+"))
+                s = apply('+', s, term());
+            else if (take("-"))
+                s = apply('-', s, term());
+            else
+                return s;
         }
     }
     Sizes term() {
         Sizes s = swapped();
         while (true) {
-            if (take("@")) s = apply('@', s, swapped());
-            else if (take("*")) s = apply('*', s, swapped());
-            else if (take("/")) s = apply('/', s, swapped());
-            else return s;
+            if (take("@"))
+                s = apply('@', s, swapped());
+            else if (take("*"))
+                s = apply('*', s, swapped());
+            else if (take("/"))
+                s = apply('/', s, swapped());
+            else
+                return s;
         }
     }
     Sizes swapped() {
@@ -221,7 +237,8 @@ class Reader {
     }
     int axis() {
         skip();
-        if (at_ >= text_.size() || !std::isdigit(static_cast<unsigned char>(text_[at_]))) expected("the number of an axis");
+        if (at_ >= text_.size() || !std::isdigit(static_cast<unsigned char>(text_[at_])))
+            expected("the number of an axis");
         return text_[at_++] - '0';
     }
     /// A shape, or an expression in brackets. Every shape starts with "(", so "((" opens brackets.
@@ -244,27 +261,38 @@ class Reader {
     Size size() {
         Size s = factor();
         while (true) {
-            if (take("*") || take("·")) s = times(s, factor());
-            else if (take("/")) s = times(s, factor(), -1);
-            else if (at_ < text_.size() && std::isalpha(static_cast<unsigned char>(text_[at_]))) s = times(s, factor());  // 3C
-            else return s;
+            if (take("*") || take("·"))
+                s = times(s, factor());
+            else if (take("/"))
+                s = times(s, factor(), -1);
+            else if (at_ < text_.size() && std::isalpha(static_cast<unsigned char>(text_[at_])))
+                s = times(s, factor());  // 3C
+            else
+                return s;
         }
     }
     Size factor() {
         skip();
         const std::size_t from = at_;
-        const auto more = [&](auto good) { while (at_ < text_.size() && good(static_cast<unsigned char>(text_[at_]))) ++at_; };
+        const auto more = [&](auto good) {
+            while (at_ < text_.size() && good(static_cast<unsigned char>(text_[at_]))) ++at_;
+        };
         more([](unsigned char c) { return std::isdigit(c) != 0; });
         if (at_ > from) {
             const i64 n = at_ - from > 9 ? 0 : std::stoll(text_.substr(from, at_ - from));
-            if (n == 0) at_ = from, expected("a size between 1 and 999,999,999");
+            if (n == 0) {
+                at_ = from;
+                expected("a size between 1 and 999,999,999");
+            }
             return Size(n);
         }
         more([](unsigned char c) { return std::isalnum(c) || c == '_'; });
         if (at_ == from) expected("a size such as 12, T, 3C or C/nh");
         return Size(text_.substr(from, at_ - from));
     }
-    void skip() { while (at_ < text_.size() && text_[at_] == ' ') ++at_; }
+    void skip() {
+        while (at_ < text_.size() && text_[at_] == ' ') ++at_;
+    }
     bool take(std::string_view token) {
         skip();
         if (text_.compare(at_, token.size(), token) != 0) return false;
@@ -289,7 +317,8 @@ inline i64 value(const Size& s, const std::map<std::string, i64>& numbers) {
         if (it == numbers.end()) throw std::invalid_argument(name + " has no value");
         for (int k = 0; k < std::abs(p); ++k) (p > 0 ? top : bottom) *= it->second;
     }
-    if (bottom == 0 || top % bottom) throw std::invalid_argument(f("{} = {}/{} is not a whole number", show(s), top, bottom));
+    if (bottom == 0 || top % bottom)
+        throw std::invalid_argument(f("{} = {}/{} is not a whole number", show(s), top, bottom));
     return top / bottom;
 }
 

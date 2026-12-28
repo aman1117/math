@@ -17,7 +17,8 @@ using namespace lab::plot;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d6ecd6", MID_BLUE = "#9dc0f0", MID_ORANGE = "#f7bd86", LINE = "#8a8a8a";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#d6ecd6", MID_BLUE = "#9dc0f0",
+                  MID_ORANGE = "#f7bd86", LINE = "#8a8a8a";
 
 /// The matrices of the running example: traffic -> operations -> resources.
 const ArrD A = ArrD::of({{3, 1, 0}, {1, 4, 2}}), B = ArrD::of({{1, 0}, {2, 3}, {1, 1}});
@@ -29,24 +30,30 @@ std::string number(double x) { return (x < 0 ? "−" : "") + f("{:g}", std::abs(
 
 /// A panel without axes in which one unit is equally long in both directions.
 Axes& canvas(Axes& a, double x0, double x1, double y0, double y1) {
-    a.set_xlim(x0, x1), a.set_ylim(y0, y1);
+    a.set_xlim(x0, x1);
+    a.set_ylim(y0, y1);
     a.set_aspect_equal();
     a.axis_off();
     return a;
 }
 
 /// One square of a table, with its lower-left corner at (x, y).
-void cell(Axes& a, double x, double y, const std::string& text, const std::string& face, const std::string& style = "-") {
+void cell(Axes& a, double x, double y, const std::string& text, const std::string& face,
+          const std::string& style = "-") {
     a.rect(x, y, 1, 1, fc(face), ec(LINE), lw(1), ls(style));
     a.text(x + 0.5, y + 0.5, text, ha("center"), va("center"), fontsize(11.5), color(style == "-" ? "#1a1a1a" : GREY));
 }
 
 /// A table with its TOP-left corner at (x, y). face(row, column) gives the colour of a cell.
-template <class F> void draw_table(Axes& a, double x, double y, const ArrD& t, F face, const std::string& style = "-") {
+template <class F>
+void draw_table(Axes& a, double x, double y, const ArrD& t, F face, const std::string& style = "-") {
     for (i64 i = 0; i < t.dim(0); ++i)
-        for (i64 j = 0; j < t.dim(1); ++j) cell(a, x + static_cast<double>(j), y - 1 - static_cast<double>(i), number(t(i, j)), face(i, j), style);
+        for (i64 j = 0; j < t.dim(1); ++j)
+            cell(a, x + static_cast<double>(j), y - 1 - static_cast<double>(i), number(t(i, j)), face(i, j), style);
 }
-auto plain(const std::string& c) { return [c](i64, i64) { return c; }; }
+auto plain(const std::string& c) {
+    return [c](i64, i64) { return c; };
+}
 
 Point image_of(double u, double v, const ArrD& W) {
     const ArrD y = matmul(ArrD::of({u, v}), W);
@@ -62,7 +69,9 @@ void fig_basis() {
     for (int k = 0; k < 2; ++k) {
         Axes& a = *ax[static_cast<std::size_t>(k)];
         const auto go = [&](double u, double v) { return k == 0 ? Point{u, v} : image_of(u, v, W); };
-        const auto line = [&](Point p, Point q) { a.plot({p.first, q.first}, {p.second, q.second}, color("#b9b9b9"), lw(1), zorder(1)); };
+        const auto line = [&](Point p, Point q) {
+            a.plot({p.first, q.first}, {p.second, q.second}, color("#b9b9b9"), lw(1), zorder(1));
+        };
         for (int i = -1; i <= 3; ++i) line(go(i, -1), go(i, 2));
         for (int j = -1; j <= 2; ++j) line(go(-1, j), go(3, j));
         a.polygon({go(0, 0), go(1, 0), go(1, 1), go(0, 1)}, fc("#eeeeee"), ec("none"), zorder(0.5));
@@ -75,16 +84,22 @@ void fig_basis() {
         a.plot({0}, {0}, "o", color("black"), ms(5), zorder(4));
         if (k == 0) {
             a.text(0.55, -0.55, "(1, 0)", ha("center"), fontsize(11), color(BLUE), bold(), bbox("white", "none", 0.12));
-            a.text(-0.12, 1.12, "(0, 1)", ha("right"), fontsize(11), color(ORANGE), bold(), bbox("white", "none", 0.12));
-            a.text(p.first + 0.2, p.second + 0.2, "input (2, 1)", fontsize(11), color(GREEN), bold(), bbox("white", "none", 0.12));
+            a.text(-0.12, 1.12, "(0, 1)", ha("right"), fontsize(11), color(ORANGE), bold(),
+                   bbox("white", "none", 0.12));
+            a.text(p.first + 0.2, p.second + 0.2, "input (2, 1)", fontsize(11), color(GREEN), bold(),
+                   bbox("white", "none", 0.12));
             a.set_title("Input: 2 blue arrows and 1 orange arrow");
         } else {
-            a.text(e1.first - 0.75, e1.second - 1.0, "(2, 1) = row 1", fontsize(11), color(BLUE), bold(), bbox("white", "none", 0.12));
-            a.text(e2.first - 0.2, e2.second + 0.05, "(−1, 1) = row 2", ha("right"), fontsize(11), color(ORANGE), bold(), bbox("white", "none", 0.12));
-            a.text(p.first - 0.3, p.second + 0.25, "output (3, 3)", ha("right"), fontsize(11), color(GREEN), bold(), bbox("white", "none", 0.12));
+            a.text(e1.first - 0.75, e1.second - 1.0, "(2, 1) = row 1", fontsize(11), color(BLUE), bold(),
+                   bbox("white", "none", 0.12));
+            a.text(e2.first - 0.2, e2.second + 0.05, "(−1, 1) = row 2", ha("right"), fontsize(11), color(ORANGE),
+                   bold(), bbox("white", "none", 0.12));
+            a.text(p.first - 0.3, p.second + 0.25, "output (3, 3)", ha("right"), fontsize(11), color(GREEN), bold(),
+                   bbox("white", "none", 0.12));
             a.set_title("Output: still 2 blue arrows and 1 orange arrow");
         }
-        a.set_xlim(-5, 7.6), a.set_ylim(-2.4, 5.4);
+        a.set_xlim(-5, 7.6);
+        a.set_ylim(-2.4, 5.4);
         a.set_aspect_equal();
         a.set_xticks({-4, -2, 0, 2, 4, 6});
         a.set_yticks({-2, 0, 2, 4});
@@ -101,21 +116,34 @@ void fig_paths() {
     Figure fig(12.5, 4.6);
     auto ax = fig.subplots(1, 2, {{1.55, 1}, {}, 0.02, 0});
     Axes& a = canvas(*ax[0], -1.6, 11.2, -1.25, 4.1);
-    const std::vector<std::string> in = {"page view", "order"}, mid = {"cache read", "database read", "message"}, last = {"CPU time (ms)", "disk access"};
+    const std::vector<std::string> in = {"page view", "order"}, mid = {"cache read", "database read", "message"},
+                                   last = {"CPU time (ms)", "disk access"};
     const auto y_in = [](i64 i) { return 2.5 - 1.7 * static_cast<double>(i); };
     const auto y_mid = [](i64 k) { return 3.3 - 1.65 * static_cast<double>(k); };
     const auto edge = [&](double x0, double y0, double x1, double y1, double w, bool hot, double at) {
         a.plot({x0, x1}, {y0, y1}, color(hot ? ORANGE : "#b5b5b5"), lw(hot ? 3.2 : 1.6), zorder(1));
-        a.text(x0 + (x1 - x0) * at, y0 + (y1 - y0) * at, number(w), ha("center"), va("center"), fontsize(12), color(hot ? ORANGE : GREY), bold(), bbox("white", "none", 0.16), zorder(3));
+        a.text(x0 + (x1 - x0) * at, y0 + (y1 - y0) * at, number(w), ha("center"), va("center"), fontsize(12),
+               color(hot ? ORANGE : GREY), bold(), bbox("white", "none", 0.16), zorder(3));
     };
     for (i64 i = 0; i < 2; ++i)
-        for (i64 k = 0; k < 3; ++k) if (A(i, k) != 0) edge(1.1, y_in(i), 3.65, y_mid(k), A(i, k), i == 1, i == 0 ? 0.3 : k == 0 ? 0.78 : 0.5);
+        for (i64 k = 0; k < 3; ++k)
+            if (A(i, k) != 0) edge(1.1, y_in(i), 3.65, y_mid(k), A(i, k), i == 1, i == 0 ? 0.3 : k == 0 ? 0.78 : 0.5);
     for (i64 k = 0; k < 3; ++k)
-        for (i64 j = 0; j < 2; ++j) if (B(k, j) != 0) edge(6.15, y_mid(k), 8.45, y_in(j), B(k, j), j == 0, j == 1 ? 0.3 : k == 2 ? 0.78 : 0.5);
-    for (i64 i = 0; i < 2; ++i) a.box(0, y_in(i), 2.2, 0.75, in[static_cast<std::size_t>(i)], fc(i == 1 ? PALE_ORANGE : "#f4f4f4"), ec(i == 1 ? ORANGE : LINE), fontsize(11), zorder(4));
-    for (i64 k = 0; k < 3; ++k) a.box(4.9, y_mid(k), 2.5, 0.75, mid[static_cast<std::size_t>(k)], fc("#f4f4f4"), ec(LINE), fontsize(11), zorder(4));
-    for (i64 j = 0; j < 2; ++j) a.box(9.75, y_in(j), 2.6, 0.75, last[static_cast<std::size_t>(j)], fc(j == 0 ? PALE_ORANGE : "#f4f4f4"), ec(j == 0 ? ORANGE : LINE), fontsize(11), zorder(4));
-    a.text(4.9, -0.95, f("order → CPU time: {:g}·{:g} + {:g}·{:g} + {:g}·{:g} = {:g} ms", A(1, 0), B(0, 0), A(1, 1), B(1, 0), A(1, 2), B(2, 0), P(1, 0)), ha("center"), fontsize(12), color(ORANGE), bold());
+        for (i64 j = 0; j < 2; ++j)
+            if (B(k, j) != 0) edge(6.15, y_mid(k), 8.45, y_in(j), B(k, j), j == 0, j == 1 ? 0.3 : k == 2 ? 0.78 : 0.5);
+    for (i64 i = 0; i < 2; ++i)
+        a.box(0, y_in(i), 2.2, 0.75, in[static_cast<std::size_t>(i)], fc(i == 1 ? PALE_ORANGE : "#f4f4f4"),
+              ec(i == 1 ? ORANGE : LINE), fontsize(11), zorder(4));
+    for (i64 k = 0; k < 3; ++k)
+        a.box(4.9, y_mid(k), 2.5, 0.75, mid[static_cast<std::size_t>(k)], fc("#f4f4f4"), ec(LINE), fontsize(11),
+              zorder(4));
+    for (i64 j = 0; j < 2; ++j)
+        a.box(9.75, y_in(j), 2.6, 0.75, last[static_cast<std::size_t>(j)], fc(j == 0 ? PALE_ORANGE : "#f4f4f4"),
+              ec(j == 0 ? ORANGE : LINE), fontsize(11), zorder(4));
+    a.text(4.9, -0.95,
+           f("order → CPU time: {:g}·{:g} + {:g}·{:g} + {:g}·{:g} = {:g} ms", A(1, 0), B(0, 0), A(1, 1), B(1, 0),
+             A(1, 2), B(2, 0), P(1, 0)),
+           ha("center"), fontsize(12), color(ORANGE), bold());
     fig.text(0.31, 0.97, "Follow every path, multiply along it, add the paths", ha("center"), fontsize(13));
 
     Axes& t = canvas(*ax[1], -0.9, 6.4, -0.9, 6.3);
@@ -133,8 +161,11 @@ void fig_paths() {
 
 void fig_order() {
     const ArrD stretch = ArrD::of({{2, 0}, {0, 1}}), turn = ArrD::of({{0, 1}, {-1, 0}});
-    const std::vector<Point> F = {{0, 0}, {0.6, 0}, {0.6, 1.2}, {1.5, 1.2}, {1.5, 1.8}, {0.6, 1.8}, {0.6, 2.4}, {2, 2.4}, {2, 3}, {0, 3}};
-    const std::vector<std::pair<std::string, ArrD>> panels = {{"Before", eye(2)}, {"First stretch, then turn: ST", matmul(stretch, turn)}, {"First turn, then stretch: TS", matmul(turn, stretch)}};
+    const std::vector<Point> F = {{0, 0},     {0.6, 0},   {0.6, 1.2}, {1.5, 1.2}, {1.5, 1.8},
+                                  {0.6, 1.8}, {0.6, 2.4}, {2, 2.4},   {2, 3},     {0, 3}};
+    const std::vector<std::pair<std::string, ArrD>> panels = {{"Before", eye(2)},
+                                                              {"First stretch, then turn: ST", matmul(stretch, turn)},
+                                                              {"First turn, then stretch: TS", matmul(turn, stretch)}};
     Figure fig(12.5, 3.3);
     auto ax = fig.subplots(1, 3);
     for (std::size_t k = 0; k < 3; ++k) {
@@ -142,10 +173,18 @@ void fig_order() {
         std::vector<Point> q;
         for (const auto& [x, y] : F) q.push_back(image_of(x, y, panels[k].second));
         if (k > 0) a.polygon(F, fc("none"), ec("#b5b5b5"), lw(1.2), ls("--"));
-        a.polygon(q, fc(k == 0 ? "#cfcfcf" : k == 1 ? MID_BLUE : MID_ORANGE), ec(k == 0 ? GREY : k == 1 ? BLUE : ORANGE), lw(1.6), zorder(2));
+        a.polygon(q,
+                  fc(k == 0   ? "#cfcfcf"
+                     : k == 1 ? MID_BLUE
+                              : MID_ORANGE),
+                  ec(k == 0   ? GREY
+                     : k == 1 ? BLUE
+                              : ORANGE),
+                  lw(1.6), zorder(2));
         a.axhline(0, color("#d5d5d5"), lw(1), zorder(0.5));
         a.axvline(0, color("#d5d5d5"), lw(1), zorder(0.5));
-        a.set_xlim(-6.6, 3.4), a.set_ylim(-0.7, 4.7);
+        a.set_xlim(-6.6, 3.4);
+        a.set_ylim(-0.7, 4.7);
         a.set_aspect_equal();
         a.set_xticks({-6, -4, -2, 0, 2});
         a.set_yticks({0, 2, 4});
@@ -177,16 +216,20 @@ void fig_heads() {
         const ArrD memory = h.reshape({1, 8});
         const double x0 = side == 0 ? 1 : 13;
         const std::string tone = side == 0 ? RED : GREEN;
-        a.text(x0 + 4, 4.35, side == 0 ? "reshape to (heads, tokens, 2) at once" : "reshape to (tokens, heads, 2), then swap", ha("center"), fontsize(12), bold(), color(tone));
+        a.text(x0 + 4, 4.35,
+               side == 0 ? "reshape to (heads, tokens, 2) at once" : "reshape to (tokens, heads, 2), then swap",
+               ha("center"), fontsize(12), bold(), color(tone));
         draw_table(a, x0, 3.7, memory, shade(memory));
-        a.text(x0 + 4, 2.1, side == 0 ? "read row by row: the old order" : "read row by row: a new order", ha("center"), fontsize(10.5), color(GREY));
+        a.text(x0 + 4, 2.1, side == 0 ? "read row by row: the old order" : "read row by row: a new order", ha("center"),
+               fontsize(10.5), color(GREY));
         for (i64 k = 0; k < 2; ++k) {
             const ArrD head = h.row(k);
             const double hx = x0 + 0.5 + 5 * static_cast<double>(k);
             draw_table(a, hx, 0.6, head, shade(head));
             a.text(hx + 1, 0.9, f("head {}", k), ha("center"), fontsize(11));
         }
-        a.text(x0 + 4, -2.3, side == 0 ? "head 0 sees token 0 only: wrong" : "every head sees a piece of every token", ha("center"), va("top"), fontsize(12), bold(), color(tone));
+        a.text(x0 + 4, -2.3, side == 0 ? "head 0 sees token 0 only: wrong" : "every head sees a piece of every token",
+               ha("center"), va("top"), fontsize(12), bold(), color(tone));
     }
     a.text(11, -3.75, "Both results have the shape (heads, tokens, 2) = (2, 2, 2).", ha("center"), fontsize(11));
     save(fig, "heads");
@@ -198,8 +241,12 @@ void fig_broadcast() {
     const ArrD x = ArrD::of({{1, 2, 3}, {4, 5, 6}}), bias = ArrD::of({{10, 20, 30}}), centre = mean(x, 1, true);
     Figure fig(12.5, 5.4);
     Axes& a = canvas(fig.axes(), -0.4, 26.4, -6.3, 4.5);
-    const auto sign = [&](double at, double y, const std::string& s) { a.text(at, y, s, ha("center"), va("center"), fontsize(15)); };
-    const auto name = [&](double at, double y, const std::string& s) { a.text(at, y, s, ha("center"), fontsize(11), color(GREY)); };
+    const auto sign = [&](double at, double y, const std::string& s) {
+        a.text(at, y, s, ha("center"), va("center"), fontsize(15));
+    };
+    const auto name = [&](double at, double y, const std::string& s) {
+        a.text(at, y, s, ha("center"), fontsize(11), color(GREY));
+    };
     // One row for every row.
     draw_table(a, 0, 3, x, plain(PALE));
     sign(3.6, 2, "+");
@@ -207,7 +254,9 @@ void fig_broadcast() {
     draw_table(a, 4.2, 2, bias, plain("#fff6ec"), "--");
     sign(7.8, 2, "=");
     draw_table(a, 8.4, 3, x + bias, plain(PALE_GREEN));
-    name(1.5, 0.35, "(2, 3)"), name(5.7, 0.35, "(3,)"), name(9.9, 0.35, "(2, 3)");
+    name(1.5, 0.35, "(2, 3)");
+    name(5.7, 0.35, "(3,)");
+    name(9.9, 0.35, "(2, 3)");
     a.text(5.7, 3.6, "a bias: one row, used for every row", ha("center"), fontsize(12), bold());
     // One number per row.
     draw_table(a, 14.6, 3, x, plain(PALE));
@@ -216,14 +265,17 @@ void fig_broadcast() {
     draw_table(a, 19.8, 3, concat<double>({centre, centre}, 1), plain("#fff6ec"), "--");
     sign(22.4, 2, "=");
     draw_table(a, 23, 3, x - centre, plain(PALE_GREEN));
-    name(16.1, 0.35, "(2, 3)"), name(20.3, 0.35, "(2, 1)"), name(24.5, 0.35, "(2, 3)");
+    name(16.1, 0.35, "(2, 3)");
+    name(20.3, 0.35, "(2, 1)");
+    name(24.5, 0.35, "(2, 3)");
     a.text(20.3, 3.6, "the mean of each row: one number per row", ha("center"), fontsize(12), bold());
     // A stack of tables times one matrix.
     const auto sheets = [&](double x0, int cols, const std::string& face) {
         for (int s = 1; s >= 0; --s) {
             const double dx = 0.55 * s, dy = 0.45 * s;
             a.rect(x0 + dx, -4.6 + dy, cols, 2, fc(face), ec(LINE), lw(1.2), zorder(2 - s));
-            for (int j = 1; j < cols; ++j) a.plot({x0 + dx + j, x0 + dx + j}, {-4.6 + dy, -2.6 + dy}, color(LINE), lw(0.7), zorder(2.1 - s));
+            for (int j = 1; j < cols; ++j)
+                a.plot({x0 + dx + j, x0 + dx + j}, {-4.6 + dy, -2.6 + dy}, color(LINE), lw(0.7), zorder(2.1 - s));
             a.plot({x0 + dx, x0 + dx + cols}, {-3.6 + dy, -3.6 + dy}, color(LINE), lw(0.7), zorder(2.1 - s));
         }
     };
@@ -234,7 +286,9 @@ void fig_broadcast() {
     for (int i = 1; i < 3; ++i) a.plot({10.7, 14.7}, {-5.1 + i, -5.1 + i}, color(LINE), lw(0.7));
     sign(15.6, -3.4, "=");
     sheets(16.6, 4, PALE_GREEN);
-    name(7.2, -5.9, "(B, 2, 3)"), name(12.7, -5.9, "(3, 4)"), name(18.9, -5.9, "(B, 2, 4)");
+    name(7.2, -5.9, "(B, 2, 3)");
+    name(12.7, -5.9, "(3, 4)");
+    name(18.9, -5.9, "(B, 2, 4)");
     a.text(13, -1.35, "a stack of B tables, all multiplied by the same matrix", ha("center"), fontsize(12), bold());
     save(fig, "broadcasting");
 }
@@ -244,7 +298,8 @@ void fig_broadcast() {
 void fig_zoo() {
     const i64 n = 8;
     Generator rng(5);
-    ArrD any({n, n}), diagonal({n, n}), permutation({n, n}), rotation({n, n}), band({n, n}), chats({n, n}), toeplitz({n, n}), sparse({n, n});
+    ArrD any({n, n}), diagonal({n, n}), permutation({n, n}), rotation({n, n}), band({n, n}), chats({n, n}),
+        toeplitz({n, n}), sparse({n, n});
     for (double& v : any) v = rng.uniform(-1, 1);
     const std::vector<i64> to = {3, 0, 6, 1, 7, 4, 2, 5};
     for (i64 i = 0; i < n; ++i) {
@@ -259,13 +314,21 @@ void fig_zoo() {
     for (i64 k = 0; k < n / 2; ++k) {  // RoPE: every pair of numbers turns by its own angle
         const double t = 1.1 / std::pow(1.6, static_cast<double>(k));
         rotation(2 * k, 2 * k) = rotation(2 * k + 1, 2 * k + 1) = std::cos(t);
-        rotation(2 * k, 2 * k + 1) = std::sin(t), rotation(2 * k + 1, 2 * k) = -std::sin(t);
+        rotation(2 * k, 2 * k + 1) = std::sin(t);
+        rotation(2 * k + 1, 2 * k) = -std::sin(t);
     }
     for (int k = 0; k < 6; ++k) sparse(rng.integers(0, n), rng.integers(0, n)) = rng.uniform(0.4, 1);
     add_cmap("signed", {ORANGE, "#ffffff", BLUE});
-    const std::vector<std::pair<std::string, ArrD>> zoo = {
-        {"any matrix", any}, {"identity", eye(n)}, {"diagonal", diagonal}, {"permutation", permutation}, {"rotations of pairs", rotation},
-        {"triangular\n(causal mask)", tril(ones({n, n}))}, {"band\n(sliding window)", band}, {"block-diagonal\n(two packed chats)", chats}, {"Toeplitz\n(only i − j counts)", toeplitz}, {"sparse", sparse}};
+    const std::vector<std::pair<std::string, ArrD>> zoo = {{"any matrix", any},
+                                                           {"identity", eye(n)},
+                                                           {"diagonal", diagonal},
+                                                           {"permutation", permutation},
+                                                           {"rotations of pairs", rotation},
+                                                           {"triangular\n(causal mask)", tril(ones({n, n}))},
+                                                           {"band\n(sliding window)", band},
+                                                           {"block-diagonal\n(two packed chats)", chats},
+                                                           {"Toeplitz\n(only i − j counts)", toeplitz},
+                                                           {"sparse", sparse}};
     Figure fig(12.5, 5.9);
     auto ax = fig.subplots(2, 5);
     for (std::size_t k = 0; k < zoo.size(); ++k) {
@@ -276,7 +339,8 @@ void fig_zoo() {
             a.plot({at, at}, {-0.5, end}, color("#cccccc"), lw(0.6));
             a.plot({-0.5, end}, {at, at}, color("#cccccc"), lw(0.6));
         }
-        a.set_xticks({}), a.set_yticks({});
+        a.set_xticks({});
+        a.set_yticks({});
         a.spines("top right bottom left", false);
         a.set_title(zoo[k].first, fontsize(12));
     }
@@ -289,8 +353,12 @@ void fig_split() {
     const ArrD x = ArrD::of({{1, 2}}), W = ArrD::of({{1, 2}, {3, 4}});
     Figure fig(12.5, 4.5);
     Axes& a = canvas(fig.axes(), -2.6, 24, -4.9, 5.1);
-    const auto sign = [&](double at, double y, const std::string& s) { a.text(at, y, s, ha("center"), va("center"), fontsize(15)); };
-    const auto gpu = [&](double at, double y, int k) { a.text(at, y, f("GPU {}", k), ha("right"), va("center"), fontsize(11.5), bold(), color(k == 0 ? BLUE : ORANGE)); };
+    const auto sign = [&](double at, double y, const std::string& s) {
+        a.text(at, y, s, ha("center"), va("center"), fontsize(15));
+    };
+    const auto gpu = [&](double at, double y, int k) {
+        a.text(at, y, f("GPU {}", k), ha("right"), va("center"), fontsize(11.5), bold(), color(k == 0 ? BLUE : ORANGE));
+    };
     const std::vector<std::string> face = {MID_BLUE, MID_ORANGE};
     // By columns: every GPU needs the whole input and finishes one part.
     a.text(3.6, 4.4, "Split by columns: finished parts", ha("center"), fontsize(12.5), bold());
@@ -314,7 +382,8 @@ void fig_split() {
         sign(17, y - 0.5, "×");
         draw_table(a, 17.6, y, W.slice(k, k + 1, 0), plain(face[static_cast<std::size_t>(k)]));
         sign(20.2, y - 0.5, "=");
-        draw_table(a, 20.8, y, matmul(x.slice(k, k + 1, 1), W.slice(k, k + 1, 0)), plain(face[static_cast<std::size_t>(k)]));
+        draw_table(a, 20.8, y, matmul(x.slice(k, k + 1, 1), W.slice(k, k + 1, 0)),
+                   plain(face[static_cast<std::size_t>(k)]));
     }
     a.text(15.4, -4.25, "added (all-reduce):", va("center"), fontsize(11.5));
     draw_table(a, 20.8, -3.75, matmul(x, W), plain(PALE_GREEN));
@@ -329,9 +398,11 @@ void fig_equations() {
     auto ax = fig.subplots(1, 3);
     const std::vector<double> t = {0, 10};
     const auto lines = [&](Axes& a) {
-        a.set_xlim(0, 10.6), a.set_ylim(0, 10.6);
+        a.set_xlim(0, 10.6);
+        a.set_ylim(0, 10.6);
         a.set_xticks({0, 2, 4, 6, 8, 10});
-        a.set_xlabel("a"), a.set_ylabel("b");
+        a.set_xlabel("a");
+        a.set_ylabel("b");
     };
     Axes& one = *ax[0];
     const ArrD d = solve(ArrD::of({{1, 1}, {1, 2}}), ArrD::of({10, 17}));
@@ -346,7 +417,8 @@ void fig_equations() {
     Axes& many = *ax[1];
     many.plot(t, std::vector<double>{10, 0}, color(BLUE), lw(5));
     many.plot(t, std::vector<double>{10, 0}, color(ORANGE), lw(2), ls("--"));
-    for (int k = 1; k < 10; k += 2) many.plot({static_cast<double>(k)}, {10.0 - k}, "o", color(GREEN), ms(7), zorder(4));
+    for (int k = 1; k < 10; k += 2)
+        many.plot({static_cast<double>(k)}, {10.0 - k}, "o", color(GREEN), ms(7), zorder(4));
     many.text(4.1, 7.6, "a + b = 10", fontsize(11.5), color(BLUE), bold());
     many.text(4.9, 6.6, "2a + 2b = 20", fontsize(11.5), color(ORANGE), bold());
     many.text(0.4, 0.7, "every point of\nthe line fits", fontsize(11.5), color(GREEN), bold());
@@ -369,7 +441,8 @@ void fig_equations() {
     area.text(1.0, 2.12, "(1, 2)", ha("right"), fontsize(11), color(BLUE), bbox("white", "none", 0.05));
     area.text(-0.12, 1.45, "(0, 5/3)", ha("right"), fontsize(11), color(ORANGE));
     area.text(3.0, -0.35, "(3, 0)", ha("center"), fontsize(11), color(GREEN));
-    area.set_xlim(-1.3, 4.6), area.set_ylim(-1.2, 4.7);
+    area.set_xlim(-1.3, 4.6);
+    area.set_ylim(-1.2, 4.7);
     area.set_aspect_equal();
     area.set_xticks({0, 1, 2, 3, 4});
     area.set_yticks({0, 1, 2, 3, 4});
@@ -383,23 +456,34 @@ void fig_rank() {
     const ArrD full = ArrD::of({{2, 1}, {-1, 1}}), flat = ArrD::of({{2, 1}, {-1, -0.5}});
     const auto places = [](const ArrD& W) {  // how many different points the 25 grid points become
         std::set<Point> p;
-        for (int x = -2; x <= 2; ++x) for (int y = -2; y <= 2; ++y) p.insert(image_of(x, y, W));
+        for (int x = -2; x <= 2; ++x)
+            for (int y = -2; y <= 2; ++y) p.insert(image_of(x, y, W));
         return p.size();
     };
-    const std::vector<std::pair<std::string, ArrD>> panels = {{"Input: 25 points", eye(2)}, {f("Rank {}: still {} points", matrix_rank(full), places(full)), full}, {f("Rank {}: {} points, all on one line", matrix_rank(flat), places(flat)), flat}};
+    const std::vector<std::pair<std::string, ArrD>> panels = {
+        {"Input: 25 points", eye(2)},
+        {f("Rank {}: still {} points", matrix_rank(full), places(full)), full},
+        {f("Rank {}: {} points, all on one line", matrix_rank(flat), places(flat)), flat}};
     Figure fig(12.5, 4.1);
     auto ax = fig.subplots(1, 3);
     for (std::size_t k = 0; k < 3; ++k) {
         Axes& a = *ax[k];
         const ArrD& W = panels[k].second;
-        const auto line = [&](Point p, Point q) { a.plot({p.first, q.first}, {p.second, q.second}, color("#c4c4c4"), lw(1), zorder(1)); };
-        for (int i = -2; i <= 2; ++i) line(image_of(i, -2, W), image_of(i, 2, W)), line(image_of(-2, i, W), image_of(2, i, W));
+        const auto line = [&](Point p, Point q) {
+            a.plot({p.first, q.first}, {p.second, q.second}, color("#c4c4c4"), lw(1), zorder(1));
+        };
+        for (int i = -2; i <= 2; ++i) {
+            line(image_of(i, -2, W), image_of(i, 2, W));
+            line(image_of(-2, i, W), image_of(2, i, W));
+        }
         for (int x = -2; x <= 2; ++x)
             for (int y = -2; y <= 2; ++y) {  // the colour is the place where the flat function sends the point
                 const Point p = image_of(x, y, W);
-                a.plot({p.first}, {p.second}, "o", color(cmap_color("plasma", 0.05 + 0.85 * (2.0 * x - y + 6) / 12)), ms(8), zorder(3));
+                a.plot({p.first}, {p.second}, "o", color(cmap_color("plasma", 0.05 + 0.85 * (2.0 * x - y + 6) / 12)),
+                       ms(8), zorder(3));
             }
-        a.set_xlim(-6.8, 6.8), a.set_ylim(-4.6, 4.6);
+        a.set_xlim(-6.8, 6.8);
+        a.set_ylim(-4.6, 4.6);
         a.set_aspect_equal();
         a.set_xticks({-6, -3, 0, 3, 6});
         a.set_yticks({-3, 0, 3});
@@ -415,7 +499,8 @@ void fig_outer() {
     const ArrD first = outer(u1, v1), second = outer(u2, v2);
     Figure fig(12, 4.2);
     Axes& a = canvas(fig.axes(), -0.4, 19.4, -1.1, 5.6);
-    const auto piece = [&](double x, const ArrD& u, const ArrD& v, const ArrD& t, const std::string& strong, const std::string& pale) {
+    const auto piece = [&](double x, const ArrD& u, const ArrD& v, const ArrD& t, const std::string& strong,
+                           const std::string& pale) {
         draw_table(a, x, 3, u.reshape({3, 1}), plain(strong));
         draw_table(a, x + 1.4, 4.4, v.reshape({1, 2}), plain(strong));
         draw_table(a, x + 1.4, 3, t, plain(pale));
@@ -430,7 +515,8 @@ void fig_outer() {
     draw_table(a, 15.8, 3, total, plain(PALE_GREEN));
     a.text(1.7, -0.75, "rank 1", ha("center"), fontsize(12), bold(), color(BLUE));
     a.text(8.1, -0.75, "rank 1", ha("center"), fontsize(12), bold(), color(ORANGE));
-    a.text(15.7, -0.75, f("rank {}: a product with 2 in the middle", matrix_rank(total)), ha("center"), fontsize(12), bold(), color(GREEN));
+    a.text(15.7, -0.75, f("rank {}: a product with 2 in the middle", matrix_rank(total)), ha("center"), fontsize(12),
+           bold(), color(GREEN));
     a.text(13.2, 1.5, "A", ha("right"), va("center"), fontsize(13), bold());
     a.text(18.05, 4.4, "B", va("center"), fontsize(13), bold());
     a.text(18.05, 1.5, "AB", va("center"), fontsize(13), bold());
@@ -445,25 +531,31 @@ void fig_lora() {
     const double d = 128, r = 8;
     Axes& a = canvas(*ax[0], -8, 330, -40, 150);
     a.rect(0, 0, d, d, fc(PALE), ec(BLUE), lw(1.6));
-    a.text(d / 2, d / 2, f("ΔW\n{:g} × {:g}\n= {:,.0f} numbers", d, d, d * d), ha("center"), va("center"), fontsize(12), bold());
+    a.text(d / 2, d / 2, f("ΔW\n{:g} × {:g}\n= {:,.0f} numbers", d, d, d * d), ha("center"), va("center"), fontsize(12),
+           bold());
     a.text(d + 17, d / 2, "=", ha("center"), va("center"), fontsize(18));
     a.rect(d + 34, 0, r, d, fc(MID_ORANGE), ec(ORANGE), lw(1.6));
     a.rect(d + 34 + r + 8, d - r, d, r, fc(MID_ORANGE), ec(ORANGE), lw(1.6));
     a.text(d + 34 + r / 2, d + 6, "A", ha("center"), fontsize(12.5), bold());
     a.text(d + 34 + r + 8 + d / 2, d + 6, "B", ha("center"), fontsize(12.5), bold());
-    a.text(d + 34 + r + 8 + d / 2, d / 2, f("{:g} × {:g}  and  {:g} × {:g}\n= {:,.0f} numbers", d, r, r, d, 2 * d * r), ha("center"), va("center"), fontsize(12), bold());
+    a.text(d + 34 + r + 8 + d / 2, d / 2, f("{:g} × {:g}  and  {:g} × {:g}\n= {:,.0f} numbers", d, r, r, d, 2 * d * r),
+           ha("center"), va("center"), fontsize(12), bold());
     a.text(160, -26, "drawn to scale", ha("center"), fontsize(10.5), color(GREY));
     a.set_title(f("Two thin tables make a big one (r = {:g})", r));
     Axes& b = *ax[1];
     std::vector<double> width, share;
-    for (double w = 64; w <= 16384; w *= 2) width.push_back(w), share.push_back(100 * 2 * r * w / (w * w));
+    for (double w = 64; w <= 16384; w *= 2) {
+        width.push_back(w);
+        share.push_back(100 * 2 * r * w / (w * w));
+    }
     b.plot(width, share, "o-", color(ORANGE), lw(2.2), ms(5));
     for (const double w : {128.0, 4096.0}) {
         const double s = 100 * 2 * r / w;
         b.plot({w}, {s}, "o", color(BLUE), ms(9), zorder(4));
         b.text(w * 1.18, s * 1.12, f("d = {:,.0f}: {:.3g}%", w, s), fontsize(11), color(BLUE), bold());
     }
-    b.set_xscale("log", 2), b.set_yscale("log");
+    b.set_xscale("log", 2);
+    b.set_yscale("log");
     b.set_xticks({64, 256, 1024, 4096, 16384}, {"64", "256", "1024", "4096", "16384"});
     b.set_yticks({0.1, 1, 10}, {"0.1%", "1%", "10%"});
     b.set_xlabel("width d of the layer");
@@ -477,7 +569,8 @@ void fig_lora() {
 void fig_shapes() {
     Figure fig(12.5, 5);
     Axes& a = canvas(fig.axes(), -0.2, 26.2, -5.9, 4.1);
-    const auto box = [&](double x, double y, double w, const std::string& what, const std::string& shape, const std::string& face) {
+    const auto box = [&](double x, double y, double w, const std::string& what, const std::string& shape,
+                         const std::string& face) {
         a.box(x + w / 2, y, w, 1.7, "", fc(face), ec(LINE), rounding(0.18));
         a.text(x + w / 2, y + 0.32, what, ha("center"), va("center"), fontsize(11), zorder(4));
         a.text(x + w / 2, y - 0.36, shape, ha("center"), va("center"), fontsize(12), bold(), zorder(4));

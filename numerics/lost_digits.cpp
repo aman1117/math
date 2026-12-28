@@ -21,8 +21,12 @@ using namespace numerics;
 namespace {
 
 /// A relative error: a percentage if you can see it, "2e-16" if it is tiny.
-std::string shown(double relative) { return relative == 0 ? "0" : std::abs(relative) < 1e-3 ? f("{:.0e}", std::abs(relative)) : f("{:+.1%}", relative); }
-std::string judged(double relative) { return std::abs(relative) < 1e-3 ? green(shown(relative)) : red(shown(relative)); }
+std::string shown(double relative) {
+    return relative == 0 ? "0" : std::abs(relative) < 1e-3 ? f("{:.0e}", std::abs(relative)) : f("{:+.1%}", relative);
+}
+std::string judged(double relative) {
+    return std::abs(relative) < 1e-3 ? green(shown(relative)) : red(shown(relative));
+}
 std::string ratio(double x) { return x < 10 || x >= 1e9 ? f("{:.2g}", x) : f("{:,.0f}", x); }
 
 }  // namespace
@@ -42,21 +46,25 @@ int main(int argc, char** argv) {
         eprint("--hours must be from 0.001 to 1000000, and --afr from 0.000001 to 0.99 (0.02 means 2% per year)");
         return 2;
     }
-    const Group g{static_cast<int>(disks), static_cast<int>(lost), -std::log(1 - yearly) / 8766, 1 / hours};  // 8766 hours are one year
+    const Group g{static_cast<int>(disks), static_cast<int>(lost), -std::log(1 - yearly) / 8766,
+                  1 / hours};  // 8766 hours are one year
 
     const auto fractions = ladder<Fraction>(g, as_fraction);
     const auto ladder_climbs = ladder<double>(g, as_double);
     const Eliminated e = eliminate(g);
-    print("{} disks, {} may be missing. A disk dies once in {:,.0f} hours, a repair takes {:g} hours.", g.disks, g.lost, 1 / g.die, hours);
+    print("{} disks, {} may be missing. A disk dies once in {:,.0f} hours, a repair takes {:g} hours.", g.disks, g.lost,
+          1 / g.die, hours);
     print("a is the rate at which the next disk dies, b the rate of all running repairs. Climb is the average time");
     print("until one more piece is missing. The last three columns are relative errors of the climb:\n");
-    print("  {:>8s} {:>12s} {:>12s} {:>14s} {:>14s} {:>14s}", "missing", "b / a", "climb (h)", "elimination", "estimate", "ladder");
+    print("  {:>8s} {:>12s} {:>12s} {:>14s} {:>14s} {:>14s}", "missing", "b / a", "climb (h)", "elimination",
+          "estimate", "ladder");
     double expected = std::ldexp(1.0, -53);  // the largest relative error of one rounding
     for (int i = 0; i <= g.lost; ++i) {
         const auto k = static_cast<std::size_t>(i);
         const double truth = fractions[k].value(), factor = i ? g.repairs(i) / g.deaths(i) : 1;
         expected *= std::max(factor, 1.0);
-        print("  {:>8d} {:>12s} {:>12.3g} {:>14.1e} {:>14.1e} {:>14.1e}", i, i ? ratio(factor) : "", truth, std::abs(e.climb[k] / truth - 1), expected, std::abs(ladder_climbs[k] / truth - 1));
+        print("  {:>8d} {:>12s} {:>12.3g} {:>14.1e} {:>14.1e} {:>14.1e}", i, i ? ratio(factor) : "", truth,
+              std::abs(e.climb[k] / truth - 1), expected, std::abs(ladder_climbs[k] / truth - 1));
     }
     print("\n  The elimination computes (a + b) - b · c, where c should be 1. The right result is a, but a is b / a");
     print("  times smaller than b. So every line multiplies the relative error by about b / a.");
@@ -67,10 +75,12 @@ int main(int argc, char** argv) {
     print("    {:<28s} {:.6e}", "exact fractions", truth);
     print("    {:<28s} {:.6e}   error {}", "ladder in double", ladder_sum, judged(ladder_sum / truth - 1));
     print("    {:<28s} {:.6e}   error {}", "elimination in double", e.total, judged(e.total / truth - 1));
-    print("    {:<28s} {:.6e}   error {}   (the solver in common/linalg)", "elimination, other order", by_solver(g), judged(by_solver(g) / truth - 1));
+    print("    {:<28s} {:.6e}   error {}   (the solver in common/linalg)", "elimination, other order", by_solver(g),
+          judged(by_solver(g) / truth - 1));
     Fraction sum = 0;
     for (const Fraction& c : fractions) sum = sum + c;
-    print("  The exact answer is a fraction of two whole numbers with {} and {} digits (never shortened).\n", sum.n.str().size(), sum.d.str().size());
+    print("  The exact answer is a fraction of two whole numbers with {} and {} digits (never shortened).\n",
+          sum.n.str().size(), sum.d.str().size());
 
     print("The same with other repair times:");
     print("  {:>8s} {:>12s} {:>14s} {:>14s} {:>14s}", "repair", "exact (h)", "ladder", "elimination", "solver");
@@ -78,7 +88,8 @@ int main(int argc, char** argv) {
         Group other = g;
         other.repair = 1 / h;
         const double x = exact_total(other);
-        print("  {:>6g} h {:>12.3g} {:>14s} {:>14s} {:>14s}", h, x, shown(ladder_total(other) / x - 1), shown(eliminate(other).total / x - 1), shown(by_solver(other) / x - 1));
+        print("  {:>6g} h {:>12.3g} {:>14s} {:>14s} {:>14s}", h, x, shown(ladder_total(other) / x - 1),
+              shown(eliminate(other).total / x - 1), shown(by_solver(other) / x - 1));
     }
     print("\n  A percentage below -100% means a negative time. The fast repairs are the good systems, and there the");
     print("  elimination fails. Its numbers also change with the compiler, the CPU and the last digits of the input:");

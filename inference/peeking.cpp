@@ -35,7 +35,8 @@ Outcome play(const Plan& plan, const std::vector<Values>& paths, int planned) {
         o.stopped += stop > 0;
         o.data += static_cast<double>(stop ? stop : last) / planned;
     }
-    o.stopped /= static_cast<double>(paths.size()), o.data /= static_cast<double>(paths.size());
+    o.stopped /= static_cast<double>(paths.size());
+    o.data /= static_cast<double>(paths.size());
     return o;
 }
 
@@ -59,31 +60,44 @@ int main(int argc, char** argv) {
     for (const int k : {1, 2, 5, 10, 20, 100}) {
         int alarms = 0;
         for (int t = 0; t < tests; ++t) alarms += first_stop(watch(k, 0, rng), same_limit(k)) > 0;
-        print("   {:>8d} {:>18.1%} {:>12.1%}", k, stopped_by(same_limit(k)).back(), static_cast<double>(alarms) / tests);
+        print("   {:>8d} {:>18.1%} {:>12.1%}", k, stopped_by(same_limit(k)).back(),
+              static_cast<double>(alarms) / tests);
     }
     print("\n   The change never does anything. Only the number of looks is different.\n");
 
-    print("2. {} planned looks. Every rule sees the same {:,} tests without an effect and the same {:,} tests", looks, tests, tests);
+    print("2. {} planned looks. Every rule sees the same {:,} tests without an effect and the same {:,} tests", looks,
+          tests, tests);
     print("   with an effect of {:g} standard errors at the planned end.\n", effect);
     std::vector<Values> nothing, real;  // twice as long as planned, for the rule that may go on
-    for (int t = 0; t < tests; ++t) nothing.push_back(watch(2 * looks, 0, rng)), real.push_back(watch(2 * looks, effect * std::sqrt(2.0), rng));
+    for (int t = 0; t < tests; ++t) {
+        nothing.push_back(watch(2 * looks, 0, rng));
+        real.push_back(watch(2 * looks, effect * std::sqrt(2.0), rng));
+    }
 
     Values once(static_cast<std::size_t>(looks), 1e9);  // no alarm is possible before the end
     once.back() = 1.959964;
-    const std::vector<Plan> plans = {{"one look", once}, {"peeking", same_limit(looks)}, {"Pocock", pocock(looks)}, {"O'Brien-Fleming", obrien_fleming(looks)},
-                                     {"betting", betting_limits(looks)}, {"betting, goes on", betting_limits(2 * looks, 2.8 * std::sqrt(2.0))}};
+    const std::vector<Plan> plans = {{"one look", once},
+                                     {"peeking", same_limit(looks)},
+                                     {"Pocock", pocock(looks)},
+                                     {"O'Brien-Fleming", obrien_fleming(looks)},
+                                     {"betting", betting_limits(looks)},
+                                     {"betting, goes on", betting_limits(2 * looks, 2.8 * std::sqrt(2.0))}};
     print("   {:<18s} {:>18s} | {:>13s} | {:>13s} {:>18s}", "", "limit for |z|:", "nothing there:", "real effect:", "");
-    print("   {:<18s} {:>18s} | {:>14s} | {:>13s} {:>18s}", "rule", "first look, last", "false alarms", "found", "data used");
+    print("   {:<18s} {:>18s} | {:>14s} | {:>13s} {:>18s}", "rule", "first look, last", "false alarms", "found",
+          "data used");
     for (const Plan& p : plans) {
         const Outcome quiet = play(p, nothing, looks), found = play(p, real, looks);
         const std::string first = p.name == "one look" ? "-" : f("{:.2f}", p.limits.front());
-        print("   {:<18s} {:>18s} | {:>14.1%} | {:>13.0%} {:>18.0%}", p.name, first + ", " + f("{:.2f}", p.limits.back()), quiet.stopped, found.stopped, found.data);
+        print("   {:<18s} {:>18s} | {:>14.1%} | {:>13.0%} {:>18.0%}", p.name,
+              first + ", " + f("{:.2f}", p.limits.back()), quiet.stopped, found.stopped, found.data);
     }
     if (looks == 1) {
         print("\n   With one planned look there is nothing to correct. Try --looks 20.");
         return 0;
     }
-    print("\n   Peeking finds the most, because it says \"found\" too easily. Pocock and O'Brien-Fleming keep the 5% and");
+    print(
+        "\n   Peeking finds the most, because it says \"found\" too easily. Pocock and O'Brien-Fleming keep the 5% "
+        "and");
     print("   need less data on average, but they find a real effect less often. The bet is safe however often you");
     print("   look. It pays with fewer results at the planned end, and it may simply go on (here to 200%).");
 }

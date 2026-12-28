@@ -55,7 +55,8 @@ void tiny_generator(i64 seed) {
     i64 last = floormod(seed, TinyRng::SIZE);
     for (int i = 0; i < 5; ++i) {
         const i64 product = 5 * last + 3, next = rng.next();
-        print("  {:>12s} {:>18d} {:>26s} {:>8s}", i ? std::to_string(last) : f("seed {}", last), product, f("{} − {} × 16", product, product / 16), green(f("{:>8d}", next)));
+        print("  {:>12s} {:>18d} {:>26s} {:>8s}", i ? std::to_string(last) : f("seed {}", last), product,
+              f("{} − {} × 16", product, product / 16), green(f("{:>8d}", next)));
         last = next;
     }
     print("\n  The numbers look mixed, but nothing here is left to chance.");
@@ -72,7 +73,10 @@ void circle(i64 seed, i64 other) {
     i64 at = seed;
     for (int i = 0; i < 16; ++i, at = rng.next()) {
         const std::string cell = f("{:>2d}", at);
-        line += (at == seed ? green(cell) : at == other ? yellow(cell) : cell) + (i < 15 ? " → " : " → back to the first");
+        line += (at == seed    ? green(cell)
+                 : at == other ? yellow(cell)
+                               : cell) +
+                (i < 15 ? " → " : " → back to the first");
         marks += at == seed || at == other ? " ↑   " : "     ";
     }
     print("{}\n{}", line, marks);
@@ -106,12 +110,14 @@ void ruler(Random& rng) {
     print("  {}{}{}", blue(repeat("A", 25)), yellow(repeat("B", 15)), green(repeat("C", 10)));
     for (int i = 0; i < 5; ++i) {
         const double u = rng.random();
-        print("  {:<50s}   u = {:.3f} → page {}", repeat(" ", static_cast<int>(u * 50)) + "↑", u, names[on_the_ruler(share, u)]);
+        print("  {:<50s}   u = {:.3f} → page {}", repeat(" ", static_cast<int>(u * 50)) + "↑", u,
+              names[on_the_ruler(share, u)]);
     }
     std::vector<int> count(3);
     for (int i = 0; i < 10000; ++i) ++count[on_the_ruler(share, rng.random())];
     print("\n  10,000 numbers:");
-    for (std::size_t i = 0; i < 3; ++i) print("    page {} {:>6.1%}  {}", names[i], count[i] / 10000.0, bar(count[i], 6000, 36));
+    for (std::size_t i = 0; i < 3; ++i)
+        print("    page {} {:>6.1%}  {}", names[i], count[i] / 10000.0, bar(count[i], 6000, 36));
     print("  A long piece is hit more often. That is the whole proof.\n");
     print("  The same with a curve instead of pieces gives waiting times, 10 ms on average:");
     std::string line = "    ";
@@ -149,7 +155,8 @@ void shuffle_by_hand(Random& rng) {
         chance /= static_cast<double>(i + 1);
         const std::string left = items.substr(0, i + 1);
         std::swap(items[i], items[j]);
-        print("  place {}    {}{}     choose 1 of {}: {}", i + 1, items.substr(0, i), green(items.substr(i)), left, items[i]);
+        print("  place {}    {}{}     choose 1 of {}: {}", i + 1, items.substr(0, i), green(items.substr(i)), left,
+              items[i]);
     }
     print("\n  The chance of exactly this order: 1/5 · 1/4 · 1/3 · 1/2 = 1/{:.0f}. Every other order has", 1 / chance);
     print("  the same chance, because only one way leads to it.");
@@ -164,7 +171,8 @@ void next_word(Random& rng) {
     double sum = 0;
     for (std::size_t i = 0; i < words.size(); ++i) {
         sum += p[i];
-        print("  {:>8s} {:>10.0%} {:>12.1%}   {}", words[i], p[i], cut[i], f("together so far {:.0%}{}", sum, i + 1 == top_p_count(p, 0.9) ? ": enough, cut here" : ""));
+        print("  {:>8s} {:>10.0%} {:>12.1%}   {}", words[i], p[i], cut[i],
+              f("together so far {:.0%}{}", sum, i + 1 == top_p_count(p, 0.9) ? ": enough, cut here" : ""));
     }
     for (const auto& [name, q] : {std::pair<std::string, const Weights&>{"the model", p}, {"with top-p", cut}}) {
         std::string line;
@@ -193,9 +201,11 @@ void monte_carlo(Random& rng) {
             hits += spoon;
         }
         const double share = static_cast<double>(hits) / n;
-        print("  {:>8,} {:>12.2%} {:>16.2%} {:>14.2%}", n, share, std::sqrt(share * (1 - share) / n), std::abs(share - truth));
+        print("  {:>8,} {:>12.2%} {:>16.2%} {:>14.2%}", n, share, std::sqrt(share * (1 - share) / n),
+              std::abs(share - truth));
     }
-    print("\n  The formula says 1 − 0.97^100 = {}. 100 times as many texts give one more correct", green(f("{:.2%}", truth)));
+    print("\n  The formula says 1 − 0.97^100 = {}. 100 times as many texts give one more correct",
+          green(f("{:.2%}", truth)));
     print("  digit, because the number of texts stands under a square root.");
 }
 
@@ -208,11 +218,13 @@ void jumping_clock() {
     for (const Moment& m : run.log) {
         std::string waiting;
         for (const int w : m.waiting) waiting += std::to_string(w) + " ";
-        print("  {:>4g} s   {:<14s} {:<14s} {}{}", m.time, f("{} {}", m.request, m.arrival ? "arrives" : "is done"), waiting.empty() ? "nobody" : waiting, repeat("#", m.inside),
+        print("  {:>4g} s   {:<14s} {:<14s} {}{}", m.time, f("{} {}", m.request, m.arrival ? "arrives" : "is done"),
+              waiting.empty() ? "nobody" : waiting, repeat("#", m.inside),
               m.time - last > 1 ? dim(repeat(" ", 6 - m.inside) + f("(jumped over {:g} s)", m.time - last)) : "");
         last = m.time;
     }
-    print("\n  {} steps for {:g} seconds. Between two events nothing changes, so there is nothing to miss.", run.events, run.end);
+    print("\n  {} steps for {:g} seconds. Between two events nothing changes, so there is nothing to miss.", run.events,
+          run.end);
     print("  Average wait: (0 + 2 + 4 + 0) / 4 = {:g} s.", average(run.wait));
     print("\nNow run ./run randomness/retry_crowd: 1,000 clients on the same kind of clock.");
 }
@@ -221,7 +233,8 @@ void jumping_clock() {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "From one seed to a die, a lottery, a shuffle, a sentence, a probability and a queue.");
-    const i64 seed = args.integer("--seed", 7, "the starting number, 0 to 15 for the tiny generator (larger ones are taken modulo 16)");
+    const i64 seed = args.integer(
+        "--seed", 7, "the starting number, 0 to 15 for the tiny generator (larger ones are taken modulo 16)");
     args.done();
     const i64 tiny = floormod(seed, TinyRng::SIZE), other = tiny == 2 ? 7 : 2;
     Random rng(seed);

@@ -151,10 +151,14 @@ void fig_headroom() {
     const std::vector<double> day = units::day_curve(3, 20, per_hour);
     std::vector<double> hours, load, over;
     const double few = std::ceil(average / one), many = std::ceil(3 * average / (0.7 * one));
-    for (std::size_t i = 0; i < day.size(); ++i)
-        hours.push_back(static_cast<double>(i) / per_hour), load.push_back(day[i] * average),
-            over.push_back(std::max(load.back(), few * one));
-    hours.push_back(24), load.push_back(load[0]), over.push_back(over[0]);
+    for (std::size_t i = 0; i < day.size(); ++i) {
+        hours.push_back(static_cast<double>(i) / per_hour);
+        load.push_back(day[i] * average);
+        over.push_back(std::max(load.back(), few * one));
+    }
+    hours.push_back(24);
+    load.push_back(load[0]);
+    over.push_back(over[0]);
     Figure fig(10.5, 4.4);
     Axes& ax = fig.axes();
     ax.fill_between(hours, load, 0.0, color(PALE), zorder(1));
@@ -218,8 +222,11 @@ void fig_cost() {
     Axes& a = *ax[0];
     const double fixed = 60000, each = 0.2;  // cents per month, cents per order
     std::vector<double> n, whole, share;
-    for (double e = 3.7; e <= 7.001; e += 0.05)
-        n.push_back(std::pow(10, e)), whole.push_back(fixed / n.back() + each), share.push_back(fixed / n.back());
+    for (double e = 3.7; e <= 7.001; e += 0.05) {
+        n.push_back(std::pow(10, e));
+        whole.push_back(fixed / n.back() + each);
+        share.push_back(fixed / n.back());
+    }
     a.fill_between(n, whole, each, color(PALE_ORANGE), zorder(1));
     a.fill_between(n, std::vector<double>(n.size(), each), 0.0, color(PALE), zorder(1));
     a.plot(n, whole, color("black"), lw(2.2));
@@ -243,11 +250,16 @@ void fig_cost() {
     std::vector<double> tb, average;
     const auto bill = [&](double x) {  // in TB × cents per GB
         double left = x, sum = 0;
-        for (const auto& [size, price] : tiers) sum += std::min(left, size) * price, left -= std::min(left, size);
+        for (const auto& [size, price] : tiers) {
+            sum += std::min(left, size) * price;
+            left -= std::min(left, size);
+        }
         return sum;
     };
-    for (double e = 0; e <= 3.0001; e += 0.01)
-        tb.push_back(std::pow(10, e)), average.push_back(bill(tb.back()) / tb.back());
+    for (double e = 0; e <= 3.0001; e += 0.01) {
+        tb.push_back(std::pow(10, e));
+        average.push_back(bill(tb.back()) / tb.back());
+    }
     double from = 0;
     for (const auto& [size, price] : tiers) {
         const double left = std::max(from, 1.0), right = from + size;
@@ -306,10 +318,12 @@ void fig_budget() {
             waited_at = middle - height / 2;
         }
         const std::string words = parallel ? "30 ms: you wait for the slowest, not for the sum" : f("{:g} ms", s.ms);
-        if (slack) ax.text(at - 1.5, middle, words, ha("right"), va("center"), fontsize(10.5), color(GREY));
+        if (slack)
+            ax.text(at - 1.5, middle, words, ha("right"), va("center"), fontsize(10.5), color(GREY));
         else
             ax.text(at + s.ms + 1.5, middle, words, va("center"), fontsize(10.5), color(parallel ? ORANGE : "#1a1a1a"));
-        ticks.push_back(middle), names.push_back(s.name);
+        ticks.push_back(middle);
+        names.push_back(s.name);
         at += s.ms;
         y = top - height;
     }
@@ -347,7 +361,11 @@ void fig_errors() {
     a.set_title(f("1.2 × 1.1 = {:g}: almost 20% + 10%", (1 + e) * (1 + d)));
     Axes& b = *ax[1];
     std::vector<double> n, product, sum;
-    for (int i = 0; i <= 10; ++i) n.push_back(i), product.push_back(std::pow(1.16, i)), sum.push_back(1 + 0.16 * i);
+    for (int i = 0; i <= 10; ++i) {
+        n.push_back(i);
+        product.push_back(std::pow(1.16, i));
+        sum.push_back(1 + 0.16 * i);
+    }
     b.plot(n, product, "o-", color(RED), lw(2.2), ms(6));
     b.plot(n, sum, "o-", color(ORANGE), lw(2.2), ms(6));
     b.axhline(1, color(GREY), ls(":"), lw(1.3));
@@ -397,8 +415,10 @@ void fig_guesses() {
             off.push_back(std::pow(2, std::abs(exponent)));
         }
         std::sort(off.begin(), off.end());
-        n.push_back(m), half.push_back(off[off.size() / 2]), most.push_back(off[off.size() * 9 / 10]),
-            worst.push_back(std::pow(2, m));
+        n.push_back(m);
+        half.push_back(off[off.size() / 2]);
+        most.push_back(off[off.size() * 9 / 10]);
+        worst.push_back(std::pow(2, m));
     }
     b.plot(n, worst, "o-", color(RED), lw(2), ms(6));
     b.plot(n, most, "o-", color(ORANGE), lw(2), ms(6));
@@ -485,7 +505,8 @@ void fig_sensitivity() {
         ax.rect(base_case, at - 0.3, g.at_high - base_case, 0.6, fc("#f3b27a"), ec("none"));
         ax.text(g.at_low - 4, at, f("{}: {:.0f}", g.low, g.at_low), ha("right"), va("center"), fontsize(10.5));
         ax.text(g.at_high + 4, at, f("{}: {:.0f}", g.high, g.at_high), va("center"), fontsize(10.5));
-        y.push_back(at), names.push_back(g.name);
+        y.push_back(at);
+        names.push_back(g.name);
     }
     ax.vline(base_case, 0.5, 4.45, color("black"), lw(1.6));
     ax.text(base_case, 4.6, f("our estimate: {:.0f} servers", base_case), ha("center"), fontsize(11), bold());

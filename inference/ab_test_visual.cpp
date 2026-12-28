@@ -39,7 +39,8 @@ int mix_and_split(Random& rng) {
 void show_dots(const std::vector<bool>& significant, bool good) {
     for (std::size_t row = 0; row < 20; ++row) {
         std::string line = "    ";
-        for (std::size_t i = 50 * row; i < 50 * (row + 1); ++i) line += significant[i] ? (good ? green("●") : red("●")) : dim("·");
+        for (std::size_t i = 50 * row; i < 50 * (row + 1); ++i)
+            line += significant[i] ? (good ? green("●") : red("●")) : dim("·");
         print("{}", line);
     }
 }
@@ -48,7 +49,8 @@ void show_dots(const std::vector<bool>& significant, bool good) {
 std::vector<bool> thousand_tests(int visitors, double rate_a, double rate_b, Generator& rng) {
     std::vector<bool> out;
     for (int t = 0; t < 1000; ++t) {
-        const double a = static_cast<double>(rng.binomial(visitors, rate_a)), b = static_cast<double>(rng.binomial(visitors, rate_b));
+        const double a = static_cast<double>(rng.binomial(visitors, rate_a)),
+                     b = static_cast<double>(rng.binomial(visitors, rate_b));
         const Comparison c = compare_shares(a, visitors, b, visitors);
         out.push_back(c.se > 0 && c.p() < 0.05);
     }
@@ -58,7 +60,9 @@ int how_many(const std::vector<bool>& v) { return static_cast<int>(std::count(v.
 
 /// A z-score between -4 and 4 as a mark on a line, with the two limits.
 std::string on_the_line(double z, bool alarm) {
-    const auto column = [](double v) { return static_cast<std::size_t>(std::lround((std::clamp(v, -4.0, 4.0) + 4) * 6)); };
+    const auto column = [](double v) {
+        return static_cast<std::size_t>(std::lround((std::clamp(v, -4.0, 4.0) + 4) * 6));
+    };
     std::vector<std::string> cells(49, " ");
     cells[column(0)] = dim("┊");
     cells[column(-1.96)] = cells[column(1.96)] = yellow("│");
@@ -100,7 +104,8 @@ int main(int argc, char** argv) {
     std::vector<int> times(61, 0);  // how often B - A was -30, -29, ..., 30 points
     int extreme = 0;
     for (int i = 0; i < 10000; ++i) {
-        const int points = (BUY_A + BUY_B) / 2 - mix_and_split(rng);  // one buyer more or less moves both groups: 1 point
+        const int points =
+            (BUY_A + BUY_B) / 2 - mix_and_split(rng);  // one buyer more or less moves both groups: 1 point
         ++times[static_cast<std::size_t>(std::clamp(points + 30, 0, 60))];
         extreme += std::abs(points) >= 10;
     }
@@ -111,17 +116,21 @@ int main(int argc, char** argv) {
         print("{}", std::abs(points) >= 10 ? red(line) : line);
     }
     const Comparison real = compare_shares(BUY_A, VISITORS, BUY_B, VISITORS);
-    print("\n  Red: at least as far apart as your result. That is {} of 10,000, or {}.", extreme, bold(f("{:.1%}", extreme / 10000.0)));
+    print("\n  Red: at least as far apart as your result. That is {} of 10,000, or {}.", extreme,
+          bold(f("{:.1%}", extreme / 10000.0)));
     print("  This share is the {}: how often a world without any effect looks like your data.", bold("p-value"));
-    print("  A formula finds almost the same without mixing: the difference is {:.0f} points, its standard", 100 * real.difference);
-    print("  error is {:.0f} points, so z = {:.1f}, and a bell curve is that far out in {:.1%} of all cases.", 100 * real.se, real.z(), real.p());
+    print("  A formula finds almost the same without mixing: the difference is {:.0f} points, its standard",
+          100 * real.difference);
+    print("  error is {:.0f} points, so z = {:.1f}, and a bell curve is that far out in {:.1%} of all cases.",
+          100 * real.se, real.z(), real.p());
     print("  (Buyers are whole numbers and the bell curve is smooth, so the two differ a little.)");
     next_step();
 
     print("STEP 4: what does \"p < 5%\" promise? 1,000 tests in which both pages are THE SAME.\n");
     const std::vector<bool> equal = thousand_tests(VISITORS, 0.2, 0.2, fast);
     show_dots(equal, false);
-    print("\n  Every dot is one test. The {} red ones say \"significant\", and all of them are wrong.", how_many(equal));
+    print("\n  Every dot is one test. The {} red ones say \"significant\", and all of them are wrong.",
+          how_many(equal));
     print("  About 5% false alarms: you chose that number when you chose the limit z = 1.96.");
     print("  Test two equal pages on purpose (an A/A test) to see whether your own tools keep it.");
     next_step();
@@ -129,8 +138,10 @@ int main(int argc, char** argv) {
     print("STEP 5: now page B is REALLY 10 points better. 1,000 tests with 200 visitors per page.\n");
     const std::vector<bool> better = thousand_tests(VISITORS, 0.15, 0.25, fast);
     show_dots(better, true);
-    print("\n  {} tests find it. The others miss a real improvement of 10 points! \"Not significant\"", how_many(better));
-    print("  does not mean \"no effect\". The share that is found is called {}. New tests for each size:\n", bold("power"));
+    print("\n  {} tests find it. The others miss a real improvement of 10 points! \"Not significant\"",
+          how_many(better));
+    print("  does not mean \"no effect\". The share that is found is called {}. New tests for each size:\n",
+          bold("power"));
     for (const int n : {50, 100, 200, 250, 400}) {
         const int found = how_many(thousand_tests(n, 0.15, 0.25, fast));
         print("  {:>5d} visitors per page: {:>4d} of 1,000   {}", n, found, green(bar(found, 1000, 40)));
@@ -143,16 +154,21 @@ int main(int argc, char** argv) {
     print("  tests that fool you. (I looked for one. How common they are is counted below.)\n");
     int day = 0;
     Values path;
-    while (day < 5 || day > 12 || path[static_cast<std::size_t>(day - 1)] < 2.1 || path.back() > 1.2) path = watch(20, 0, fast), day = first_stop(path, same_limit(20));
+    while (day < 5 || day > 12 || path[static_cast<std::size_t>(day - 1)] < 2.1 || path.back() > 1.2) {
+        path = watch(20, 0, fast);
+        day = first_stop(path, same_limit(20));
+    }
     print("  {:>8s}   {}{}{}", "", ljust("  -4", 12), ljust("-1.96", 12) + ljust("0", 10), "+1.96        +4");
     for (int k = 1; k <= 20; ++k) {
         const double z = path[static_cast<std::size_t>(k - 1)];
-        print("  day {:>4d}   {}{}", k, on_the_line(z, std::abs(z) > 1.96), k == day ? red("  <- \"significant!\"") : "");
+        print("  day {:>4d}   {}{}", k, on_the_line(z, std::abs(z) > 1.96),
+              k == day ? red("  <- \"significant!\"") : "");
     }
     int alarms = 0;
     for (int t = 0; t < 1000; ++t) alarms += first_stop(watch(20, 0, fast), same_limit(20)) > 0;
     print("\n  Whoever stops on day {} announces a success. On day 20 it is gone. Of 1,000 new tests of two", day);
-    print("  equal pages, {} pass a limit on some day, instead of 50. Look once, at the end, or use a", bold(f("{}", alarms)));
+    print("  equal pages, {} pass a limit on some day, instead of 50. Look once, at the end, or use a",
+          bold(f("{}", alarms)));
     print("  rule that is made for many looks (./run inference/peeking).");
     next_step();
 

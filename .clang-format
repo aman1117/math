@@ -3,6 +3,6 @@ IndentWidth: 4
 ColumnLimit: 120
 AccessModifierOffset: -2
 AllowShortFunctionsOnASingleLine: All
-AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortIfStatementsOnASingleLine: WithoutElse
 AllowShortLoopsOnASingleLine: true
 SortIncludes: Never

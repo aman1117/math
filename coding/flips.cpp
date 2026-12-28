@@ -24,7 +24,11 @@ struct Code {
 };
 
 std::vector<Code> all_codes(int copies) {
-    std::vector<Code> codes = {{"4 plain bits", 4, {}}, {"one parity bit", 5, {}}, {"Hamming, 7 bits", 7, {}}, {"Hamming + parity bit", 8, {}}, {f("{} copies", copies), 4 * copies, {}}};
+    std::vector<Code> codes = {{"4 plain bits", 4, {}},
+                               {"one parity bit", 5, {}},
+                               {"Hamming, 7 bits", 7, {}},
+                               {"Hamming + parity bit", 8, {}},
+                               {f("{} copies", copies), 4 * copies, {}}};
     for (int data = 0; data < 16; ++data) {
         const u64 d = static_cast<u64>(data);
         u64 copied = 0;
@@ -46,7 +50,8 @@ Result after(const Code& code, u64 stored, u64 damage) {
 }
 
 /// The largest n so that a promise holds for every pattern with 1 to n bits, for every stored word.
-template <class Promise> int largest(const Code& code, Promise holds) {
+template <class Promise>
+int largest(const Code& code, Promise holds) {
     std::vector<bool> good(static_cast<std::size_t>(code.length) + 1, true);
     for (const u64 stored : code.words)
         for (u64 pattern = 1; pattern < u64{1} << code.length; ++pattern) {
@@ -73,14 +78,22 @@ int main(int argc, char** argv) {
 
     print("1. Every pattern of flipped or missing bits, for all 16 stored words. A star marks what the distance");
     print("   d promises: d - 1, (d - 1) / 2 rounded down, d - 1.\n");
-    print("   {:<22s} {:>5s} {:>3s} {:>18s} {:>18s} {:>18s}", "code", "bits", "d", "notices up to", "repairs up to", "fills in up to");
+    print("   {:<22s} {:>5s} {:>3s} {:>18s} {:>18s} {:>18s}", "code", "bits", "d", "notices up to", "repairs up to",
+          "fills in up to");
     for (const Code& code : codes) {
         const int d = smallest_distance(code.words);
-        const int notice = largest(code, [&](u64 stored, u64 damage) { return std::find(code.words.begin(), code.words.end(), stored ^ damage) == code.words.end(); });
-        const int repair = largest(code, [&](u64 stored, u64 damage) { return after(code, stored, damage) == Result::right; });
-        const int fill = largest(code, [&](u64 stored, u64 unknown) { return fitting(code.words, stored, unknown).size() == 1; });
-        const auto cell = [](int measured, int promised) { return f("{}{}", measured, measured == promised ? " *" : "  "); };
-        print("   {:<22s} {:>5d} {:>3d} {:>18s} {:>18s} {:>18s}", code.name, code.length, d, cell(notice, d - 1), cell(repair, (d - 1) / 2), cell(fill, d - 1));
+        const int notice = largest(code, [&](u64 stored, u64 damage) {
+            return std::find(code.words.begin(), code.words.end(), stored ^ damage) == code.words.end();
+        });
+        const int repair =
+            largest(code, [&](u64 stored, u64 damage) { return after(code, stored, damage) == Result::right; });
+        const int fill =
+            largest(code, [&](u64 stored, u64 unknown) { return fitting(code.words, stored, unknown).size() == 1; });
+        const auto cell = [](int measured, int promised) {
+            return f("{}{}", measured, measured == promised ? " *" : "  ");
+        };
+        print("   {:<22s} {:>5d} {:>3d} {:>18s} {:>18s} {:>18s}", code.name, code.length, d, cell(notice, d - 1),
+              cell(repair, (d - 1) / 2), cell(fill, d - 1));
     }
     print("\n   A flipped bit at an unknown place is twice as expensive as a missing bit.\n");
 
@@ -96,7 +109,9 @@ int main(int argc, char** argv) {
         }
         const auto once_in = [](double x) {
             if (x == 0) return std::string("never");
-            return x > 0.1 ? f("in {:.0f}% of all cases", 100 * x) : 1 / x < 1e12 ? f("once in {:,.0f}", 1 / x) : f("once in {:.1e}", 1 / x);
+            return x > 0.1        ? f("in {:.0f}% of all cases", 100 * x)
+                   : 1 / x < 1e12 ? f("once in {:,.0f}", 1 / x)
+                                  : f("once in {:.1e}", 1 / x);
         };
         print("   {:<22s} {:>5d} {:>22s} {:>22s}", code.name, code.length, once_in(wrong), once_in(noticed));
     }

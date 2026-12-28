@@ -15,7 +15,8 @@ using namespace lab::plot;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf";
 constexpr double E = std::numbers::e;
 
 void save(Figure& fig, const std::string& name) { fig.save("exponents_logs/images/" + name + ".svg"); }
@@ -43,7 +44,8 @@ void fig_powers() {
     const std::vector<std::string> names = {"1/8", "1/4", "1/2", "1", "2", "4", "8", "16"};
     for (int k = -3; k <= 4; ++k) {
         a.plot({double(k)}, {std::exp2(k)}, "o", color(BLUE), ms(8), zorder(3));
-        a.text(k - 0.12, std::exp2(k) + 0.45, names[static_cast<std::size_t>(k + 3)], ha(k < 1 ? "center" : "right"), fontsize(11), bold());
+        a.text(k - 0.12, std::exp2(k) + 0.45, names[static_cast<std::size_t>(k + 3)], ha(k < 1 ? "center" : "right"),
+               fontsize(11), bold());
     }
     for (int k = 2; k <= 3; ++k) {
         const double from = std::exp2(k), to = std::exp2(k + 1);
@@ -52,7 +54,8 @@ void fig_powers() {
         a.text(k + 1.08, (from + to) / 2, "×2", fontsize(11.5), color(ORANGE), va("center"), bold());
     }
     a.plot({0.5}, {std::sqrt(2)}, "o", color(GREEN), ms(7), zorder(3));
-    a.annotate(f("half a step: √2 = {:.2f}", std::sqrt(2)), {0.5, std::sqrt(2)}, {-1.6, 6.3}, color(GREEN), fontsize(10.5), ha("center"));
+    a.annotate(f("half a step: √2 = {:.2f}", std::sqrt(2)), {0.5, std::sqrt(2)}, {-1.6, 6.3}, color(GREEN),
+               fontsize(10.5), ha("center"));
     a.set_xlim(-3.5, 4.6);
     a.set_ylim(0, 17.5);
     a.set_xticks({-3, -2, -1, 0, 1, 2, 3, 4});
@@ -61,9 +64,14 @@ void fig_powers() {
     a.set_title("Every step to the right doubles the value");
     Axes& b = *ax[1];
     Vec rank, share;
-    for (int r = 1; r <= 20; ++r) rank.push_back(r), share.push_back(std::pow(r, -0.8));
+    for (int r = 1; r <= 20; ++r) {
+        rank.push_back(r);
+        share.push_back(std::pow(r, -0.8));
+    }
     b.bar(rank, share, 0.75, color(BLUE));
-    for (const int r : {1, 2, 3, 10}) b.text(r, share[static_cast<std::size_t>(r - 1)] + 0.02, f("{:.2g}", share[static_cast<std::size_t>(r - 1)]), ha("center"), fontsize(10));
+    for (const int r : {1, 2, 3, 10})
+        b.text(r, share[static_cast<std::size_t>(r - 1)] + 0.02, f("{:.2g}", share[static_cast<std::size_t>(r - 1)]),
+               ha("center"), fontsize(10));
     b.set_ylim(0, 1.12);
     b.set_xticks({1, 5, 10, 15, 20});
     b.set_xlabel("popularity rank r of the key");
@@ -87,13 +95,15 @@ void fig_growth() {
         a.plot({k * d, k * d}, {60, 100 * std::exp2(k)}, color(ORANGE), ls(":"), lw(1.3));
         a.arrow({(k - 1) * d, 72}, {k * d, 72}, color(ORANGE), arrowstyle("<->"), lw(1.6), shrink(0));
         a.text((k - 0.5) * d, 79, f("{:.1f} months", d), ha("center"), fontsize(10.5), color(ORANGE), bold());
-        a.text(k * d - 0.8, 100 * std::exp2(k) + 6, f("{:.0f}", 100 * std::exp2(k)), ha("right"), fontsize(11.5), color(BLUE), bold());
+        a.text(k * d - 0.8, 100 * std::exp2(k) + 6, f("{:.0f}", 100 * std::exp2(k)), ha("right"), fontsize(11.5),
+               color(BLUE), bold());
     }
     a.text(26.3, 318, "× 1.04 every month", ha("right"), fontsize(11), color(BLUE), bold());
     a.text(20.4, 158, "+ 4 every month", fontsize(11), color("#555555"));
     const double year = 100 * std::pow(1.04, 12);
     a.plot({12}, {year}, "o", color(BLUE), ms(6), zorder(3));
-    a.annotate(f("after a year: {:.0f}, not 148", year), {12, year}, {9.6, 262}, fontsize(10.5), ha("center"), color(BLUE));
+    a.annotate(f("after a year: {:.0f}, not 148", year), {12, year}, {9.6, 262}, fontsize(10.5), ha("center"),
+               color(BLUE));
     a.set_xlim(0, 38);
     a.set_ylim(60, 440);
     a.set_xticks({0, 6, 12, 18, 24, 30, 36});
@@ -111,10 +121,21 @@ void fig_growth() {
         for (int i = 0; i < n; ++i) {
             const double x = (i + 0.5) / n;
             xs.push_back(x);
-            if (level) b.plot({(i / 3 + 0.5) / (n / 3), x}, {y + 1, y}, color("#b9c6da"), lw(level < 4 ? 1.0 : 0.5), zorder(1));
+            if (level)
+                b.plot({(i / 3 + 0.5) / (n / 3), x}, {y + 1, y}, color("#b9c6da"), lw(level < 4 ? 1.0 : 0.5),
+                       zorder(1));
         }
-        b.plot(xs, Vec(xs.size(), y), "o", color(level == 5 ? RED : BLUE), ms(level < 3 ? 7 : level == 3 ? 5 : level == 4 ? 3.2 : 1.35), zorder(3));
-        b.text(-0.03, y, level == 0 ? "1 click" : level == 5 ? f("{} calls to\nthe database", n) : f("{} calls", n), ha("right"), va("center"), fontsize(10.5), color(level == 5 ? RED : "#1a1a1a"));
+        b.plot(xs, Vec(xs.size(), y), "o", color(level == 5 ? RED : BLUE),
+               ms(level < 3    ? 7
+                  : level == 3 ? 5
+                  : level == 4 ? 3.2
+                               : 1.35),
+               zorder(3));
+        b.text(-0.03, y,
+               level == 0   ? "1 click"
+               : level == 5 ? f("{} calls to\nthe database", n)
+                            : f("{} calls", n),
+               ha("right"), va("center"), fontsize(10.5), color(level == 5 ? RED : "#1a1a1a"));
     }
     b.set_title("Five layers, and each one tries three times");
     save(fig, "growth");
@@ -135,14 +156,20 @@ void fig_tree_levels() {
         const std::size_t i = static_cast<std::size_t>(k);
         const double y = 3.4 - k;
         const bool enough = pages[i] >= 5e6;
-        ax.rect(3.6 - half[i], y - 0.24, 2 * half[i], 0.48, fc(enough ? PALE_GREEN : PALE), ec(enough ? GREEN : BLUE), lw(1.5));
-        ax.text(3.6, y, f("{:,.0f} {}", pages[i], k ? "pages" : "page"), ha("center"), va("center"), fontsize(11), bold());
+        ax.rect(3.6 - half[i], y - 0.24, 2 * half[i], 0.48, fc(enough ? PALE_GREEN : PALE), ec(enough ? GREEN : BLUE),
+                lw(1.5));
+        ax.text(3.6, y, f("{:,.0f} {}", pages[i], k ? "pages" : "page"), ha("center"), va("center"), fontsize(11),
+                bold());
         ax.text(-0.75, y, names[i], va("center"), fontsize(11));
         if (k < 3) {
             ax.arrow({3.6, y - 0.26}, {3.6, y - 0.74}, color(ORANGE), lw(1.8), shrink(0));
             ax.text(3.75, y - 0.5, "×200", va("center"), fontsize(11), color(ORANGE), bold());
         }
-        ax.text(7.35, y, k == 3 ? "enough for 5,000,000 pages of rows" : k == 0 ? "" : "not enough yet", va("center"), fontsize(10.5), color(enough ? GREEN : GREY));
+        ax.text(7.35, y,
+                k == 3   ? "enough for 5,000,000 pages of rows"
+                : k == 0 ? ""
+                         : "not enough yet",
+                va("center"), fontsize(10.5), color(enough ? GREEN : GREY));
     }
     ax.set_title("How many times must I multiply by 200 to reach 5,000,000? Three times", bold(), fontsize(12.5));
     save(fig, "tree_levels");
@@ -159,7 +186,8 @@ void fig_rulers() {
     ax.set_ylim(-0.55, 4.6);
     ax.rect(0, 3.75, full, 0.34, fc(PALE_ORANGE), ec(ORANGE), lw(1.2));
     ax.text(full / 2, 3.92, "from 1 to 1,000,000", ha("center"), va("center"), fontsize(11), bold());
-    const auto ruler = [&](double y, double base, const std::string& c, const std::string& result, const std::string& question, const std::function<std::string(int)>& name) {
+    const auto ruler = [&](double y, double base, const std::string& c, const std::string& result,
+                           const std::string& question, const std::function<std::string(int)>& name) {
         const double unit = std::log(base);
         ax.plot({0, full}, {y, y}, color(c), lw(2));
         const int last = static_cast<int>(std::floor(full / unit + 1e-9));
@@ -170,9 +198,14 @@ void fig_rulers() {
         ax.text(full + 1.0, y + 0.13, result, va("center"), fontsize(11.5), color(c), bold());
         ax.text(full + 1.0, y - 0.22, question, va("center"), fontsize(10));
     };
-    ruler(2.75, 2, BLUE, f("log$_{{2}}$ = {:.2f}", std::log2(top)), "how many doublings?", [](int k) { return k <= 9 ? f("{:.0f}", std::exp2(k)) : k % 2 == 0 ? k == 10 ? "1,024" : f("$2^{{{}}}$", k) : ""; });
-    ruler(1.45, E, GREEN, f("ln = {:.2f}", full), "how many factors of e = 2.718?", [](int k) { return k == 0 ? "1" : k == 1 ? "e" : f("$e^{{{}}}$", k); });
-    ruler(0.15, 10, RED, f("log$_{{10}}$ = {:.0f}", std::log10(top)), "how many factors of ten?", [](int k) { return f("{:,.0f}", std::pow(10, k)); });
+    ruler(2.75, 2, BLUE, f("log$_{{2}}$ = {:.2f}", std::log2(top)), "how many doublings?", [](int k) {
+        return k <= 9 ? f("{:.0f}", std::exp2(k)) : k % 2 == 0 ? k == 10 ? "1,024" : f("$2^{{{}}}$", k) : "";
+    });
+    ruler(1.45, E, GREEN, f("ln = {:.2f}", full), "how many factors of e = 2.718?", [](int k) {
+        return k == 0 ? "1" : k == 1 ? "e" : f("$e^{{{}}}$", k);
+    });
+    ruler(0.15, 10, RED, f("log$_{{10}}$ = {:.0f}", std::log10(top)), "how many factors of ten?",
+          [](int k) { return f("{:,.0f}", std::pow(10, k)); });
     ax.set_title("One length, three rulers: changing the base only changes the unit", bold(), fontsize(12.5));
     save(fig, "rulers");
 }
@@ -185,25 +218,31 @@ void fig_slide_rule() {
     ax.axis_off();
     ax.set_xlim(-0.7, 8.9);
     ax.set_ylim(-1.15, 2.75);
-    const auto ruler = [&](double shift, double y, int count, const std::string& face, const std::string& edge, bool below, const std::map<int, std::string>& marked) {
+    const auto ruler = [&](double shift, double y, int count, const std::string& face, const std::string& edge,
+                           bool below, const std::map<int, std::string>& marked) {
         ax.rect(shift - 0.35, y, count + 0.7, 0.62, fc(face), ec(edge), lw(1.4));
         for (int k = 0; k <= count; ++k) {
             const double x = shift + k, tick = below ? y + 0.62 : y;
             ax.plot({x, x}, {tick, tick + (below ? -0.17 : 0.17)}, color("#333333"), lw(1.5));
             const auto it = marked.find(1 << k);
-            ax.text(x, y + (below ? 0.23 : 0.39), f("{}", 1 << k), ha("center"), va("center"), fontsize(it == marked.end() ? 12 : 14), color(it == marked.end() ? "#555555" : it->second), bold());
+            ax.text(x, y + (below ? 0.23 : 0.39), f("{}", 1 << k), ha("center"), va("center"),
+                    fontsize(it == marked.end() ? 12 : 14), color(it == marked.end() ? "#555555" : it->second), bold());
         }
     };
     ruler(0, 0, 7, PALE, BLUE, true, {{8, BLUE}, {32, GREEN}});
     ruler(3, 0.64, 5, PALE_ORANGE, ORANGE, false, {{4, ORANGE}});
-    for (const auto& [x, from, to] : {std::array<double, 3>{0, 0.62, 1.6}, {3, 1.26, 1.6}, {5, 1.26, 1.6}, {0, -0.4, 0}, {5, -0.4, 0}}) ax.plot({x, x}, {from, to}, color(GREY), ls(":"), lw(1.4));
+    for (const auto& [x, from, to] :
+         {std::array<double, 3>{0, 0.62, 1.6}, {3, 1.26, 1.6}, {5, 1.26, 1.6}, {0, -0.4, 0}, {5, -0.4, 0}})
+        ax.plot({x, x}, {from, to}, color(GREY), ls(":"), lw(1.4));
     ax.arrow({0, 1.6}, {3, 1.6}, color(BLUE), arrowstyle("<->"), lw(1.8), shrink(0));
     ax.text(1.5, 1.72, "3 doublings: 8", ha("center"), fontsize(11), color(BLUE), bold());
     ax.arrow({3, 1.6}, {5, 1.6}, color(ORANGE), arrowstyle("<->"), lw(1.8), shrink(0));
     ax.text(4, 1.72, "2 doublings: 4", ha("center"), fontsize(11), color(ORANGE), bold());
     ax.arrow({0, -0.4}, {5, -0.4}, color(GREEN), arrowstyle("<->"), lw(1.8), shrink(0));
-    ax.text(2.5, -0.53, "3 + 2 = 5 doublings: 8 · 4 = 32", ha("center"), va("top"), fontsize(11.5), color(GREEN), bold());
-    ax.set_title("Two rulers with doublings at equal distances: add the lengths, multiply the numbers", bold(), fontsize(12.5));
+    ax.text(2.5, -0.53, "3 + 2 = 5 doublings: 8 · 4 = 32", ha("center"), va("top"), fontsize(11.5), color(GREEN),
+            bold());
+    ax.set_title("Two rulers with doublings at equal distances: add the lengths, multiply the numbers", bold(),
+                 fontsize(12.5));
     save(fig, "slide_rule");
 }
 
@@ -218,8 +257,10 @@ void fig_number_e() {
     std::vector<std::string> names;
     for (std::size_t i = 0; i < steps.size(); ++i) {
         const double n = steps[i];
-        at.push_back(double(i)), names.push_back(f("{:,}", steps[i]));
-        up.push_back(std::pow(1 + 1 / n, n)), down.push_back(std::pow(1 - 1 / n, n));
+        at.push_back(double(i));
+        names.push_back(f("{:,}", steps[i]));
+        up.push_back(std::pow(1 + 1 / n, n));
+        down.push_back(std::pow(1 - 1 / n, n));
     }
     a.axhline(E, color(BLUE), ls("--"), lw(1.2));
     a.axhline(1 / E, color(ORANGE), ls("--"), lw(1.2));
@@ -241,10 +282,12 @@ void fig_number_e() {
     b.plot(x, at_each(x, [](double v) { return std::pow(4, v); }), color(GREEN), lw(2));
     b.plot(x, at_each(x, [](double v) { return std::exp(v); }), color(BLUE), lw(2.8));
     b.plot({0}, {1}, "o", color("black"), ms(6), zorder(4));
-    b.text(0.44, 2.03, f("4 to the power x\nslope at 0: {:.2f}", std::log(4)), fontsize(10), color(GREEN), ha("right"), va("center"));
+    b.text(0.44, 2.03, f("4 to the power x\nslope at 0: {:.2f}", std::log(4)), fontsize(10), color(GREEN), ha("right"),
+           va("center"));
     b.text(0.645, std::exp(0.62), "e to the power x\nslope at 0: 1", fontsize(10), color(BLUE), va("center"), bold());
     b.text(0.645, 1.62 + 0.01, "1 + x", fontsize(10), color(GREY), va("center"));
-    b.text(0.645, std::exp2(0.62) - 0.05, f("2 to the power x\nslope at 0: {:.2f}", std::log(2)), fontsize(10), color(ORANGE), va("center"));
+    b.text(0.645, std::exp2(0.62) - 0.05, f("2 to the power x\nslope at 0: {:.2f}", std::log(2)), fontsize(10),
+           color(ORANGE), va("center"));
     b.set_xlim(-0.62, 1.0);
     b.set_ylim(0.3, 2.3);
     b.set_xticks({-0.5, 0, 0.5});
@@ -286,7 +329,9 @@ void fig_decay() {
         for (std::size_t i = 0; i < day.size(); ++i) {
             if (day[i] < events[e].first - 1e-9) continue;
             const double w = events[e].second * std::exp2(-(day[i] - events[e].first) / H);
-            from.push_back(day[i]), lo.push_back(below[i]), hi.push_back(below[i] + w);
+            from.push_back(day[i]);
+            lo.push_back(below[i]);
+            hi.push_back(below[i] + w);
             below[i] += w;
         }
         b.fill_between(from, lo, hi, color(face[e]));
@@ -294,7 +339,8 @@ void fig_decay() {
     b.plot(day, below, color("black"), lw(2));
     double score = 0, last = 0;
     for (const auto& [when, count] : events) {
-        score = score * std::exp2(-(when - last) / H) + count, last = when;
+        score = score * std::exp2(-(when - last) / H) + count;
+        last = when;
         b.plot({when}, {score}, "o", color("black"), ms(7), zorder(4), no_clip());
         b.text(when + 0.5, score + 18, f("{:,.0f}", score), fontsize(11.5), bold());
     }
@@ -314,7 +360,11 @@ void fig_decay() {
 // ---------------------------------------------------------------- 8. the same latencies on two axes
 
 void fig_log_axis() {
-    const std::vector<std::pair<std::string, double>> ns = {{"L1 cache\n0.5 ns", 0.5}, {"main memory\n100 ns", 100}, {"SSD read\n150 µs", 150e3}, {"disk seek\n10 ms", 10e6}, {"to Europe and\nback, 150 ms", 150e6}};
+    const std::vector<std::pair<std::string, double>> ns = {{"L1 cache\n0.5 ns", 0.5},
+                                                            {"main memory\n100 ns", 100},
+                                                            {"SSD read\n150 µs", 150e3},
+                                                            {"disk seek\n10 ms", 10e6},
+                                                            {"to Europe and\nback, 150 ms", 150e6}};
     Figure fig(11.5, 4.6);
     auto ax = fig.subplots(2, 1);
     for (int k = 0; k < 2; ++k) {
@@ -357,7 +407,8 @@ void fig_three_axes() {
     const std::vector<Curve> curves = {{"10 · x", GREEN, [](double v) { return 10 * v; }, {0, 2}},
                                        {"x squared", ORANGE, [](double v) { return v * v; }, {2}},
                                        {"2 to the power x", BLUE, [](double v) { return std::exp2(v); }, {1}}};
-    const std::vector<std::string> titles = {"both axes ordinary", "only the y axis logarithmic", "both axes logarithmic"};
+    const std::vector<std::string> titles = {"both axes ordinary", "only the y axis logarithmic",
+                                             "both axes logarithmic"};
     for (int k = 0; k < 3; ++k) {
         Axes& a = *ax[static_cast<std::size_t>(k)];
         for (const Curve& c : curves) {
@@ -391,7 +442,10 @@ void fig_three_axes() {
 Vec softmax(Vec z, double T = 1) {
     const double m = *std::max_element(z.begin(), z.end());
     double s = 0;
-    for (double& v : z) v = std::exp((v - m) / T), s += v;
+    for (double& v : z) {
+        v = std::exp((v - m) / T);
+        s += v;
+    }
     for (double& v : z) v /= s;
     return z;
 }
@@ -401,15 +455,22 @@ void fig_softmax() {
     const Vec up = at_each(z, [](double v) { return std::exp(v); }), p = softmax(z);
     const std::vector<std::string> cs = {BLUE, ORANGE, GREEN}, names = {"class A", "class B", "class C"};
     Figure fig(12, 4);
-    const std::vector<Axes*> ax = {&fig.add_axes(0.02, 0.1, 0.24, 0.76), &fig.add_axes(0.385, 0.1, 0.24, 0.76), &fig.add_axes(0.75, 0.1, 0.24, 0.76)};
+    const std::vector<Axes*> ax = {&fig.add_axes(0.02, 0.1, 0.24, 0.76), &fig.add_axes(0.385, 0.1, 0.24, 0.76),
+                                   &fig.add_axes(0.75, 0.1, 0.24, 0.76)};
     const std::vector<Vec> rows = {z, up, p};
-    const std::vector<std::string> titles = {"1. any scores", "2. e to the score: all positive", "3. shares of the sum"};
+    const std::vector<std::string> titles = {"1. any scores", "2. e to the score: all positive",
+                                             "3. shares of the sum"};
     for (int k = 0; k < 3; ++k) {
         Axes& a = *ax[static_cast<std::size_t>(k)];
         const Vec& v = rows[static_cast<std::size_t>(k)];
         const double top = *std::max_element(v.begin(), v.end());
         a.bar(at, v, 0.62, colors(cs));
-        for (std::size_t i = 0; i < 3; ++i) a.text(double(i), v[i] + 0.03 * top, k == 0 ? f("{:.0f}", v[i]) : k == 1 ? f("{:.2f}", v[i]) : f("{:.1f}%", 100 * v[i]), ha("center"), fontsize(11.5), bold());
+        for (std::size_t i = 0; i < 3; ++i)
+            a.text(double(i), v[i] + 0.03 * top,
+                   k == 0   ? f("{:.0f}", v[i])
+                   : k == 1 ? f("{:.2f}", v[i])
+                            : f("{:.1f}%", 100 * v[i]),
+                   ha("center"), fontsize(11.5), bold());
         a.set_xticks(at, names);
         a.set_yticks({});
         a.spines("left", false);
@@ -417,7 +478,8 @@ void fig_softmax() {
         a.set_title(titles[static_cast<std::size_t>(k)]);
     }
     fig.text(0.322, 0.5, "e to the\npower\nof each\n→", ha("center"), va("center"), fontsize(11), color(GREY));
-    fig.text(0.688, 0.5, f("divide by\nthe sum\n{:.2f}\n→", up[0] + up[1] + up[2]), ha("center"), va("center"), fontsize(11), color(GREY));
+    fig.text(0.688, 0.5, f("divide by\nthe sum\n{:.2f}\n→", up[0] + up[1] + up[2]), ha("center"), va("center"),
+             fontsize(11), color(GREY));
     save(fig, "softmax");
 }
 
@@ -436,7 +498,8 @@ void fig_temperature() {
             const double p = softmax({2, 1, 0}, t)[k];
             ax.plot({t}, {p}, "o", color(cs[k]), ms(7), zorder(3));
             const bool above = k == 0 || t < 2, left = k > 0 && above;  // next to the curve, not on it
-            ax.text(t * (left ? 0.95 : 1.05), p + (above ? 0.018 : -0.055), f("{:.2f}", p), ha(left ? "right" : "left"), fontsize(10), color(cs[k]), bold());
+            ax.text(t * (left ? 0.95 : 1.05), p + (above ? 0.018 : -0.055), f("{:.2f}", p), ha(left ? "right" : "left"),
+                    fontsize(10), color(cs[k]), bold());
         }
     }
     ax.text(0.105, 0.94, "score 2", fontsize(11), color(BLUE), bold());

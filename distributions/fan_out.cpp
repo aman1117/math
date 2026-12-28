@@ -34,12 +34,16 @@ int main(int argc, char** argv) {
     Generator rng(static_cast<u64>(seed));
     const auto call = [&] { return rng.lognormal(std::log(10.0), 0.2) + (rng.random() < slow ? 1000 : 0); };
     const auto is_slow = [](double ms) { return ms > 500; };
-    const auto line = [&](const std::string& name, double formula, const std::vector<double>& t, const std::string& extra) {
-        const double seen = static_cast<double>(std::count_if(t.begin(), t.end(), is_slow)) / static_cast<double>(t.size());
-        print("  {:<26s} {:>10.4g}% {:>10.4g}% {:>10.0f} ms {:>8.0f} ms {:>12s}", name, 100 * formula, 100 * seen, percentile(t, 50), percentile(t, 99), extra);
+    const auto line = [&](const std::string& name, double formula, const std::vector<double>& t,
+                          const std::string& extra) {
+        const double seen =
+            static_cast<double>(std::count_if(t.begin(), t.end(), is_slow)) / static_cast<double>(t.size());
+        print("  {:<26s} {:>10.4g}% {:>10.4g}% {:>10.0f} ms {:>8.0f} ms {:>12s}", name, 100 * formula, 100 * seen,
+              percentile(t, 50), percentile(t, 99), extra);
     };
     const auto title = [](const std::string& what, const std::string& last) {
-        print("  {:<26s} {:>11s} {:>11s} {:>13s} {:>11s} {:>12s}\n  {:<26s} {:>11s} {:>11s}", what, "slow:", "slow:", "p50", "p99", last, "", "formula", "simulated");
+        print("  {:<26s} {:>11s} {:>11s} {:>13s} {:>11s} {:>12s}\n  {:<26s} {:>11s} {:>11s}", what,
+              "slow:", "slow:", "p50", "p99", last, "", "formula", "simulated");
     };
 
     print("One call: about 10 ms, but with chance {:g}% it takes a second longer.\n", 100 * slow);
@@ -57,16 +61,19 @@ int main(int argc, char** argv) {
         }
         line(f("{}", n), 1 - std::pow(1 - slow, n), t, "");
     }
-    print("\n  For a page p99 without a pause, each call must be fast in {:.4f}% of all cases (0.99^(1/{})).\n", 100 * std::pow(0.99, 1.0 / calls), calls);
+    print("\n  For a page p99 without a pause, each call must be fast in {:.4f}% of all cases (0.99^(1/{})).\n",
+          100 * std::pow(0.99, 1.0 / calls), calls);
 
-    print("2. The same {}, but a call that has no answer after {:g} ms is sent a second time.\n", calls == 1 ? "single call" : f("{} calls", calls), hedge);
+    print("2. The same {}, but a call that has no answer after {:g} ms is sent a second time.\n",
+          calls == 1 ? "single call" : f("{} calls", calls), hedge);
     title("", "extra calls");
     for (const int kind : {0, 1, 2, 3}) {  // no hedge, hedge, one common cause, common cause with hedge
         const bool hedged = kind % 2 == 1, together = kind >= 2;
         std::vector<double> t;
         double extra = 0;
         for (int p = 0; p < pages; ++p) {
-            const double pause = together && rng.random() < slow ? 1000 : 0;  // the whole network stops, every copy waits
+            const double pause =
+                together && rng.random() < slow ? 1000 : 0;  // the whole network stops, every copy waits
             double worst = 0;
             for (int i = 0; i < calls; ++i) {
                 double ms = together ? rng.lognormal(std::log(10.0), 0.2) + pause : call();
@@ -80,9 +87,13 @@ int main(int argc, char** argv) {
         }
         const bool helps = hedged && !together && hedge < 500;  // later than that, the first copy is almost back anyway
         const double formula = together ? slow : 1 - std::pow(1 - (helps ? slow * slow : slow), calls);
-        line(together ? (hedged ? "one common cause, hedged" : "one common cause") : hedged ? "hedged" : "not hedged", formula, t, f("{:.1f}%", 100 * extra / pages / calls));
+        line(together ? (hedged ? "one common cause, hedged" : "one common cause")
+             : hedged ? "hedged"
+                      : "not hedged",
+             formula, t, f("{:.1f}%", 100 * extra / pages / calls));
     }
-    print("\n  A hedged call is slow only if BOTH copies are: {:g} × {:g}. That works if the copies are slow for", slow, slow);
+    print("\n  A hedged call is slow only if BOTH copies are: {:g} × {:g}. That works if the copies are slow for", slow,
+          slow);
     print("  different reasons. With one common cause fewer pages are slow, but a second copy waits too.");
     if (slow > 0.007 && slow < 0.013) {
         print("  (Where about 1% of the pages are slow, the p99 can fall on either side of the gap: another");

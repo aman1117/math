@@ -21,7 +21,8 @@ inline Text split_text(const std::string& all) {
     Text t;
     const std::size_t three_quarters = all.size() * 3 / 4, gap = all.find("\n\n", three_quarters);
     const std::size_t cut = gap == std::string::npos ? three_quarters : gap + 2;
-    t.known = all.substr(0, cut), t.fresh = all.substr(cut);
+    t.known = all.substr(0, cut);
+    t.fresh = all.substr(cut);
     const std::set<char> different(all.begin(), all.end());
     t.alphabet.assign(different.begin(), different.end());
     return t;

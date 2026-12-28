@@ -21,14 +21,18 @@ namespace {
 /// them; such a byte alone can't be printed, so its number is shown.
 std::string shown(char c) {
     const auto byte = static_cast<unsigned char>(c);
-    return c == ' ' ? "␣" : c == '\n' ? "⏎" : byte < 32 || byte > 126 ? f("{:02x}", static_cast<int>(byte)) : std::string(1, c);
+    return c == ' '                  ? "␣"
+           : c == '\n'               ? "⏎"
+           : byte < 32 || byte > 126 ? f("{:02x}", static_cast<int>(byte))
+                                     : std::string(1, c);
 }
 
 }  // namespace
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Loss and perplexity of a model that counts letters.");
-    const double doubt = args.real("--doubt", 1, "how many observations the guess with a shorter context is worth (> 0)");
+    const double doubt =
+        args.real("--doubt", 1, "how many observations the guess with a shorter context is worth (> 0)");
     const i64 longest = args.integer("--back", 6, "the longest context to try (0 to 20)");
     const std::string file = args.str("--file", "information/story.txt", "a text of your own");
     args.done();
@@ -45,8 +49,10 @@ int main(int argc, char** argv) {
         return 2;
     }
     const double nothing = std::log(static_cast<double>(text.alphabet.size()));
-    print("The model learns from the first {:,} characters. The last {:,} are new to it.", text.known.size(), text.fresh.size());
-    print("There are {} different characters, so knowing nothing costs ln {} = {:.2f} nats each.\n", text.alphabet.size(), text.alphabet.size(), nothing);
+    print("The model learns from the first {:,} characters. The last {:,} are new to it.", text.known.size(),
+          text.fresh.size());
+    print("There are {} different characters, so knowing nothing costs ln {} = {:.2f} nats each.\n",
+          text.alphabet.size(), text.alphabet.size(), nothing);
 
     print("  it looks back  |    text it has learned    |                 new text");
     print("   (characters)  |  loss (nats)  perplexity  |  loss (nats)  perplexity  loss (bits)");
@@ -55,12 +61,17 @@ int main(int argc, char** argv) {
     for (int k = 0; k <= back; ++k) {
         const LetterModel model(text.known, k, doubt, text.alphabet);
         const double known = model.loss(text.known), fresh = model.loss(text.fresh);
-        if (fresh < lowest) lowest = fresh, best = k;
-        print("  {:>13}  |  {:>11.3f}  {:>10.2f}  |  {:>11.3f}  {:>10.2f}  {:>11.2f}   {}", k, known, std::exp(known), fresh, std::exp(fresh), fresh / LN2,
+        if (fresh < lowest) {
+            lowest = fresh;
+            best = k;
+        }
+        print("  {:>13}  |  {:>11.3f}  {:>10.2f}  |  {:>11.3f}  {:>10.2f}  {:>11.2f}   {}", k, known, std::exp(known),
+              fresh, std::exp(fresh), fresh / LN2,
               fresh > nothing ? red("worse than knowing nothing") : bar(fresh, nothing, 20));
     }
     print("\nLooking back further always helps on the text it has learned. On new text the best choice");
-    print("here is {}.{}", green(f("{} character{}", best, best == 1 ? "" : "s")), best < back ? " After that the model is too sure of what it saw once or twice." : "");
+    print("here is {}.{}", green(f("{} character{}", best, best == 1 ? "" : "s")),
+          best < back ? " After that the model is too sure of what it saw once or twice." : "");
 
     print("\nWhere does the loss come from? The first line of the new text, with the best model:\n");
     const LetterModel model(text.known, best, doubt, text.alphabet);
@@ -72,7 +83,8 @@ int main(int argc, char** argv) {
         sum += s;
         print("  {:>4}  {:>11.4f}  {:>8.2f}   {}", shown(text.fresh[i]), p, s, bar(s, 6, 36));
     }
-    print("\n  The mean of these {} is {:.2f} nats per character, a perplexity of {:.1f}. The first letters of a", n, sum / n, std::exp(sum / n));
+    print("\n  The mean of these {} is {:.2f} nats per character, a perplexity of {:.1f}. The first letters of a", n,
+          sum / n, std::exp(sum / n));
     print("  word are expensive. The last ones cost little, because by then the word is almost clear.");
     if (doubt <= 0.01) return 0;
     print("\nNow try --doubt 0.01. The model gives almost nothing to what it has never seen, and every");

@@ -54,8 +54,10 @@ class Parser {
                 std::string k = string();
                 expect(':');
                 members.emplace_back(std::move(k), value(depth + 1));
-                if (peek() == ',') ++i_;
-                else return expect('}'), Json::from_members(std::move(members));
+                if (peek() == ',')
+                    ++i_;
+                else
+                    return expect('}'), Json::from_members(std::move(members));
             }
         }
         if (c == '[') {
@@ -64,8 +66,10 @@ class Parser {
             if (peek() == ']') return ++i_, a;
             for (;;) {
                 a.push_back(value(depth + 1));
-                if (peek() == ',') ++i_;
-                else return expect(']'), a;
+                if (peek() == ',')
+                    ++i_;
+                else
+                    return expect(']'), a;
             }
         }
         if (c == '"') return Json(string());
@@ -85,12 +89,19 @@ class Parser {
             if (i_ == s) fail("expected a value");
         };
         if (i_ < t_.size() && t_[i_] == '-') ++i_;
-        if (i_ < t_.size() && t_[i_] == '0') ++i_;
-        else digits();
+        if (i_ < t_.size() && t_[i_] == '0')
+            ++i_;
+        else
+            digits();
         bool real = false;
-        if (i_ < t_.size() && t_[i_] == '.') real = true, ++i_, digits();
+        if (i_ < t_.size() && t_[i_] == '.') {
+            real = true;
+            ++i_;
+            digits();
+        }
         if (i_ < t_.size() && (t_[i_] == 'e' || t_[i_] == 'E')) {
-            real = true, ++i_;
+            real = true;
+            ++i_;
             if (i_ < t_.size() && (t_[i_] == '+' || t_[i_] == '-')) ++i_;
             digits();
         }
@@ -124,14 +135,26 @@ class Parser {
             }
             if (i_ >= t_.size()) fail("unterminated string");
             switch (const char e = t_[i_++]) {
-                case 'n': s += '\n'; break;
-                case 't': s += '\t'; break;
-                case 'r': s += '\r'; break;
-                case 'b': s += '\b'; break;
-                case 'f': s += '\f'; break;
+                case 'n':
+                    s += '\n';
+                    break;
+                case 't':
+                    s += '\t';
+                    break;
+                case 'r':
+                    s += '\r';
+                    break;
+                case 'b':
+                    s += '\b';
+                    break;
+                case 'f':
+                    s += '\f';
+                    break;
                 case '"':
                 case '\\':
-                case '/': s += e; break;
+                case '/':
+                    s += e;
+                    break;
                 case 'u': {
                     char32_t u = hex4();
                     if (u >= 0xD800 && u < 0xDC00 && t_.substr(i_, 2) == "\\u") {  // a surrogate pair
@@ -141,7 +164,9 @@ class Parser {
                     s += utf8_encode(u);
                     break;
                 }
-                default: --i_; fail("bad escape");
+                default:
+                    --i_;
+                    fail("bad escape");
             }
         }
     }
@@ -164,8 +189,10 @@ Json Json::from_members(std::vector<Member> m) {
     std::unordered_map<std::string, std::size_t> place;
     for (Member& x : m) {
         const auto [at, is_new] = place.emplace(x.first, j.obj_.size());
-        if (is_new) j.obj_.push_back(std::move(x));
-        else j.obj_[at->second].second = std::move(x.second);
+        if (is_new)
+            j.obj_.push_back(std::move(x));
+        else
+            j.obj_[at->second].second = std::move(x.second);
     }
     return j;
 }
@@ -191,8 +218,11 @@ std::string json_quote(std::string_view s, bool ascii) {
             const std::size_t n = utf8_char_len(s, i);
             if (ascii) {
                 const char32_t u = utf8_decode(s.substr(i, n))[0];
-                if (u >= 0x10000) unicode(0xD800 + ((u - 0x10000) >> 10)), unicode(0xDC00 + ((u - 0x10000) & 0x3FF));
-                else unicode(u);
+                if (u >= 0x10000) {
+                    unicode(0xD800 + ((u - 0x10000) >> 10));
+                    unicode(0xDC00 + ((u - 0x10000) & 0x3FF));
+                } else
+                    unicode(u);
             } else {
                 out += s.substr(i, n);
             }
@@ -201,16 +231,32 @@ std::string json_quote(std::string_view s, bool ascii) {
         }
         ++i;
         switch (c) {
-            case '"': out += "\\\""; break;
-            case '\\': out += "\\\\"; break;
-            case '\n': out += "\\n"; break;
-            case '\t': out += "\\t"; break;
-            case '\r': out += "\\r"; break;
-            case '\b': out += "\\b"; break;
-            case '\f': out += "\\f"; break;
+            case '"':
+                out += "\\\"";
+                break;
+            case '\\':
+                out += "\\\\";
+                break;
+            case '\n':
+                out += "\\n";
+                break;
+            case '\t':
+                out += "\\t";
+                break;
+            case '\r':
+                out += "\\r";
+                break;
+            case '\b':
+                out += "\\b";
+                break;
+            case '\f':
+                out += "\\f";
+                break;
             default:
-                if (c < 32) unicode(c);
-                else out += static_cast<char>(c);
+                if (c < 32)
+                    unicode(c);
+                else
+                    out += static_cast<char>(c);
         }
     }
     return out + '"';
@@ -222,15 +268,26 @@ void Json::write(std::string& out, const Style& st, int depth) const {
     };
     const std::string sep = st.indent >= 0 ? rstrip(st.item_sep) : st.item_sep;
     switch (type_) {
-        case Null: out += "null"; break;
-        case Bool: out += i_ ? "true" : "false"; break;
-        case Int: out += std::to_string(i_); break;
-        case Real:
-            if (std::isnan(d_)) out += "NaN";
-            else if (std::isinf(d_)) out += d_ > 0 ? "Infinity" : "-Infinity";
-            else out += lab::repr(d_);
+        case Null:
+            out += "null";
             break;
-        case String: out += json_quote(s_, st.ascii); break;
+        case Bool:
+            out += i_ ? "true" : "false";
+            break;
+        case Int:
+            out += std::to_string(i_);
+            break;
+        case Real:
+            if (std::isnan(d_))
+                out += "NaN";
+            else if (std::isinf(d_))
+                out += d_ > 0 ? "Infinity" : "-Infinity";
+            else
+                out += lab::repr(d_);
+            break;
+        case String:
+            out += json_quote(s_, st.ascii);
+            break;
         case Array:
             out += '[';
             for (std::size_t i = 0; i < list_.size(); ++i) {
@@ -337,17 +394,22 @@ void Json::push_back(Json v) {
 std::size_t Json::size() const { return type_ == Array ? list_.size() : type_ == Object ? obj_.size() : 0; }
 
 bool operator==(const Json& a, const Json& b) {
-    if (a.is_number() && b.is_number()) return a.type_ == Json::Int && b.type_ == Json::Int ? a.i_ == b.i_ : a.number() == b.number();
+    if (a.is_number() && b.is_number())
+        return a.type_ == Json::Int && b.type_ == Json::Int ? a.i_ == b.i_ : a.number() == b.number();
     if (a.type_ != b.type_) return false;
     switch (a.type_) {
-        case Json::Null: return true;
-        case Json::Bool: return a.i_ == b.i_;
-        case Json::String: return a.s_ == b.s_;
-        case Json::Array: return a.list_ == b.list_;
+        case Json::Null:
+            return true;
+        case Json::Bool:
+            return a.i_ == b.i_;
+        case Json::String:
+            return a.s_ == b.s_;
+        case Json::Array:
+            return a.list_ == b.list_;
         default:
-            return a.obj_.size() == b.obj_.size() && std::all_of(a.obj_.begin(), a.obj_.end(), [&](const Json::Member& m) {
-                       return b.contains(m.first) && b.at(m.first) == m.second;
-                   });
+            return a.obj_.size() == b.obj_.size() &&
+                   std::all_of(a.obj_.begin(), a.obj_.end(),
+                               [&](const Json::Member& m) { return b.contains(m.first) && b.at(m.first) == m.second; });
     }
 }
 

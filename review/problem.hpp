@@ -20,16 +20,16 @@ using namespace lab;
 
 struct Problem {
     std::string question;
-    double answer = 0;                 ///< the right number (ignored if there are choices)
-    std::string unit;                  ///< written after the number: "ms", "%", "servers", ...
-    std::string solution;              ///< the worked solution, one step per line
-    double tolerance = 0.02;           ///< relative error that still counts as right
+    double answer = 0;                      ///< the right number (ignored if there are choices)
+    std::string unit;                       ///< written after the number: "ms", "%", "servers", ...
+    std::string solution;                   ///< the worked solution, one step per line
+    double tolerance = 0.02;                ///< relative error that still counts as right
     std::vector<std::string> choices = {};  ///< for a choice question; the FIRST one is right
 };
 
 struct Kind {
-    std::string lesson;                ///< where it is explained: "expectation#standard-deviation"
-    std::string name;                  ///< short and unique in its module: "two-servers"
+    std::string lesson;  ///< where it is explained: "expectation#standard-deviation"
+    std::string name;    ///< short and unique in its module: "two-servers"
     Problem (*make)(Random& rng);
 };
 
@@ -59,7 +59,9 @@ class Calculator {
         s_ += typed.substr(from);
     }
     static bool digit(char c) { return c >= '0' && c <= '9'; }
-    void skip() { while (at_ < s_.size() && s_[at_] == ' ') ++at_; }
+    void skip() {
+        while (at_ < s_.size() && s_[at_] == ' ') ++at_;
+    }
     bool take(std::string_view token) {
         skip();
         if (s_.compare(at_, token.size(), token) != 0) return false;
@@ -69,17 +71,23 @@ class Calculator {
     double sum() {
         double x = product();
         while (true) {
-            if (take("+")) x += product();
-            else if (take("-")) x -= product();
-            else return x;
+            if (take("+"))
+                x += product();
+            else if (take("-"))
+                x -= product();
+            else
+                return x;
         }
     }
     double product() {
         double x = signed_power();
         while (true) {
-            if (take("*") || take("×")) x *= signed_power();
-            else if (take("/") || take("÷")) x /= signed_power();
-            else return x;
+            if (take("*") || take("×"))
+                x *= signed_power();
+            else if (take("/") || take("÷"))
+                x /= signed_power();
+            else
+                return x;
         }
     }
     double signed_power() {
@@ -94,7 +102,11 @@ class Calculator {
             ok_ &= take(")");
             return x;
         }
-        for (const auto& [name, fn] : {std::pair<std::string_view, double (*)(double)>{"sqrt", std::sqrt}, {"ln", std::log}, {"log2", std::log2}, {"log10", std::log10}, {"exp", std::exp}})
+        for (const auto& [name, fn] : {std::pair<std::string_view, double (*)(double)>{"sqrt", std::sqrt},
+                                       {"ln", std::log},
+                                       {"log2", std::log2},
+                                       {"log10", std::log10},
+                                       {"exp", std::exp}})
             if (take(name)) return fn(atom());
         if (take("pi") || take("π")) return 3.14159265358979323846;
         skip();
@@ -108,7 +120,8 @@ class Calculator {
         if (at_ < s_.size() && (s_[at_] == 'e' || s_[at_] == 'E')) {  // 3.2e6, 1e-9
             std::size_t p = at_ + 1;
             if (p < s_.size() && (s_[p] == '-' || s_[p] == '+')) ++p;
-            if (p < s_.size() && digit(s_[p])) for (at_ = p; at_ < s_.size() && digit(s_[at_]);) ++at_;
+            if (p < s_.size() && digit(s_[p]))
+                for (at_ = p; at_ < s_.size() && digit(s_[at_]);) ++at_;
         }
         return std::stod(s_.substr(from, at_ - from));
     }
@@ -125,13 +138,17 @@ inline std::optional<double> typed_answer(const Problem& p, const std::string& t
     if (p.unit == "%" && t.ends_with("%")) t.pop_back();
     return Calculator::value(t);
 }
-inline bool is_right(const Problem& p, double x) { return std::abs(x - p.answer) <= std::max(std::abs(p.answer) * p.tolerance, 1e-9); }
+inline bool is_right(const Problem& p, double x) {
+    return std::abs(x - p.answer) <= std::max(std::abs(p.answer) * p.tolerance, 1e-9);
+}
 
 /// The answer as text, with enough digits to compare.
 inline std::string shown_answer(const Problem& p) {
     if (!p.choices.empty()) return p.choices[0];
     const double x = p.answer, size = std::abs(x);
-    const std::string number = size < 1000 || size >= 1e15 ? f("{:.4g}", x) : size >= 1e5 || x == std::round(x) ? f("{:,.0f}", x) : f("{:,.1f}", x);
+    const std::string number = size < 1000 || size >= 1e15         ? f("{:.4g}", x)
+                               : size >= 1e5 || x == std::round(x) ? f("{:,.0f}", x)
+                                                                   : f("{:,.1f}", x);
     return number + (p.unit.empty() || p.unit == "%" ? "" : " ") + p.unit;
 }
 

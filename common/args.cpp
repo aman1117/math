@@ -44,7 +44,9 @@ int Args::find(const std::string& name) {
     return -1;
 }
 
-bool Args::given(const std::string& name) const { return std::find(words_.begin(), words_.end(), name) != words_.end(); }
+bool Args::given(const std::string& name) const {
+    return std::find(words_.begin(), words_.end(), name) != words_.end();
+}
 
 bool Args::flag(const std::string& name, const std::string& help) {
     usage_ += f("  {:<24} {}\n", name, help);
@@ -52,7 +54,8 @@ bool Args::flag(const std::string& name, const std::string& help) {
 }
 
 std::string Args::value_of(const std::string& name, const std::string& fallback, const std::string& help) {
-    usage_ += f("  {:<24} {}\n", name + " VALUE", help + (fallback.empty() ? "" : (help.empty() ? "" : " ") + ("(default " + fallback + ")")));
+    usage_ += f("  {:<24} {}\n", name + " VALUE",
+                help + (fallback.empty() ? "" : (help.empty() ? "" : " ") + ("(default " + fallback + ")")));
     const int i = find(name);
     if (i < 0) return fallback;
     if (i + 1 >= static_cast<int>(words_.size()) || is_option(words_[i + 1])) fail(name + " needs a value");
@@ -71,7 +74,8 @@ double Args::real(const std::string& name, double fallback, const std::string& h
     const std::string s = value_of(name, repr(fallback), help);
     char* end = nullptr;
     const double v = std::strtod(s.c_str(), &end);
-    if (s.empty() || *end || (!std::isfinite(v) && std::isfinite(fallback))) fail(name + " needs a number, got '" + s + "'");
+    if (s.empty() || *end || (!std::isfinite(v) && std::isfinite(fallback)))
+        fail(name + " needs a number, got '" + s + "'");
     return v;
 }
 std::string Args::str(const std::string& name, const std::string& fallback, const std::string& help) {
@@ -80,7 +84,8 @@ std::string Args::str(const std::string& name, const std::string& fallback, cons
 std::string Args::choice(const std::string& name, const std::string& fallback, const std::vector<std::string>& allowed,
                          const std::string& help) {
     const std::string v = value_of(name, fallback, (help.empty() ? "" : help + ", ") + "one of " + join(allowed, ", "));
-    if (std::find(allowed.begin(), allowed.end(), v) == allowed.end()) fail(name + " must be one of " + join(allowed, ", "));
+    if (std::find(allowed.begin(), allowed.end(), v) == allowed.end())
+        fail(name + " must be one of " + join(allowed, ", "));
     return v;
 }
 
@@ -126,7 +131,10 @@ std::vector<std::string> Args::positional(const std::string& name, const std::st
     usage_ += f("  {:<24} {}\n", name, help);
     std::vector<std::string> out;
     for (std::size_t i = 0; i < words_.size(); ++i)
-        if (!used_[i] && !is_option(words_[i])) used_[i] = true, out.push_back(words_[i]);
+        if (!used_[i] && !is_option(words_[i])) {
+            used_[i] = true;
+            out.push_back(words_[i]);
+        }
     return out;
 }
 

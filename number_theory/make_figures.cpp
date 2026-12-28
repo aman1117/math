@@ -19,7 +19,8 @@ using namespace number_theory;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1", PALE_PURPLE = "#e6dcf3", PALE_GREY = "#f1f1f1";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1",
+                  PALE_PURPLE = "#e6dcf3", PALE_GREY = "#f1f1f1";
 
 void save(Figure& fig, const std::string& name) { fig.save("number_theory/images/" + name + ".svg"); }
 
@@ -32,10 +33,13 @@ Axes& canvas(Axes& a, double x0, double x1, double y0, double y1) {
 }
 
 /// One square cell with a text in the middle.
-void cell(Axes& a, double x, double y, double w, double h, const std::string& text, const std::string& face, double size = 11, const std::string& ink = "#1a1a1a", bool strong = false) {
+void cell(Axes& a, double x, double y, double w, double h, const std::string& text, const std::string& face,
+          double size = 11, const std::string& ink = "#1a1a1a", bool strong = false) {
     a.rect(x, y, w, h, fc(face), ec("white"), lw(1.5), zorder(1));
-    if (strong) a.text(x + w / 2, y + h / 2, text, ha("center"), va("center"), fontsize(size), color(ink), bold());
-    else a.text(x + w / 2, y + h / 2, text, ha("center"), va("center"), fontsize(size), color(ink));
+    if (strong)
+        a.text(x + w / 2, y + h / 2, text, ha("center"), va("center"), fontsize(size), color(ink), bold());
+    else
+        a.text(x + w / 2, y + h / 2, text, ha("center"), va("center"), fontsize(size), color(ink));
 }
 
 /// Hour `h` of a clock with `hours` hours, at distance r from the centre; hour 0 is at the top.
@@ -61,22 +65,29 @@ void fig_mod_n_moves() {
         a.text(h + 0.5, 2.75, std::to_string(h), ha("center"), va("center"), fontsize(11), color(GREY));
         cell(a, h, 1.3, 1, 0.9, std::to_string(h % 3), face[static_cast<std::size_t>(h % 3)], 13, "#1a1a1a", true);
         cell(a, h, 0.05, 1, 0.9, std::to_string(h % 4), face[static_cast<std::size_t>(h % 4)], 13, "#1a1a1a", true);
-        a.text(h + 0.5, -0.4, same ? "stays" : "moves", ha("center"), va("center"), fontsize(9.5), color(same ? GREEN : RED));
+        a.text(h + 0.5, -0.4, same ? "stays" : "moves", ha("center"), va("center"), fontsize(9.5),
+               color(same ? GREEN : RED));
         if (same) a.rect(h + 0.03, 0, 0.94, 2.25, fc("none"), ec(GREEN), lw(2.4), zorder(4));
     }
-    a.text(6, -1.1, f("{} of 12 keys keep their server. From 12 on, everything repeats.", stay), ha("center"), va("center"), fontsize(11));
+    a.text(6, -1.1, f("{} of 12 keys keep their server. From 12 on, everything repeats.", stay), ha("center"),
+           va("center"), fontsize(11));
     a.set_title("From 3 to 4 servers: which hash values change their server?");
 
     Axes& b = fig.cell(0, 3, 1, 2);
     std::vector<double> n, theory, least, at, measured;
-    for (int k = 1; k <= 30; ++k) n.push_back(k), theory.push_back(100.0 * k / (k + 1)), least.push_back(100.0 / (k + 1));
+    for (int k = 1; k <= 30; ++k) {
+        n.push_back(k);
+        theory.push_back(100.0 * k / (k + 1));
+        least.push_back(100.0 / (k + 1));
+    }
     for (const int k : {1, 2, 3, 5, 8, 12, 16, 20, 25, 30}) {
         int moved = 0;
         for (int key = 0; key < 20000; ++key) {
             const u64 h = splitmix64(static_cast<u64>(key));
             moved += h % static_cast<u64>(k) != h % static_cast<u64>(k + 1);
         }
-        at.push_back(k), measured.push_back(moved / 200.0);
+        at.push_back(k);
+        measured.push_back(moved / 200.0);
     }
     b.plot(n, theory, color(RED), lw(2.2));
     b.plot(at, measured, "o", color(RED), ms(6));
@@ -108,11 +119,13 @@ void fig_packed_id() {
             cell(a, x, 0, 1, 0.9, bits.substr(static_cast<std::size_t>(x), 1), face[k], 14, "#1a1a1a", true);
             a.text(x + 0.5, -0.35, std::to_string(128 >> x), ha("center"), va("center"), fontsize(9.5), color(GREY));
         }
-        a.text(x - width[k] / 2.0, 1.25, f("{} {}", name[k], value[k]), ha("center"), va("center"), fontsize(11), color(ink[k]), bold());
+        a.text(x - width[k] / 2.0, 1.25, f("{} {}", name[k], value[k]), ha("center"), va("center"), fontsize(11),
+               color(ink[k]), bold());
     }
     a.text(-0.3, 0.45, "91 =", ha("right"), va("center"), fontsize(13), bold());
     a.text(-0.3, -0.35, "worth", ha("right"), va("center"), fontsize(9.5), color(GREY));
-    a.text(9, 0.45, f("{} · {} + {} · {} + {} = 91", value[0], place[0], value[1], place[1], value[2]), va("center"), fontsize(13));
+    a.text(9, 0.45, f("{} · {} + {} · {} + {} = 91", value[0], place[0], value[1], place[1], value[2]), va("center"),
+           fontsize(13));
     a.set_title("Three small numbers in one byte: every field gets its own places");
 
     Axes& b = canvas(fig.cell(1, 0), -1, 65, -2.3, 3.4);
@@ -122,10 +135,13 @@ void fig_packed_id() {
         const std::size_t k = i < 41 ? 0 : i < 54 ? 1 : 2;
         cell(b, i, 0, 1, 1.5, all.substr(static_cast<std::size_t>(i), 1), face[k], 9.5);
     }
-    b.text(20.5, 2.25, f("41 bits: milliseconds since a chosen day = {:,}", time), ha("center"), va("center"), fontsize(10.5), color(BLUE), bold());
-    b.text(47.5, 2.25, f("13 bits: shard {}", shard), ha("center"), va("center"), fontsize(10.5), color(ORANGE), bold());
+    b.text(20.5, 2.25, f("41 bits: milliseconds since a chosen day = {:,}", time), ha("center"), va("center"),
+           fontsize(10.5), color(BLUE), bold());
+    b.text(47.5, 2.25, f("13 bits: shard {}", shard), ha("center"), va("center"), fontsize(10.5), color(ORANGE),
+           bold());
     b.text(59, 2.25, f("10 bits: {}", counter), ha("center"), va("center"), fontsize(10.5), color(GREEN), bold());
-    b.text(20.5, -0.8, f("enough for {:.1f} years", std::pow(2.0, 41) / 1000 / 86400 / 365.25), ha("center"), va("center"), fontsize(10), color(GREY));
+    b.text(20.5, -0.8, f("enough for {:.1f} years", std::pow(2.0, 41) / 1000 / 86400 / 365.25), ha("center"),
+           va("center"), fontsize(10), color(GREY));
     b.text(47.5, -0.8, f("up to {:,} shards", 1 << 13), ha("center"), va("center"), fontsize(10), color(GREY));
     b.text(59, -0.8, f("up to {:,} per ms", 1 << 10), ha("center"), va("center"), fontsize(10), color(GREY));
     b.text(32, -1.9, f("id = {:,}", id), ha("center"), va("center"), fontsize(12), bold());
@@ -149,16 +165,26 @@ void fig_parity() {
                 const int bit = static_cast<int>(data[d] >> (3 - row) & 1);
                 const bool lost = panel == 1 && d == 1;
                 if (!lost) ones += bit;
-                cell(a, static_cast<double>(d) * 1.1, y, 1, 0.9, lost ? "?" : std::to_string(bit), lost ? PALE_RED : d == 3 ? PALE_ORANGE : PALE, 14, lost ? RED : "#1a1a1a", bit == 1 || lost);
+                cell(a, static_cast<double>(d) * 1.1, y, 1, 0.9, lost ? "?" : std::to_string(bit),
+                     lost     ? PALE_RED
+                     : d == 3 ? PALE_ORANGE
+                              : PALE,
+                     14, lost ? RED : "#1a1a1a", bit == 1 || lost);
             }
             const std::string count = f("{} one{}", ones, ones == 1 ? "" : "s");
-            if (panel == 0) a.text(4.75, y + 0.45, count + ": even", va("center"), fontsize(11), color(GREEN));
-            else a.text(4.75, y + 0.45, count + (ones % 2 ? ": odd, so B is " : ": even, so B is ") + std::to_string(ones % 2), va("center"), fontsize(11), color(ones % 2 ? RED : GREEN));
+            if (panel == 0)
+                a.text(4.75, y + 0.45, count + ": even", va("center"), fontsize(11), color(GREEN));
+            else
+                a.text(4.75, y + 0.45,
+                       count + (ones % 2 ? ": odd, so B is " : ": even, so B is ") + std::to_string(ones % 2),
+                       va("center"), fontsize(11), color(ones % 2 ? RED : GREEN));
         }
         for (std::size_t d = 0; d < 4; ++d)
-            a.text(static_cast<double>(d) * 1.1 + 0.5, 4.25, disk[d], ha("center"), va("center"), fontsize(10.5), color(panel == 1 && d == 1 ? RED : "#1a1a1a"), bold());
+            a.text(static_cast<double>(d) * 1.1 + 0.5, 4.25, disk[d], ha("center"), va("center"), fontsize(10.5),
+                   color(panel == 1 && d == 1 ? RED : "#1a1a1a"), bold());
         if (panel == 1) a.text(1.6, 4.75, "lost", ha("center"), va("center"), fontsize(10.5), color(RED));
-        a.set_title(panel == 0 ? "Write: the parity bit makes every row even" : "Repair: put in what makes every row even again");
+        a.set_title(panel == 0 ? "Write: the parity bit makes every row even"
+                               : "Repair: put in what makes every row even again");
     }
     save(fig, "parity");
 }
@@ -172,7 +198,8 @@ void fig_xor_floats() {
     for (std::size_t p = 0; p < 2; ++p) {
         Axes& a = canvas(*ax[p], -5.5, 82, -0.2, p == 0 ? 4.4 : 3.3);
         const u64 one = std::bit_cast<u64>(pairs[p].first), two = std::bit_cast<u64>(pairs[p].second), diff = one ^ two;
-        const std::vector<std::pair<std::string, u64>> rows = {{f("{:g}", pairs[p].first), one}, {f("{:g}", pairs[p].second), two}, {"XOR", diff}};
+        const std::vector<std::pair<std::string, u64>> rows = {
+            {f("{:g}", pairs[p].first), one}, {f("{:g}", pairs[p].second), two}, {"XOR", diff}};
         for (std::size_t r = 0; r < 3; ++r) {
             const double y = 2.1 - static_cast<double>(r) * 1.05;
             a.text(-0.6, y + 0.45, rows[r].first, ha("right"), va("center"), fontsize(11), bold());
@@ -184,7 +211,8 @@ void fig_xor_floats() {
         for (const double x : {1.0, 12.0}) a.vline(x, -0.1, 3.1, color("#1a1a1a"), lw(1.6));
         const int lead = std::countl_zero(diff), trail = std::countr_zero(diff), span = 64 - lead - trail;
         const int ones = std::popcount(diff);
-        a.text(65.5, 0.45, ones == 1 ? "1 bit differs" : f("{} bits differ,\nspread over {} places", ones, span), va("center"), fontsize(11), color(RED), bold());
+        a.text(65.5, 0.45, ones == 1 ? "1 bit differs" : f("{} bits differ,\nspread over {} places", ones, span),
+               va("center"), fontsize(11), color(RED), bold());
         if (p == 0) {
             a.text(6.5, 3.55, "exponent", ha("center"), va("center"), fontsize(10), color(GREY));
             a.text(38, 3.55, "digits of the number (mantissa)", ha("center"), va("center"), fontsize(10), color(GREY));
@@ -207,8 +235,10 @@ void fig_number_circle() {
         const int s = u < 8 ? u : u - 16;
         const Point dot = on_clock(u, 16, 1), out = on_clock(u, 16, 1.27), in = on_clock(u, 16, 0.78);
         a.circle(dot.first, dot.second, 0.05, fc(s < 0 ? RED : BLUE), ec("none"), zorder(3));
-        a.text(out.first, out.second, f("{}\n{}", u, binary(static_cast<u64>(u), 4)), ha("center"), va("center"), fontsize(10));
-        a.text(in.first, in.second, (s < 0 ? "−" : "") + std::to_string(std::abs(s)), ha("center"), va("center"), fontsize(12), color(s < 0 ? RED : BLUE), bold());
+        a.text(out.first, out.second, f("{}\n{}", u, binary(static_cast<u64>(u), 4)), ha("center"), va("center"),
+               fontsize(10));
+        a.text(in.first, in.second, (s < 0 ? "−" : "") + std::to_string(std::abs(s)), ha("center"), va("center"),
+               fontsize(12), color(s < 0 ? RED : BLUE), bold());
     }
     a.text(0, 0.18, "inside: signed", ha("center"), va("center"), fontsize(10.5));
     a.text(0, -0.02, "outside: unsigned", ha("center"), va("center"), fontsize(10.5));
@@ -223,12 +253,14 @@ void fig_number_circle() {
         const std::string c = ahead == 0 ? "#1a1a1a" : ahead == 8 ? GREY : ahead < 8 ? ORANGE : BLUE;
         const Point dot = on_clock(u, 16, 1), out = on_clock(u, 16, 1.2);
         b.circle(dot.first, dot.second, ahead == 0 ? 0.09 : 0.06, fc(c), ec("none"), zorder(3));
-        b.text(out.first, out.second, std::to_string(u), ha("center"), va("center"), fontsize(ahead == 0 ? 15 : 12), color(c), bold());
+        b.text(out.first, out.second, std::to_string(u), ha("center"), va("center"), fontsize(ahead == 0 ? 15 : 12),
+               color(c), bold());
     }
     b.circle(0, 0, 1, fc("none"), ec("#bbbbbb"), lw(1.5));
     const Point from = on_clock(now, 16, 0.93), to = on_clock(15, 16, 0.93);
     b.arrow(from, to, color(BLUE), curve(0.35), lw(1.6));
-    b.text(0.02, 0.46, "15 is 3 steps back,\nso it is OLDER than 2", ha("center"), va("center"), fontsize(10.5), color(BLUE), bold());
+    b.text(0.02, 0.46, "15 is 3 steps back,\nso it is OLDER than 2", ha("center"), va("center"), fontsize(10.5),
+           color(BLUE), bold());
     b.text(0.4, -0.35, "newer than 2", ha("center"), va("center"), fontsize(11), color(ORANGE), bold());
     b.text(-0.5, -0.02, "older than 2", ha("center"), va("center"), fontsize(11), color(BLUE), bold());
     b.set_title("A counter that wraps: seen from 2, half is past, half is future");
@@ -247,12 +279,17 @@ void fig_jumps() {
         a.set_aspect_equal();
         const std::vector<i64> seen = walk(m, skip);
         for (std::size_t i = 0; i < seen.size(); ++i)
-            a.arrow(on_clock(static_cast<double>(seen[i]), static_cast<double>(m), 0.92), on_clock(static_cast<double>(seen[(i + 1) % seen.size()]), static_cast<double>(m), 0.92), color("#7fa3d9"), lw(1.3), ms(10));
+            a.arrow(on_clock(static_cast<double>(seen[i]), static_cast<double>(m), 0.92),
+                    on_clock(static_cast<double>(seen[(i + 1) % seen.size()]), static_cast<double>(m), 0.92),
+                    color("#7fa3d9"), lw(1.3), ms(10));
         for (i64 h = 0; h < m; ++h) {
             const bool hit = std::find(seen.begin(), seen.end(), h) != seen.end();
-            const Point dot = on_clock(static_cast<double>(h), static_cast<double>(m), 1), out = on_clock(static_cast<double>(h), static_cast<double>(m), 1.24);
-            a.circle(dot.first, dot.second, 0.075, fc(hit ? GREEN : "white"), ec(hit ? GREEN : "#aaaaaa"), lw(1.4), zorder(3));
-            a.text(out.first, out.second, std::to_string(h), ha("center"), va("center"), fontsize(10), color(hit ? "#1a1a1a" : "#999999"));
+            const Point dot = on_clock(static_cast<double>(h), static_cast<double>(m), 1),
+                        out = on_clock(static_cast<double>(h), static_cast<double>(m), 1.24);
+            a.circle(dot.first, dot.second, 0.075, fc(hit ? GREEN : "white"), ec(hit ? GREEN : "#aaaaaa"), lw(1.4),
+                     zorder(3));
+            a.text(out.first, out.second, std::to_string(h), ha("center"), va("center"), fontsize(10),
+                   color(hit ? "#1a1a1a" : "#999999"));
         }
         a.set_title(f("{} slots, jump {}\n{} of {} visited", m, skip, seen.size(), m), fontsize(12));
     }
@@ -277,9 +314,12 @@ void fig_remainder_grid() {
                 const std::string face = number.empty() ? PALE_GREY : r == c && k == 0 ? PALE_GREEN : PALE;
                 cell(a, c, m - 1 - r, 1, 1, number, face, 14, r == c && k == 0 ? GREEN : "#1a1a1a", r == c && k == 0);
             }
-        for (int r = 0; r < m; ++r) a.text(-0.15, m - 0.5 - r, f("% {} = {}", m, r), ha("right"), va("center"), fontsize(10), color(GREY));
-        for (int c = 0; c < n; ++c) a.text(c + 0.5, m + 0.25, f("% {} = {}", n, c), ha("center"), va("center"), fontsize(10), color(GREY));
-        a.set_title(k == 0 ? "3 and 4: every pair of remainders occurs once" : "4 and 6 share the factor 2: half of the pairs never occur");
+        for (int r = 0; r < m; ++r)
+            a.text(-0.15, m - 0.5 - r, f("% {} = {}", m, r), ha("right"), va("center"), fontsize(10), color(GREY));
+        for (int c = 0; c < n; ++c)
+            a.text(c + 0.5, m + 0.25, f("% {} = {}", n, c), ha("center"), va("center"), fontsize(10), color(GREY));
+        a.set_title(k == 0 ? "3 and 4: every pair of remainders occurs once"
+                           : "4 and 6 share the factor 2: half of the pairs never occur");
     }
     save(fig, "remainder_grid");
 }
@@ -324,19 +364,27 @@ void fig_hash_work() {
     Figure fig(9.5, 4.9);
     Axes& a = fig.axes();
     std::vector<double> b, any, given;
-    for (double k = 8; k <= 40; k += 0.5) b.push_back(k), any.push_back(1.2533 * std::pow(2.0, k / 2)), given.push_back(std::pow(2.0, k));
+    for (double k = 8; k <= 40; k += 0.5) {
+        b.push_back(k);
+        any.push_back(1.2533 * std::pow(2.0, k / 2));
+        given.push_back(std::pow(2.0, k));
+    }
     a.plot(b, given, color(RED), lw(2.2));
     a.plot(b, any, color(BLUE), lw(2.2));
     std::vector<double> x1, y1, x2, y2;
     for (int bits = 8; bits <= 22; bits += 2) {
         double tries = 0;
-        for (int run = 0; run < 40; ++run) tries += (first_collision("run " + std::to_string(run) + " text ", bits).second + 1) / 40.0;
-        x1.push_back(bits), y1.push_back(tries);
+        for (int run = 0; run < 40; ++run)
+            tries += (first_collision("run " + std::to_string(run) + " text ", bits).second + 1) / 40.0;
+        x1.push_back(bits);
+        y1.push_back(tries);
     }
     for (int bits = 8; bits <= 16; bits += 2) {
         double tries = 0;
-        for (int run = 0; run < 40; ++run) tries += (first_match("text ", short_hash("target " + std::to_string(run), bits), bits) + 1) / 40.0;
-        x2.push_back(bits), y2.push_back(tries);
+        for (int run = 0; run < 40; ++run)
+            tries += (first_match("text ", short_hash("target " + std::to_string(run), bits), bits) + 1) / 40.0;
+        x2.push_back(bits);
+        y2.push_back(tries);
     }
     a.plot(x1, y1, "o", color(BLUE), ms(7));
     a.plot(x2, y2, "o", color(RED), ms(7));
@@ -370,7 +418,8 @@ void fig_fermat() {
     }
     a.text(-0.3, 2.5, "x", ha("right"), va("center"), fontsize(12), color(BLUE), bold());
     a.text(-0.3, 0.5, "3x mod 7", ha("right"), va("center"), fontsize(12), color(ORANGE), bold());
-    a.text(3, -0.4, "every number is hit exactly once: the product stays the same", ha("center"), va("center"), fontsize(10.5));
+    a.text(3, -0.4, "every number is hit exactly once: the product stays the same", ha("center"), va("center"),
+           fontsize(10.5));
     a.set_title("Multiplying by 3 only shuffles 1 to 6");
 
     Axes& b = canvas(*ax[1], -2.3, 2.3, -1.45, 1.45);
@@ -379,10 +428,13 @@ void fig_fermat() {
     for (int k = 0; k < 6; ++k) {
         const Point at = on_clock(k, 6, 1), next = on_clock(k + 1, 6, 1), label = on_clock(k, 6, 1.42);
         const double dx = next.first - at.first, dy = next.second - at.second;
-        b.arrow({at.first + 0.25 * dx, at.second + 0.25 * dy}, {at.first + 0.75 * dx, at.second + 0.75 * dy}, color(GREY), lw(1.6), shrink(0));
+        b.arrow({at.first + 0.25 * dx, at.second + 0.25 * dy}, {at.first + 0.75 * dx, at.second + 0.75 * dy},
+                color(GREY), lw(1.6), shrink(0));
         b.circle(at.first, at.second, 0.2, fc(k == 0 ? PALE_GREEN : PALE), ec(k == 0 ? GREEN : BLUE), lw(1.4));
         b.text(at.first, at.second, std::to_string(power), ha("center"), va("center"), fontsize(13), bold());
-        b.text(label.first * (k % 3 == 0 ? 0.95 : 1.12), label.second * (k % 3 == 0 ? 0.92 : 1), k == 0 ? "$3^0 = 3^6 = 1$" : f("$3^{}$", k), ha("center"), va("center"), fontsize(12.5), color(k == 0 ? GREEN : GREY));
+        b.text(label.first * (k % 3 == 0 ? 0.95 : 1.12), label.second * (k % 3 == 0 ? 0.92 : 1),
+               k == 0 ? "$3^0 = 3^6 = 1$" : f("$3^{}$", k), ha("center"), va("center"), fontsize(12.5),
+               color(k == 0 ? GREEN : GREY));
         power = power * 3 % 7;
     }
     b.text(0, 0, "times 3,\nmod 7", ha("center"), va("center"), fontsize(11), color(GREY));
@@ -401,17 +453,24 @@ void fig_diffie_hellman() {
     a.box(10.3, 4.9, 3.2, 1.1, f("Bob\nsecret b = {}", sb), fc(PALE_RED), ec(RED), fontsize(11));
     a.box(6, 4.9, 2.9, 1.1, f("everybody knows\np = {}, g = {}", p, g), fc(PALE_GREY), ec(GREY), fontsize(11));
     a.arrow({1.7, 3.35}, {10.3, 3.35}, color(BLUE), lw(2));
-    a.text(6, 3.72, f("A = $5^{}{}{}$ mod 23 = {}", "{", sa, "}", A), ha("center"), va("center"), fontsize(12.5), color(BLUE));
+    a.text(6, 3.72, f("A = $5^{}{}{}$ mod 23 = {}", "{", sa, "}", A), ha("center"), va("center"), fontsize(12.5),
+           color(BLUE));
     a.arrow({10.3, 2.35}, {1.7, 2.35}, color(BLUE), lw(2));
-    a.text(6, 2.72, f("B = $5^{}{}{}$ mod 23 = {}", "{", sb, "}", B), ha("center"), va("center"), fontsize(12.5), color(BLUE));
+    a.text(6, 2.72, f("B = $5^{}{}{}$ mod 23 = {}", "{", sb, "}", B), ha("center"), va("center"), fontsize(12.5),
+           color(BLUE));
     a.box(1.7, 0.75, 3.5, 1.2, f("$B^a$ mod p\n$19^6$ mod 23 = {}", key), fc(PALE_GREEN), ec(GREEN), fontsize(12.5));
-    a.box(10.3, 0.75, 3.5, 1.2, f("$A^b$ mod p\n$8^{}{}{}$ mod 23 = {}", "{", sb, "}", pow_mod(A, sb, p)), fc(PALE_GREEN), ec(GREEN), fontsize(12.5));
-    a.text(6, 0.75, "the same secret:\n$g^{ab}$ mod p", ha("center"), va("center"), fontsize(12.5), color(GREEN), bold());
+    a.box(10.3, 0.75, 3.5, 1.2, f("$A^b$ mod p\n$8^{}{}{}$ mod 23 = {}", "{", sb, "}", pow_mod(A, sb, p)),
+          fc(PALE_GREEN), ec(GREEN), fontsize(12.5));
+    a.text(6, 0.75, "the same secret:\n$g^{ab}$ mod p", ha("center"), va("center"), fontsize(12.5), color(GREEN),
+           bold());
     a.set_title(f("A listener sees 23, 5, {} and {}, but never the key {}", A, B, key));
 
     Axes& b = fig.cell(0, 3, 1, 2);
     std::vector<double> x, y;
-    for (u64 e = 1; e <= 96; ++e) x.push_back(static_cast<double>(e)), y.push_back(static_cast<double>(pow_mod(5, e, 97)));
+    for (u64 e = 1; e <= 96; ++e) {
+        x.push_back(static_cast<double>(e));
+        y.push_back(static_cast<double>(pow_mod(5, e, 97)));
+    }
     b.plot(x, y, "o", color(BLUE), ms(4.5));
     b.set_xlim(0, 97);
     b.set_ylim(0, 97);
@@ -430,8 +489,10 @@ void fig_crc() {
     Axes& a = canvas(fig.cell(0, 0), -2.9, 11.6, -0.4, 8.7);
     u64 rest = 0b1101000;
     double y = 7;
-    const auto write = [&](const std::string& bits, int from, double at, const std::string& face, const std::string& ink) {
-        for (std::size_t i = 0; i < bits.size(); ++i) cell(a, from + static_cast<double>(i), at, 1, 0.85, bits.substr(i, 1), face, 13, ink, true);
+    const auto write = [&](const std::string& bits, int from, double at, const std::string& face,
+                           const std::string& ink) {
+        for (std::size_t i = 0; i < bits.size(); ++i)
+            cell(a, from + static_cast<double>(i), at, 1, 0.85, bits.substr(i, 1), face, 13, ink, true);
     };
     write(binary(rest, 7), 0, y, PALE, "#1a1a1a");
     a.text(-0.2, y + 0.42, "message 1101", ha("right"), va("center"), fontsize(10));
@@ -456,7 +517,8 @@ void fig_crc() {
         const u64 patterns = n <= 2 ? 1 : u64{1} << (n - 2), ends = n == 1 ? 1 : (u64{1} << (n - 1)) | 1;
         u64 bad = 0;
         for (u64 inner = 0; inner < patterns; ++inner) bad += xor_remainder(ends | inner << 1, n, 0b100000111) == 0;
-        length.push_back(n), missed.push_back(100.0 * static_cast<double>(bad) / static_cast<double>(patterns));
+        length.push_back(n);
+        missed.push_back(100.0 * static_cast<double>(bad) / static_cast<double>(patterns));
     }
     b.bar(length, missed, 0.7, color(RED));
     b.axhline(100.0 / 256, color(GREY), ls("--"), lw(1.4));

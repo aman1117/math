@@ -40,12 +40,16 @@ std::string two_decimals(double x) { return (x < 0 ? "−" : "") + f("{:.2f}", s
 class Picture {
   public:
     Picture(double width, double height, double chars_per_x, double rows_per_y)
-        : sx_(chars_per_x), sy_(rows_per_y), cells_(static_cast<std::size_t>(std::lround(height * rows_per_y)) + 1, std::vector<std::string>(static_cast<std::size_t>(std::lround(width * chars_per_x)) + 1, " ")) {}
+        : sx_(chars_per_x),
+          sy_(rows_per_y),
+          cells_(static_cast<std::size_t>(std::lround(height * rows_per_y)) + 1,
+                 std::vector<std::string>(static_cast<std::size_t>(std::lround(width * chars_per_x)) + 1, " ")) {}
 
     /// Write one character, `right` places to the right of the point (x, y).
     void put(double x, double y, const std::string& mark, long right = 0) {
         const long col = std::lround(x * sx_) + right, row = std::lround(y * sy_);
-        if (row >= 0 && row < static_cast<long>(cells_.size()) && col >= 0 && col < static_cast<long>(cells_[0].size())) cells_[static_cast<std::size_t>(row)][static_cast<std::size_t>(col)] = mark;
+        if (row >= 0 && row < static_cast<long>(cells_.size()) && col >= 0 && col < static_cast<long>(cells_[0].size()))
+            cells_[static_cast<std::size_t>(row)][static_cast<std::size_t>(col)] = mark;
     }
     void arrow(Vec2 from, Vec2 to, Paint paint) {
         const Vec2 way = to - from;
@@ -77,8 +81,10 @@ class Picture {
 std::size_t shown_width(const std::string& s) {
     std::string plain;
     for (std::size_t i = 0; i < s.size(); ++i) {
-        if (s[i] == '\033') while (i < s.size() && s[i] != 'm') ++i;
-        else plain += s[i];
+        if (s[i] == '\033')
+            while (i < s.size() && s[i] != 'm') ++i;
+        else
+            plain += s[i];
     }
     return utf8_len(plain);
 }
@@ -88,7 +94,8 @@ void side_by_side(const std::vector<std::string>& left, const std::vector<std::s
     print("  {}{}", bold(ljust("THE LIST", width)), bold("THE ARROW"));
     for (std::size_t i = 0; i < std::max(left.size(), right.size()); ++i) {
         const std::string l = i < left.size() ? left[i] : "";
-        print("  {}{}{}", l, repeat(" ", static_cast<long long>(width) - static_cast<long long>(shown_width(l))), i < right.size() ? right[i] : "");
+        print("  {}{}{}", l, repeat(" ", static_cast<long long>(width) - static_cast<long long>(shown_width(l))),
+              i < right.size() ? right[i] : "");
     }
 }
 
@@ -110,15 +117,19 @@ void step_fill(int web_tasks, int cache_tasks) {
         const Vec2 next = used + (is_web ? web : cache);
         if (next.x > machine.x || next.y > machine.y) continue;
         picture.arrow(used, next, is_web ? cyan : yellow);
-        used = next, ++placed[is_web ? 0 : 1];
+        used = next;
+        ++placed[is_web ? 0 : 1];
     }
     const Vec2 rest = machine - used;
     const bool full = rest.x == 0 && rest.y == 0;
     side_by_side({f("web task     {}", cyan("(2, 2)")), f("cache task   {}", yellow("(1, 8)")), "",
-                  f("{} · (2, 2) + {} · (1, 8)", placed[0], placed[1]), "", "each entry on its own:",
-                  f("  CPUs  {}·2 + {}·1 = {:g}", placed[0], placed[1], used.x), f("  GiB   {}·2 + {}·8 = {:g}", placed[0], placed[1], used.y), "",
+                  f("{} · (2, 2) + {} · (1, 8)", placed[0], placed[1]), "",
+                  "each entry on its own:", f("  CPUs  {}·2 + {}·1 = {:g}", placed[0], placed[1], used.x),
+                  f("  GiB   {}·2 + {}·8 = {:g}", placed[0], placed[1], used.y), "",
                   f("left over: (10, 24) − {} = {}", list(used), full ? green(list(rest)) : red(list(rest))),
-                  full ? green("The machine is full.") : placed[0] + placed[1] < web_tasks + cache_tasks ? "The other tasks do not fit any more." : "Something is left over."},
+                  full                                              ? green("The machine is full.")
+                  : placed[0] + placed[1] < web_tasks + cache_tasks ? "The other tasks do not fit any more."
+                                                                    : "Something is left over."},
                  picture.rows("24 GiB", "10 CPUs"));
     print("\n  Adding lists entry by entry = walking along one arrow after the other.");
     if (!full) print("  Can you find the mix that ends exactly in the top right corner?");
@@ -128,11 +139,17 @@ void step_length() {
     const Vec2 v{3, 4};
     print("STEP 2: how large is the step (3, 4)?\n");
     Picture picture(6, 5, 5, 2);
-    picture.arrow({0, 0}, {3, 0}, yellow), picture.arrow({3, 0}, {3, 4}, yellow), picture.arrow({0, 0}, v, cyan);
-    picture.label(3.4, 2, "4 up", yellow), picture.label(0.9, 0.5, "3 right", yellow), picture.label(0.2, 3.5, "straight: 5", cyan);
-    side_by_side({f("along the streets  3 + 4 = {}", yellow("7")), f("straight           √(3² + 4²) = √25 = {}", cyan("5")), "largest entry      4", "", "Clip it to length 1: divide by 5.", "  (3, 4) / 5 = (0.6, 0.8)",
-                  "  √(0.36 + 0.64) = 1", "", "The direction is the same:", "  4/3 = 0.8/0.6"},
-                 picture.rows());
+    picture.arrow({0, 0}, {3, 0}, yellow);
+    picture.arrow({3, 0}, {3, 4}, yellow);
+    picture.arrow({0, 0}, v, cyan);
+    picture.label(3.4, 2, "4 up", yellow);
+    picture.label(0.9, 0.5, "3 right", yellow);
+    picture.label(0.2, 3.5, "straight: 5", cyan);
+    side_by_side(
+        {f("along the streets  3 + 4 = {}", yellow("7")), f("straight           √(3² + 4²) = √25 = {}", cyan("5")),
+         "largest entry      4", "", "Clip it to length 1: divide by 5.", "  (3, 4) / 5 = (0.6, 0.8)",
+         "  √(0.36 + 0.64) = 1", "", "The direction is the same:", "  4/3 = 0.8/0.6"},
+        picture.rows());
     print("\n  Why squares and a root? Pythagoras: the arrow is the long side of a right-angled triangle.");
 }
 
@@ -141,10 +158,17 @@ void step_dot() {
     print("STEP 3: a task needs 2 tenths of a machine's CPU and 1 tenth of its memory: (2, 1).");
     print("Machine A has (6, 2) tenths free, machine B (2, 6). Before you read on: which one would you take?\n");
     Picture picture(7, 6, 5, 2);
-    picture.arrow({0, 0}, a, cyan), picture.arrow({0, 0}, b, yellow), picture.arrow({0, 0}, task, green);
-    picture.label(6.4, 2, "A", cyan), picture.label(2.4, 6, "B", yellow), picture.label(1.4, 0, "task", green);
-    side_by_side({f("task · A = 2·6 + 1·2 = {}", cyan(f("{:g}", dot(task, a)))), f("task · B = 2·2 + 1·6 = {}", yellow(f("{:g}", dot(task, b)))), "", "Both machines have 8 tenths free,", f("and both arrows have the length {:.2f}.", length(a)), "Only the direction differs.", "",
-                  f("A after the task: {}", list(a - task)), f("B after the task: {}", list(b - task)), "  5 tenths of memory, but no CPU left"},
+    picture.arrow({0, 0}, a, cyan);
+    picture.arrow({0, 0}, b, yellow);
+    picture.arrow({0, 0}, task, green);
+    picture.label(6.4, 2, "A", cyan);
+    picture.label(2.4, 6, "B", yellow);
+    picture.label(1.4, 0, "task", green);
+    side_by_side({f("task · A = 2·6 + 1·2 = {}", cyan(f("{:g}", dot(task, a)))),
+                  f("task · B = 2·2 + 1·6 = {}", yellow(f("{:g}", dot(task, b)))), "",
+                  "Both machines have 8 tenths free,", f("and both arrows have the length {:.2f}.", length(a)),
+                  "Only the direction differs.", "", f("A after the task: {}", list(a - task)),
+                  f("B after the task: {}", list(b - task)), "  5 tenths of memory, but no CPU left"},
                  picture.rows());
     print("\n  Multiply in pairs, add up. The larger number belongs to the arrow that points more the same way.");
 }
@@ -158,9 +182,11 @@ void step_turn() {
         const double t = angle * std::numbers::pi / 180;
         const Vec2 b{round_to(5 * std::cos(t), 6), round_to(5 * std::sin(t), 6)};
         const double v = dot(a, b), d = dot(a - b, a - b);
-        const std::string drawn = v >= 0 ? repeat(" ", 12) + "│" + green(bar(v, 25, 12)) : repeat(" ", 12 - std::lround(-v / 25 * 12)) + red(bar(-v, 25, 12)) + "│";
+        const std::string drawn = v >= 0 ? repeat(" ", 12) + "│" + green(bar(v, 25, 12))
+                                         : repeat(" ", 12 - std::lround(-v / 25 * 12)) + red(bar(-v, 25, 12)) + "│";
         const std::string twice = f(v < 0 ? "50 + 2 · {:.2f} = {:.2f}" : "50 − 2 · {:.2f} = {:.2f}", std::abs(v), d);
-        print("  {:>5d}° {:>15s} {:>9s} {:>25s}   {}", angle, "(" + two_decimals(b.x) + ", " + two_decimals(b.y) + ")", two_decimals(v), twice, drawn);
+        print("  {:>5d}° {:>15s} {:>9s} {:>25s}   {}", angle, "(" + two_decimals(b.x) + ", " + two_decimals(b.y) + ")",
+              two_decimals(v), twice, drawn);
     }
     print("\n  Multiply out (a − b)² entry by entry: the squared distance is 25 + 25 − 2 (a · b).");
     print("  The lengths are fixed. So a larger dot product means exactly this: the tips are closer together.");
@@ -171,9 +197,14 @@ void step_project() {
     const Vec2 e{0.6, 0.8}, g{5, 0}, along = dot(g, e) * e, across = g - along;
     print("STEP 5: how much of g = (5, 0) goes in the direction of e = (0.6, 0.8)?\n");
     Picture picture(5.4, 3, 7, 3);
-    picture.arrow(along, g, red), picture.arrow({0, 0}, along, cyan), picture.arrow({0, 0}, g, green);
-    picture.label(5.2, 0, "g", green), picture.label(0, 1.7, "along: 3", cyan), picture.label(3.7, 1.7, "across: 4", red);
-    side_by_side({f("g · e = 5·0.6 + 0·0.8 = {:g}", dot(g, e)), "", f("along   3 · e         = {}", cyan(list(along))), f("across  g − 3 · e     = {}", red(list(across))), "", "right angle?",
+    picture.arrow(along, g, red);
+    picture.arrow({0, 0}, along, cyan);
+    picture.arrow({0, 0}, g, green);
+    picture.label(5.2, 0, "g", green);
+    picture.label(0, 1.7, "along: 3", cyan);
+    picture.label(3.7, 1.7, "across: 4", red);
+    side_by_side({f("g · e = 5·0.6 + 0·0.8 = {:g}", dot(g, e)), "", f("along   3 · e         = {}", cyan(list(along))),
+                  f("across  g − 3 · e     = {}", red(list(across))), "", "right angle?",
                   "  3.2·0.6 − 2.4·0.8 = 1.92 − 1.92 = 0", "", "lengths: 3 and 4, together 5", "  3² + 4² = 5²"},
                  picture.rows());
     print("\n  The tip of the blue arrow is the point on the line of e that is closest to the tip of g.");
@@ -184,9 +215,14 @@ void step_many() {
     Generator rng(1);
     const ArrD a = vectors::random_arrow(rng, 1000), b = vectors::random_arrow(rng, 1000);
     const double c = vectors::cosine(a, b);
-    const auto start = [](const ArrD& v) { return f("({}, {}, {}, …)", two_decimals(v[0]), two_decimals(v[1]), two_decimals(v[2])); };
-    side_by_side({"a = " + start(a), "b = " + start(b), f("length of a = {:.1f}", norm(a)), f("length of b = {:.1f}", norm(b)), f("a · b = {:.1f}", lab::dot(a, b)), f("cos θ = {:.3f}", c), f("θ = {:.1f}°", vectors::degrees(c))},
-                 {"", "  nobody can draw this,", "  but every rule above was proved entry by", "  entry, for any number of entries"});
+    const auto start = [](const ArrD& v) {
+        return f("({}, {}, {}, …)", two_decimals(v[0]), two_decimals(v[1]), two_decimals(v[2]));
+    };
+    side_by_side(
+        {"a = " + start(a), "b = " + start(b), f("length of a = {:.1f}", norm(a)), f("length of b = {:.1f}", norm(b)),
+         f("a · b = {:.1f}", lab::dot(a, b)), f("cos θ = {:.3f}", c), f("θ = {:.1f}°", vectors::degrees(c))},
+        {"", "  nobody can draw this,", "  but every rule above was proved entry by",
+         "  entry, for any number of entries"});
     print("\n  Almost a right angle! Try another pair, and it happens again. Is that luck?");
     print("  Predict first, then run  ./run vectors/high_dimensions");
 }
@@ -202,10 +238,15 @@ int main(int argc, char** argv) {
         eprint("--web and --cache must be between 0 and 1,000");
         return 2;
     }
-    step_fill(static_cast<int>(web), static_cast<int>(cache)), next_step();
-    step_length(), next_step();
-    step_dot(), next_step();
-    step_turn(), next_step();
-    step_project(), next_step();
+    step_fill(static_cast<int>(web), static_cast<int>(cache));
+    next_step();
+    step_length();
+    next_step();
+    step_dot();
+    next_step();
+    step_turn();
+    next_step();
+    step_project();
+    next_step();
     step_many();
 }

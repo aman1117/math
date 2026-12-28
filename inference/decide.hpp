@@ -31,7 +31,8 @@ inline double two_sided(double z) { return std::erfc(std::abs(z) / std::numbers:
 
 /// P(exactly k of n independent tries succeed), with logarithms so that n may be large.
 inline double binomial(double n, double k, double p) {
-    return std::exp(lab::log_factorial(n) - lab::log_factorial(k) - lab::log_factorial(n - k) + k * std::log(p) + (n - k) * std::log1p(-p));
+    return std::exp(lab::log_factorial(n) - lab::log_factorial(k) - lab::log_factorial(n - k) + k * std::log(p) +
+                    (n - k) * std::log1p(-p));
 }
 
 /// k of n tosses of a fair coin show one side. How often is a fair coin at least as lopsided, counting
@@ -176,7 +177,9 @@ inline std::vector<bool> accepted(const Values& p, Rule rule, double alpha = 0.0
         if (rule == Rule::benjamini_hochberg) {
             if (value <= place * alpha / all) winners = i + 1;  // the LAST place under the line counts
         } else {
-            const double limit = rule == Rule::none ? alpha : rule == Rule::bonferroni ? alpha / all : alpha / (all - place + 1);
+            const double limit = rule == Rule::none         ? alpha
+                                 : rule == Rule::bonferroni ? alpha / all
+                                                            : alpha / (all - place + 1);
             if (value > limit) break;
             winners = i + 1;
         }
@@ -210,7 +213,8 @@ inline Values stopped_by(const Values& limits, double effect = 0) {
             next_at[static_cast<std::size_t>(i)] = x;
             next_mass[static_cast<std::size_t>(i)] = weight * density;
         }
-        at.swap(next_at), mass.swap(next_mass);
+        at.swap(next_at);
+        mass.swap(next_mass);
         out.push_back(1 - lab::total(mass));
     }
     return out;
@@ -225,7 +229,8 @@ inline Values falling_limit(int looks, double last) {
     return out;
 }
 /// Find the number that makes `looks` planned looks together a test with `alpha` false alarms.
-template <class Shape> Values honest_limits(Shape shape, int looks, double alpha = 0.05) {
+template <class Shape>
+Values honest_limits(Shape shape, int looks, double alpha = 0.05) {
     double lo = 1.5, hi = 5;
     for (int i = 0; i < 40; ++i) {
         const double middle = (lo + hi) / 2;
@@ -243,7 +248,8 @@ inline Values obrien_fleming(int looks, double alpha = 0.05) { return honest_lim
 inline Values betting_limits(int looks, double typical = 2.8, double alpha = 0.05) {
     const double rho = looks / (typical * typical);
     Values out;
-    for (int k = 1; k <= looks; ++k) out.push_back(std::sqrt((k + rho) / k * (std::log((k + rho) / rho) + 2 * std::log(1 / alpha))));
+    for (int k = 1; k <= looks; ++k)
+        out.push_back(std::sqrt((k + rho) / k * (std::log((k + rho) / rho) + 2 * std::log(1 / alpha))));
     return out;
 }
 
@@ -257,7 +263,8 @@ struct Beta {
     double mean() const { return a / (a + b); }
     double sd() const { return std::sqrt(a * b / ((a + b) * (a + b) * (a + b + 1))); }
     double density(double x) const {
-        return std::exp(std::lgamma(a + b) - std::lgamma(a) - std::lgamma(b) + (a - 1) * std::log(x) + (b - 1) * std::log1p(-x));
+        return std::exp(std::lgamma(a + b) - std::lgamma(a) - std::lgamma(b) + (a - 1) * std::log(x) +
+                        (b - 1) * std::log1p(-x));
     }
 };
 

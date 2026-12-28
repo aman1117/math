@@ -25,12 +25,14 @@ Do you only want to look up one sign? [SYMBOLS.md](../SYMBOLS.md) lists every sy
 | Lesson | The question it answers |
 |---|---|
 | [Letters, subscripts and decorations](#letters-subscripts-and-decorations) | What do the small numbers, the hats and the Greek letters mean? |
-| [Sums and products](#sums-and-products) | How do I read $\Sigma$, and which loop is it? |
+| ★ [Sums and products](#sums-and-products) | How do I read $\Sigma$, and which loop is it? |
 | [Sets and intervals](#sets-and-intervals) | Does the last value belong to it or not? |
-| [Max, min and argmax](#max-min-and-argmax) | How large is the winner, and which one is it? |
+| ★ [Max, min and argmax](#max-min-and-argmax) | How large is the winner, and which one is it? |
 | [Approximately, much less, proportional](#approximately-much-less-proportional) | How wrong is "about", and what may I leave out? |
-| [Percent and percentage points](#percent-and-percentage-points) | The hit ratio fell from 99% to 98%. Is that 1% or 100%? |
-| [Powers of ten and powers of two](#powers-of-ten-and-powers-of-two) | How do I divide 6 TB by 200 MB/s without counting zeros? |
+| ★ [Percent and percentage points](#percent-and-percentage-points) | The hit ratio fell from 99% to 98%. Is that 1% or 100%? |
+| ★ [Powers of ten and powers of two](#powers-of-ten-and-powers-of-two) | How do I divide 6 TB by 200 MB/s without counting zeros? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

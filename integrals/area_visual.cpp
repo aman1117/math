@@ -41,10 +41,12 @@ void a_day_of_requests() {
     for (int hour = 0; hour < 24; ++hour) {
         const double rate = requests_per_second(hour + 0.5), amount = rate * 3600;
         sum += amount;
-        print("  {:>6s} {:>11.0f}   {}{} {:>14,.0f} {:>14,.0f}", time_of_day(hour), rate, blue(bar(rate, 500, 25)), repeat(" ", 26 - static_cast<int>(utf8_len(bar(rate, 500, 25)))), amount, sum);
+        print("  {:>6s} {:>11.0f}   {}{} {:>14,.0f} {:>14,.0f}", time_of_day(hour), rate, blue(bar(rate, 500, 25)),
+              repeat(" ", 26 - static_cast<int>(utf8_len(bar(rate, 500, 25)))), amount, sum);
     }
     print("\n  Each bar is a rectangle: 3,600 s wide and as high as the rate. Its area is a number of requests.");
-    print("  All together: {} million. The exact number is 24.96 million, because the rate also changes", bold(f("{:.2f}", sum / 1e6)));
+    print("  All together: {} million. The exact number is 24.96 million, because the rate also changes",
+          bold(f("{:.2f}", sum / 1e6)));
     print("  inside an hour. The next step takes care of that.");
 }
 
@@ -55,9 +57,14 @@ void at_least_at_most() {
     print("  that is too small and a sum that is too large. What happens if you read it more often?");
     think();
     print("  {:>16s} {:>14s} {:>14s} {:>14s}", "one strip is", "at least", "at most", "difference");
-    for (const auto& [name, strips] : {std::pair<std::string, i64>{"1 hour", 4}, {"30 minutes", 8}, {"15 minutes", 16}, {"1 minute", 240}, {"1 second", 14400}}) {
+    for (const auto& [name, strips] : {std::pair<std::string, i64>{"1 hour", 4},
+                                       {"30 minutes", 8},
+                                       {"15 minutes", 16},
+                                       {"1 minute", 240},
+                                       {"1 second", 14400}}) {
         const double low = 3600 * left_edge(morning, 0, 4, strips), high = 3600 * right_edge(morning, 0, 4, strips);
-        print("  {:>16s} {:>14,.0f} {:>14,.0f} {:>14,.0f}   {}", name, low, high, high - low, red(bar(high - low, 1440000, 30)));
+        print("  {:>16s} {:>14,.0f} {:>14,.0f} {:>14,.0f}   {}", name, low, high, high - low,
+              red(bar(high - low, 1440000, 30)));
     }
     print("\n  The difference is always (500 − 100) × the width of one strip. It gets as small as you like, so only");
     print("  one number fits between all these sums: {}. That number is the integral.", bold("3,360,000"));
@@ -68,7 +75,8 @@ void queue_under_load(double capacity) {
     print("  Most jobs come between 12:00 and 20:00. When is the queue longest? And when is it empty again?");
     think();
     const std::vector<Moment> day = queue_over_day(capacity, 0, 36);  // until noon of the next day: only one rush
-    const auto longest = std::max_element(day.begin(), day.end(), [](const Moment& a, const Moment& b) { return a.queue < b.queue; });
+    const auto longest =
+        std::max_element(day.begin(), day.end(), [](const Moment& a, const Moment& b) { return a.queue < b.queue; });
     if (longest->queue == 0) {
         print("  Never: {:g} per second is enough for the busiest hour. Try --capacity 400.", capacity);
         return;
@@ -79,7 +87,8 @@ void queue_under_load(double capacity) {
         const Moment& m = day[static_cast<std::size_t>(hour) * 3600];
         const double extra = requests_per_second(hour) - capacity;
         const std::string sign = f("{:>+12.0f}", extra);
-        print("  {:>6s} {:>10.0f} {} {:>14,.0f}   {}", time_of_day(hour), requests_per_second(hour), extra > 0 ? red(sign) : green(sign), m.queue, bar(m.queue, longest->queue, 36));
+        print("  {:>6s} {:>10.0f} {} {:>14,.0f}   {}", time_of_day(hour), requests_per_second(hour),
+              extra > 0 ? red(sign) : green(sign), m.queue, bar(m.queue, longest->queue, 36));
         if (m.queue == 0 && hour > 21) break;
     }
     if (!catches_up) {
@@ -88,12 +97,15 @@ void queue_under_load(double capacity) {
     }
     const auto gone = std::find_if(longest, day.end(), [](const Moment& m) { return m.queue == 0; });
     if (gone == day.end()) {
-        print("\n  Longest at {}: {:,.0f} jobs. The next rush begins before the queue is empty.", bold(time_of_day(longest->hour)), longest->queue);
+        print("\n  Longest at {}: {:,.0f} jobs. The next rush begins before the queue is empty.",
+              bold(time_of_day(longest->hour)), longest->queue);
         return;
     }
-    print("\n  Longest at {}: {:,.0f} jobs. Not in the middle of the rush, but when the rate falls below {:g}:", bold(time_of_day(longest->hour)), longest->queue, capacity);
+    print("\n  Longest at {}: {:,.0f} jobs. Not in the middle of the rush, but when the rate falls below {:g}:",
+          bold(time_of_day(longest->hour)), longest->queue, capacity);
     print("  until then more comes in than goes out. The area above the capacity has filled the queue, and the");
-    print("  area below it empties the queue. They are equal at {}{}.", bold(time_of_day(gone->hour)), gone->hour > 24 ? " on the next day" : "");
+    print("  area below it empties the queue. They are equal at {}{}.", bold(time_of_day(gone->hour)),
+          gone->hour > 24 ? " on the next day" : "");
 }
 
 void one_thin_strip() {
@@ -104,10 +116,13 @@ void one_thin_strip() {
     print("  {:>8s} {:>16s} {:>14s}   {:<34s}", "h", "new area", "new area / h", "the curve in this strip");
     for (const double h : {1.0, 0.1, 0.01, 0.001}) {
         const double extra = (3 + h) * (3 + h) - 9;
-        print("  {:>8g} {:>16.6f} {:>14s}   between 6 and {:g}", h, extra, green(f("{:>14.3f}", extra / h)), 2 * (3 + h));
+        print("  {:>8g} {:>16.6f} {:>14s}   between 6 and {:g}", h, extra, green(f("{:>14.3f}", extra / h)),
+              2 * (3 + h));
     }
-    print("\n  The new piece is one strip: h wide, and about as high as the curve, 6. So the {}", bold("slope of the area"));
-    print("  {}. Turn this around: to find an area, look for a function whose slope is", bold("is the height of the curve"));
+    print("\n  The new piece is one strip: h wide, and about as high as the curve, 6. So the {}",
+          bold("slope of the area"));
+    print("  {}. Turn this around: to find an area, look for a function whose slope is",
+          bold("is the height of the curve"));
     print("  the curve. For 2t that is t², so the area from 1 to 3 is 3² − 1² = 8. No strips needed.");
 }
 
@@ -116,18 +131,22 @@ void who_else_refreshes(int runs, i64 seed) {
     print("STEP 5: 500 requests per second read one cached value. When u seconds are left before it expires, they");
     print("  start a refresh at the rate 500 · e^(−5u) per second. The first refresh starts at u = 1 and takes");
     print("  0.2 s. How many others start one in the meantime, on average?\n");
-    print("  At u = 1 the rate is {:.1f} per second, at u = 0.8 it is {:.1f}. So it must be between {:.1f} and {:.1f}.", x.starts_per_second(1), x.starts_per_second(0.8), 0.2 * x.starts_per_second(1), 0.2 * x.starts_per_second(0.8));
+    print("  At u = 1 the rate is {:.1f} per second, at u = 0.8 it is {:.1f}. So it must be between {:.1f} and {:.1f}.",
+          x.starts_per_second(1), x.starts_per_second(0.8), 0.2 * x.starts_per_second(1),
+          0.2 * x.starts_per_second(0.8));
     think();
     const Fn rate = [&](double u) { return x.starts_per_second(u); };
     print("  {:<52s} {:.4f}", "1 strip, as high as the curve in the middle", midpoint(rate, 0.8, 1, 1));
     print("  {:<52s} {:.4f}", "4 strips", midpoint(rate, 0.8, 1, 4));
     print("  {:<52s} {:.4f}", "16 strips", midpoint(rate, 0.8, 1, 16));
-    print("  {:<52s} {}\n", "no strips, one subtraction: 100·e^(−4) − 100·e^(−5)", green(f("{:.4f}", x.starts_between(1, 0.8))));
+    print("  {:<52s} {}\n", "no strips, one subtraction: 100·e^(−4) − 100·e^(−5)",
+          green(f("{:.4f}", x.starts_between(1, 0.8))));
     Random rng(seed);
     double others = 0, left = 0;
     for (int i = 0; i < runs; ++i) {
         const Refresh r = simulate_refresh(x, rng);
-        others += r.others, left += r.left;
+        others += r.others;
+        left += r.left;
     }
     print("  The first one does not always start at u = 1. Averages of {:,} simulated refreshes:", runs);
     print("    seconds left at the first start    {:.3f}   (formula {:.3f})", left / runs, x.mean_left());
@@ -145,7 +164,8 @@ void how_fresh() {
         const double average = midpoint(fresh, 0, 1, n);
         print("  {:>8,} moments   {:.4f}   {}", n, average, blue(bar(average, 1, 40)));
     }
-    print("\n  It settles at {} = 1 − 1/e: the area under the curve, divided by its width. That is less than the", green(f("{:.4f}", 1 - std::exp(-1))));
+    print("\n  It settles at {} = 1 − 1/e: the area under the curve, divided by its width. That is less than the",
+          green(f("{:.4f}", 1 - std::exp(-1))));
     print("  middle, 0.6839, because the curve falls quickly at first.");
 }
 
@@ -154,7 +174,8 @@ void whole_weeks() {
     print("  You measure the average for 7, 10 or 14 days. Does it matter on which day you start?");
     think();
     const std::vector<double> orders = {100, 100, 100, 100, 100, 170, 170};
-    const std::vector<std::string> names = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+    const std::vector<std::string> names = {"Monday", "Tuesday",  "Wednesday", "Thursday",
+                                            "Friday", "Saturday", "Sunday"};
     print("  {:>12s} {:>9s} {:>9s} {:>9s}", "start", "7 days", "10 days", "14 days");
     for (std::size_t start = 0; start < 7; ++start) {
         std::vector<double> average;
@@ -163,7 +184,8 @@ void whole_weeks() {
             for (std::size_t d = 0; d < days; ++d) sum += orders[(start + d) % 7];
             average.push_back(sum / static_cast<double>(days));
         }
-        print("  {:>12s} {:>9.0f} {} {:>9.0f}", names[start], average[0], average[1] == 120 ? f("{:>9.0f}", average[1]) : red(f("{:>9.0f}", average[1])), average[2]);
+        print("  {:>12s} {:>9.0f} {} {:>9.0f}", names[start], average[0],
+              average[1] == 120 ? f("{:>9.0f}", average[1]) : red(f("{:>9.0f}", average[1])), average[2]);
     }
     print("\n  A window of whole weeks always holds the same days. Move it by one day, and the day that comes in on");
     print("  the right is the same kind of day as the one that drops out on the left.");
@@ -194,21 +216,29 @@ void average_delay() {
     const std::vector<int> tenths = {2, 2, 4, 12};
     std::string counts;
     int by_column = 0;
-    for (std::size_t i = 0; i < tenths.size(); ++i) print("  write {}            {}{} {:.1f} s", i + 1, blue(repeat("■ ", tenths[i])), repeat("  ", 13 - tenths[i]), tenths[i] / 10.0);
+    for (std::size_t i = 0; i < tenths.size(); ++i)
+        print("  write {}            {}{} {:.1f} s", i + 1, blue(repeat("■ ", tenths[i])), repeat("  ", 13 - tenths[i]),
+              tenths[i] / 10.0);
     for (int s = 0; s < 12; ++s) {
         int still = 0;
         for (const int t : tenths) still += t > s;
-        by_column += still, counts += f("{} ", still);
+        by_column += still;
+        counts += f("{} ", still);
     }
     print("  still on the way   {}", green(counts));
     print("\n  Before you go on: what is the average delay? Find two ways to count.");
     think();
     print("  By rows:    2 + 2 + 4 + 12 = 20 blocks. Shared by 4 writes: 5 blocks each, {} s.", bold("0.5"));
-    print("  By columns: 4 + 4 + 2 + 2 + 1 + ... + 1 = {} blocks. Divide by 4 again, and each column becomes", by_column);
+    print("  By columns: 4 + 4 + 2 + 2 + 1 + ... + 1 = {} blocks. Divide by 4 again, and each column becomes",
+          by_column);
     print("              “the share of the writes that take longer than s”. So:\n");
     print("  {}", bold("The average is the area under the curve “longer than s”."));
-    print("\n  A region with 1,000 writes per second dies. A write that was sent s seconds ago is lost if it needs longer");
-    print("  than s. Add that up over all s: 1,000 · 0.5 = 500 writes are lost on average, whatever the delays look like.");
+    print(
+        "\n  A region with 1,000 writes per second dies. A write that was sent s seconds ago is lost if it needs "
+        "longer");
+    print(
+        "  than s. Add that up over all s: 1,000 · 0.5 = 500 writes are lost on average, whatever the delays look "
+        "like.");
 }
 
 void endless_tails() {
@@ -219,11 +249,16 @@ void endless_tails() {
     double finite = 0, endless = 0;
     for (int k = 0; k < 6; ++k) {
         const double a = std::pow(10, k), b = 10 * a;
-        finite += power_area(2, a, b), endless += power_area(1, a, b);
-        print("  {:>24s} {:>12.6f} {:>12.6f} {:>14.4f} {:>12.4f}", f("{:,.0f} .. {:,.0f}", a, b), power_area(2, a, b), finite, power_area(1, a, b), endless);
+        finite += power_area(2, a, b);
+        endless += power_area(1, a, b);
+        print("  {:>24s} {:>12.6f} {:>12.6f} {:>14.4f} {:>12.4f}", f("{:,.0f} .. {:,.0f}", a, b), power_area(2, a, b),
+              finite, power_area(1, a, b), endless);
     }
-    print("\n  A piece is 10 times as wide. Under 1/x² it is 100 times as low, so its area is only a tenth: the sum stops");
-    print("  at 1. Under 1/x it is 10 times as low, so each piece has the {} area, 2.3026, and the sum never stops.", bold("same"));
+    print(
+        "\n  A piece is 10 times as wide. Under 1/x² it is 100 times as low, so its area is only a tenth: the sum "
+        "stops");
+    print("  at 1. Under 1/x it is 10 times as low, so each piece has the {} area, 2.3026, and the sum never stops.",
+          bold("same"));
 }
 
 void bell_area() {
@@ -234,10 +269,14 @@ void bell_area() {
     print("  {:>7s} {:>22s} {:>22s} {:>22s}", "strips", "left edge", "middle", "Simpson");
     for (const i64 n : {1, 2, 4, 8, 16, 32}) {
         const auto cell = [&](double area) { return f("{:.7f} ({:>+8.0e})", area, area - truth); };
-        print("  {:>7d} {:>22s} {:>22s} {:>22s}", n, cell(left_edge(bell, 0, 1, n)), cell(midpoint(bell, 0, 1, n)), cell(simpson(bell, 0, 1, n)));
+        print("  {:>7d} {:>22s} {:>22s} {:>22s}", n, cell(left_edge(bell, 0, 1, n)), cell(midpoint(bell, 0, 1, n)),
+              cell(simpson(bell, 0, 1, n)));
     }
-    print("\n  Twice the strips make the error 2 times smaller at the left edge, 4 times smaller in the middle, and 16 times");
-    print("  smaller with Simpson's rule. The answer is 0.3413447: both sides together are the famous {}.", bold("68%"));
+    print(
+        "\n  Twice the strips make the error 2 times smaller at the left edge, 4 times smaller in the middle, and 16 "
+        "times");
+    print("  smaller with Simpson's rule. The answer is 0.3413447: both sides together are the famous {}.",
+          bold("68%"));
 }
 
 }  // namespace
@@ -254,12 +293,24 @@ int main(int argc, char** argv) {
         return 2;
     }
     const std::vector<std::pair<i64, std::function<void()>>> steps = {
-        {1, a_day_of_requests}, {1, at_least_at_most}, {1, [&] { queue_under_load(capacity); }}, {2, one_thin_strip}, {2, [&] { who_else_refreshes(static_cast<int>(runs), seed); }}, {3, how_fresh}, {3, whole_weeks},
-        {4, a_billion_terms},   {5, average_delay},    {5, endless_tails},                       {5, bell_area}};
+        {1, a_day_of_requests},
+        {1, at_least_at_most},
+        {1, [&] { queue_under_load(capacity); }},
+        {2, one_thin_strip},
+        {2, [&] { who_else_refreshes(static_cast<int>(runs), seed); }},
+        {3, how_fresh},
+        {3, whole_weeks},
+        {4, a_billion_terms},
+        {5, average_delay},
+        {5, endless_tails},
+        {5, bell_area}};
     bool first = true;
     for (const auto& [of_lesson, show] : steps) {
         if (lesson != 0 && of_lesson != lesson) continue;
-        if (!first) pause("\n  [Enter] next step "), print("\n{}\n", repeat("=", 100));
+        if (!first) {
+            pause("\n  [Enter] next step ");
+            print("\n{}\n", repeat("=", 100));
+        }
         first = false;
         show();
     }

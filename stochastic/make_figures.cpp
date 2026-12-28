@@ -12,8 +12,9 @@ using namespace lab::plot;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", PURPLE = "#7b4fa3", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc",
-                  PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", PURPLE = "#7b4fa3",
+                  GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf",
+                  PALE_RED = "#f7c1c1";
 
 void save(Figure& fig, const std::string& name) { fig.save("stochastic/images/" + name + ".svg"); }
 
@@ -22,7 +23,8 @@ std::vector<double> range(double from, double to, double step) {
     for (int i = 0; from + i * step <= to + 1e-9; ++i) x.push_back(from + i * step);
     return x;
 }
-template <class F> std::vector<double> map_to(const std::vector<double>& x, F fn) {
+template <class F>
+std::vector<double> map_to(const std::vector<double>& x, F fn) {
     std::vector<double> y;
     for (const double v : x) y.push_back(fn(v));
     return y;
@@ -41,7 +43,10 @@ void fig_arrivals() {
         a.text(-1.5, y, name, ha("right"), va("center"), fontsize(10.5));
     };
     std::vector<double> random, even;
-    for (int i = 0; i < 30; ++i) random.push_back(rng.uniform(0, 60)), even.push_back(2 * (i + rng.uniform(0.15, 0.85)));
+    for (int i = 0; i < 30; ++i) {
+        random.push_back(rng.uniform(0, 60));
+        even.push_back(2 * (i + rng.uniform(0.15, 0.85)));
+    }
     a.text(-17, 7.55, "Which row is random?", fontsize(11.5), bold());
     row(6.9, random, BLUE, "30 requests");
     row(6.1, even, BLUE, "30 requests");
@@ -71,7 +76,8 @@ void fig_arrivals() {
     for (double e = 320.5; e <= 481; e += 5) edges.push_back(e);
     for (double n = 321; n <= 481; ++n) {
         const double later = n - 1;  // reads after the first one
-        k.push_back(n), chance.push_back(std::exp(later * std::log(400.0) - 400 - log_factorial(later)));
+        k.push_back(n);
+        chance.push_back(std::exp(later * std::log(400.0) - 400 - log_factorial(later)));
     }
     b.hist(queries, edges, density(), color("#a9c4ee"), ec("white"), lw(0.5), label("20,000 simulated expiries"));
     b.plot(k, chance, color(ORANGE), lw(2.2), label("Poisson distribution"));
@@ -96,7 +102,8 @@ void fig_chunks() {
     double x = 0;
     for (const double s : size) {
         a.rect(x, 0, s, s, fc(PALE), ec(BLUE), lw(1.6));
-        a.text(x + s / 2, s == 10 ? 3.0 : s / 2, f("{:g}", s * s), ha("center"), va("center"), fontsize(s == 10 ? 15 : 11), bold());
+        a.text(x + s / 2, s == 10 ? 3.0 : s / 2, f("{:g}", s * s), ha("center"), va("center"),
+               fontsize(s == 10 ? 15 : 11), bold());
         x += s;
     }
     const double inside = seen_from_inside(size);
@@ -118,12 +125,16 @@ void fig_chunks() {
     Axes& b = *ax[1];
     std::vector<double> gaps, landed;
     for (int i = 0; i < 200000; ++i) gaps.push_back(rng.expovariate(0.1));
-    for (int i = 0; i < 200000; ++i) landed.push_back(rng.expovariate(0.1) + rng.expovariate(0.1));  // time since the last bus + time to the next one
+    for (int i = 0; i < 200000; ++i)
+        landed.push_back(rng.expovariate(0.1) +
+                         rng.expovariate(0.1));  // time since the last bus + time to the next one
     const std::vector<double> t = range(0, 70, 0.5), edges = range(0, 70, 2.5);
     b.hist(gaps, edges, density(), color("#a9c4ee"), ec("white"), lw(0.5), alpha(0.75));
     b.hist(landed, edges, density(), color("#f4b77a"), ec("white"), lw(0.5), alpha(0.65));
-    b.plot(t, map_to(t, [](double v) { return std::exp(-v / 10) / 10; }), color(BLUE), lw(2.4), label(f("all gaps: {:.0f} min on average", average(gaps))));
-    b.plot(t, map_to(t, [](double v) { return v * std::exp(-v / 10) / 100; }), color(ORANGE), lw(2.4), label(f("the gap you land in: {:.0f} min", average(landed))));
+    b.plot(t, map_to(t, [](double v) { return std::exp(-v / 10) / 10; }), color(BLUE), lw(2.4),
+           label(f("all gaps: {:.0f} min on average", average(gaps))));
+    b.plot(t, map_to(t, [](double v) { return v * std::exp(-v / 10) / 100; }), color(ORANGE), lw(2.4),
+           label(f("the gap you land in: {:.0f} min", average(landed))));
     b.set_xlim(0, 70);
     b.set_ylim(0, 0.102);
     b.set_yticks({});
@@ -151,9 +162,11 @@ void fig_ttl_cycles() {
         }
         a.plot({t, t}, {1.1, 2.6}, color(hit ? GREEN : RED), lw(1.6), zorder(2));
         a.plot({t}, {2.6}, "o", color(hit ? GREEN : RED), ms(9), zorder(3));
-        a.text(t, 2.95, hit ? "hit" : "miss", ha("center"), fontsize(10.5), color(hit ? GREEN : RED), hit ? va("baseline") : bold());
+        a.text(t, 2.95, hit ? "hit" : "miss", ha("center"), fontsize(10.5), color(hit ? GREEN : RED),
+               hit ? va("baseline") : bold());
     }
-    a.text(2.5, 1.9, "fresh for 5 s", ha("center"), va("center"), fontsize(10), bbox(PALE_GREEN, "none", 0.15), zorder(4));
+    a.text(2.5, 1.9, "fresh for 5 s", ha("center"), va("center"), fontsize(10), bbox(PALE_GREEN, "none", 0.15),
+           zorder(4));
     const auto cycle = [&](double from, double to, const std::string& s) {
         a.arrow({from, 0.75}, {to, 0.75}, arrowstyle("<->"), color(BLUE), lw(1.6), shrink(0));
         a.text((from + to) / 2, 0.42, s, ha("center"), va("top"), fontsize(10.5), color(BLUE));
@@ -170,13 +183,19 @@ void fig_ttl_cycles() {
     Axes& b = fig.cell(0, 5, 1, 4);
     std::vector<double> x;
     for (double e = -2; e <= 3.001; e += 0.05) x.push_back(std::pow(10, e));
-    b.plot(x, map_to(x, [](double v) { return 100 * v / (1 + v); }), color(BLUE), lw(2.4), label("x / (1 + x)"), zorder(2));
+    b.plot(x, map_to(x, [](double v) { return 100 * v / (1 + v); }), color(BLUE), lw(2.4), label("x / (1 + x)"),
+           zorder(2));
     Random rng(2);
-    const std::vector<std::pair<double, double>> cases = {{0.004, 5}, {2, 0.05}, {0.01, 30}, {0.05, 20}, {0.5, 5}, {20, 0.3}, {1, 10}, {0.1, 300}, {5, 20}, {3, 100}};
+    const std::vector<std::pair<double, double>> cases = {{0.004, 5}, {2, 0.05}, {0.01, 30}, {0.05, 20}, {0.5, 5},
+                                                          {20, 0.3},  {1, 10},   {0.1, 300}, {5, 20},    {3, 100}};
     std::vector<double> at, measured;
-    for (const auto& [rate, ttl] : cases) at.push_back(rate * ttl), measured.push_back(100 * ttl_cache(arrivals(rng, rate, 200000 / rate), ttl).hit_ratio());
+    for (const auto& [rate, ttl] : cases) {
+        at.push_back(rate * ttl);
+        measured.push_back(100 * ttl_cache(arrivals(rng, rate, 200000 / rate), ttl).hit_ratio());
+    }
     b.plot(at, measured, "o", color(ORANGE), ms(8), zorder(3), label("10 simulated caches"));
-    for (const auto& [v, s] : {std::pair<double, std::string>{1, "1 → 50%"}, {10, "10 → 91%"}}) b.text(v * 1.35, 100 * v / (1 + v) - 5.5, s, fontsize(10.5), va("top"));
+    for (const auto& [v, s] : {std::pair<double, std::string>{1, "1 → 50%"}, {10, "10 → 91%"}})
+        b.text(v * 1.35, 100 * v / (1 + v) - 5.5, s, fontsize(10.5), va("top"));
     b.set_xscale("log");
     b.set_xticks({0.01, 0.1, 1, 10, 100, 1000}, {"0.01", "0.1", "1", "10", "100", "1,000"});
     b.set_ylim(0, 106);
@@ -201,7 +220,8 @@ void fig_lru() {
     a.text(0.15, 2.07, "room of the cache: 2 keys", color(RED), fontsize(10.5));
     a.plot({3, 3}, {0, 2}, color(GREY), ls(":"), lw(1.5));
     a.plot({3}, {different_keys(popularity, 3)}, "o", color(GREEN), ms(9), zorder(4));
-    a.text(0.2, 2.98, "sum of the four:\nhow many different keys\nare asked for", color(GREEN), fontsize(10.5), bold(), va("top"));
+    a.text(0.2, 2.98, "sum of the four:\nhow many different keys\nare asked for", color(GREEN), fontsize(10.5), bold(),
+           va("top"));
     const std::vector<double> label_at = {1.04, 0.91, 0.78, 0.55};  // apart from each other
     for (std::size_t i = 0; i < 4; ++i) {
         const double p = popularity[i];
@@ -218,14 +238,24 @@ void fig_lru() {
     Axes& b = *ax[1];
     std::vector<double> zipf, upto;
     double sum = 0;
-    for (int r = 1; r <= 1000; ++r) zipf.push_back(std::pow(r, -0.9)), sum += zipf.back();
-    for (double& p : zipf) p /= sum, upto.push_back((upto.empty() ? 0 : upto.back()) + p);
+    for (int r = 1; r <= 1000; ++r) {
+        zipf.push_back(std::pow(r, -0.9));
+        sum += zipf.back();
+    }
+    for (double& p : zipf) {
+        p /= sum;
+        upto.push_back((upto.empty() ? 0 : upto.back()) + p);
+    }
     Random rng(3);
     std::vector<int> asked;
-    for (int i = 0; i < 150000; ++i) asked.push_back(static_cast<int>(std::min<std::ptrdiff_t>(std::upper_bound(upto.begin(), upto.end(), rng.random()) - upto.begin(), 999)));
+    for (int i = 0; i < 150000; ++i)
+        asked.push_back(static_cast<int>(
+            std::min<std::ptrdiff_t>(std::upper_bound(upto.begin(), upto.end(), rng.random()) - upto.begin(), 999)));
     std::vector<double> room = range(5, 995, 10), dots = {10, 30, 60, 100, 200, 300, 450, 600, 800}, simulated;
-    for (const double c : dots) simulated.push_back(100 * lru_cache(asked, static_cast<std::size_t>(c), 20000).hit_ratio());
-    b.plot(room, map_to(room, [&](double c) { return 100 * che_hit_ratio(zipf, c); }), color(BLUE), lw(2.4), label("Che's formula"));
+    for (const double c : dots)
+        simulated.push_back(100 * lru_cache(asked, static_cast<std::size_t>(c), 20000).hit_ratio());
+    b.plot(room, map_to(room, [&](double c) { return 100 * che_hit_ratio(zipf, c); }), color(BLUE), lw(2.4),
+           label("Che's formula"));
     b.plot(dots, simulated, "o", color(ORANGE), ms(8), zorder(3), label("simulated LRU cache"));
     b.set_xlim(0, 1000);
     b.set_ylim(0, 103);
@@ -251,13 +281,16 @@ void fig_alert() {
     for (int i = 0; i < steps; ++i) {
         const int now = queue.step(rng);
         const bool was_one = one.on, was_two = two.on;
-        one.see(now), two.see(now);
+        one.see(now);
+        two.see(now);
         const auto change = [&](bool was, bool is, std::vector<std::pair<double, double>>& on) {
             if (is && !was) on.push_back({i, steps});
             if (!is && was) on.back().second = i;
         };
-        change(was_one, one.on, on_one), change(was_two, two.on, on_two);
-        x.push_back(i), length.push_back(now);
+        change(was_one, one.on, on_one);
+        change(was_two, two.on, on_two);
+        x.push_back(i);
+        length.push_back(now);
     }
     Figure fig(13, 5);
     auto ax = fig.subplots(2, 1, {{}, {3, 1.15}});
@@ -277,7 +310,8 @@ void fig_alert() {
     b.text(-60, 1.5, "one limit", ha("right"), va("center"), fontsize(10.5), no_clip());
     b.text(-60, 0.4, "two limits", ha("right"), va("center"), fontsize(10.5), no_clip());
     b.text(steps + 40, 1.5, f("on {} times", one.fired), va("center"), fontsize(10.5), color(RED), bold(), no_clip());
-    b.text(steps + 40, 0.4, f("on {} times", two.fired), va("center"), fontsize(10.5), color(ORANGE), bold(), no_clip());
+    b.text(steps + 40, 0.4, f("on {} times", two.fired), va("center"), fontsize(10.5), color(ORANGE), bold(),
+           no_clip());
     b.set_xlim(0, steps);
     b.set_ylim(-0.2, 2.1);
     b.set_yticks({});
@@ -309,7 +343,9 @@ void fig_walks() {
     a.fill_between(n, band(-1), band(1), fc("#d5d5d5"), ec("none"), zorder(0.6));
     Random rng(6);
     for (int k = 0; k < 8; ++k) a.plot(n, walk(rng, 10000, 50, 0.5), color(cs[static_cast<std::size_t>(k)]), lw(1.3));
-    for (const auto& [y, s] : {std::pair<double, std::string>{100, "+√n"}, {200, "+2√n"}, {-100, "−√n"}, {-200, "−2√n"}}) a.text(10120, y, s, va("center"), fontsize(10.5), color("#444444"), no_clip());
+    for (const auto& [y, s] :
+         {std::pair<double, std::string>{100, "+√n"}, {200, "+2√n"}, {-100, "−√n"}, {-200, "−2√n"}})
+        a.text(10120, y, s, va("center"), fontsize(10.5), color("#444444"), no_clip());
     a.set_xlim(0, 10000);
     a.set_ylim(-240, 240);
     a.set_xticks({0, 2500, 5000, 7500, 10000}, {"0", "2,500", "5,000", "7,500", "10,000"});
@@ -361,7 +397,13 @@ void fig_forget() {
     const Table table = {{0.9, 0.1}, {0.3, 0.7}};
     std::vector<double> s, from_fast, from_slow;
     std::vector<double> x = {1, 0}, y = {0, 1};
-    for (int k = 0; k <= 12; ++k) s.push_back(k), from_fast.push_back(1000 * x[0]), from_slow.push_back(1000 * y[0]), x = next_shares(x, table), y = next_shares(y, table);
+    for (int k = 0; k <= 12; ++k) {
+        s.push_back(k);
+        from_fast.push_back(1000 * x[0]);
+        from_slow.push_back(1000 * y[0]);
+        x = next_shares(x, table);
+        y = next_shares(y, table);
+    }
     b.axhline(750, color(GREY), ls("--"), lw(1.4));
     b.plot(s, from_fast, "o-", color(GREEN), lw(2), ms(5.5));
     b.plot(s, from_slow, "o-", color(ORANGE), lw(2), ms(5.5));
@@ -376,7 +418,8 @@ void fig_forget() {
     Axes& c = fig.cell(0, 8, 1, 5);
     std::vector<double> t;
     for (double e = 0; e <= 3.17; e += 0.04) t.push_back(std::round(std::pow(10, e) * 50) / 50);
-    for (const auto& [load, col, name] : {std::tuple<double, std::string, std::string>{0.5, BLUE, "50% load"}, {0.9, RED, "90% load"}}) {
+    for (const auto& [load, col, name] :
+         {std::tuple<double, std::string, std::string>{0.5, BLUE, "50% load"}, {0.9, RED, "90% load"}}) {
         const double normal = load / (1 - load);
         const std::vector<double> mean = mean_inside(load, 0, t);
         c.plot(t, map_to(mean, [&](double v) { return 100 * v / normal; }), color(col), lw(2.4));
@@ -402,8 +445,10 @@ void fig_balance() {
     Figure fig(12.5, 4.6);
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
-    a.fill_between(std::vector<double>{0, 125}, std::vector<double>{0, 5}, std::vector<double>{5, 5}, fc(PALE_RED), ec("none"), alpha(0.7), zorder(0.5));
-    a.fill_between(std::vector<double>{125, 300}, std::vector<double>{5, 5}, std::vector<double>{5, 12}, fc(PALE), ec("none"), alpha(0.8), zorder(0.5));
+    a.fill_between(std::vector<double>{0, 125}, std::vector<double>{0, 5}, std::vector<double>{5, 5}, fc(PALE_RED),
+                   ec("none"), alpha(0.7), zorder(0.5));
+    a.fill_between(std::vector<double>{125, 300}, std::vector<double>{5, 5}, std::vector<double>{5, 12}, fc(PALE),
+                   ec("none"), alpha(0.8), zorder(0.5));
     a.plot({0, 300}, {5, 5}, color(RED), lw(2.4));
     a.plot({0, 300}, {0, 12}, color(BLUE), lw(2.4));
     a.text(297, 4.55, "in: 5 keys die per second", ha("right"), va("top"), fontsize(10.5), color(RED));
@@ -433,7 +478,8 @@ void fig_balance() {
             now += 5 - deleted;
         }
         b.plot(t, dead, color(col), lw(1.3), alpha(0.8));
-        b.plot(t, map_to(t, [s = start](double v) { return 125 + (s - 125) * std::pow(0.96, v); }), color(col), lw(1.8), ls("--"));
+        b.plot(t, map_to(t, [s = start](double v) { return 125 + (s - 125) * std::pow(0.96, v); }), color(col), lw(1.8),
+               ls("--"));
     }
     b.axhline(125, color(GREY), lw(1.2));
     b.text(248, 140, "125", ha("right"), fontsize(11), bold());
@@ -457,21 +503,31 @@ void fig_surfer() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const std::vector<Point> at = {{0.9, 0.9}, {2.9, 3.6}, {4.9, 0.9}, {7.2, 2.9}};
-    const std::vector<std::string> fill = {PALE, PALE_GREEN, PALE_ORANGE, "#e6e6e6"}, edge = {BLUE, GREEN, ORANGE, GREY};
+    const std::vector<std::string> fill = {PALE, PALE_GREEN, PALE_ORANGE, "#e6e6e6"},
+                                   edge = {BLUE, GREEN, ORANGE, GREY};
     std::vector<double> radius;
     for (const double r : rank) radius.push_back(1.45 * std::sqrt(r));  // the area shows the share
     const auto link = [&](std::size_t i, std::size_t j, double bend, double side) {
         const double dx = at[j].first - at[i].first, dy = at[j].second - at[i].second, d = std::hypot(dx, dy);
         const double nx = -dy / d * side, ny = dx / d * side;  // move the two arrows between A and C apart
-        const double r = std::sqrt(std::max(0.01, radius[i] * radius[i] - side * side)) + 0.06, q = std::sqrt(std::max(0.01, radius[j] * radius[j] - side * side)) + 0.09;
-        a.arrow({at[i].first + dx / d * r + nx, at[i].second + dy / d * r + ny}, {at[j].first - dx / d * q + nx, at[j].second - dy / d * q + ny}, color("#444444"), lw(1.9), curve(bend), shrink(0));
+        const double r = std::sqrt(std::max(0.01, radius[i] * radius[i] - side * side)) + 0.06,
+                     q = std::sqrt(std::max(0.01, radius[j] * radius[j] - side * side)) + 0.09;
+        a.arrow({at[i].first + dx / d * r + nx, at[i].second + dy / d * r + ny},
+                {at[j].first - dx / d * q + nx, at[j].second - dy / d * q + ny}, color("#444444"), lw(1.9), curve(bend),
+                shrink(0));
     };
-    link(0, 1, 0, 0), link(0, 2, 0, -0.32), link(1, 2, 0, 0), link(2, 0, 0, -0.32), link(3, 2, 0, 0);
+    link(0, 1, 0, 0);
+    link(0, 2, 0, -0.32);
+    link(1, 2, 0, 0);
+    link(2, 0, 0, -0.32);
+    link(3, 2, 0, 0);
     for (std::size_t i = 0; i < 4; ++i) {
         a.circle(at[i].first, at[i].second, radius[i], fc(fill[i]), ec(edge[i]), lw(1.8), zorder(3));
         const bool small = radius[i] < 0.5;
-        a.text(at[i].first, at[i].second + (small ? 0 : 0.17), std::string(1, static_cast<char>('A' + i)), ha("center"), va("center"), fontsize(small ? 11 : 14), bold(), zorder(4));
-        a.text(at[i].first, at[i].second + (small ? radius[i] + 0.12 : -0.3), f("{:.0f}%", 100 * rank[i]), ha("center"), small ? va("bottom") : va("center"), fontsize(11), zorder(4));
+        a.text(at[i].first, at[i].second + (small ? 0 : 0.17), std::string(1, static_cast<char>('A' + i)), ha("center"),
+               va("center"), fontsize(small ? 11 : 14), bold(), zorder(4));
+        a.text(at[i].first, at[i].second + (small ? radius[i] + 0.12 : -0.3), f("{:.0f}%", 100 * rank[i]), ha("center"),
+               small ? va("bottom") : va("center"), fontsize(11), zorder(4));
     }
     a.set_xlim(-0.2, 8);
     a.set_ylim(-0.2, 4.7);
@@ -483,7 +539,10 @@ void fig_surfer() {
     for (const std::size_t s : {0, 2, 3}) {  // B and D both link only to C, so a start on B looks like one on D
         std::vector<double> share(4, 0), on_c;
         share[s] = 1;
-        for (std::size_t k = 0; k < n.size(); ++k) on_c.push_back(100 * share[2]), share = next_shares(share, table);
+        for (std::size_t k = 0; k < n.size(); ++k) {
+            on_c.push_back(100 * share[2]);
+            share = next_shares(share, table);
+        }
         b.plot(n, on_c, "o-", color(edge[s]), lw(1.7), ms(4), label(f("start on {}", static_cast<char>('A' + s))));
     }
     b.axhline(100 * rank[2], color("#444444"), ls("--"), lw(1.3));
@@ -528,7 +587,8 @@ void fig_rumour() {
         for (int k = 0; k < runs; ++k) sum += static_cast<double>(rumour(rng, static_cast<int>(n)).size() - 1);
         rounds.push_back(sum / runs);
     }
-    b.plot(size, map_to(size, [](double n) { return std::log2(n) + std::log(n); }), color(GREY), lw(2), ls("--"), label("log₂ n + ln n"));
+    b.plot(size, map_to(size, [](double n) { return std::log2(n) + std::log(n); }), color(GREY), lw(2), ls("--"),
+           label("log₂ n + ln n"));
     b.plot(size, rounds, "o-", color(BLUE), lw(2), ms(7), label("simulated average"));
     b.set_xscale("log");
     b.set_xticks({10, 100, 1000, 10000, 100000}, {"10", "100", "1,000", "10,000", "100,000"});
@@ -553,13 +613,16 @@ void fig_tipping() {
     const std::vector<double> x = range(40, 330, 0.5);
     a.plot(x, x, color(GREY), lw(1.6), ls("--"));
     a.plot(x, map_to(x, [&](double v) { return loop.created(v, 70); }), color(RED), lw(2.6), label("up to 4 attempts"));
-    a.plot(x, map_to(x, [&](double v) { return careful.created(v, 70); }), color(GREEN), lw(2.2), label("retry budget of 10%"));
+    a.plot(x, map_to(x, [&](double v) { return careful.created(v, 70); }), color(GREEN), lw(2.2),
+           label("retry budget of 10%"));
     const std::vector<double> at = loop.balances(70);
     a.plot({at[0]}, {at[0]}, "o", color(BLUE), ms(10), zorder(5));
     a.plot({at[1]}, {at[1]}, "o", color("black"), mfc("white"), ms(10), mew(2), zorder(5));
     a.plot({at[2]}, {at[2]}, "o", color(BLUE), ms(10), zorder(5));
-    a.annotate(f("{:.0f}: good, stable", at[0]), {at[0] + 2, at[0] - 4}, {120, 34}, fontsize(10.5), arrowstyle("->"), color("#333333"), va("center"));
-    a.annotate(f("{:.0f}: tipping point, unstable", at[1]), {at[1] + 6, at[1] + 1}, {190, 104}, fontsize(10.5), arrowstyle("->"), color("#333333"), va("center"));
+    a.annotate(f("{:.0f}: good, stable", at[0]), {at[0] + 2, at[0] - 4}, {120, 34}, fontsize(10.5), arrowstyle("->"),
+               color("#333333"), va("center"));
+    a.annotate(f("{:.0f}: tipping point, unstable", at[1]), {at[1] + 6, at[1] + 1}, {190, 104}, fontsize(10.5),
+               arrowstyle("->"), color("#333333"), va("center"));
     a.text(at[2] - 4, at[2] + 14, f("{:.0f}: bad, stable", at[2]), ha("right"), fontsize(10.5));
     a.text(212, 197, "on this line a load\ncreates exactly itself", va("top"), fontsize(10.5), color("#555555"));
     a.set_xlim(40, 330);
@@ -581,7 +644,9 @@ void fig_tipping() {
         const RetryLoop* clients;
         std::string col, name;
     };
-    for (const Run& r : {Run{70, &loop, RED, "70 new calls per second"}, Run{70, &careful, GREEN, "70, with a retry budget"}, Run{20, &loop, BLUE, "20 new calls per second"}}) {
+    for (const Run& r :
+         {Run{70, &loop, RED, "70 new calls per second"}, Run{70, &careful, GREEN, "70, with a retry budget"},
+          Run{20, &loop, BLUE, "20 new calls per second"}}) {
         Random rng(3);
         b.plot(t, r.clients->simulate(rng, r.new_calls, seconds, 20, 1), color(r.col), lw(1.8), label(r.name));
     }
@@ -609,12 +674,15 @@ void fig_page_fill() {
     for (i64 k = 1; k <= static_cast<i64>(room) * 16384; ++k) {
         pages.insert(rng.random());
         if (static_cast<double>(k) < next) continue;
-        keys.push_back(static_cast<double>(k)), fill.push_back(100 * pages.average_fill()), next *= std::pow(2, 0.1);
+        keys.push_back(static_cast<double>(k));
+        fill.push_back(100 * pages.average_fill());
+        next *= std::pow(2, 0.1);
         if (k > static_cast<i64>(room) * 8192)  // the last doubling: look at the pages ten times
             for (const double p : pages.fills()) percent.push_back(100 * p);
     }
     Axes& a = *ax[0];
-    std::vector<double> edges = range(49.75, 97.25, 2.5);  // half a key below a possible fill, so that no page lies on an edge
+    std::vector<double> edges =
+        range(49.75, 97.25, 2.5);  // half a key below a possible fill, so that no page lies on an edge
     edges.push_back(100.25);
     a.hist(percent, edges, density(), color("#a9c4ee"), ec("white"), lw(0.6), label("simulated pages"));
     const std::vector<double> x = range(50, 100, 0.5);

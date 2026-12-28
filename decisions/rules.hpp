@@ -47,7 +47,8 @@ inline int best_stock(std::vector<int> need, double too_few, double too_many) {
 /// The chance that at least `rooms` of `bookings` guests come, if each comes with probability `show`.
 inline double house_full(int bookings, int rooms, double show) {
     double p = 0;
-    for (int k = rooms; k <= bookings; ++k) p += lab::choose(bookings, k) * std::pow(show, k) * std::pow(1 - show, bookings - k);
+    for (int k = rooms; k <= bookings; ++k)
+        p += lab::choose(bookings, k) * std::pow(show, k) * std::pow(1 - show, bookings - k);
     return p;
 }
 
@@ -66,7 +67,9 @@ inline bool dominates(const std::vector<double>& a, const std::vector<double>& b
 inline std::vector<std::size_t> pareto_front(const std::vector<std::vector<double>>& options) {
     std::vector<std::size_t> front;
     for (std::size_t i = 0; i < options.size(); ++i)
-        if (std::none_of(options.begin(), options.end(), [&](const auto& other) { return dominates(other, options[i]); })) front.push_back(i);
+        if (std::none_of(options.begin(), options.end(),
+                         [&](const auto& other) { return dominates(other, options[i]); }))
+            front.push_back(i);
     return front;
 }
 
@@ -96,9 +99,15 @@ inline std::size_t next_option(Rule rule, const std::vector<Arm>& arms, double e
     for (std::size_t k = 0; k < arms.size(); ++k) {
         const Arm& a = arms[k];
         if (a.shown == 0 && rule != Rule::Thompson) return k;  // no rate yet: show everything once first
-        const double score = rule == Rule::Thompson ? rng.betavariate(a.good + 1, a.shown - a.good + 1) : rule == Rule::Ucb ? upper_end(a, t) : a.rate();
-        if (score > top) top = score, best = k, ties = 1;
-        else if (score == top && rng.below(++ties) == 0) best = k;
+        const double score = rule == Rule::Thompson ? rng.betavariate(a.good + 1, a.shown - a.good + 1)
+                             : rule == Rule::Ucb    ? upper_end(a, t)
+                                                    : a.rate();
+        if (score > top) {
+            top = score;
+            best = k;
+            ties = 1;
+        } else if (score == top && rng.below(++ties) == 0)
+            best = k;
     }
     return best;
 }
@@ -109,7 +118,8 @@ struct Run {
     std::vector<double> lost;
     std::vector<Arm> arms;
 };
-inline Run show_and_learn(Rule rule, const std::vector<double>& rates, const std::vector<int>& checkpoints, double epsilon, lab::Random& rng) {
+inline Run show_and_learn(Rule rule, const std::vector<double>& rates, const std::vector<int>& checkpoints,
+                          double epsilon, lab::Random& rng) {
     Run run{{}, std::vector<Arm>(rates.size())};
     const double best = *std::max_element(rates.begin(), rates.end());
     double lost = 0;
@@ -143,13 +153,15 @@ struct Ad {
 /// `ads` must be sorted by score, highest first.
 inline std::vector<double> gsp_prices(const std::vector<Ad>& ads, std::size_t places) {
     std::vector<double> price;
-    for (std::size_t i = 0; i < std::min(places, ads.size()); ++i) price.push_back((i + 1 < ads.size() ? ads[i + 1].score() : 0) / ads[i].click);
+    for (std::size_t i = 0; i < std::min(places, ads.size()); ++i)
+        price.push_back((i + 1 < ads.size() ? ads[i + 1].score() : 0) / ads[i].click);
     return price;
 }
 /// VCG: each winner pays, per click, what the others lose because it is there. share[k] is the part
 /// of its clicks that an ad keeps in place k.
 inline std::vector<double> vcg_prices(const std::vector<Ad>& ads, const std::vector<double>& share) {
-    const auto worth = [&](std::size_t left_out, bool stays) {  // what all other ads get, with or without the ad `left_out`
+    const auto worth = [&](std::size_t left_out,
+                           bool stays) {  // what all other ads get, with or without the ad `left_out`
         double sum = 0;
         std::size_t place = 0;
         for (std::size_t i = 0; i < ads.size() && place < share.size(); ++i) {
@@ -160,7 +172,8 @@ inline std::vector<double> vcg_prices(const std::vector<Ad>& ads, const std::vec
         return sum;
     };
     std::vector<double> price;
-    for (std::size_t i = 0; i < std::min(share.size(), ads.size()); ++i) price.push_back((worth(i, false) - worth(i, true)) / (ads[i].click * share[i]));
+    for (std::size_t i = 0; i < std::min(share.size(), ads.size()); ++i)
+        price.push_back((worth(i, false) - worth(i, true)) / (ads[i].click * share[i]));
     return price;
 }
 

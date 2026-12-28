@@ -12,12 +12,14 @@ using namespace lab;
 int main() {
     print("The population: half of all values are 0, half are 10. Mean 5, variance 25.\n");
     print("Every sample of size 2 (all four are equally likely):\n");
-    print("  {:>10s} {:>12s} {:>18s} {:>16s} {:>18s}", "sample", "its mean", "sum of squares", "divided by 2", "divided by 1");
+    print("  {:>10s} {:>12s} {:>18s} {:>16s} {:>18s}", "sample", "its mean", "sum of squares", "divided by 2",
+          "divided by 1");
     double by_n = 0, by_n1 = 0;
     for (const double a : {0.0, 10.0})
         for (const double b : {0.0, 10.0}) {
             const double m = (a + b) / 2, ss = (a - m) * (a - m) + (b - m) * (b - m);
-            by_n += ss / 2 / 4, by_n1 += ss / 1 / 4;
+            by_n += ss / 2 / 4;
+            by_n1 += ss / 1 / 4;
             print("  {:>10s} {:>12.1f} {:>18.1f} {:>16.1f} {:>18.1f}", f("{:.0f}, {:.0f}", a, b), m, ss, ss / 2, ss);
         }
     print("  {:>10s} {:>12s} {:>18s} {:>16.1f} {:>18.1f}\n", "average", "", "", by_n, by_n1);

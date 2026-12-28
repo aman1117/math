@@ -23,12 +23,18 @@ void MersenneTwister::seed(const std::vector<std::uint32_t>& key) {
     int i = 1, j = 0;
     for (int k = std::max(n, len); k; --k) {
         x_[i] = (x_[i] ^ prev(i) * 1664525u) + key[j] + static_cast<std::uint32_t>(j);
-        if (++i >= n) x_[0] = x_[n - 1], i = 1;
+        if (++i >= n) {
+            x_[0] = x_[n - 1];
+            i = 1;
+        }
         if (++j >= len) j = 0;
     }
     for (int k = n - 1; k; --k) {
         x_[i] = (x_[i] ^ prev(i) * 1566083941u) - static_cast<std::uint32_t>(i);
-        if (++i >= n) x_[0] = x_[n - 1], i = 1;
+        if (++i >= n) {
+            x_[0] = x_[n - 1];
+            i = 1;
+        }
     }
     x_[0] = 0x80000000u;
     pos_ = N;
@@ -70,7 +76,10 @@ std::int64_t hash_double(double x) {
     int e;
     double m = std::frexp(x, &e);
     int sign = 1;
-    if (m < 0) sign = -1, m = -m;
+    if (m < 0) {
+        sign = -1;
+        m = -m;
+    }
     std::uint64_t h = 0;
     while (m != 0) {
         h = ((h << 28) & mod) | h >> (bits - 28);
@@ -180,7 +189,8 @@ double Random::betavariate(double alpha, double beta) {
 double Random::triangular(double low, double high, double mode) {
     double u = random(), c = (mode - low) / (high - low);
     if (u > c) {
-        u = 1.0 - u, c = 1.0 - c;
+        u = 1.0 - u;
+        c = 1.0 - c;
         std::swap(low, high);
     }
     return low + (high - low) * std::sqrt(u * c);
@@ -228,8 +238,8 @@ U128 mul64(std::uint64_t a, std::uint64_t b) {
 /// O'Neill's seed_seq hash, as used by NumPy's SeedSequence: any amount of entropy in, a pool of
 /// four well-mixed words, any number of output words.
 std::vector<std::uint32_t> seed_sequence(const std::vector<std::uint32_t>& entropy, int n_words) {
-    constexpr std::uint32_t INIT_A = 0x43b0d7e5u, MULT_A = 0x931e8875u, INIT_B = 0x8b51f9ddu,
-                            MULT_B = 0x58f38dedu, MIX_L = 0xca01f9ddu, MIX_R = 0x4973f715u;
+    constexpr std::uint32_t INIT_A = 0x43b0d7e5u, MULT_A = 0x931e8875u, INIT_B = 0x8b51f9ddu, MULT_B = 0x58f38dedu,
+                            MIX_L = 0xca01f9ddu, MIX_R = 0x4973f715u;
     std::array<std::uint32_t, 4> pool{};
     std::uint32_t h = INIT_A;
     const auto hashmix = [&](std::uint32_t v) {
@@ -266,7 +276,8 @@ struct Ziggurat {
     std::array<double, 256> w{}, y{};
     std::array<std::uint64_t, 256> k{};
 };
-template <class Pdf, class Inv> Ziggurat make_ziggurat(double r, double area, double scale, Pdf pdf, Inv inv) {
+template <class Pdf, class Inv>
+Ziggurat make_ziggurat(double r, double area, double scale, Pdf pdf, Inv inv) {
     Ziggurat z;
     double x1 = r;
     z.w[255] = x1 / scale;
@@ -299,8 +310,7 @@ const Ziggurat& normal_table() {
 const Ziggurat& exp_table() {
     static const double area = (kExpR + 1) * std::exp(-kExpR);
     static const Ziggurat z = make_ziggurat(
-        kExpR, area, 9007199254740992.0, [](double x) { return std::exp(-x); },
-        [](double y) { return -std::log(y); });
+        kExpR, area, 9007199254740992.0, [](double x) { return std::exp(-x); }, [](double y) { return -std::log(y); });
     return z;
 }
 
@@ -462,7 +472,8 @@ std::vector<double> Generator::dirichlet(const std::vector<double>& alpha) {
                     } else {
                         double la = std::log(u) / alpha[i], lb = std::log(w) / tail;
                         const double lm = std::max(la, lb);
-                        la -= lm, lb -= lm;
+                        la -= lm;
+                        lb -= lm;
                         v = std::exp(la - std::log(std::exp(la) + std::exp(lb)));
                     }
                     break;
@@ -489,8 +500,10 @@ std::int64_t Generator::poisson(double lam) {
         double prod = 1.0;
         for (;;) {
             prod *= random();
-            if (prod > limit) ++k;
-            else return k;
+            if (prod > limit)
+                ++k;
+            else
+                return k;
         }
     }
     const double slam = std::sqrt(lam), loglam = std::log(lam);  // Hormann's PTRS, 1993
@@ -604,7 +617,8 @@ double TorchRng::normal_scalar() {
 
 namespace {
 /// Box-Muller on 16 uniforms at once: 8 radii and 8 angles give 16 normals.
-template <class T> void box_muller_16(T* d, T mean, T sd) {
+template <class T>
+void box_muller_16(T* d, T mean, T sd) {
     for (int j = 0; j < 8; ++j) {
         const T u1 = 1 - d[j], u2 = d[j + 8];
         const T radius = std::sqrt(-2 * std::log(u1));
@@ -640,8 +654,7 @@ void TorchRng::fill_normal(std::span<double> x, double mean, double sd) {
 std::vector<std::int64_t> TorchRng::randint(std::int64_t lo, std::int64_t hi, std::size_t n) {
     const auto range = static_cast<std::uint64_t>(hi - lo);
     std::vector<std::int64_t> v(n);
-    for (auto& x : v)
-        x = static_cast<std::int64_t>((range >= 1ULL << 28 ? next_u64() : next_u32()) % range) + lo;
+    for (auto& x : v) x = static_cast<std::int64_t>((range >= 1ULL << 28 ? next_u64() : next_u32()) % range) + lo;
     return v;
 }
 

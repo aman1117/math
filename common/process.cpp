@@ -45,7 +45,8 @@ std::string command_line(const std::vector<std::string>& c) {
     for (const std::string& a : c) s += (s.empty() ? "\"" : " \"") + replace_all(a, "\"", "\\\"") + "\"";
     return s;
 }
-HANDLE launch(const std::vector<std::string>& c, const std::string& folder, const std::map<std::string, std::string>& env, HANDLE out) {
+HANDLE launch(const std::vector<std::string>& c, const std::string& folder,
+              const std::map<std::string, std::string>& env, HANDLE out) {
     std::vector<std::pair<std::string, std::string>> before;  // our own environment stays as it was
     for (const auto& [k, v] : env) {
         char old[32767];
@@ -55,10 +56,13 @@ HANDLE launch(const std::vector<std::string>& c, const std::string& folder, cons
     }
     STARTUPINFOA si{};
     si.cb = sizeof si;
-    if (out) si.dwFlags = STARTF_USESTDHANDLES, si.hStdOutput = si.hStdError = out, si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    if (out)
+        si.dwFlags = STARTF_USESTDHANDLES, si.hStdOutput = si.hStdError = out,
+        si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
     PROCESS_INFORMATION pi{};
     std::string line = command_line(c);
-    const bool ok = CreateProcessA(nullptr, line.data(), nullptr, nullptr, TRUE, 0, nullptr, folder.empty() ? nullptr : folder.c_str(), &si, &pi) != 0;
+    const bool ok = CreateProcessA(nullptr, line.data(), nullptr, nullptr, TRUE, 0, nullptr,
+                                   folder.empty() ? nullptr : folder.c_str(), &si, &pi) != 0;
     for (const auto& [k, v] : before) SetEnvironmentVariableA(k.c_str(), v.empty() ? nullptr : v.c_str());
     if (!ok) throw std::runtime_error("cannot start " + c[0]);
     CloseHandle(pi.hThread);
@@ -66,7 +70,8 @@ HANDLE launch(const std::vector<std::string>& c, const std::string& folder, cons
 }
 }  // namespace
 
-RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout, const std::map<std::string, std::string>& env) {
+RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout,
+                      const std::map<std::string, std::string>& env) {
     const auto t0 = std::chrono::steady_clock::now();
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE};
     HANDLE r, w, p;
@@ -124,7 +129,8 @@ namespace lab {
 namespace {
 /// Start a program. Everything that needs memory is prepared before fork(): in a program with
 /// several threads, the new process may only make a few simple system calls before exec.
-pid_t launch(const std::vector<std::string>& c, const std::string& folder, const std::map<std::string, std::string>& env, int out, bool own_group) {
+pid_t launch(const std::vector<std::string>& c, const std::string& folder,
+             const std::map<std::string, std::string>& env, int out, bool own_group) {
     std::vector<char*> argv;
     for (const std::string& a : c) argv.push_back(const_cast<char*>(a.c_str()));
     argv.push_back(nullptr);
@@ -141,7 +147,11 @@ pid_t launch(const std::vector<std::string>& c, const std::string& folder, const
     if (p < 0) throw std::runtime_error("cannot start " + c[0]);
     if (p == 0) {
         if (own_group) setpgid(0, 0);
-        if (out >= 0) dup2(out, 1), dup2(out, 2), ::close(out);
+        if (out >= 0) {
+            dup2(out, 1);
+            dup2(out, 2);
+            ::close(out);
+        }
         if (!folder.empty() && chdir(folder.c_str()) != 0) _exit(127);
         environ = envp.data();
         execvp(argv[0], argv.data());
@@ -153,11 +163,13 @@ pid_t launch(const std::vector<std::string>& c, const std::string& folder, const
 int status_code(int st) { return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st); }
 }  // namespace
 
-RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout, const std::map<std::string, std::string>& env) {
+RunResult run_program(const std::vector<std::string>& command, const std::string& folder, double timeout,
+                      const std::map<std::string, std::string>& env) {
     const auto t0 = std::chrono::steady_clock::now();
     int fd[2];
     pid_t p;
-    std::fflush(stdout), std::fflush(stderr);  // or the new process would print our unwritten text again
+    std::fflush(stdout);
+    std::fflush(stderr);  // or the new process would print our unwritten text again
     {
         const std::lock_guard lock(starting);
         if (pipe(fd) != 0) throw std::runtime_error("pipe failed");
@@ -170,7 +182,10 @@ RunResult run_program(const std::vector<std::string>& command, const std::string
     char buf[8192];
     for (;;) {
         const double left = timeout - seconds_since(t0);
-        if (left <= 0 && !stopped) kill(-p, SIGKILL), stopped = true;  // the program and everything it started
+        if (left <= 0 && !stopped) {
+            kill(-p, SIGKILL);
+            stopped = true;
+        }  // the program and everything it started
         if (left <= -2) break;
         pollfd q{fd[0], POLLIN, 0};
         if (poll(&q, 1, stopped ? 200 : static_cast<int>(std::min(left, 1.0) * 1000) + 1) <= 0) continue;
@@ -181,11 +196,13 @@ RunResult run_program(const std::vector<std::string>& command, const std::string
     ::close(fd[0]);
     int st = 0;
     waitpid(p, &st, 0);
-    r.exit_code = stopped ? 124 : status_code(st), r.seconds = seconds_since(t0);
+    r.exit_code = stopped ? 124 : status_code(st);
+    r.seconds = seconds_since(t0);
     return r;
 }
 Child::Child(const std::vector<std::string>& command, const std::map<std::string, std::string>& env, bool quiet) {
-    std::fflush(stdout), std::fflush(stderr);  // or the new process would print our unwritten text again
+    std::fflush(stdout);
+    std::fflush(stderr);  // or the new process would print our unwritten text again
     const std::lock_guard lock(starting);
     const int null = quiet ? open("/dev/null", O_WRONLY) : -1;
     handle_ = launch(command, "", env, null, false);
@@ -198,10 +215,16 @@ int Child::wait() {
     return status_code(st);
 }
 void Child::stop() {
-    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGTERM), wait();
+    if (handle_ > 0) {
+        ::kill(static_cast<pid_t>(handle_), SIGTERM);
+        wait();
+    }
 }
 void Child::kill() {
-    if (handle_ > 0) ::kill(static_cast<pid_t>(handle_), SIGKILL), wait();
+    if (handle_ > 0) {
+        ::kill(static_cast<pid_t>(handle_), SIGKILL);
+        wait();
+    }
 }
 std::string self_path() {
 #if defined(__APPLE__)

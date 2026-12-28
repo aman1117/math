@@ -15,7 +15,7 @@ make sense to you, you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [Remainders and modular arithmetic](#remainders-and-modular-arithmetic) | I add one server. Why do almost all keys move? |
+| ★ [Remainders and modular arithmetic](#remainders-and-modular-arithmetic) | I add one server. Why do almost all keys move? |
 | [Binary, hexadecimal and other bases](#binary-hexadecimal-and-other-bases) | How can one 64-bit number hold a time, a shard and a counter? |
 | [XOR and parity](#xor-and-parity) | How can one extra disk replace any lost one? |
 | [Fixed-width integers](#fixed-width-integers) | The counter is full and starts again at 0. Which number is older now? |
@@ -23,6 +23,8 @@ make sense to you, you are ready.
 | [Hash functions](#hash-functions) | What does a hash promise, and what not? |
 | [Public keys](#public-keys) | How do two strangers agree on a secret while everybody listens? |
 | [Check digits and CRC](#check-digits-and-crc) | How does a computer notice a wrong digit or a flipped bit? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

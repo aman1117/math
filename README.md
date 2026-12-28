@@ -22,25 +22,41 @@ checked by a small C++ program next to the text.
 - [Every symbol](SYMBOLS.md): what it means and how to say it
 
 **2. You want the most useful part first.** We went through both repos and wrote down every single use of mathematics: 8,168 uses in 1,553
-sections. These 36 lessons (of 262) cover 43% of them:
-
-- **Reading maths:** [Percent and percentage points](notation/README.md#percent-and-percentage-points), [Powers of ten and powers of two](notation/README.md#powers-of-ten-and-powers-of-two), [Sums and products](notation/README.md#sums-and-products), [Max, min and argmax](notation/README.md#max-min-and-argmax)
-- **Units, rates and estimates:** [Units and conversions](units/README.md#units-and-conversions), [Rates: amount, time and rate](units/README.md#rates-amount-time-and-rate), [Ratios and amplification](units/README.md#ratios-and-amplification), [Cost models](units/README.md#cost-models), [Rounding, significant digits and error](units/README.md#rounding-significant-digits-and-error), [Peaks, averages and headroom](units/README.md#peaks-averages-and-headroom)
-- **Functions and their shapes:** [Straight lines](functions/README.md#straight-lines), [Floor, ceiling and rounding](functions/README.md#floor-ceiling-and-rounding), [Minimum, maximum and clamping](functions/README.md#minimum-maximum-and-clamping), [Inverse proportion](functions/README.md#inverse-proportion), [What a function is](functions/README.md#what-a-function-is), [Quadratic and power-law growth](functions/README.md#quadratic-and-power-law-growth), [Weighted averages and interpolation](functions/README.md#weighted-averages-and-interpolation)
-- **Exponents and logarithms:** [Exponents](exponents_logs/README.md#exponents), [Logarithms](exponents_logs/README.md#logarithms)
-- **Sequences and sums:** [Monotone sequences and limits](sequences_sums/README.md#monotone-sequences-and-limits)
-- **Counting:** [Multiply choices, add cases](counting/README.md#multiply-choices-add-cases), [The pigeonhole principle](counting/README.md#the-pigeonhole-principle)
-- **Logic and proof:** [Bounds](logic_proof/README.md#bounds)
-- **Sets, orders and merging:** [Commutative, associative, idempotent](sets_orders/README.md#commutative-associative-idempotent), [Sets and their operations](sets_orders/README.md#sets-and-their-operations), [Total orders](sets_orders/README.md#total-orders)
-- **Whole numbers and remainders:** [Remainders and modular arithmetic](number_theory/README.md#remainders-and-modular-arithmetic)
-- **Probability:** [Independence and when it fails](probability/README.md#independence-and-when-it-fails), [Not, or, and](probability/README.md#not-or-and)
-- **Averages and spread:** [Expected value](expectation/README.md#expected-value)
-- **Distributions:** [Uniform](distributions/README.md#uniform)
-- **Many repetitions: averages and tails:** [The standard error](averages_tails/README.md#the-standard-error)
-- **Queues:** [Load, service time and utilisation](queueing/README.md#load-service-time-and-utilisation), [Little's law](queueing/README.md#littles-law)
-- **Describing data:** [Percentiles](statistics/README.md#percentiles), [Mean and median](statistics/README.md#mean-and-median)
+sections. The [core route](#the-core-route) has the 36 lessons (of 262) that cover 43% of them.
 
 **3. You want to understand all of it.** Go through the modules below in order. Each one names what you need before.
+
+## The core route
+
+The whole book is long: about 426,000 words. You don't have to read all of it. These 36 lessons are 9% of the text and explain 43% of all the
+maths that we found in the two repos. In the modules they have a ★.
+
+| Module | Lessons |
+|---|---|
+| Reading maths | 1. [Sums and products](notation/README.md#sums-and-products)<br>2. [Max, min and argmax](notation/README.md#max-min-and-argmax)<br>3. [Percent and percentage points](notation/README.md#percent-and-percentage-points)<br>4. [Powers of ten and powers of two](notation/README.md#powers-of-ten-and-powers-of-two) |
+| Units, rates and estimates | 5. [Units and conversions](units/README.md#units-and-conversions)<br>6. [Rates: amount, time and rate](units/README.md#rates-amount-time-and-rate)<br>7. [Ratios and amplification](units/README.md#ratios-and-amplification)<br>8. [Peaks, averages and headroom](units/README.md#peaks-averages-and-headroom)<br>9. [Cost models](units/README.md#cost-models)<br>10. [Rounding, significant digits and error](units/README.md#rounding-significant-digits-and-error) |
+| Functions and their shapes | 11. [What a function is](functions/README.md#what-a-function-is)<br>12. [Straight lines](functions/README.md#straight-lines)<br>13. [Inverse proportion](functions/README.md#inverse-proportion)<br>14. [Quadratic and power-law growth](functions/README.md#quadratic-and-power-law-growth)<br>15. [Floor, ceiling and rounding](functions/README.md#floor-ceiling-and-rounding)<br>16. [Minimum, maximum and clamping](functions/README.md#minimum-maximum-and-clamping)<br>17. [Weighted averages and interpolation](functions/README.md#weighted-averages-and-interpolation) |
+| Exponents and logarithms | 18. [Exponents](exponents_logs/README.md#exponents)<br>19. [Logarithms](exponents_logs/README.md#logarithms) |
+| Sequences and sums | 20. [Monotone sequences and limits](sequences_sums/README.md#monotone-sequences-and-limits) |
+| Counting | 21. [Multiply choices, add cases](counting/README.md#multiply-choices-add-cases)<br>22. [The pigeonhole principle](counting/README.md#the-pigeonhole-principle) |
+| Logic and proof | 23. [Bounds](logic_proof/README.md#bounds) |
+| Sets, orders and merging | 24. [Sets and their operations](sets_orders/README.md#sets-and-their-operations)<br>25. [Total orders](sets_orders/README.md#total-orders)<br>26. [Commutative, associative, idempotent](sets_orders/README.md#commutative-associative-idempotent) |
+| Whole numbers and remainders | 27. [Remainders and modular arithmetic](number_theory/README.md#remainders-and-modular-arithmetic) |
+| Probability | 28. [Not, or, and](probability/README.md#not-or-and)<br>29. [Independence and when it fails](probability/README.md#independence-and-when-it-fails) |
+| Averages and spread | 30. [Expected value](expectation/README.md#expected-value) |
+| Distributions | 31. [Uniform](distributions/README.md#uniform) |
+| Many repetitions: averages and tails | 32. [The standard error](averages_tails/README.md#the-standard-error) |
+| Queues | 33. [Load, service time and utilisation](queueing/README.md#load-service-time-and-utilisation)<br>34. [Little's law](queueing/README.md#littles-law) |
+| Describing data | 35. [Mean and median](statistics/README.md#mean-and-median)<br>36. [Percentiles](statistics/README.md#percentiles) |
+
+**How long does it take?** About 39,000 words. With pen and paper, at 100 words per minute, that is six and a half hours: one lesson of about ten
+minutes on 36 days. The practice comes on top.
+
+Practise only what you have read. After lesson 5:
+
+```bash
+./run review/today --core 5      # mixed problems from the lessons 1 to 5
+```
 
 ## Modules
 
@@ -273,5 +289,15 @@ clone them next to this one.
 
 `common/` is the small library they share (random numbers, matrices, figures, ...). CI runs all checks on Linux, macOS and Windows after every change, and checks every
 link and every formula.
+
+**Text and code stay together.** The numbers of a text are typed a second time in its check program. So the docs check compares the two: every number
+of a README (whole numbers below 100 are skipped) must also be in the check. If you change one side only, it fails. The numbers that no check contains yet
+are listed in `tools/unchecked_numbers.txt`: years, steps in the middle of a calculation, and results quoted from the other repos.
+
+**Code style.** `clang-format` with the rules of this repository, one statement per line. CI uses version 23.1.4; other versions may differ in small things:
+
+```bash
+clang-format -i $(git ls-files '*.cpp' '*.hpp')
+```
 
 Found a mistake, or a sentence that is hard to understand? Please [open an issue](https://github.com/aman1117/math/issues).

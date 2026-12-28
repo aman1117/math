@@ -26,7 +26,8 @@ namespace {
 /// Where the points come from: each one is the centre of a random group plus noise, or pure noise.
 class Cloud {
   public:
-    Cloud(i64 seed, i64 dims, i64 groups, double noise) : rng_(static_cast<u64>(seed)), dims_(static_cast<std::size_t>(dims)), noise_(noise) {
+    Cloud(i64 seed, i64 dims, i64 groups, double noise)
+        : rng_(static_cast<u64>(seed)), dims_(static_cast<std::size_t>(dims)), noise_(noise) {
         for (i64 g = 0; g < groups; ++g) centres_.push_back(rng_.standard_normal(dims_));
     }
     List draw() {
@@ -65,8 +66,10 @@ void cells_from_k_means(Cloud cloud, i64 count, i64 cells, i64 queries) {
         double read = static_cast<double>(cells);  // the centres themselves
         bool seen = false;
         for (std::size_t k = 0; k < order.size(); ++k) {
-            read += static_cast<double>(size[order[k].second]), seen |= order[k].second == home;
-            compared[k] += read / static_cast<double>(queries), found[k] += seen / static_cast<double>(queries);
+            read += static_cast<double>(size[order[k].second]);
+            seen |= order[k].second == home;
+            compared[k] += read / static_cast<double>(queries);
+            found[k] += seen / static_cast<double>(queries);
         }
     }
 
@@ -76,7 +79,8 @@ void cells_from_k_means(Cloud cloud, i64 count, i64 cells, i64 queries) {
     rows.push_back(cells);
     for (const i64 k : rows) {
         const std::size_t at = static_cast<std::size_t>(k - 1);
-        print("  {:>12d} {:>14,.0f} {:>14.1%} {:>10.1%}  {}", k, compared[at], compared[at] / static_cast<double>(count), found[at], bar(found[at], 1, 30));
+        print("  {:>12d} {:>14,.0f} {:>14.1%} {:>10.1%}  {}", k, compared[at],
+              compared[at] / static_cast<double>(count), found[at], bar(found[at], 1, 30));
     }
     print("\n  One cell is fast but misses neighbours across its borders. All cells find everything, and cost");
     print("  more than no index at all, because of the centres. The useful settings lie in between.");
@@ -107,23 +111,31 @@ int main(int argc, char** argv) {
     const i64 seed = args.integer("--seed", 1, "another seed gives other points");
     args.done();
     if (count < 1 || dims < 1 || groups < 0 || cells < 1 || cells > count || queries < 1 || noise < 0) {
-        eprint("--points, --dims, --cells and --queries must be at least 1, --groups and --noise at least 0, and --cells at most --points.");
+        eprint(
+            "--points, --dims, --cells and --queries must be at least 1, --groups and --noise at least 0, and --cells "
+            "at most --points.");
         return 2;
     }
-    if (count > 1000000 || dims > 10000 || groups > 100000 || queries > 1000000 || static_cast<double>(count) * static_cast<double>(dims) * static_cast<double>(25 * cells + queries) > 2e10) {
-        eprint("That needs too much time or memory. Use at most 1,000,000 points, 10,000 numbers per point and 100,000 groups, and make --points, --dims, --cells or --queries smaller.");
+    if (count > 1000000 || dims > 10000 || groups > 100000 || queries > 1000000 ||
+        static_cast<double>(count) * static_cast<double>(dims) * static_cast<double>(25 * cells + queries) > 2e10) {
+        eprint(
+            "That needs too much time or memory. Use at most 1,000,000 points, 10,000 numbers per point and 100,000 "
+            "groups, and make --points, --dims, --cells or --queries smaller.");
         return 2;
     }
     const std::string kind = groups ? "in " + counted(groups, "group") : "without groups";
 
-    print("PART 1: {} with {} each, {}. {} from k-means.\n", counted(count, "point"), counted(dims, "number"), kind, counted(cells, "cell"));
+    print("PART 1: {} with {} each, {}. {} from k-means.\n", counted(count, "point"), counted(dims, "number"), kind,
+          counted(cells, "cell"));
     cells_from_k_means(Cloud(seed, dims, groups, noise), count, cells, queries);
 
     print("\nPART 2: the same number of points, {}, in a k-d tree with at most 8 points per box.", kind);
     print("  It opens the closest box first and stops when even the closest unopened box is farther away");
     print("  than the best point so far. So it always finds the true nearest neighbour.");
     if (stdin_is_terminal()) {
-        std::cout << "  Guess first: how many percent of the points must it measure with 2 numbers per point, and with 32? " << std::flush;
+        std::cout
+            << "  Guess first: how many percent of the points must it measure with 2 numbers per point, and with 32? "
+            << std::flush;
         std::string line;
         std::getline(std::cin, line);
     }
@@ -140,5 +152,6 @@ int main(int argc, char** argv) {
         print("\n  Here the nearest point is so close that most boxes are farther away, also with 32 numbers per");
         print("  point. The tree can skip them. With wider groups (a larger --noise) or fewer points it can't.");
     }
-    print("  {}", groups ? "Now try points without groups: ./run geometry/nearest --groups 0" : "Real embeddings form groups. Compare with --groups 200.");
+    print("  {}", groups ? "Now try points without groups: ./run geometry/nearest --groups 0"
+                         : "Real embeddings form groups. Compare with --groups 200.");
 }

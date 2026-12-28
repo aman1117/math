@@ -18,15 +18,17 @@ once that 600 tasks take 15 minutes, you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [What a function is](#what-a-function-is) | Which rules can I repeat, chain and undo? |
-| [Straight lines](#straight-lines) | A fixed start plus the same for each one: which change helps whom? |
-| [Inverse proportion](#inverse-proportion) | Why does each further improvement save less than the one before? |
-| [Quadratic and power-law growth](#quadratic-and-power-law-growth) | What does "everybody with everybody" cost at twice the size? |
-| [Floor, ceiling and rounding](#floor-ceiling-and-rounding) | Why do 499 workers need as long as 334? |
-| [Minimum, maximum and clamping](#minimum-maximum-and-clamping) | Why does a queue grow although there is enough capacity in total? |
+| ★ [What a function is](#what-a-function-is) | Which rules can I repeat, chain and undo? |
+| ★ [Straight lines](#straight-lines) | A fixed start plus the same for each one: which change helps whom? |
+| ★ [Inverse proportion](#inverse-proportion) | Why does each further improvement save less than the one before? |
+| ★ [Quadratic and power-law growth](#quadratic-and-power-law-growth) | What does "everybody with everybody" cost at twice the size? |
+| ★ [Floor, ceiling and rounding](#floor-ceiling-and-rounding) | Why do 499 workers need as long as 334? |
+| ★ [Minimum, maximum and clamping](#minimum-maximum-and-clamping) | Why does a queue grow although there is enough capacity in total? |
 | [Curves that saturate or blow up](#curves-that-saturate-or-blow-up) | Why are 4 points of hit ratio worth a factor of 5? |
 | [S-curves and non-linearity](#s-curves-and-non-linearity) | What does a bend add to a neural network, and why `tanh`? |
-| [Weighted averages and interpolation](#weighted-averages-and-interpolation) | Where between two values lies the average of a mix? |
+| ★ [Weighted averages and interpolation](#weighted-averages-and-interpolation) | Where between two values lies the average of a mix? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

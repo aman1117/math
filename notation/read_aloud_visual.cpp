@@ -71,7 +71,10 @@ void letters() {
     print("  Put the numbers in the place of the names, then calculate:\n");
     std::vector<std::string> products;
     double z = b;
-    for (std::size_t i = 0; i < 3; ++i) products.push_back(factor(w[i]) + " · " + number(x[i])), z += w[i] * x[i];
+    for (std::size_t i = 0; i < 3; ++i) {
+        products.push_back(factor(w[i]) + " · " + number(x[i]));
+        z += w[i] * x[i];
+    }
     print("      z = {} + {}", join(products, " + "), number(b));
     print("        = 2 + 1 − 3 + 4");
     print("        = {}", green(number(z)));
@@ -91,7 +94,8 @@ void sums() {
     print("  {:>7} {:>6} {:>6} {:>8} {:>8}", "start", "", "", "", number(z));
     for (std::size_t i = 0; i < 3; ++i) {
         z += w[i] * x[i];
-        print("  {:>7} {:>6} {:>6} {:>8} {:>8}   {}", i + 1, number(w[i]), number(x[i]), number(w[i] * x[i]), number(z), green(bar(z, 4, 16)));
+        print("  {:>7} {:>6} {:>6} {:>8} {:>8}   {}", i + 1, number(w[i]), number(x[i]), number(w[i] * x[i]), number(z),
+              green(bar(z, 4, 16)));
     }
     print("  {:>7} {:>6} {:>6} {:>8} {:>8}   {}\n", "+ b", "", "", number(b), number(z + b), green(bar(z + b, 4, 16)));
 
@@ -100,8 +104,12 @@ void sums() {
     double up = 1;
     print("  {:>7} {:>8} {:>8}", "i", "up", "down");
     print("  {:>7} {:>8.4f} {:>8.4f}", "start", up, 1 - up);
-    for (int i = 1; i <= 5; ++i) up *= 0.99, print("  {:>7} {:>8.4f} {:>8.4f}   {}", i, up, 1 - up, red(bar(1 - up, 0.05, 20)));
-    print("\n  The whole chain is up {} of the time. Start this loop at 0 and it stays 0 for ever:", bold(f("{:.1f}%", up * 100)));
+    for (int i = 1; i <= 5; ++i) {
+        up *= 0.99;
+        print("  {:>7} {:>8.4f} {:>8.4f}   {}", i, up, 1 - up, red(bar(1 - up, 0.05, 20)));
+    }
+    print("\n  The whole chain is up {} of the time. Start this loop at 0 and it stays 0 for ever:",
+          bold(f("{:.1f}%", up * 100)));
     print("  the product of nothing must be the number that changes nothing, and that is 1.");
 }
 
@@ -109,17 +117,23 @@ void intervals() {
     print("STEP 3: [a, b) contains a but not b. Which partition owns the key 100?\n");
     const std::vector<int> cut = {0, 100, 250, 400};
     print("  {:>6} {:>10} {:>12} {:>12} |  {}", "", "", "", "", "how many partitions own the key?");
-    print("  {:>6} {:>10} {:>12} {:>12} | {:>10} {:>10} {:>10}", "key", "[0, 100)", "[100, 250)", "[250, 400)", "[a, b)", "[a, b]", "(a, b)");
+    print("  {:>6} {:>10} {:>12} {:>12} | {:>10} {:>10} {:>10}", "key", "[0, 100)", "[100, 250)", "[250, 400)",
+          "[a, b)", "[a, b]", "(a, b)");
     for (const int key : {0, 99, 100, 101, 249, 250, 399}) {
         int half = 0, closed = 0, open = 0;
         std::vector<std::string> in;
         for (std::size_t p = 0; p + 1 < cut.size(); ++p) {
             const int lo = cut[p], hi = cut[p + 1];
-            half += lo <= key && key < hi, closed += lo <= key && key <= hi, open += lo < key && key < hi;
+            half += lo <= key && key < hi;
+            closed += lo <= key && key <= hi;
+            open += lo < key && key < hi;
             in.push_back(lo <= key && key < hi ? "yes" : "");
         }
-        const auto homes = [](int n) { return n == 1 ? rjust(std::to_string(n), 10) : red(rjust(std::to_string(n), 10)); };
-        print("  {:>6} {:>10} {:>12} {:>12} | {} {} {}", key, in[0], in[1], in[2], homes(half), homes(closed), homes(open));
+        const auto homes = [](int n) {
+            return n == 1 ? rjust(std::to_string(n), 10) : red(rjust(std::to_string(n), 10));
+        };
+        print("  {:>6} {:>10} {:>12} {:>12} | {} {} {}", key, in[0], in[1], in[2], homes(half), homes(closed),
+              homes(open));
     }
     print("\n  With [a, b) every key has exactly one home. With both ends included the keys on a border");
     print("  have two homes, with both ends left out they have none.");
@@ -136,8 +150,12 @@ void best_of(const std::vector<double>& scores) {
     print("  {:>7} {:>8} {:>12} {:>8}", "start", "", "−∞", "");
     for (std::size_t i = 0; i < scores.size(); ++i) {
         const bool better = scores[i] > best;
-        if (better) best = scores[i], where = i + 1;
-        print("  {:>7} {:>8} {:>12} {:>8}   {}", i + 1, number(scores[i]), number(best), where, better ? green("new best") : "");
+        if (better) {
+            best = scores[i];
+            where = i + 1;
+        }
+        print("  {:>7} {:>8} {:>12} {:>8}   {}", i + 1, number(scores[i]), number(best), where,
+              better ? green("new best") : "");
     }
     print("\n  max = {}, argmax = {}.", bold(number(best)), bold(std::to_string(where)));
     print("  Now change all scores with a function that keeps their order:\n");
@@ -159,14 +177,16 @@ void approximately() {
     print("  {:>8} {:>6} | {:>10} {:>12} | {:>16} {:>8}", "a", "b", "exact a+b", "without a", "error in %", "a / b");
     for (const double a : {100.0, 10.0, 1.0, 0.1}) {
         const double exact = a + 100;
-        print("  {:>8g} {:>6} | {:>10g} {:>12} | {:>15.2f}% {:>7g}%   {}", a, 100, exact, 100, a / exact * 100, a, red(bar(a / exact, 0.5, 20)));
+        print("  {:>8g} {:>6} | {:>10g} {:>12} | {:>15.2f}% {:>7g}%   {}", a, 100, exact, 100, a / exact * 100, a,
+              red(bar(a / exact, 0.5, 20)));
     }
     print("\n  The error is never larger than a / b, and almost equal to it when a is small. So \"a ≪ b\"");
     print("  (a is much less than b) is a permission: you may drop a, and you know what it costs.\n");
     print("  \"n ∝ 1/δ²\" (n is proportional to one over delta squared) hides a constant. Suppose that");
     print("  10,000 users are enough to see an effect δ of 2 points:\n");
     print("  {:>8} {:>10} {:>12}", "δ", "users n", "n · δ²");
-    for (const double d : {4.0, 2.0, 1.0, 0.5}) print("  {:>8g} {:>10,.0f} {:>12,.0f}   {}", d, 40000 / (d * d), 40000.0, blue(bar(1 / (d * d), 4, 32)));
+    for (const double d : {4.0, 2.0, 1.0, 0.5})
+        print("  {:>8g} {:>10,.0f} {:>12,.0f}   {}", d, 40000 / (d * d), 40000.0, blue(bar(1 / (d * d), 4, 32)));
     print("\n  Half the effect needs 4 times the users. The constant 40,000 was not needed for that:");
     print("  it cancels when you compare two cases.");
 }
@@ -176,18 +196,22 @@ void percent(const std::vector<double>& changes) {
     print("  {:<28} {:>8} {:>8}   {}", "", "before", "after", "change");
     print("  {:<28} {:>8} {:>8}   {}", "hit ratio", "99%", "98%", "−1 percentage point");
     print("  {:<28} {:>8,} {:>8,}   {}", "hits per second", 99000, 98000, "−1% (1,000 of 99,000)");
-    print("  {:<28} {:>8,} {:>8,}   {}\n", "misses per second", 1000, 2000, red("+100%: the database gets twice the load"));
+    print("  {:<28} {:>8,} {:>8,}   {}\n", "misses per second", 1000, 2000,
+          red("+100%: the database gets twice the load"));
     print("  All three sentences are true. Always ask: percent of what?\n");
     print("  A chain of changes. Each percentage is taken from the value just before it:\n");
     double value = 100, added = 0;
     print("  {:>10} {:>12} {:>10}", "change", "factor", "value");
     print("  {:>10} {:>12} {:>10}", "start", "", number(value));
     for (const double c : changes) {
-        value *= 1 + c / 100, added += c;
-        print("  {:>10} {:>12} {:>10}   {}", (c < 0 ? "−" : "+") + f("{:g}%", std::abs(c)), f("× {:g}", 1 + c / 100), number(round_to(value, 4)), blue(bar(value, 200, 40)));
+        value *= 1 + c / 100;
+        added += c;
+        print("  {:>10} {:>12} {:>10}   {}", (c < 0 ? "−" : "+") + f("{:g}%", std::abs(c)), f("× {:g}", 1 + c / 100),
+              number(round_to(value, 4)), blue(bar(value, 200, 40)));
     }
     const auto change = [](double c) { return (c < 0 ? "−" : c > 0 ? "+" : "") + f("{:.4g}%", std::abs(c)); };
-    print("\n  Together: {}. Adding the percentages would say {}: percent changes multiply, they don't add.", bold(change(value - 100)), change(added));
+    print("\n  Together: {}. Adding the percentages would say {}: percent changes multiply, they don't add.",
+          bold(change(value - 100)), change(added));
 }
 
 void powers(double bytes, double speed) {
@@ -196,15 +220,20 @@ void powers(double bytes, double speed) {
     print("  1. Write both numbers as (1 to 10) times a power of ten.");
     print("         {:>12} = {} bytes", f("{:.4g} TB", bytes / 1e12), top.text());
     print("         {:>12} = {} bytes per second\n", f("{:.4g} MB/s", speed / 1e6), bottom.text());
-    print("  2. Divide the numbers in front:  {:.3g} / {:.3g} = {:.3g}", top.digits, bottom.digits, top.digits / bottom.digits);
-    print("     Subtract the exponents:       {} − {} = {}   (each ten below cancels one ten above)\n", number(top.exponent), factor(bottom.exponent), number(top.exponent - bottom.exponent));
+    print("  2. Divide the numbers in front:  {:.3g} / {:.3g} = {:.3g}", top.digits, bottom.digits,
+          top.digits / bottom.digits);
+    print("     Subtract the exponents:       {} − {} = {}   (each ten below cancels one ten above)\n",
+          number(top.exponent), factor(bottom.exponent), number(top.exponent - bottom.exponent));
     print("  3. The time is {} seconds = {} hours.\n", bold(t.text()), bold(f("{:.3g}", bytes / speed / 3600)));
     print("  Two kinds of prefix, and the gap between them grows:\n");
     print("  {:>6} {:>8} | {:>6} {:>8} | {}", "", "bytes", "", "bytes", "the binary one is larger by");
     const std::vector<std::string> names = {"K", "M", "G", "T", "P", "E"};
     for (int k = 1; k <= 6; ++k) {
         const double gap = std::pow(1.024, k) - 1;
-        print("  {:>6} {:>8} | {:>6} {:>8} | {:>5.1f}%  {}", (k == 1 ? "k" : names[static_cast<std::size_t>(k - 1)]) + "B", "10" + superscript(3 * k), names[static_cast<std::size_t>(k - 1)] + "iB", "2" + superscript(10 * k), gap * 100, yellow(bar(gap, 0.16, 32)));
+        print("  {:>6} {:>8} | {:>6} {:>8} | {:>5.1f}%  {}",
+              (k == 1 ? "k" : names[static_cast<std::size_t>(k - 1)]) + "B", "10" + superscript(3 * k),
+              names[static_cast<std::size_t>(k - 1)] + "iB", "2" + superscript(10 * k), gap * 100,
+              yellow(bar(gap, 0.16, 32)));
     }
 }
 
@@ -218,12 +247,18 @@ int main(int argc, char** argv) {
     const double bytes = args.real("--bytes", 6e12, "step 7: how much is copied");
     const double speed = args.real("--speed", 2e8, "step 7: bytes per second");
     args.done();
-    const auto within = [](const std::vector<double>& v, double lo, double hi) { return std::all_of(v.begin(), v.end(), [&](double e) { return e >= lo && e <= hi; }); };
+    const auto within = [](const std::vector<double>& v, double lo, double hi) {
+        return std::all_of(v.begin(), v.end(), [&](double e) { return e >= lo && e <= hi; });
+    };
     std::string wrong;
-    if (first < 1 || first > 7) wrong = "--step must be 1 to 7";
-    else if (scores.empty() || !within(scores, -500, 500)) wrong = "--scores needs one or more numbers from -500 to 500 (e^710 is too large for a double)";
-    else if (!within(changes, -100, 10000)) wrong = "--changes needs numbers from -100 to 10000: nothing can fall by more than 100%";
-    else if (!within({bytes, speed}, 1, 1e24)) wrong = "--bytes and --speed must lie between 1 and 1e24";
+    if (first < 1 || first > 7)
+        wrong = "--step must be 1 to 7";
+    else if (scores.empty() || !within(scores, -500, 500))
+        wrong = "--scores needs one or more numbers from -500 to 500 (e^710 is too large for a double)";
+    else if (!within(changes, -100, 10000))
+        wrong = "--changes needs numbers from -100 to 10000: nothing can fall by more than 100%";
+    else if (!within({bytes, speed}, 1, 1e24))
+        wrong = "--bytes and --speed must lie between 1 and 1e24";
     if (!wrong.empty()) {
         eprint("{}", wrong);
         return 2;

@@ -43,7 +43,8 @@ inline double endless_sum(double first, double ratio) {
 /// 1 + 1/2^alpha + ... + 1/n^alpha. The small terms come first, because that keeps the rounding error small.
 inline double harmonic(i64 n, double alpha = 1) {
     double sum = 0;
-    for (i64 k = n; k >= 1; --k) sum += alpha == 1 ? 1 / static_cast<double>(k) : std::pow(static_cast<double>(k), -alpha);
+    for (i64 k = n; k >= 1; --k)
+        sum += alpha == 1 ? 1 / static_cast<double>(k) : std::pow(static_cast<double>(k), -alpha);
     return sum;
 }
 
@@ -53,7 +54,8 @@ inline double harmonic_shortcut(double n) { return std::log(n) + EULER; }
 // ---------------------------------------------------------------- lists that grow step by step
 
 /// The start value and the next `steps` values of x = f(x).
-template <class F> List iterate(double x, int steps, F f) {
+template <class F>
+List iterate(double x, int steps, F f) {
     List out{x};
     for (int i = 0; i < steps; ++i) out.push_back(x = f(x));
     return out;
@@ -87,7 +89,8 @@ inline List moving_sum(const List& x, std::size_t w) {
 /// How much a counter grew, although its process may have restarted: after a fall it began again at 0.
 inline double increase(const List& counter) {
     double sum = 0;
-    for (std::size_t i = 1; i < counter.size(); ++i) sum += counter[i] >= counter[i - 1] ? counter[i] - counter[i - 1] : counter[i];
+    for (std::size_t i = 1; i < counter.size(); ++i)
+        sum += counter[i] >= counter[i - 1] ? counter[i] - counter[i - 1] : counter[i];
     return sum;
 }
 

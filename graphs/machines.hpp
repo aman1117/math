@@ -100,7 +100,10 @@ class WordMachine {
     void add(const std::string& text, int back) {
         std::array<int, 256> none{};
         none.fill(-1);
-        tree_.push_back(none), text_.push_back(text), back_.push_back(back), found_.emplace_back();
+        tree_.push_back(none);
+        text_.push_back(text);
+        back_.push_back(back);
+        found_.emplace_back();
     }
     std::vector<std::array<int, 256>> tree_, next_;
     std::vector<std::string> text_;
@@ -184,7 +187,10 @@ class TextPattern {
         std::vector<int> now = start();
         Answer a;
         a.steps = static_cast<lab::i64>(now.size());
-        for (const char c : text) now = next(now, c), a.steps += static_cast<lab::i64>(now.size());
+        for (const char c : text) {
+            now = next(now, c);
+            a.steps += static_cast<lab::i64>(now.size());
+        }
         a.fits = accepts(now);
         return a;
     }
@@ -204,7 +210,8 @@ class TextPattern {
             const int v = open.back();
             open.pop_back();
             if (in[v]) continue;
-            in[v] = 1, set.push_back(v);
+            in[v] = 1;
+            set.push_back(v);
             const Place& p = places_[v];
             if (p.kind != Place::Step) continue;
             if (p.b >= 0) open.push_back(p.b);
@@ -215,7 +222,9 @@ class TextPattern {
     }
     bool sees(char c) const { return at_ < p_.size() && p_[at_] == c; }
     void refuse(char c, const std::string& unknown) const {
-        if (unknown.find(c) != std::string::npos) throw std::invalid_argument(std::string("this small engine does not know ") + c + ", only letters . [a-z] | ( ) * + ?");
+        if (unknown.find(c) != std::string::npos)
+            throw std::invalid_argument(std::string("this small engine does not know ") + c +
+                                        ", only letters . [a-z] | ( ) * + ?");
     }
     /// Puts a place in front of the part that begins at `where`. The arrows inside this part move with it.
     /// Arrows from earlier places that end at `where` now lead to the new place, and that is right.
@@ -266,7 +275,8 @@ class TextPattern {
         }
         if (c == '*' || c == '+' || c == '?') throw std::invalid_argument("nothing to repeat");
         refuse(c, "\\{}^$");
-        if (c == '.') allowed.set();
+        if (c == '.')
+            allowed.set();
         else if (c == '[') {
             const bool others = sees('^');
             at_ += others;

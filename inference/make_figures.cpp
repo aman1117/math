@@ -17,7 +17,9 @@ const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8
 
 void save(Figure& fig, const std::string& name) { fig.save("inference/images/" + name + ".svg"); }
 
-double bell(double x, double middle, double sd) { return std::exp(-std::pow((x - middle) / sd, 2) / 2) / (sd * std::sqrt(2 * std::numbers::pi)); }
+double bell(double x, double middle, double sd) {
+    return std::exp(-std::pow((x - middle) / sd, 2) / 2) / (sd * std::sqrt(2 * std::numbers::pi));
+}
 
 /// n + 1 points from lo to hi.
 Values grid(double lo, double hi, int n) {
@@ -25,7 +27,8 @@ Values grid(double lo, double hi, int n) {
     for (int i = 0; i <= n; ++i) x.push_back(lo + (hi - lo) * i / n);
     return x;
 }
-template <class F> Values map(const Values& x, F fn) {
+template <class F>
+Values map(const Values& x, F fn) {
     Values y;
     for (const double v : x) y.push_back(fn(v));
     return y;
@@ -40,10 +43,18 @@ void fig_null_world() {
     Axes& a = *ax[0];
     Values k, ways;
     std::vector<std::string> cs, names;
-    for (int i = 0; i <= 10; ++i) k.push_back(i), ways.push_back(choose(10, i)), cs.push_back(i <= 1 || i >= 9 ? RED : BLUE), names.push_back(f("{}", i));
+    for (int i = 0; i <= 10; ++i) {
+        k.push_back(i);
+        ways.push_back(choose(10, i));
+        cs.push_back(i <= 1 || i >= 9 ? RED : BLUE);
+        names.push_back(f("{}", i));
+    }
     a.bar(k, ways, 0.8, colors(cs));
-    for (int i = 0; i <= 10; ++i) a.text(i, ways[static_cast<std::size_t>(i)] + 5, f("{:g}", ways[static_cast<std::size_t>(i)]), ha("center"), fontsize(10), color(cs[static_cast<std::size_t>(i)]));
-    a.annotate("9 of 10, or even\nmore extreme:\n10 + 1", {9.4, 24}, {9.2, 150}, ha("center"), fontsize(10), color(RED));
+    for (int i = 0; i <= 10; ++i)
+        a.text(i, ways[static_cast<std::size_t>(i)] + 5, f("{:g}", ways[static_cast<std::size_t>(i)]), ha("center"),
+               fontsize(10), color(cs[static_cast<std::size_t>(i)]));
+    a.annotate("9 of 10, or even\nmore extreme:\n10 + 1", {9.4, 24}, {9.2, 150}, ha("center"), fontsize(10),
+               color(RED));
     a.annotate("the same on the\nother side: 1 + 10", {0.6, 24}, {0.9, 150}, ha("center"), fontsize(10), color(RED));
     a.set_xticks(k, names);
     a.set_ylim(0, 285);
@@ -54,7 +65,10 @@ void fig_null_world() {
     Axes& b = *ax[1];
     Generator rng(0);
     Values none, real;
-    for (int i = 0; i < 10000; ++i) none.push_back(two_sided(rng.standard_normal())), real.push_back(two_sided(rng.standard_normal() + 1.5));
+    for (int i = 0; i < 10000; ++i) {
+        none.push_back(two_sided(rng.standard_normal()));
+        real.push_back(two_sided(rng.standard_normal() + 1.5));
+    }
     const Histogram h = histogram(none, 20, 0, 1), g = histogram(real, 20, 0, 1);
     Values middle;
     std::vector<std::string> bars(20, BLUE);
@@ -62,11 +76,15 @@ void fig_null_world() {
     for (int i = 0; i < 20; ++i) middle.push_back(0.025 + 0.05 * i);
     b.bar(middle, h.counts, 0.044, colors(bars), zorder(1));
     Values xs = {0}, ys = {g.counts[0]};
-    for (std::size_t i = 0; i < 20; ++i) xs.push_back(g.edges[i + 1]), ys.push_back(g.counts[i]);
+    for (std::size_t i = 0; i < 20; ++i) {
+        xs.push_back(g.edges[i + 1]);
+        ys.push_back(g.counts[i]);
+    }
     b.step(xs, ys, where("pre"), color(ORANGE), lw(2.2), zorder(2));
     b.text(0.16, 1500, "a real effect: small p-values are common", fontsize(10.5), color(ORANGE), bold());
     b.text(0.33, 640, "no effect: every p-value is equally likely", fontsize(10.5), color(BLUE), bold());
-    b.annotate(f("false alarms: {:.0f} of 10,000", h.counts[0]), {0.045, 330}, {0.14, 950}, ha("left"), fontsize(10), color(RED));
+    b.annotate(f("false alarms: {:.0f} of 10,000", h.counts[0]), {0.045, 330}, {0.14, 950}, ha("left"), fontsize(10),
+               color(RED));
     b.set_xticks({0, 0.05, 0.2, 0.4, 0.6, 0.8, 1});
     b.set_xlim(0, 1);
     b.set_ylim(0, 3500);
@@ -123,7 +141,9 @@ void fig_power() {
         for (double e = 3; e <= 10; e += 0.05) v.push_back(std::pow(2, e));
         return v;
     }();
-    const auto power = [&](double effect) { return map(n, [&](double runs) { return power_of(effect / std::sqrt(50 / runs)); }); };
+    const auto power = [&](double effect) {
+        return map(n, [&](double runs) { return power_of(effect / std::sqrt(50 / runs)); });
+    };
     b.axhline(0.8, color(GREY), ls(":"), lw(1.4));
     b.plot(n, power(2), color(GREEN), lw(2.4));
     b.plot(n, power(1), color(ORANGE), lw(2.4));
@@ -152,11 +172,13 @@ void fig_pairs() {
     Axes& a = *ax[0];
     a.axis_off();
     a.set_aspect_equal();
-    const auto cells = [&](int from, int count, const std::string& face, const std::string& edge, const std::string& mark) {
+    const auto cells = [&](int from, int count, const std::string& face, const std::string& edge,
+                           const std::string& mark) {
         for (int i = from; i < from + count; ++i) {
             const double x = i % 10, y = 4 - i / 10;
             a.rect(x + 0.06, y + 0.06, 0.88, 0.88, fc(face), ec(edge), lw(1));
-            if (!mark.empty()) a.text(x + 0.5, y + 0.48, mark, ha("center"), va("center"), fontsize(12), color("white"), bold());
+            if (!mark.empty())
+                a.text(x + 0.5, y + 0.48, mark, ha("center"), va("center"), fontsize(12), color("white"), bold());
         }
     };
     cells(0, 30, PALE_GREY, "#bbbbbb", "");
@@ -178,7 +200,9 @@ void fig_pairs() {
     Values n, pairs, groups;
     for (const int q : {60, 100, 150, 225, 340, 470, 700, 950, 1250, 1700}) {
         const Found found = how_often_found(truth, q, 4000, rng);
-        n.push_back(q), pairs.push_back(found.as_pairs), groups.push_back(found.as_groups);
+        n.push_back(q);
+        pairs.push_back(found.as_pairs);
+        groups.push_back(found.as_groups);
     }
     b.axhline(0.8, color(GREY), ls(":"), lw(1.4));
     b.plot(n, pairs, "o-", color(GREEN), lw(2.2), ms(6));
@@ -210,7 +234,9 @@ void fig_clusters() {
             a.rect(v + 0.05, y + 0.08, 0.86, 0.7, fc(click ? GREEN : PALE_GREY), ec(click ? GREEN : "#bbbbbb"), lw(1));
         }
         const double off = clicks[u] - 0.25 * views[u];
-        a.text(10.5, y + 0.42, f("{:g} − 25% of {:g} = {}{:g}", clicks[u], views[u], off < 0 ? "−" : "+", std::abs(off)), va("center"), fontsize(11), color(off < 0 ? RED : GREEN));
+        a.text(10.5, y + 0.42,
+               f("{:g} − 25% of {:g} = {}{:g}", clicks[u], views[u], off < 0 ? "−" : "+", std::abs(off)), va("center"),
+               fontsize(11), color(off < 0 ? RED : GREEN));
     }
     a.set_xlim(-2, 16.4);
     a.set_ylim(-0.1, 4.1);
@@ -249,7 +275,8 @@ void fig_cuped() {
     a.plot({0.2, 7.8}, {line(0.2), line(7.8)}, color(ORANGE), lw(2));
     for (std::size_t i = 0; i < 4; ++i) a.plot({x[i], x[i]}, {line(x[i]), y[i]}, color(GREEN), lw(5), zorder(2.5));
     a.plot(x, y, "o", color(BLUE), ms(10), zorder(3));
-    a.text(4.15, 3.55, "what last month\npredicts: slope 0.9", ha("left"), va("top"), fontsize(10.5), color(ORANGE), bold());
+    a.text(4.15, 3.55, "what last month\npredicts: slope 0.9", ha("left"), va("top"), fontsize(10.5), color(ORANGE),
+           bold());
     a.annotate("what is left\n(green)", {5.06, 5.65}, {3.1, 6.6}, ha("center"), fontsize(10.5), color(GREEN));
     a.set_xlim(0, 8);
     a.set_ylim(0.5, 8);
@@ -261,8 +288,12 @@ void fig_cuped() {
     const Values t = grid(-0.15, 1.95, 100);
     const auto left = [&](double v) { return variance(y) - 2 * v * covariance(x, y) + v * v * variance(x); };
     b.plot(t, map(t, left), color(BLUE), lw(2.4));
-    const auto dot = [&](double at, const std::string& c) { b.plot({at}, {left(at)}, "o", color(c), ms(10), zorder(3)); };
-    dot(0, RED), dot(1, ORANGE), dot(theta, GREEN);
+    const auto dot = [&](double at, const std::string& c) {
+        b.plot({at}, {left(at)}, "o", color(c), ms(10), zorder(3));
+    };
+    dot(0, RED);
+    dot(1, ORANGE);
+    dot(theta, GREEN);
     b.text(0.1, 4.3, "subtract nothing: 4.25", fontsize(10.5), color(RED), va("center"), bold());
     b.text(1.22, 0.25, "subtract X: 0.25", ha("left"), va("center"), fontsize(10.5), color(ORANGE), bold());
     b.text(0.70, 0.20, "subtract 0.9 X: 0.20", ha("right"), va("center"), fontsize(10.5), color(GREEN), bold());
@@ -286,13 +317,18 @@ void fig_strata() {
     Values luck, fixed;
     for (int s = 0; s < 20000; ++s) {
         double a = 0, b = 0;
-        for (int i = 0; i < 20; ++i) a += (rng.random() < 0.5 ? read() : write()) / 20, b += (i % 2 ? read() : write()) / 20;
-        luck.push_back(a), fixed.push_back(b);
+        for (int i = 0; i < 20; ++i) {
+            a += (rng.random() < 0.5 ? read() : write()) / 20;
+            b += (i % 2 ? read() : write()) / 20;
+        }
+        luck.push_back(a);
+        fixed.push_back(b);
     }
     const Values edges = grid(10, 60, 100);
     ax.hist(luck, edges, color(BLUE), alpha(0.85));
     ax.hist(fixed, edges, color(GREEN), alpha(0.85));
-    ax.text(37.6, 4150, f("always 10 reads and 10 writes: 35 ± {:.2f} ms", std_dev(fixed)), fontsize(11), color(GREEN), bold());
+    ax.text(37.6, 4150, f("always 10 reads and 10 writes: 35 ± {:.2f} ms", std_dev(fixed)), fontsize(11), color(GREEN),
+            bold());
     ax.text(42.5, 900, f("20 random requests: 35 ± {:.2f} ms", std_dev(luck)), fontsize(11), color(BLUE), bold());
     ax.set_xlim(12, 62);
     ax.set_ylim(0, 4900);
@@ -310,8 +346,12 @@ void fig_chi_square() {
     const auto counts = [&](Axes& a, const Values& seen, const std::string& c, const std::string& title) {
         a.bar(Values{1, 2, 3, 4}, seen, 0.7, color(c));
         a.axhline(10, color("black"), ls("--"), lw(1.4));
-        for (std::size_t i = 0; i < 4; ++i) a.text(static_cast<double>(i + 1), seen[i] == 9 ? 10.5 : seen[i] + 0.5, f("{:g}", seen[i]), ha("center"), fontsize(10.5));  // not on the dashed line
-        for (std::size_t i = 0; i < 4; ++i) a.text(static_cast<double>(i + 1), 1.2, f("{:g}", std::pow(seen[i] - 10, 2) / 10), ha("center"), fontsize(10), color("white"), bold());
+        for (std::size_t i = 0; i < 4; ++i)
+            a.text(static_cast<double>(i + 1), seen[i] == 9 ? 10.5 : seen[i] + 0.5, f("{:g}", seen[i]), ha("center"),
+                   fontsize(10.5));  // not on the dashed line
+        for (std::size_t i = 0; i < 4; ++i)
+            a.text(static_cast<double>(i + 1), 1.2, f("{:g}", std::pow(seen[i] - 10, 2) / 10), ha("center"),
+                   fontsize(10), color("white"), bold());
         a.set_ylim(0, 29);
         a.set_xticks({1, 2, 3, 4});
         a.set_xlabel("server");
@@ -332,15 +372,24 @@ void fig_chi_square() {
     }
     const double limit = chi_square_limit(3, 0.05);
     int above = 0;
-    for (const double v : sums) (v > limit ? loud : quiet).push_back(v), above += v > limit;
+    for (const double v : sums) {
+        (v > limit ? loud : quiet).push_back(v);
+        above += v > limit;
+    }
     const Values edges = grid(-0.1, 19.9, 25);  // the sums are 0, 0.2, 0.4, ...: four of them in each bar
     c.hist(quiet, edges, color(PALE), ec(BLUE), lw(0.6));
     c.hist(loud, edges, color(RED), ec(RED), lw(0.6));
     const Values x = grid(0.02, 20, 300);
-    c.plot(x, map(x, [&](double v) { return 0.8 * throws * std::sqrt(v) * std::exp(-v / 2) / (std::sqrt(2 * std::numbers::pi)); }), color(ORANGE), lw(2.2));
+    c.plot(x,
+           map(x,
+               [&](double v) {
+                   return 0.8 * throws * std::sqrt(v) * std::exp(-v / 2) / (std::sqrt(2 * std::numbers::pi));
+               }),
+           color(ORANGE), lw(2.2));
     c.text(3.7, 17600, "chi-square curve, 3 degrees of freedom", fontsize(10.5), color(ORANGE), bold());
     c.annotate("this hash: 1.0", {1.0, 18900}, {5.2, 21200}, ha("center"), fontsize(10.5), color(BLUE));
-    c.annotate(f("above 7.8: {:.1f}% of the fair hashes", 100.0 * above / throws), {8.8, 1400}, {12.6, 6000}, ha("center"), fontsize(10.5), color(RED));
+    c.annotate(f("above 7.8: {:.1f}% of the fair hashes", 100.0 * above / throws), {8.8, 1400}, {12.6, 6000},
+               ha("center"), fontsize(10.5), color(RED));
     c.text(19.6, 3400, "30 is far outside →", ha("right"), fontsize(10.5), color(RED));
     c.set_xlim(0, 20);
     c.set_ylim(0, 23000);
@@ -385,7 +434,8 @@ void fig_many_tests() {
     b.plot(place, map(place, [](double k) { return 0.05 / (21 - k); }), color(BLUE), lw(2.2));
     b.plot(place, Values(8, 0.0025), color(BLUE), ls("--"), lw(1.4));
     for (std::size_t i = 0; i < 8; ++i)
-        b.plot({static_cast<double>(i + 1)}, {sorted[i].first}, sorted[i].second ? "o" : "X", color(sorted[i].second ? GREEN : RED), ms(11), zorder(3));
+        b.plot({static_cast<double>(i + 1)}, {sorted[i].first}, sorted[i].second ? "o" : "X",
+               color(sorted[i].second ? GREEN : RED), ms(11), zorder(3));
     b.text(1, 0.058, "5% for everybody", fontsize(10.5), color(GREY));
     b.text(8, 0.0245, "Benjamini–Hochberg", ha("right"), fontsize(10.5), color(ORANGE), bold());
     b.text(8, 0.0043, "Holm", ha("right"), fontsize(10.5), color(BLUE), bold());
@@ -416,14 +466,17 @@ void fig_peeking() {
     for (int t = 0; t < shown; ++t) {
         const Values z = watch(20, 0, rng);
         const int stop = first_stop(z, usual);
-        crossed += stop > 0, at_the_end += std::abs(z.back()) > usual.back();
+        crossed += stop > 0;
+        at_the_end += std::abs(z.back()) > usual.back();
         if (!stop) {
             a.plot(days, z, color("#9db8de"), lw(0.9), zorder(1));
             continue;
         }
         const auto cut = static_cast<std::ptrdiff_t>(stop);
-        a.plot(Values(days.begin() + cut - 1, days.end()), Values(z.begin() + cut - 1, z.end()), color("#e9a9a9"), lw(1), zorder(1.5));  // nobody looks any more
-        a.plot(Values(days.begin(), days.begin() + cut), Values(z.begin(), z.begin() + cut), color(RED), lw(1.7), zorder(2));
+        a.plot(Values(days.begin() + cut - 1, days.end()), Values(z.begin() + cut - 1, z.end()), color("#e9a9a9"),
+               lw(1), zorder(1.5));  // nobody looks any more
+        a.plot(Values(days.begin(), days.begin() + cut), Values(z.begin(), z.begin() + cut), color(RED), lw(1.7),
+               zorder(2));
         a.plot({static_cast<double>(stop)}, {z[static_cast<std::size_t>(stop - 1)]}, "o", color(RED), ms(7), zorder(3));
     }
     a.axhline(1.96, color("black"), ls("--"), lw(1.3));
@@ -443,7 +496,8 @@ void fig_peeking() {
     const Values some = {1, 2, 3, 5, 10, 20, 50, 100};
     for (const double k : some) {
         int alarms = 0;
-        for (int t = 0; t < 4000; ++t) alarms += first_stop(watch(static_cast<int>(k), 0, rng), same_limit(static_cast<int>(k))) > 0;
+        for (int t = 0; t < 4000; ++t)
+            alarms += first_stop(watch(static_cast<int>(k), 0, rng), same_limit(static_cast<int>(k))) > 0;
         simulated.push_back(alarms / 4000.0);
         honest.push_back(stopped_by(pocock(static_cast<int>(k))).back());
     }
@@ -473,7 +527,8 @@ void fig_random_groups() {
     a.set_aspect_equal();
     const auto user = [&](double x, double y, double orders, bool heavy) {
         a.circle(x, y, heavy ? 0.46 : 0.3, fc(heavy ? ORANGE : PALE_ORANGE), ec(ORANGE), lw(1.4));
-        a.text(x, y - 0.02, f("{:g}", orders), ha("center"), va("center"), fontsize(heavy ? 12 : 10.5), color(heavy ? "white" : "black"), bold());
+        a.text(x, y - 0.02, f("{:g}", orders), ha("center"), va("center"), fontsize(heavy ? 12 : 10.5),
+               color(heavy ? "white" : "black"), bold());
     };
     const auto group = [&](double x, const std::string& name, const std::string& mean) {
         a.rect(x, 0, 4.4, 1.35, fc("#f7f7f7"), ec("#bbbbbb"), lw(1.2), rounding(0.15));
@@ -486,8 +541,11 @@ void fig_random_groups() {
     user(3.75, 0.68, 3, false);
     user(5.85, 0.68, 10, true);
     for (int i = 0; i < 3; ++i) user(6.9 + 0.98 * i, 0.68, 2, false);
-    a.text(4.8, 2.35, "Every user gains exactly 1 order. The comparison says 5.", ha("center"), fontsize(11), color(RED), bold());
-    a.text(4.8, -1.15, "dark: heavy users (10 orders, 11 with the feature)\nlight: light users (2 orders, 3 with the feature)", ha("center"), va("center"), fontsize(10.5), color(GREY));
+    a.text(4.8, 2.35, "Every user gains exactly 1 order. The comparison says 5.", ha("center"), fontsize(11),
+           color(RED), bold());
+    a.text(4.8, -1.15,
+           "dark: heavy users (10 orders, 11 with the feature)\nlight: light users (2 orders, 3 with the feature)",
+           ha("center"), va("center"), fontsize(10.5), color(GREY));
     a.set_xlim(-0.2, 9.8);
     a.set_ylim(-1.7, 2.8);
     a.set_title("The users choose their group");
@@ -495,7 +553,8 @@ void fig_random_groups() {
     Axes& b = *ax[1];
     const Values difference = {-7, -3, 1, 5, 9}, splits = {1, 16, 36, 16, 1};
     b.bar(difference, splits, 3, colors({BLUE, BLUE, GREEN, BLUE, BLUE}));
-    for (std::size_t i = 0; i < 5; ++i) b.text(difference[i], splits[i] + 0.8, f("{:g}", splits[i]), ha("center"), fontsize(10.5));
+    for (std::size_t i = 0; i < 5; ++i)
+        b.text(difference[i], splits[i] + 0.8, f("{:g}", splits[i]), ha("center"), fontsize(10.5));
     b.text(1, 41.2, "average of all 70 splits: +1, the truth", fontsize(10.5), color(GREEN), bold(), ha("center"));
     b.set_ylim(0, 45);
     b.set_xticks(difference, {"−7", "−3", "+1", "+5", "+9"});
@@ -520,8 +579,12 @@ void fig_interference() {
         one(old_app >= 0 && new_app >= 0 ? x - 0.45 : x, old_app, GREY, "old app");
         one(old_app >= 0 && new_app >= 0 ? x + 0.45 : x, new_app, BLUE, "new app");
     };
-    pair(0, 0.5, -1), pair(2.6, 0.2, 0.8), pair(5.2, -1, 0.5);
-    ax.set_xticks({0, 2.6, 5.2}, {"before: everybody\nhas the old app", "the test: 10 riders with the old app,\n10 riders with the new one", "after: everybody\nhas the new app"});
+    pair(0, 0.5, -1);
+    pair(2.6, 0.2, 0.8);
+    pair(5.2, -1, 0.5);
+    ax.set_xticks({0, 2.6, 5.2}, {"before: everybody\nhas the old app",
+                                  "the test: 10 riders with the old app,\n10 riders with the new one",
+                                  "after: everybody\nhas the new app"});
     ax.set_xlim(-1.1, 6.3);
     ax.set_ylim(0, 0.98);
     ax.yformat(percent);
@@ -543,10 +606,14 @@ void fig_beliefs() {
         a.plot(x, y, color(c), lw(2.3));
     };
     const Beta flat, few = flat.after(3, 1), many = flat.after(30, 10);
-    curve(flat, GREY), curve(few, ORANGE), curve(many, BLUE);
+    curve(flat, GREY);
+    curve(few, ORANGE);
+    curve(many, BLUE);
     a.text(0.02, 1.12, "before: every rate is possible", fontsize(10.5), color(GREY), bold());
-    a.text(0.40, 2.25, f("after 3 of 4:\n{:.0f}% ± {:.0f}", 100 * few.mean(), 100 * few.sd()), ha("center"), fontsize(10.5), color(ORANGE), bold());
-    a.text(0.55, 5.1, f("after 30 of 40:\n{:.0f}% ± {:.0f}", 100 * many.mean(), 100 * many.sd()), ha("center"), fontsize(10.5), color(BLUE), bold());
+    a.text(0.40, 2.25, f("after 3 of 4:\n{:.0f}% ± {:.0f}", 100 * few.mean(), 100 * few.sd()), ha("center"),
+           fontsize(10.5), color(ORANGE), bold());
+    a.text(0.55, 5.1, f("after 30 of 40:\n{:.0f}% ± {:.0f}", 100 * many.mean(), 100 * many.sd()), ha("center"),
+           fontsize(10.5), color(BLUE), bold());
     a.set_xlim(0, 1);
     a.set_ylim(0, 6.6);
     a.set_yticks({});
@@ -559,9 +626,13 @@ void fig_beliefs() {
     Generator rng(0);
     const Restaurants town(2000, rng);
     const std::vector<std::size_t> by_raw = town.ranking(false), by_pulled = town.ranking(true);
-    const auto dots = [&](std::vector<std::size_t>::const_iterator from, std::vector<std::size_t>::const_iterator to, const std::string& c, double size, double z) {
+    const auto dots = [&](std::vector<std::size_t>::const_iterator from, std::vector<std::size_t>::const_iterator to,
+                          const std::string& c, double size, double z) {
         Values n, y;
-        for (; from != to; ++from) n.push_back(town.reviews[*from] * std::exp(rng.uniform(-0.12, 0.12))), y.push_back(town.raw[*from]);  // spread equal dots a little
+        for (; from != to; ++from) {
+            n.push_back(town.reviews[*from] * std::exp(rng.uniform(-0.12, 0.12)));
+            y.push_back(town.raw[*from]);
+        }  // spread equal dots a little
         b.scatter(n, y, color(c), ms(size), alpha(size > 4 ? 0.95 : 0.6), zorder(z));
     };
     dots(by_raw.begin() + 20, by_raw.end(), "#9db8de", 3.5, 1);
@@ -569,7 +640,8 @@ void fig_beliefs() {
     dots(by_pulled.begin(), by_pulled.begin() + 20, GREEN, 6, 3);
     b.axhline(3.8, color("black"), ls("--"), lw(1.2));
     b.text(13, 4.93, "red: the 20 best averages", fontsize(10.5), color(RED), bold(), va("center"));
-    b.text(13, 4.70, "green: the 20 best with 20 reviews of 3.8 added", fontsize(10.5), color(GREEN), bold(), va("center"));
+    b.text(13, 4.70, "green: the 20 best with 20 reviews of 3.8 added", fontsize(10.5), color(GREEN), bold(),
+           va("center"));
     b.text(480, 3.0, "dashed: average of the town, 3.8", ha("right"), fontsize(10.5), va("center"));
     b.set_xscale("log");
     b.set_xlim(1.6, 620);

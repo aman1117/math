@@ -38,10 +38,13 @@ int main(int argc, char** argv) {
             checks = {"tools/docs_check"};
         } else {
             for (const auto& e : fs::directory_iterator(repo_path(module)))
-                if (e.path().filename().string().ends_with("_check.cpp")) checks.push_back(module + "/" + e.path().stem().string());
-            std::sort(checks.begin(), checks.end(), [](const std::string& a, const std::string& b) {  // gradient checks first
-                return std::pair(a.find("gradient_check") == std::string::npos, a) < std::pair(b.find("gradient_check") == std::string::npos, b);
-            });
+                if (e.path().filename().string().ends_with("_check.cpp"))
+                    checks.push_back(module + "/" + e.path().stem().string());
+            std::sort(checks.begin(), checks.end(),
+                      [](const std::string& a, const std::string& b) {  // gradient checks first
+                          return std::pair(a.find("gradient_check") == std::string::npos, a) <
+                                 std::pair(b.find("gradient_check") == std::string::npos, b);
+                      });
         }
         if (checks.empty()) {
             print("{:18} {:42} MISSING", module, "-");
@@ -59,7 +62,8 @@ int main(int argc, char** argv) {
             if (!ok && r.exit_code != 1) print("{} stopped early: exit code {}\n", c, r.exit_code);
             print("{:18} {:42} {}  ({:.1f} s)", module, c, ok ? "PASSED" : "FAILED", r.seconds);
             std::fflush(stdout);
-            passed += ok, ++total;
+            passed += ok;
+            ++total;
         }
     }
     print("\n{}/{} checks passed", passed, total);

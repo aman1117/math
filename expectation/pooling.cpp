@@ -27,7 +27,8 @@ int main(int argc, char** argv) {
     Generator rng(0);
 
     print("1. The total load of n servers. Each has mean 100 and standard deviation 30.\n");
-    print("{:>8s} | {:>10s} {:>12s} {:>10s} | {:>22s}", "servers", "mean", "independent", "√n rule", "one common cause");
+    print("{:>8s} | {:>10s} {:>12s} {:>10s} | {:>22s}", "servers", "mean", "independent", "√n rule",
+          "one common cause");
     for (const i64 n : {1, 4, 16, 100}) {
         ArrD apart({minutes}), together({minutes});
         for (i64 t = 0; t < minutes; ++t) {
@@ -35,7 +36,8 @@ int main(int argc, char** argv) {
             together[t] = static_cast<double>(n) * rng.normal(100, 30);  // everybody has the same good or bad minute
         }
         const double m = 100.0 * static_cast<double>(n), rule = 30 * std::sqrt(static_cast<double>(n));
-        print("{:>8d} | {:>10,.0f} {:>5.0f} ({:>4.1%}) {:>10.0f} | {:>13,.0f} ({:>4.1%})", n, m, stddev(apart), stddev(apart) / m, rule, stddev(together), stddev(together) / m);
+        print("{:>8d} | {:>10,.0f} {:>5.0f} ({:>4.1%}) {:>10.0f} | {:>13,.0f} ({:>4.1%})", n, m, stddev(apart),
+              stddev(apart) / m, rule, stddev(together), stddev(together) / m);
     }
     print("\n   Independent swings partly cancel: 100 times the load, but only 10 times the swing.");
     print("   Swings with a common cause (everyone watches the same match) don't cancel at all.\n");

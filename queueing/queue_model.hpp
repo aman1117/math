@@ -60,13 +60,18 @@ inline double erlang_c(int servers, double busy) {
     return b / (1 - busy / servers * (1 - b));
 }
 
-inline double pool_wait(int servers, double busy, double service = 1) { return erlang_c(servers, busy) * service / (servers - busy); }
+inline double pool_wait(int servers, double busy, double service = 1) {
+    return erlang_c(servers, busy) * service / (servers - busy);
+}
 
 /// The smallest pool in which at most this share of the requests has to wait.
 inline int smallest_pool(double busy, double may_wait) {
     int c = static_cast<int>(busy) + 1;
     double b = erlang_b(c, busy);
-    while (b / (1 - busy / c * (1 - b)) > may_wait) ++c, b = busy * b / (c + busy * b);  // one more server: one more step
+    while (b / (1 - busy / c * (1 - b)) > may_wait) {
+        ++c;
+        b = busy * b / (c + busy * b);
+    }  // one more server: one more step
     return c;
 }
 
@@ -120,7 +125,8 @@ inline std::vector<double> fifo_waits(const Traffic& t, int servers = 1) {
 /// the smallest key: the number of the request means oldest first, minus the number newest first, the
 /// service time shortest first.
 inline std::vector<double> waits_by_key(const Traffic& t, const std::vector<double>& key) {
-    std::priority_queue<std::pair<double, std::size_t>, std::vector<std::pair<double, std::size_t>>, std::greater<>> line;
+    std::priority_queue<std::pair<double, std::size_t>, std::vector<std::pair<double, std::size_t>>, std::greater<>>
+        line;
     std::vector<double> wait(t.size());
     double now = 0;
     for (std::size_t next = 0; next < t.size() || !line.empty();) {
@@ -150,9 +156,9 @@ inline std::vector<double> departures(const Traffic& t, const std::vector<double
 /// A diary of the number of requests inside. It only sees moments of arrival and departure, not who came or
 /// left, so it can check Little's law independently of the waiting times.
 struct Diary {
-    std::vector<double> time;    ///< time[n]: how long exactly n requests were inside
-    std::vector<i64> up, down;   ///< up[n]: steps from n to n + 1; down[n]: steps from n + 1 to n
-    double span = 0, area = 0;   ///< length of the diary; number inside, added up over the time
+    std::vector<double> time;   ///< time[n]: how long exactly n requests were inside
+    std::vector<i64> up, down;  ///< up[n]: steps from n to n + 1; down[n]: steps from n + 1 to n
+    double span = 0, area = 0;  ///< length of the diary; number inside, added up over the time
 
     double average() const { return area / span; }
     double share(std::size_t n) const { return n < time.size() ? time[n] / span : 0; }
@@ -163,19 +169,31 @@ inline Diary watch(std::vector<double> arrive, std::vector<double> leave) {
     std::sort(arrive.begin(), arrive.end());
     std::sort(leave.begin(), leave.end());
     Diary d;
-    d.time.assign(2, 0), d.up.assign(2, 0), d.down.assign(2, 0);
+    d.time.assign(2, 0);
+    d.up.assign(2, 0);
+    d.down.assign(2, 0);
     std::size_t in = 0, out = 0;
     double now = 0;
     while (out < leave.size()) {
-        const bool arrival = in == out || (in < arrive.size() && arrive[in] < leave[out]);  // nobody can leave an empty room
+        const bool arrival =
+            in == out || (in < arrive.size() && arrive[in] < leave[out]);  // nobody can leave an empty room
         const double next = arrival ? arrive[in] : leave[out];
         const std::size_t n = in - out;
         d.time[n] += next - now;
         d.area += static_cast<double>(n) * (next - now);
         now = next;
-        if (arrival) ++d.up[n], ++in;
-        else ++d.down[n - 1], ++out;
-        if (in - out >= d.time.size()) d.time.push_back(0), d.up.push_back(0), d.down.push_back(0);
+        if (arrival) {
+            ++d.up[n];
+            ++in;
+        } else {
+            ++d.down[n - 1];
+            ++out;
+        }
+        if (in - out >= d.time.size()) {
+            d.time.push_back(0);
+            d.up.push_back(0);
+            d.down.push_back(0);
+        }
     }
     d.span = now;
     return d;
@@ -189,7 +207,8 @@ class TokenBucket {
     TokenBucket(double rate, double burst) : rate_(rate), burst_(burst), tokens_(burst) {}
     double tokens(double now) const { return std::min(burst_, tokens_ + (now - last_) * rate_); }
     bool allow(double now) {
-        tokens_ = tokens(now), last_ = now;
+        tokens_ = tokens(now);
+        last_ = now;
         if (tokens_ < 1) return false;
         tokens_ -= 1;
         return true;
@@ -216,7 +235,8 @@ class Gcra {
 };
 
 /// Max-min fair shares: everybody gets the same level (times a weight), except those who want less.
-inline std::vector<double> fair_shares(double capacity, const std::vector<double>& demand, std::vector<double> weight = {}) {
+inline std::vector<double> fair_shares(double capacity, const std::vector<double>& demand,
+                                       std::vector<double> weight = {}) {
     if (weight.empty()) weight.assign(demand.size(), 1);
     std::vector<double> share(demand.size(), 0);
     std::vector<std::size_t> hungry(demand.size());
@@ -227,8 +247,12 @@ inline std::vector<double> fair_shares(double capacity, const std::vector<double
         const double level = capacity / weights;
         std::vector<std::size_t> rest;
         for (const std::size_t i : hungry) {
-            if (demand[i] > level * weight[i]) rest.push_back(i);
-            else share[i] = demand[i], capacity -= demand[i];  // satisfied: the others share what is left
+            if (demand[i] > level * weight[i])
+                rest.push_back(i);
+            else {
+                share[i] = demand[i];
+                capacity -= demand[i];
+            }  // satisfied: the others share what is left
         }
         if (rest.size() == hungry.size()) {
             for (const std::size_t i : hungry) share[i] = level * weight[i];

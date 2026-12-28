@@ -14,7 +14,8 @@ namespace {
 
 /// Turn the scientific form printed by std::to_chars ("1.234e-05") into the usual notation:
 /// plain decimals while the exponent is in [-4, 16), scientific outside.
-template <class F> std::string shortest(F x) {
+template <class F>
+std::string shortest(F x) {
     if (std::isnan(x)) return "nan";
     if (std::isinf(x)) return x > 0 ? "inf" : "-inf";
     char buf[64];
@@ -72,20 +73,24 @@ Spec parse(std::string_view s) {
         }
     }
     if (i < s.size() && (s[i] == '+' || s[i] == '-' || s[i] == ' ')) p.sign = s[i++];
-    if (i < s.size() && s[i] == '#') p.alt = true, ++i;
-    if (i < s.size() && s[i] == '0') p.zero = true, ++i;
+    if (i < s.size() && s[i] == '#') {
+        p.alt = true;
+        ++i;
+    }
+    if (i < s.size() && s[i] == '0') {
+        p.zero = true;
+        ++i;
+    }
     if (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) {
         p.width = 0;
-        while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i])))
-            p.width = p.width * 10 + (s[i++] - '0');
+        while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) p.width = p.width * 10 + (s[i++] - '0');
     }
     if (i < s.size() && (s[i] == ',' || s[i] == '_')) p.group = s[i++];
     if (i < s.size() && s[i] == '.') {
         ++i;
         if (i >= s.size() || !std::isdigit(static_cast<unsigned char>(s[i]))) bad(s);
         p.prec = 0;
-        while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i])))
-            p.prec = p.prec * 10 + (s[i++] - '0');
+        while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) p.prec = p.prec * 10 + (s[i++] - '0');
     }
     if (i < s.size()) p.type = s[i++];
     if (i != s.size()) bad(s);
@@ -113,10 +118,14 @@ std::string pad(const std::string& sign, const std::string& body, const Spec& p,
         return s;
     };
     switch (align) {
-        case '<': return sign + body + rep(gap);
-        case '^': return rep(gap / 2) + sign + body + rep(gap - gap / 2);
-        case '=': return sign + rep(gap) + body;
-        default: return rep(gap) + sign + body;
+        case '<':
+            return sign + body + rep(gap);
+        case '^':
+            return rep(gap / 2) + sign + body + rep(gap - gap / 2);
+        case '=':
+            return sign + rep(gap) + body;
+        default:
+            return rep(gap) + sign + body;
     }
 }
 
@@ -151,12 +160,24 @@ std::string format_float(double x, bool is_f32, const Spec& p) {
         const int prec = p.prec < 0 ? 6 : p.prec;
         switch (t) {
             case 'f':
-            case 'F': body = c_format(p.alt ? "%#.*f" : "%.*f", prec, x); break;
-            case 'e': body = c_format("%.*e", prec, x); break;
-            case 'E': body = c_format("%.*E", prec, x); break;
-            case 'g': body = c_format(p.alt ? "%#.*g" : "%.*g", prec, x); break;
-            case 'G': body = c_format("%.*G", prec, x); break;
-            case 'n': body = c_format("%.*g", prec, x); break;
+            case 'F':
+                body = c_format(p.alt ? "%#.*f" : "%.*f", prec, x);
+                break;
+            case 'e':
+                body = c_format("%.*e", prec, x);
+                break;
+            case 'E':
+                body = c_format("%.*E", prec, x);
+                break;
+            case 'g':
+                body = c_format(p.alt ? "%#.*g" : "%.*g", prec, x);
+                break;
+            case 'G':
+                body = c_format("%.*G", prec, x);
+                break;
+            case 'n':
+                body = c_format("%.*g", prec, x);
+                break;
             case 0:
                 if (p.prec < 0) {
                     body = is_f32 ? shortest(static_cast<float>(x)) : shortest(x);
@@ -179,7 +200,8 @@ std::string format_float(double x, bool is_f32, const Spec& p) {
                     }
                 }
                 break;
-            default: throw std::invalid_argument(std::string("bad float format type '") + t + "'");
+            default:
+                throw std::invalid_argument(std::string("bad float format type '") + t + "'");
         }
     }
     if (p.group) {
@@ -195,7 +217,9 @@ std::string format_int(bool neg, u64 mag, const Spec& p) {
     switch (p.type) {
         case 0:
         case 'd':
-        case 'n': digits = std::to_string(mag); break;
+        case 'n':
+            digits = std::to_string(mag);
+            break;
         case 'x':
         case 'X':
         case 'o':
@@ -209,8 +233,10 @@ std::string format_int(bool neg, u64 mag, const Spec& p) {
             if (p.alt) prefix = std::string("0") + p.type;
             break;
         }
-        case 'c': return pad("", utf8_encode(static_cast<char32_t>(mag)), p, '<');
-        default: throw std::invalid_argument(std::string("bad integer format type '") + p.type + "'");
+        case 'c':
+            return pad("", utf8_encode(static_cast<char32_t>(mag)), p, '<');
+        default:
+            throw std::invalid_argument(std::string("bad integer format type '") + p.type + "'");
     }
     if (p.group) digits = group_digits(digits, p.group, p.type == 'x' || p.type == 'b' ? 4 : 3);
     std::string sign = neg ? "-" : p.sign != '-' ? std::string(1, p.sign) : "";
@@ -226,9 +252,7 @@ std::string format_int(bool neg, u64 mag, const Spec& p) {
     return pad(sign + prefix, digits, p, '>');
 }
 
-bool is_float_type(char t) {
-    return t == 'f' || t == 'F' || t == 'e' || t == 'E' || t == 'g' || t == 'G' || t == '%';
-}
+bool is_float_type(char t) { return t == 'f' || t == 'F' || t == 'e' || t == 'E' || t == 'g' || t == 'G' || t == '%'; }
 
 }  // namespace
 
@@ -236,21 +260,26 @@ std::string repr(double x) { return shortest(x); }
 std::string repr(float x) { return shortest(x); }
 
 std::string repr(std::string_view s) {
-    const char q = (s.find('\'') != std::string_view::npos && s.find('"') == std::string_view::npos)
-                       ? '"'
-                       : '\'';
+    const char q = (s.find('\'') != std::string_view::npos && s.find('"') == std::string_view::npos) ? '"' : '\'';
     std::string r(1, q);
     for (const unsigned char c : s) {
-        if (c == '\n') r += "\\n";
-        else if (c == '\t') r += "\\t";
-        else if (c == '\r') r += "\\r";
-        else if (c == '\\') r += "\\\\";
-        else if (c == static_cast<unsigned char>(q)) r += '\\', r += static_cast<char>(c);
-        else if (c < 32 || c == 127) {
+        if (c == '\n')
+            r += "\\n";
+        else if (c == '\t')
+            r += "\\t";
+        else if (c == '\r')
+            r += "\\r";
+        else if (c == '\\')
+            r += "\\\\";
+        else if (c == static_cast<unsigned char>(q)) {
+            r += '\\';
+            r += static_cast<char>(c);
+        } else if (c < 32 || c == 127) {
             char b[8];
             std::snprintf(b, sizeof b, "\\x%02x", c);
             r += b;
-        } else r += static_cast<char>(c);
+        } else
+            r += static_cast<char>(c);
     }
     return r + q;
 }
@@ -274,8 +303,10 @@ std::string format_one(const Arg& a, std::string_view spec) {
         case Arg::UInt:
             if (is_float_type(p.type)) return format_float(static_cast<double>(a.u), false, p);
             return format_int(false, a.u, p);
-        case Arg::Float: return format_float(a.d, false, p);
-        case Arg::Float32: return format_float(a.d, true, p);
+        case Arg::Float:
+            return format_float(a.d, false, p);
+        case Arg::Float32:
+            return format_float(a.d, true, p);
     }
     return {};
 }
@@ -301,7 +332,10 @@ std::string vformat(std::string_view s, const Arg* args, std::size_t n) {
             bool as_repr = false;
             while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j]))) id += s[j++];
             const Arg& a = take(id);
-            if (j + 1 < s.size() && s[j] == '!' && s[j + 1] == 'r') as_repr = true, j += 2;
+            if (j + 1 < s.size() && s[j] == '!' && s[j + 1] == 'r') {
+                as_repr = true;
+                j += 2;
+            }
             if (j < s.size() && s[j] == ':') {
                 ++j;
                 while (j < s.size() && s[j] != '}') {
@@ -319,8 +353,10 @@ std::string vformat(std::string_view s, const Arg* args, std::size_t n) {
             }
             if (j >= s.size() || s[j] != '}')
                 throw std::invalid_argument("format: unbalanced '{' in '" + std::string(s) + "'");
-            if (as_repr && a.kind == Arg::Str) out += format_one(Arg(repr(a.s)), spec);
-            else out += format_one(a, spec);
+            if (as_repr && a.kind == Arg::Str)
+                out += format_one(Arg(repr(a.s)), spec);
+            else
+                out += format_one(a, spec);
             i = j + 1;
         } else if (c == '}') {
             out += '}';

@@ -117,9 +117,11 @@ inline Problem rare_events(Random& rng) {
 }
 
 inline Problem average_too_high(Random& rng) {
-    // The bell curve must fit: at least 355 · skewness² = 1,420 values, and not 3 standard errors out, where it fails first.
+    // The bell curve must fit: at least 355 · skewness² = 1,420 values, and not 3 standard errors out, where it fails
+    // first.
     const int root = static_cast<int>(rng.randint(40, 80)), se = static_cast<int>(rng.randint(1, 6)), sd = se * root,
-              mean = (sd / 10 + static_cast<int>(rng.randint(0, sd / 20))) * 10, z = static_cast<int>(rng.randint(1, 2));
+              mean = (sd / 10 + static_cast<int>(rng.randint(0, sd / 20))) * 10,
+              z = static_cast<int>(rng.randint(1, 2));
     const double x = z == 1 ? 15.87 : 2.275;
     return {
         f("Response times are lopsided (skewness 2), with mean {} ms and standard deviation {} ms. You average {:,} "
@@ -187,13 +189,14 @@ inline Problem samples_for_a_guarantee(Random& rng) {
     const int points = static_cast<int>(rng.randint(1, 8)),
               one_in = static_cast<int>(std::pow(10, rng.randint(1, 6))) * static_cast<int>(rng.randint(1, 5));
     const double t = points / 100.0, exact = std::log(2.0 * one_in) / (2 * t * t), x = std::ceil(exact - 1e-6);
-    return {f("A share should be off by {} percentage point{} or more in at most 1 of {:,} cases. How many samples "
-              "does Hoeffding's inequality ask for? (Solve 2·e^(−2·n·t²) = 1/{:,}.)",
-              points, points == 1 ? "" : "s", one_in, one_in),
-            x, "samples",
-            f("2·n·t² = ln(2 × {:,}) = {:.4g}\nn = {:.4g} / (2 × {:.2f}²) = {:,.1f}, so {:,.0f}\n(Being more certain is "
-              "cheap: ten times fewer misses cost only ln(10)/(2t²) = {:,.0f} more samples.)",
-              one_in, std::log(2.0 * one_in), std::log(2.0 * one_in), t, exact, x, std::log(10.0) / (2 * t * t))};
+    return {
+        f("A share should be off by {} percentage point{} or more in at most 1 of {:,} cases. How many samples "
+          "does Hoeffding's inequality ask for? (Solve 2·e^(−2·n·t²) = 1/{:,}.)",
+          points, points == 1 ? "" : "s", one_in, one_in),
+        x, "samples",
+        f("2·n·t² = ln(2 × {:,}) = {:.4g}\nn = {:.4g} / (2 × {:.2f}²) = {:,.1f}, so {:,.0f}\n(Being more certain is "
+          "cheap: ten times fewer misses cost only ln(10)/(2t²) = {:,.0f} more samples.)",
+          one_in, std::log(2.0 * one_in), std::log(2.0 * one_in), t, exact, x, std::log(10.0) / (2 * t * t))};
 }
 
 inline Problem add_the_buckets(Random& rng) {

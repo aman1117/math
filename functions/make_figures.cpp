@@ -24,7 +24,8 @@ void save(Figure& fig, const std::string& name) { fig.save("functions/images/" +
 std::string number(double x, const std::string& spec = "{:g}") { return (x < 0 ? "−" : "") + f(spec, std::abs(x)); }
 
 /// y = fn(x) at 300 points from lo to hi.
-template <class F> std::pair<Vec, Vec> curve(double lo, double hi, F fn) {
+template <class F>
+std::pair<Vec, Vec> curve(double lo, double hi, F fn) {
     const Vec x = linspace(lo, hi, 300).vec();
     Vec y;
     for (const double v : x) y.push_back(fn(v));
@@ -42,24 +43,105 @@ struct Panel {
 
 void fig_gallery() {
     const std::vector<Panel> panels = {
-        {"straight line: a + bx", "“a fixed start, then the\nsame for each one”", "starts at\na fixed cost", "never stops, always\nat the same pace",
-         0, 10, 0, 10, [](double x) { return line(2, 0.7, x); }, {0.03, 0.47}, {0.42, 0.88}},
-        {"inverse proportion: k / x", "“a fixed amount of work\nis shared”", "explodes", "gets close to 0,\nnever reaches it",
-         0.4, 10, 0, 10, [](double x) { return shared_work(5, x); }, {0.17, 0.9}, {0.52, 0.3}},
-        {"power: x²", "“everybody with\neverybody”", "almost nothing", "faster and faster",
-         0, 10, 0, 10, [](double x) { return power(0.1, 2, x); }, {0.03, 0.2}, {0.3, 0.88}},
-        {"staircase: ⌈x⌉", "“only whole ones”", "1, even for a\ntiny piece", "climbs in jumps",
-         0, 5, 0, 6.2, nullptr, {0.03, 0.42}, {0.28, 0.9}},
-        {"minimum: min(bx, c)", "“the slowest part\ndecides”", "a line", "flat: another part\nis the limit now",
-         0, 10, 0, 10, [](double x) { return std::min(1.5 * x, 6.5); }, {0.05, 0.42}, {0.45, 0.83}},
-        {"saturation: x / (x + k)", "“the tenth one\nhardly helps”", "almost a line", "a ceiling",
-         0, 10, 0, 1.25, [](double x) { return saturating(1.2, x); }, {0.2, 0.3}, {0.62, 0.9}},
-        {"blow-up: 1 / (1 − x)", "“almost full”", "almost nothing\nhappens", "explodes at\na wall",
-         0, 0.93, 0, 14, [](double x) { return blow_up(x); }, {0.05, 0.24}, {0.5, 0.75}},
-        {"S-curve: sigmoid, tanh", "“a soft yes or no”", "flat: no", "flat: yes",
-         -6, 6, -0.25, 1.25, [](double x) { return sigmoid(x); }, {0.05, 0.3}, {0.72, 0.93}},
-        {"weighted average: a + t(b − a)", "“a mix of two”", "all a", "all b",
-         0, 1, 0, 10, [](double x) { return mix(2, 8, x); }, {0.05, 0.36}, {0.8, 0.92}},
+        {"straight line: a + bx",
+         "“a fixed start, then the\nsame for each one”",
+         "starts at\na fixed cost",
+         "never stops, always\nat the same pace",
+         0,
+         10,
+         0,
+         10,
+         [](double x) { return line(2, 0.7, x); },
+         {0.03, 0.47},
+         {0.42, 0.88}},
+        {"inverse proportion: k / x",
+         "“a fixed amount of work\nis shared”",
+         "explodes",
+         "gets close to 0,\nnever reaches it",
+         0.4,
+         10,
+         0,
+         10,
+         [](double x) { return shared_work(5, x); },
+         {0.17, 0.9},
+         {0.52, 0.3}},
+        {"power: x²",
+         "“everybody with\neverybody”",
+         "almost nothing",
+         "faster and faster",
+         0,
+         10,
+         0,
+         10,
+         [](double x) { return power(0.1, 2, x); },
+         {0.03, 0.2},
+         {0.3, 0.88}},
+        {"staircase: ⌈x⌉",
+         "“only whole ones”",
+         "1, even for a\ntiny piece",
+         "climbs in jumps",
+         0,
+         5,
+         0,
+         6.2,
+         nullptr,
+         {0.03, 0.42},
+         {0.28, 0.9}},
+        {"minimum: min(bx, c)",
+         "“the slowest part\ndecides”",
+         "a line",
+         "flat: another part\nis the limit now",
+         0,
+         10,
+         0,
+         10,
+         [](double x) { return std::min(1.5 * x, 6.5); },
+         {0.05, 0.42},
+         {0.45, 0.83}},
+        {"saturation: x / (x + k)",
+         "“the tenth one\nhardly helps”",
+         "almost a line",
+         "a ceiling",
+         0,
+         10,
+         0,
+         1.25,
+         [](double x) { return saturating(1.2, x); },
+         {0.2, 0.3},
+         {0.62, 0.9}},
+        {"blow-up: 1 / (1 − x)",
+         "“almost full”",
+         "almost nothing\nhappens",
+         "explodes at\na wall",
+         0,
+         0.93,
+         0,
+         14,
+         [](double x) { return blow_up(x); },
+         {0.05, 0.24},
+         {0.5, 0.75}},
+        {"S-curve: sigmoid, tanh",
+         "“a soft yes or no”",
+         "flat: no",
+         "flat: yes",
+         -6,
+         6,
+         -0.25,
+         1.25,
+         [](double x) { return sigmoid(x); },
+         {0.05, 0.3},
+         {0.72, 0.93}},
+        {"weighted average: a + t(b − a)",
+         "“a mix of two”",
+         "all a",
+         "all b",
+         0,
+         1,
+         0,
+         10,
+         [](double x) { return mix(2, 8, x); },
+         {0.05, 0.36},
+         {0.8, 0.92}},
     };
     Figure fig(12, 10.6);
     auto ax = fig.subplots(3, 3);
@@ -67,10 +149,19 @@ void fig_gallery() {
         const Panel& p = panels[i];
         Axes& a = *ax[i];
         a.set_xlim(p.lo > 0 ? 0 : p.lo, p.hi);
-        if (p.title.starts_with("blow-up")) a.axvline(1, color(RED), ls("--"), lw(1.3)), a.set_xlim(0, 1.03);
+        if (p.title.starts_with("blow-up")) {
+            a.axvline(1, color(RED), ls("--"), lw(1.3));
+            a.set_xlim(0, 1.03);
+        }
         if (p.title.starts_with("saturation")) a.axhline(1, color(RED), ls("--"), lw(1.3));
-        if (p.title.starts_with("S-curve")) a.axhline(0, color(RED), ls("--"), lw(1.1)), a.axhline(1, color(RED), ls("--"), lw(1.1));
-        if (p.title.starts_with("weighted")) a.plot({0, 1}, {2, 8}, "o", color(BLUE), ms(8), ls("none"), zorder(3)), a.set_xlim(-0.04, 1.04);
+        if (p.title.starts_with("S-curve")) {
+            a.axhline(0, color(RED), ls("--"), lw(1.1));
+            a.axhline(1, color(RED), ls("--"), lw(1.1));
+        }
+        if (p.title.starts_with("weighted")) {
+            a.plot({0, 1}, {2, 8}, "o", color(BLUE), ms(8), ls("none"), zorder(3));
+            a.set_xlim(-0.04, 1.04);
+        }
         if (p.fn) {
             const auto [x, y] = curve(p.lo, p.hi, p.fn);
             a.plot(x, y, color(BLUE), lw(2.8));
@@ -101,9 +192,15 @@ void fig_function() {
         a.text(1.6, 8.7, from, ha("center"), fontsize(10.5), color(GREY));
         a.text(8.4, 8.7, to, ha("center"), fontsize(10.5), color(GREY));
     };
-    const auto left = [](Axes& a, double y, const std::string& s) { a.box(1.6, y, 2.7, 1.2, s, fc(PALE), ec(BLUE), fontsize(11)); };
-    const auto right = [](Axes& a, double y, const std::string& s) { a.box(8.4, y, 2.7, 1.2, s, fc(PALE_ORANGE), ec(ORANGE), fontsize(11)); };
-    const auto link = [](Axes& a, double y0, double y1, const std::string& c) { a.arrow({3.0, y0}, {7.0, y1}, color(c), lw(1.7), shrink(1)); };
+    const auto left = [](Axes& a, double y, const std::string& s) {
+        a.box(1.6, y, 2.7, 1.2, s, fc(PALE), ec(BLUE), fontsize(11));
+    };
+    const auto right = [](Axes& a, double y, const std::string& s) {
+        a.box(8.4, y, 2.7, 1.2, s, fc(PALE_ORANGE), ec(ORANGE), fontsize(11));
+    };
+    const auto link = [](Axes& a, double y0, double y1, const std::string& c) {
+        a.arrow({3.0, y0}, {7.0, y1}, color(c), lw(1.7), shrink(1));
+    };
 
     Axes& a = *ax[0];
     frame(a, "Many-to-one: k mod 6", "user", "partition");
@@ -115,7 +212,8 @@ void fig_function() {
     }
     right(a, 6.6, "1");
     right(a, 3.0, "4");
-    a.text(5, -0.6, "can't be undone:\npartition 1 has two users", ha("center"), va("center"), fontsize(10.5), color(RED));
+    a.text(5, -0.6, "can't be undone:\npartition 1 has two users", ha("center"), va("center"), fontsize(10.5),
+           color(RED));
 
     Axes& b = *ax[1];
     frame(b, "One-to-one and onto: a bijection", "token", "id");
@@ -128,7 +226,8 @@ void fig_function() {
         right(b, at[i], f("{}", ids[i]));
         b.arrow({3.0, y}, {7.0, at[i]}, color(GREEN), lw(1.7), shrink(1), arrowstyle("<->"));
     }
-    b.text(5, -0.6, "can be undone: every arrow\nalso works backwards", ha("center"), va("center"), fontsize(10.5), color(GREEN));
+    b.text(5, -0.6, "can be undone: every arrow\nalso works backwards", ha("center"), va("center"), fontsize(10.5),
+           color(GREEN));
 
     Axes& c = *ax[2];
     frame(c, "Not a function of its input", "call", "result");
@@ -137,7 +236,8 @@ void fig_function() {
     right(c, 2.8, "09:01");
     link(c, 4.6, 6.4, RED);
     link(c, 4.6, 2.8, RED);
-    c.text(5, -0.6, "the same call, two results:\nthe clock is a hidden input", ha("center"), va("center"), fontsize(10.5), color(RED));
+    c.text(5, -0.6, "the same call, two results:\nthe clock is a hidden input", ha("center"), va("center"),
+           fontsize(10.5), color(RED));
     save(fig, "function");
 }
 
@@ -152,7 +252,8 @@ void fig_lines() {
     a.plot({0, 60}, {total(0), total(60)}, color(BLUE), lw(2.6));
     a.plot({10, 30, 30}, {total(10), total(10), total(30)}, color(ORANGE), lw(1.6));
     a.text(20, total(10) - 8, "+20 ms", ha("center"), va("top"), fontsize(10.5), color(ORANGE));
-    a.text(31, (total(10) + total(30)) / 2, "+100 ms\nslope 100 / 20 = 5", va("center"), fontsize(10.5), color(ORANGE), bold());
+    a.text(31, (total(10) + total(30)) / 2, "+100 ms\nslope 100 / 20 = 5", va("center"), fontsize(10.5), color(ORANGE),
+           bold());
     a.plot({0}, {total(0)}, "o", color(GREEN), ms(9), zorder(3), no_clip());
     a.text(3, 14, "intercept 20 ms", va("center"), fontsize(10.5), color(GREEN), bold());
     const double limit = 250, at = (limit - server) / trips;
@@ -169,9 +270,12 @@ void fig_lines() {
     Axes& b = *ax[1];
     const std::vector<std::tuple<std::string, double, double>> plans = {{BLUE, 20, 5}, {ORANGE, 10, 5}, {GREEN, 20, 4}};
     for (const auto& [c, start, slope] : plans) b.plot({0, 300}, {start, line(start, slope, 300)}, color(c), lw(2.4));
-    b.text(287, 1560, f("before: {:,.0f} ms", line(20, 5, 300)), ha("right"), va("bottom"), fontsize(10.5), color(BLUE), bold());
-    b.annotate(f("server twice as fast: {:,.0f} ms", line(10, 5, 300)), {262, line(10, 5, 262)}, {150, 1330}, fontsize(10.5), color(ORANGE), bold());
-    b.text(300, 830, f("one round trip less:\n{:,.0f} ms", line(20, 4, 300)), ha("right"), va("top"), fontsize(10.5), color(GREEN), bold());
+    b.text(287, 1560, f("before: {:,.0f} ms", line(20, 5, 300)), ha("right"), va("bottom"), fontsize(10.5), color(BLUE),
+           bold());
+    b.annotate(f("server twice as fast: {:,.0f} ms", line(10, 5, 300)), {262, line(10, 5, 262)}, {150, 1330},
+               fontsize(10.5), color(ORANGE), bold());
+    b.text(300, 830, f("one round trip less:\n{:,.0f} ms", line(20, 4, 300)), ha("right"), va("top"), fontsize(10.5),
+           color(GREEN), bold());
     b.set_xlim(0, 305);
     b.set_ylim(0, 1750);
     b.yformat([](double v) { return f("{:,.0f}", v); });
@@ -188,8 +292,10 @@ void fig_inverse() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const auto [x, y] = curve(75, 680, [&](double v) { return shared_work(work, v * 1000); });
-    const std::vector<std::tuple<double, std::string, std::string>> rects = {{100, PALE, BLUE}, {200, PALE_ORANGE, ORANGE}, {500, PALE_GREEN, GREEN}};
-    for (const auto& [w, fill, edge] : rects) a.rect(0, 0, w, shared_work(work, w * 1000), fc(fill), ec(edge), lw(1.6), alpha(0.55), zorder(1));
+    const std::vector<std::tuple<double, std::string, std::string>> rects = {
+        {100, PALE, BLUE}, {200, PALE_ORANGE, ORANGE}, {500, PALE_GREEN, GREEN}};
+    for (const auto& [w, fill, edge] : rects)
+        a.rect(0, 0, w, shared_work(work, w * 1000), fc(fill), ec(edge), lw(1.6), alpha(0.55), zorder(1));
     a.plot(x, y, color(BLUE), lw(2.6), zorder(2));
     for (const auto& [w, fill, edge] : rects) {
         const double h = shared_work(work, w * 1000);
@@ -235,7 +341,8 @@ void fig_powers() {
         for (int i = 0; i < n; ++i)
             for (int j = 0; j < n; ++j) {
                 const bool first = i < 4 && j < 4;
-                a.rect(x0 + i * unit, j * unit, unit, unit, fc(first ? PALE_ORANGE : PALE), ec(first ? ORANGE : BLUE), lw(0.8));
+                a.rect(x0 + i * unit, j * unit, unit, unit, fc(first ? PALE_ORANGE : PALE), ec(first ? ORANGE : BLUE),
+                       lw(0.8));
             }
         a.text(x0 + side / 2, -0.35, note, ha("center"), va("top"), fontsize(11), bold());
     };
@@ -248,7 +355,8 @@ void fig_powers() {
     Vec n, square, linear, constant, zero;
     for (double v = 1; v <= 1001; v *= 1.04) {
         const double total = v * v + 7 * v + 15;
-        n.push_back(v), zero.push_back(0);
+        n.push_back(v);
+        zero.push_back(0);
         constant.push_back(100 * 15 / total);
         linear.push_back(100 * (15 + 7 * v) / total);
         square.push_back(100);
@@ -329,13 +437,17 @@ void fig_min_max() {
     for (int i = 0; i < 2; ++i) {
         const double x = i + 1, served = std::min(load[i], capacity);
         a.rect(x - 0.33, 0, 0.66, served, fc(PALE), ec(BLUE), lw(1.4));
-        if (load[i] > capacity) a.rect(x - 0.33, capacity, 0.66, load[i] - capacity, fc(PALE_RED), ec(RED), lw(1.4));
-        else a.rect(x - 0.33, load[i], 0.66, capacity - load[i], fc("white"), ec(GREY), lw(1.2), ls("--"));
+        if (load[i] > capacity)
+            a.rect(x - 0.33, capacity, 0.66, load[i] - capacity, fc(PALE_RED), ec(RED), lw(1.4));
+        else
+            a.rect(x - 0.33, load[i], 0.66, capacity - load[i], fc("white"), ec(GREY), lw(1.2), ls("--"));
     }
     a.axhline(capacity, color("black"), lw(1.5));
     a.text(2, capacity + 70, "each can do 2,500", ha("center"), fontsize(10.5));
-    a.text(1, 3250, f("{:,.0f} too\nmany", relu(load[0] - capacity)), ha("center"), va("center"), fontsize(11), color(RED), bold());
-    a.text(2, 1750, f("{:,.0f} spare:\ncan't help A", relu(capacity - load[1])), ha("center"), va("center"), fontsize(10.5), color(GREY));
+    a.text(1, 3250, f("{:,.0f} too\nmany", relu(load[0] - capacity)), ha("center"), va("center"), fontsize(11),
+           color(RED), bold());
+    a.text(2, 1750, f("{:,.0f} spare:\ncan't help A", relu(capacity - load[1])), ha("center"), va("center"),
+           fontsize(10.5), color(GREY));
     a.text(1, 1250, "4,000 arrive", ha("center"), va("center"), fontsize(10.5), color(BLUE));
     a.text(2, 500, "1,000 arrive", ha("center"), va("center"), fontsize(10.5), color(BLUE));
     a.set_xlim(0.45, 2.55);
@@ -345,7 +457,8 @@ void fig_min_max() {
     a.set_ylabel("messages per second");
     a.set_title("The backlog grows by 1,500 per second");
     Axes& b = *ax[1];
-    const double per_trip = 1.5, cap = 125000.0 / (100 * 2);  // ms per round, and entries per ms that fit through the network card
+    const double per_trip = 1.5,
+                 cap = 125000.0 / (100 * 2);  // ms per round, and entries per ms that fit through the network card
     const double corner = cap * per_trip;
     b.plot({0, 1400}, {0, 1400 / per_trip}, color(GREY), ls("--"), lw(1.4));
     b.plot({0, 2400}, {cap, cap}, color(GREY), ls("--"), lw(1.4));
@@ -385,7 +498,8 @@ void fig_saturate() {
     a.plot(x, y, color(BLUE), lw(2.6));
     for (const double h : hits) {
         a.plot({h}, {blow_up(h)}, "o", color(BLUE), ms(8), zorder(3));
-        a.text(h - 0.02, blow_up(h) + 0.5, f("{:.0f}%: {:.0f}", h * 100, blow_up(h)), ha(h == 0 ? "left" : "right"), fontsize(10.5), bold(), offset(h == 0 ? 8 : 0, h == 0 ? 6 : 0));
+        a.text(h - 0.02, blow_up(h) + 0.5, f("{:.0f}%: {:.0f}", h * 100, blow_up(h)), ha(h == 0 ? "left" : "right"),
+               fontsize(10.5), bold(), offset(h == 0 ? 8 : 0, h == 0 ? 6 : 0));
     }
     a.text(0.985, 12, "the wall at 100%", ha("right"), va("center"), rotation(90), fontsize(10.5), color(RED));
     a.set_xlim(-0.03, 1.04);
@@ -401,9 +515,11 @@ void fig_saturate() {
     b.text(20.3, 1.03, "the ceiling: 1", ha("right"), fontsize(10.5), color(RED));
     b.plot(u, v, color(BLUE), lw(2.6));
     b.plot({0, 1, 1}, {0, 0, saturating(k, 1)}, color(ORANGE), lw(1.6));
-    b.text(1.35, 0.2, f("the first one: +{:.2f}", saturating(k, 1)), va("center"), fontsize(10.5), color(ORANGE), bold());
+    b.text(1.35, 0.2, f("the first one: +{:.2f}", saturating(k, 1)), va("center"), fontsize(10.5), color(ORANGE),
+           bold());
     b.plot({10, 20, 20}, {saturating(k, 10), saturating(k, 10), saturating(k, 20)}, color(ORANGE), lw(1.6));
-    b.text(15, saturating(k, 10) - 0.03, f("ten more: +{:.2f}", saturating(k, 20) - saturating(k, 10)), ha("center"), va("top"), fontsize(10.5), color(ORANGE), bold());
+    b.text(15, saturating(k, 10) - 0.03, f("ten more: +{:.2f}", saturating(k, 20) - saturating(k, 10)), ha("center"),
+           va("top"), fontsize(10.5), color(ORANGE), bold());
     b.plot({k}, {0.5}, "o", color(GREEN), ms(9), zorder(3));
     b.text(2.1, 0.49, "half of the ceiling at x = k = 1.2", va("center"), fontsize(10.5), color(GREEN), bold());
     b.set_xlim(0, 20.5);
@@ -424,7 +540,8 @@ void votes(Axes& a) {
         for (const double x2 : {0.0, 1.0}) {
             const bool on = alarm(x1, x2) > 0.5;
             a.plot({x1}, {x2}, on ? "s" : "o", color(on ? ORANGE : BLUE), ms(13), zorder(4));
-            a.text(x1, x2 + 0.13, on ? "alarm" : "quiet", ha("center"), fontsize(10.5), color(on ? ORANGE : BLUE), bold(), zorder(5));
+            a.text(x1, x2 + 0.13, on ? "alarm" : "quiet", ha("center"), fontsize(10.5), color(on ? ORANGE : BLUE),
+                   bold(), zorder(5));
         }
     a.set_xlim(-0.45, 1.5);
     a.set_ylim(-0.45, 1.5);
@@ -449,7 +566,8 @@ void fig_one_bend() {
     b.plot({1}, {1}, "s", color(ORANGE), ms(13), zorder(4));
     b.plot({0, 2}, {0, 0}, "o", color(BLUE), ms(13), zorder(4), ls("none"));
     b.text(1, 0.44, "best straight line:\nalways 0.5", fontsize(10.5), color(GREY), ha("center"), va("top"));
-    b.text(2.42, 1.2, "one bend:\ny = s − 2·max(0, s − 1)", fontsize(10.5), color(GREEN), bold(), ha("right"), va("center"));
+    b.text(2.42, 1.2, "one bend:\ny = s − 2·max(0, s − 1)", fontsize(10.5), color(GREEN), bold(), ha("right"),
+           va("center"));
     b.set_xlim(-0.35, 2.45);
     b.set_ylim(-0.35, 1.35);
     b.set_xticks({0, 1, 2});
@@ -458,7 +576,8 @@ void fig_one_bend() {
     b.set_ylabel("alarm");
     b.set_title("Up and down again needs a bend");
     Axes& c = *ax[2];
-    c.polygon({{-0.45, 0.95}, {-0.45, 1.5}, {0, 1.5}, {1.5, 0}, {1.5, -0.45}, {0.95, -0.45}}, fc(PALE_ORANGE), ec("none"), zorder(1));
+    c.polygon({{-0.45, 0.95}, {-0.45, 1.5}, {0, 1.5}, {1.5, 0}, {1.5, -0.45}, {0.95, -0.45}}, fc(PALE_ORANGE),
+              ec("none"), zorder(1));
     c.plot({-0.45, 0.95}, {0.95, -0.45}, color(GREEN), lw(2.4));
     c.plot({0, 1.5}, {1.5, 0}, color(GREEN), lw(2.4));
     votes(c);
@@ -489,7 +608,8 @@ void fig_s_curves() {
     a.set_title("Flat at both ends");
     Axes& b = *ax[1];
     b.axhline(0, color(GREY), ls(":"), lw(1.2));
-    const std::vector<std::tuple<double (*)(double), std::string, std::string>> bends = {{relu, "black", "-"}, {functions::gelu, GREEN, "-"}, {functions::silu, RED, "--"}};
+    const std::vector<std::tuple<double (*)(double), std::string, std::string>> bends = {
+        {relu, "black", "-"}, {functions::gelu, GREEN, "-"}, {functions::silu, RED, "--"}};
     for (const auto& [fn, c, style] : bends) {
         const auto [p, q] = curve(-4, 3, fn);
         b.plot(p, q, color(c), lw(2.4), ls(style));
@@ -516,8 +636,11 @@ void fig_why_tanh() {
     Vec step, free, squashed;
     double h = 0.1, g = 0.1;
     for (int i = 0; i <= 50; ++i) {
-        step.push_back(i), free.push_back(h), squashed.push_back(g);
-        h = 1.5 * h, g = std::tanh(1.5 * g);
+        step.push_back(i);
+        free.push_back(h);
+        squashed.push_back(g);
+        h = 1.5 * h;
+        g = std::tanh(1.5 * g);
     }
     a.plot(step, free, color(RED), lw(2.6));
     a.plot(step, squashed, color(BLUE), lw(2.6));
@@ -525,8 +648,10 @@ void fig_why_tanh() {
     a.set_xlim(0, 50);
     a.set_ylim(0.05, 3e8);
     a.text(27, 2e6, "h ← 1.5 h", ha("right"), fontsize(12), color(RED), bold());
-    a.text(49.5, free.back() * 1.6, f("{:.0f} million", free.back() / 1e6), ha("right"), va("bottom"), fontsize(10.5), color(RED));
-    a.text(27, 2.2, f("h ← tanh(1.5 h): stays at {:.2f}", squashed.back()), ha("center"), fontsize(12), color(BLUE), bold());
+    a.text(49.5, free.back() * 1.6, f("{:.0f} million", free.back() / 1e6), ha("right"), va("bottom"), fontsize(10.5),
+           color(RED));
+    a.text(27, 2.2, f("h ← tanh(1.5 h): stays at {:.2f}", squashed.back()), ha("center"), fontsize(12), color(BLUE),
+           bold());
     a.set_xlabel("how often the same step was applied");
     a.set_ylabel("size of h (log scale)");
     a.set_title("In a loop: tanh keeps the numbers small");
@@ -534,9 +659,11 @@ void fig_why_tanh() {
     Vec at, change;
     std::vector<std::string> names;
     for (int k = -4; k < 4; ++k) {
-        at.push_back(k + 0.5), change.push_back(std::tanh(k + 1.0) - std::tanh(k + 0.0));
+        at.push_back(k + 0.5);
+        change.push_back(std::tanh(k + 1.0) - std::tanh(k + 0.0));
         names.push_back(number(k) + "→" + number(k + 1));
-        b.text(k + 0.5, change.back() + 0.02, f(change.back() < 0.01 ? "{:.3f}" : "{:.2f}", change.back()), ha("center"), fontsize(10.5), bold(), color(change.back() < 0.05 ? RED : BLUE));
+        b.text(k + 0.5, change.back() + 0.02, f(change.back() < 0.01 ? "{:.3f}" : "{:.2f}", change.back()),
+               ha("center"), fontsize(10.5), bold(), color(change.back() < 0.05 ? RED : BLUE));
     }
     b.bar(at, change, 0.8, color(BLUE));
     b.set_xticks(at, names);
@@ -562,7 +689,8 @@ void fig_pieces() {
         double before = 0;
         for (int i = 0; i < n; ++i) {
             const double c = static_cast<double>(i) / n, slope = (wave(c + 1.0 / n) - wave(c)) * n;
-            corner.push_back(c), weight.push_back(slope - before);
+            corner.push_back(c);
+            weight.push_back(slope - before);
             before = slope;
         }
         const auto network = [&](double v) {
@@ -577,7 +705,10 @@ void fig_pieces() {
         a.plot(x, y, color(ORANGE), lw(5), alpha(0.45));
         a.plot(u, v, color(BLUE), lw(1.9));
         Vec at, height;
-        for (int i = 0; i <= n; ++i) at.push_back(static_cast<double>(i) / n), height.push_back(network(at.back()));
+        for (int i = 0; i <= n; ++i) {
+            at.push_back(static_cast<double>(i) / n);
+            height.push_back(network(at.back()));
+        }
         a.plot(at, height, "o", color(BLUE), ms(5), ls("none"), zorder(3));
         a.set_xlim(-0.02, 1.02);
         a.set_ylim(-1.2, 1.2);
@@ -602,7 +733,8 @@ void fig_weighted() {
     a.set_yticks({});
     a.plot({0.185, 0.72}, {0, 0}, color("black"), lw(4));
     const double side = 0.0062;  // width of a square that stands for one question, in score units
-    const auto weight = [&](double x, double n, const std::string& c, const std::string& edge, const std::string& note) {
+    const auto weight = [&](double x, double n, const std::string& c, const std::string& edge,
+                            const std::string& note) {
         const double w = side * std::sqrt(n), h = 0.095 * std::sqrt(n);  // the area is proportional to n
         a.rect(x - w / 2, 0.05, w, h, fc(c), ec(edge), lw(1.6));
         a.text(x, 0.05 + h + 0.08, note, ha("center"), va("bottom"), fontsize(10.5), color(edge), bold());
@@ -613,7 +745,9 @@ void fig_weighted() {
     a.text(m, -0.55, f("{:.1f}%", 100 * m), ha("center"), va("top"), fontsize(12), color(GREEN), bold());
     a.arrow({clean, -0.2}, {m - 0.008, -0.2}, color(BLUE), arrowstyle("<->"), lw(1.4), shrink(0));
     a.arrow({m + 0.008, -0.2}, {copied, -0.2}, color(ORANGE), arrowstyle("<->"), lw(1.4), shrink(0));
-    a.text((m + copied) / 2, -0.3, f("{:.0f} times as far away, 1/{:.0f} of the weight", (copied - m) / (m - clean), n1 / n2), ha("center"), va("top"), fontsize(10.5), color(ORANGE));
+    a.text((m + copied) / 2, -0.3,
+           f("{:.0f} times as far away, 1/{:.0f} of the weight", (copied - m) / (m - clean), n1 / n2), ha("center"),
+           va("top"), fontsize(10.5), color(ORANGE));
     a.spines("left", false);
     a.set_xticks({0.2, 0.3, 0.4, 0.5, 0.6, 0.7}, {"20%", "30%", "40%", "50%", "60%", "70%"});
     a.set_xlabel("score");
@@ -626,7 +760,8 @@ void fig_weighted() {
     b.plot({at, at}, {0, value}, color(ORANGE), ls("--"), lw(1.5));
     b.plot({0, at}, {value, value}, color(ORANGE), ls("--"), lw(1.5));
     b.plot({at}, {value}, "o", color(ORANGE), ms(9), zorder(4));
-    b.text(15.2, value - 0.15, f("4/10 of the way from 3 to 5: {:g}", value), fontsize(10.5), color(ORANGE), bold(), va("top"));
+    b.text(15.2, value - 0.15, f("4/10 of the way from 3 to 5: {:g}", value), fontsize(10.5), color(ORANGE), bold(),
+           va("top"));
     b.annotate("known points", {29.2, 9.0}, {8, 9.3}, fontsize(10.5), color(BLUE), bold());
     b.set_xlim(0, 42);
     b.set_ylim(0, 11);

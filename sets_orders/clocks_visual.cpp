@@ -35,7 +35,8 @@ std::string server(int i) { return std::string(1, static_cast<char>('A' + i)); }
 void draw(const History& h) {
     for (int s = 0; s < h.servers(); ++s) {
         std::string line;
-        for (const Event& e : h.events) line += e.server == s ? bold(e.name()) + repeat("─", 6 - std::ssize(e.name())) : repeat("─", 6);
+        for (const Event& e : h.events)
+            line += e.server == s ? bold(e.name()) + repeat("─", 6 - std::ssize(e.name())) : repeat("─", 6);
         print("  {}  {}", server(s), line);
     }
     std::string messages;
@@ -62,21 +63,28 @@ std::string reason(const History& h, int x, int y) {
         if (a.clock[s] > b.clock[s]) first = server(s);
         if (a.clock[s] < b.clock[s]) second = server(s);
     }
-    return a.name() + " is ahead for " + first + ", " + b.name() + " is ahead for " + second + ": neither has seen the other";
+    return a.name() + " is ahead for " + first + ", " + b.name() + " is ahead for " + second +
+           ": neither has seen the other";
 }
 
 /// Ask about one pair. Without a keyboard (a pipe, a test) it only shows the answer.
 bool ask(const History& h, int x, int y) {
     const Relation truth = compare(h.events[x].clock, h.events[y].clock);
-    print("  {} {}    {} {}", bold(h.events[x].name()), repr(h.events[x].clock), bold(h.events[y].name()), repr(h.events[y].clock));
+    print("  {} {}    {} {}", bold(h.events[x].name()), repr(h.events[x].clock), bold(h.events[y].name()),
+          repr(h.events[y].clock));
     std::string typed;
     if (stdin_is_terminal()) {
-        out("      Is {} before {}, after it, or are they concurrent?  [b/a/c] ", h.events[x].name(), h.events[y].name());
+        out("      Is {} before {}, after it, or are they concurrent?  [b/a/c] ", h.events[x].name(),
+            h.events[y].name());
         std::fflush(stdout);
         std::getline(std::cin, typed);
     }
     const bool right = !typed.empty() && lower(typed)[0] == say(truth)[0];
-    print("      {}{}. {}.\n", typed.empty() ? "" : right ? green("Right: ") : red("No: "), bold(say(truth)), reason(h, x, y));
+    print("      {}{}. {}.\n",
+          typed.empty() ? ""
+          : right       ? green("Right: ")
+                        : red("No: "),
+          bold(say(truth)), reason(h, x, y));
     return right;
 }
 
@@ -90,8 +98,10 @@ void step_clocks(const History& h) {
     for (const Event& e : h.events) {
         std::string how = "+1 for " + server(e.server);
         if (e.sender >= 0) {
-            const Clock own = e.previous < 0 ? Clock(static_cast<std::size_t>(h.servers()), 0) : h.events[e.previous].clock;
-            how = "larger of " + repr(own) + " and " + repr(h.events[e.sender].clock) + " (from " + h.events[e.sender].name() + "), then " + how;
+            const Clock own =
+                e.previous < 0 ? Clock(static_cast<std::size_t>(h.servers()), 0) : h.events[e.previous].clock;
+            how = "larger of " + repr(own) + " and " + repr(h.events[e.sender].clock) + " (from " +
+                  h.events[e.sender].name() + "), then " + how;
         }
         print("  {}  {}   {}", e.name(), green(repr(e.clock)), dim(how));
     }
@@ -114,7 +124,8 @@ void step_meaning(const History& h, int e) {
         std::string inside, outside;
         for (int x = 0; x < h.size(); ++x)
             if (h.events[x].server == s) (past[x] ? inside : outside) += " " + h.events[x].name();
-        print("    events of {}:  {:<14s} {} in the past    {}", server(s), inside, green(std::to_string(event.clock[s])), dim("not in it:" + (outside.empty() ? " none" : outside)));
+        print("    events of {}:  {:<14s} {} in the past    {}", server(s), inside,
+              green(std::to_string(event.clock[s])), dim("not in it:" + (outside.empty() ? " none" : outside)));
     }
     print("\n  Three things to see:");
     print("  1. The clock is simply this count.");
@@ -134,15 +145,22 @@ void step_all_pairs(const History& h) {
         std::string line;
         for (int y = 0; y < h.size(); ++y) {
             const Relation by_clock = compare(h.events[x].clock, h.events[y].clock);
-            line += by_clock == Relation::before ? "  <" : by_clock == Relation::after ? "  >" : by_clock == Relation::same ? "  =" : "  ·";
+            line += by_clock == Relation::before  ? "  <"
+                    : by_clock == Relation::after ? "  >"
+                    : by_clock == Relation::same  ? "  ="
+                                                  : "  ·";
             if (x == y) continue;
-            const Relation by_arrows = h.happened_before(x, y) ? Relation::before : h.happened_before(y, x) ? Relation::after : Relation::concurrent;
-            ++pairs, agree += by_arrows == by_clock;
+            const Relation by_arrows = h.happened_before(x, y)   ? Relation::before
+                                       : h.happened_before(y, x) ? Relation::after
+                                                                 : Relation::concurrent;
+            ++pairs;
+            agree += by_arrows == by_clock;
         }
         print("   {}  {}", h.events[x].name(), line);
     }
     print("\n  <  the row came before the column     >  after it     ·  concurrent");
-    print("  Following the arrows and comparing the clocks agree for {} of {} pairs.", green(std::to_string(agree)), pairs);
+    print("  Following the arrows and comparing the clocks agree for {} of {} pairs.", green(std::to_string(agree)),
+          pairs);
     print("  Why? A clock says how large the past is. 'No number is larger' means that one past lies");
     print("  inside the other. And an event is in its own past: so the smaller one is in the past of");
     print("  the larger one, which is what 'before' means.");
@@ -152,7 +170,8 @@ void step_one_number(const History& h) {
     print("STEP 5: could one number per event do the same job?\n");
     print("  Lamport's clock: add 1; when a message arrives, first take the larger of the two numbers.\n");
     std::vector<int> t;
-    for (const Event& e : h.events) t.push_back(std::max(e.previous < 0 ? 0 : t[e.previous], e.sender < 0 ? 0 : t[e.sender]) + 1);
+    for (const Event& e : h.events)
+        t.push_back(std::max(e.previous < 0 ? 0 : t[e.previous], e.sender < 0 ? 0 : t[e.sender]) + 1);
     out("  ");
     for (int x = 0; x < h.size(); ++x) out(" {}:{}", h.events[x].name(), t[x]);
     print("\n");
@@ -165,18 +184,24 @@ void step_one_number(const History& h) {
             if (t[x] == t[y]) continue;
             ++looks_ordered;
             const int first = t[x] < t[y] ? x : y, second = first == x ? y : x;
-            example = f("{} has {} and {} has {}, but neither came first", h.events[first].name(), t[first], h.events[second].name(), t[second]);
+            example = f("{} has {} and {} has {}, but neither came first", h.events[first].name(), t[first],
+                        h.events[second].name(), t[second]);
         }
     print("  If a came before b, then the number of a is smaller. That part works.");
-    print("  The other direction fails: {} of {} concurrent pairs get different numbers", red(std::to_string(looks_ordered)), concurrent);
+    print("  The other direction fails: {} of {} concurrent pairs get different numbers",
+          red(std::to_string(looks_ordered)), concurrent);
     if (!example.empty()) print("  ({}).", example);
     for (int x = 0; x < h.size(); ++x)
         for (int y = 0; y < h.size(); ++y)
             for (int z = 0; z < h.size(); ++z) {
                 const Clock &a = h.events[x].clock, &b = h.events[y].clock, &c = h.events[z].clock;
-                if (compare(a, b) != Relation::concurrent || compare(a, c) != Relation::concurrent || compare(b, c) != Relation::before) continue;
-                print("  And no other single number can work. {} is concurrent with {} and with {}. If equal", h.events[x].name(), h.events[y].name(), h.events[z].name());
-                print("  numbers meant 'neither', all three would be equal. But {} came before {}.", h.events[y].name(), h.events[z].name());
+                if (compare(a, b) != Relation::concurrent || compare(a, c) != Relation::concurrent ||
+                    compare(b, c) != Relation::before)
+                    continue;
+                print("  And no other single number can work. {} is concurrent with {} and with {}. If equal",
+                      h.events[x].name(), h.events[y].name(), h.events[z].name());
+                print("  numbers meant 'neither', all three would be equal. But {} came before {}.", h.events[y].name(),
+                      h.events[z].name());
                 return;
             }
 }
@@ -191,24 +216,30 @@ void step_cuts(const History& h) {
         const Event &e = h.events[receive], &s = h.events[e.sender];
         Clock bad = e.clock;
         bad[s.server] = s.number - 1;
-        print("  {}  everything that happened before {}: {}", repr(e.clock), e.name(), h.consistent(e.clock) ? green("consistent") : red("inconsistent"));
+        print("  {}  everything that happened before {}: {}", repr(e.clock), e.name(),
+              h.consistent(e.clock) ? green("consistent") : red("inconsistent"));
         const std::string what = s.name() + (e.clock[s.server] > s.number ? " and what came after it" : "");
-        print("  {}  the same without {}: {}. It contains the arrival of a message", repr(bad), what, h.consistent(bad) ? green("consistent") : red("inconsistent"));
-        print("  {}  that nobody has sent yet. After a restart from it, the message is sent and", repeat(" ", std::ssize(repr(bad))));
+        print("  {}  the same without {}: {}. It contains the arrival of a message", repr(bad), what,
+              h.consistent(bad) ? green("consistent") : red("inconsistent"));
+        print("  {}  that nobody has sent yet. After a restart from it, the message is sent and",
+              repeat(" ", std::ssize(repr(bad))));
         print("  {}  counted a second time.", repeat(" ", std::ssize(repr(bad))));
     }
     Clock most(static_cast<std::size_t>(h.servers()), 0);
     for (const Event& e : h.events) most[e.server] = e.number;
     i64 all = 0, good = 0;
     for (Clock cut(most.size(), 0);;) {  // count through all cuts like an odometer
-        ++all, good += h.consistent(cut);
+        ++all;
+        good += h.consistent(cut);
         std::size_t i = 0;
         while (i < cut.size() && cut[i] == most[i]) cut[i++] = 0;
         if (i == cut.size()) break;
         ++cut[i];
     }
-    if (good < all) print("\n  Of all {} cuts through this picture only {} are consistent.", all, green(std::to_string(good)));
-    else print("  Without messages no effect can lose its cause: all {} cuts through this picture are consistent.", all);
+    if (good < all)
+        print("\n  Of all {} cuts through this picture only {} are consistent.", all, green(std::to_string(good)));
+    else
+        print("  Without messages no effect can lose its cause: all {} cuts through this picture are consistent.", all);
 }
 
 }  // namespace
@@ -228,11 +259,13 @@ int main(int argc, char** argv) {
         return 2;
     }
     Random rng(seed);
-    const History h = seed == 0 ? readme_history() : random_history(static_cast<int>(servers), static_cast<int>(events), rng);
+    const History h =
+        seed == 0 ? readme_history() : random_history(static_cast<int>(servers), static_cast<int>(events), rng);
 
     std::vector<std::pair<int, int>> pairs;
     if (seed == 0) {
-        for (const auto& [a, b] : {std::pair("a1", "b3"), {"a2", "b3"}, {"b1", "c3"}, {"c1", "a2"}, {"a3", "c1"}}) pairs.push_back({h.find(a), h.find(b)});
+        for (const auto& [a, b] : {std::pair("a1", "b3"), {"a2", "b3"}, {"b1", "c3"}, {"c1", "a2"}, {"a3", "c1"}})
+            pairs.push_back({h.find(a), h.find(b)});
     } else {
         for (int k = 0; k < 5; ++k) {
             const auto two = rng.sample_indices(h.size(), 2);
@@ -243,11 +276,16 @@ int main(int argc, char** argv) {
     for (int x = 0; x + 1 < h.size(); ++x)
         if (h.events[x].sender >= 0) widest = x;
 
-    step_clocks(h), next_step();
-    step_quiz(h, pairs), next_step();
-    step_meaning(h, seed == 0 ? h.find("c2") : widest), next_step();
-    step_all_pairs(h), next_step();
-    step_one_number(h), next_step();
+    step_clocks(h);
+    next_step();
+    step_quiz(h, pairs);
+    next_step();
+    step_meaning(h, seed == 0 ? h.find("c2") : widest);
+    next_step();
+    step_all_pairs(h);
+    next_step();
+    step_one_number(h);
+    next_step();
     step_cuts(h);
     print("\nNow read \"Partial orders and happens-before\" in sets_orders/README.md again and explain it to someone.");
 }

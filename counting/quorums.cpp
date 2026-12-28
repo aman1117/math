@@ -40,7 +40,8 @@ std::string row(unsigned group, int nodes, const std::string& mark) {
 /// Can the system go on with f silent nodes, so that two groups of N - f nodes still always share a
 /// node that can be trusted? If the bad nodes may lie, try every choice of the f liars.
 bool survives(int nodes, int f, bool may_lie) {
-    const std::vector<unsigned> answers = groups(nodes, nodes - f), bad = may_lie ? groups(nodes, f) : std::vector<unsigned>{0};
+    const std::vector<unsigned> answers = groups(nodes, nodes - f),
+                                bad = may_lie ? groups(nodes, f) : std::vector<unsigned>{0};
     for (const unsigned a : answers)
         for (const unsigned b : answers)
             for (const unsigned liars : bad)
@@ -65,7 +66,8 @@ int main(int argc, char** argv) {
 
     const Pair worst = worst_pair(nodes, w, r);
     print("1. {} node{}. A write is stored on W = {}, a read asks R = {}.\n", nodes, nodes == 1 ? "" : "s", w, r);
-    print("   Write groups × read groups = {:,} × {:,} = {:,} pairs. The pair with the smallest overlap:\n", binomial(nodes, w), binomial(nodes, r), binomial(nodes, w) * binomial(nodes, r));
+    print("   Write groups × read groups = {:,} × {:,} = {:,} pairs. The pair with the smallest overlap:\n",
+          binomial(nodes, w), binomial(nodes, r), binomial(nodes, w) * binomial(nodes, r));
     std::string head;
     for (int i = 1; i <= nodes; ++i) head += f("{} ", i % 10);
     print("      node    {}", head);
@@ -73,8 +75,11 @@ int main(int argc, char** argv) {
     print("      read    {}", row(worst.read, nodes, yellow("R")));
     print("      both    {}", row(worst.write & worst.read, nodes, green("●")));
     print("\n   Tickets: {} + {} = {} on {} node{}.", w, r, w + r, nodes, nodes == 1 ? "" : "s");
-    if (w + r > nodes) print("   {} At least {} - {} = {} node{} must hold two tickets.", green("Every read meets every write."), w + r, nodes, w + r - nodes, w + r - nodes == 1 ? "" : "s");
-    else print("   {} There is room for all tickets on different nodes.", red("This read sees only old data."));
+    if (w + r > nodes)
+        print("   {} At least {} - {} = {} node{} must hold two tickets.", green("Every read meets every write."),
+              w + r, nodes, w + r - nodes, w + r - nodes == 1 ? "" : "s");
+    else
+        print("   {} There is room for all tickets on different nodes.", red("This read sees only old data."));
 
     print("\n2. The smallest overlap for every W and R (N = {}), found by trying all pairs:\n", nodes);
     std::string line = "          ";
@@ -92,7 +97,8 @@ int main(int argc, char** argv) {
 
     print("\n3. How many bad nodes f can N nodes survive? A step may not wait for more than N - f answers,");
     print("   because f nodes may stay silent. Two such groups must share a node that can be trusted.\n");
-    print("   {:>3s} | {:>18s} {:>12s} | {:>22s} {:>12s}", "N", "bad nodes stop", "⌊(N-1) / 2⌋", "bad nodes may lie", "⌊(N-1) / 3⌋");
+    print("   {:>3s} | {:>18s} {:>12s} | {:>22s} {:>12s}", "N", "bad nodes stop", "⌊(N-1) / 2⌋", "bad nodes may lie",
+          "⌊(N-1) / 3⌋");
     for (int n = 1; n <= 10; ++n) {
         int stop = 0, lie = 0;
         while (stop + 1 < n && survives(n, stop + 1, false)) ++stop;

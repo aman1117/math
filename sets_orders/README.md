@@ -17,13 +17,15 @@ you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [Sets and their operations](#sets-and-their-operations) | Two systems should hold the same things. What is missing, and where? |
+| ★ [Sets and their operations](#sets-and-their-operations) | Two systems should hold the same things. What is missing, and where? |
 | [Relations and equivalence](#relations-and-equivalence) | When do two different spellings mean the same thing? |
-| [Total orders](#total-orders) | Why does a list lose rows when two of them have the same time? |
+| ★ [Total orders](#total-orders) | Why does a list lose rows when two of them have the same time? |
 | [Partial orders and happens-before](#partial-orders-and-happens-before) | Is one version older than the other, or did neither know about the other? |
-| [Commutative, associative, idempotent](#commutative-associative-idempotent) | Which operations survive retries, late messages and partial results? |
+| ★ [Commutative, associative, idempotent](#commutative-associative-idempotent) | Which operations survive retries, late messages and partial results? |
 | [Merges that always agree](#merges-that-always-agree) | How can copies agree without a leader? |
 | [Overlapping intervals](#overlapping-intervals) | Do two bookings clash? Which files can a query skip? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

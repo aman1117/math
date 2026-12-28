@@ -49,9 +49,8 @@ constexpr std::array<u64, 80> K512 = {
     0x113f9804bef90dae, 0x1b710b35131c471b, 0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc,
     0x431d67c49c100d4c, 0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817};
 
-constexpr std::array<u64, 8> H512 = {0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b,
-                                     0xa54ff53a5f1d36f1, 0x510e527fade682d1, 0x9b05688c2b3e6c1f,
-                                     0x1f83d9abfb41bd6b, 0x5be0cd19137e2179};
+constexpr std::array<u64, 8> H512 = {0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
+                                     0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179};
 
 }  // namespace
 
@@ -69,15 +68,29 @@ std::string md5(std::string_view data) {
         for (int i = 0; i < 64; ++i) {
             u32 f;
             int g;
-            if (i < 16) f = (b & c) | (~b & d), g = i;
-            else if (i < 32) f = (d & b) | (~d & c), g = (5 * i + 1) % 16;
-            else if (i < 48) f = b ^ c ^ d, g = (3 * i + 5) % 16;
-            else f = c ^ (b | ~d), g = 7 * i % 16;
+            if (i < 16) {
+                f = (b & c) | (~b & d);
+                g = i;
+            } else if (i < 32) {
+                f = (d & b) | (~d & c);
+                g = (5 * i + 1) % 16;
+            } else if (i < 48) {
+                f = b ^ c ^ d;
+                g = (3 * i + 5) % 16;
+            } else {
+                f = c ^ (b | ~d);
+                g = 7 * i % 16;
+            }
             const u32 x = a + f + K[i] + le32(bytes(m) + off + 4 * g);
-            a = d, d = c, c = b;
+            a = d;
+            d = c;
+            c = b;
             b += std::rotl(x, R[i / 16][i % 4]);
         }
-        h[0] += a, h[1] += b, h[2] += c, h[3] += d;
+        h[0] += a;
+        h[1] += b;
+        h[2] += c;
+        h[3] += d;
     }
     std::string out;
     for (const u32 v : h) out += le_bytes(v, 4);
@@ -94,14 +107,31 @@ std::string sha1(std::string_view data) {
         u32 a = h[0], b = h[1], c = h[2], d = h[3], e = h[4];
         for (int i = 0; i < 80; ++i) {
             u32 f, k;
-            if (i < 20) f = (b & c) | (~b & d), k = 0x5A827999;
-            else if (i < 40) f = b ^ c ^ d, k = 0x6ED9EBA1;
-            else if (i < 60) f = (b & c) | (b & d) | (c & d), k = 0x8F1BBCDC;
-            else f = b ^ c ^ d, k = 0xCA62C1D6;
+            if (i < 20) {
+                f = (b & c) | (~b & d);
+                k = 0x5A827999;
+            } else if (i < 40) {
+                f = b ^ c ^ d;
+                k = 0x6ED9EBA1;
+            } else if (i < 60) {
+                f = (b & c) | (b & d) | (c & d);
+                k = 0x8F1BBCDC;
+            } else {
+                f = b ^ c ^ d;
+                k = 0xCA62C1D6;
+            }
             const u32 t = std::rotl(a, 5) + f + e + k + w[i];
-            e = d, d = c, c = std::rotl(b, 30), b = a, a = t;
+            e = d;
+            d = c;
+            c = std::rotl(b, 30);
+            b = a;
+            a = t;
         }
-        h[0] += a, h[1] += b, h[2] += c, h[3] += d, h[4] += e;
+        h[0] += a;
+        h[1] += b;
+        h[2] += c;
+        h[3] += d;
+        h[4] += e;
     }
     std::string out;
     for (const u32 v : h) out += be_bytes(v, 4);
@@ -196,14 +226,21 @@ std::string blake2b(std::string_view data, std::size_t digest_size, std::string_
         const bool last = off + 128 == m.size();
         u64 w[16], v[16];
         for (int i = 0; i < 16; ++i) w[i] = le64(bytes(m) + off + 8 * i);
-        for (int i = 0; i < 8; ++i) v[i] = h[i], v[i + 8] = H512[i];
+        for (int i = 0; i < 8; ++i) {
+            v[i] = h[i];
+            v[i + 8] = H512[i];
+        }
         v[12] ^= last ? total : off + 128;
         if (last) v[14] = ~v[14];
         const auto g = [&](int a, int b, int c, int d, u64 x, u64 y) {
-            v[a] += v[b] + x, v[d] = std::rotr(v[d] ^ v[a], 32);
-            v[c] += v[d], v[b] = std::rotr(v[b] ^ v[c], 24);
-            v[a] += v[b] + y, v[d] = std::rotr(v[d] ^ v[a], 16);
-            v[c] += v[d], v[b] = std::rotr(v[b] ^ v[c], 63);
+            v[a] += v[b] + x;
+            v[d] = std::rotr(v[d] ^ v[a], 32);
+            v[c] += v[d];
+            v[b] = std::rotr(v[b] ^ v[c], 24);
+            v[a] += v[b] + y;
+            v[d] = std::rotr(v[d] ^ v[a], 16);
+            v[c] += v[d];
+            v[b] = std::rotr(v[b] ^ v[c], 63);
         };
         for (const auto& s : S) {
             for (int i = 0; i < 4; ++i) g(i, i + 4, i + 8, i + 12, w[s[2 * i]], w[s[2 * i + 1]]);
@@ -224,7 +261,10 @@ std::string hmac(Hasher::Fn hash, std::string_view key, std::string_view message
     std::string k(key.size() > block ? hash(key) : std::string(key));
     k.resize(block, '\0');
     std::string inner = k, outer = k;
-    for (std::size_t i = 0; i < block; ++i) inner[i] ^= 0x36, outer[i] ^= 0x5c;
+    for (std::size_t i = 0; i < block; ++i) {
+        inner[i] ^= 0x36;
+        outer[i] ^= 0x5c;
+    }
     return hash(outer + hash(inner + std::string(message)));
 }
 
@@ -266,7 +306,10 @@ std::uint32_t crc32(std::string_view data, std::uint32_t crc) {
 
 std::uint32_t adler32(std::string_view data) {
     u32 a = 1, b = 0;
-    for (const char ch : data) a = (a + static_cast<unsigned char>(ch)) % 65521, b = (b + a) % 65521;
+    for (const char ch : data) {
+        a = (a + static_cast<unsigned char>(ch)) % 65521;
+        b = (b + a) % 65521;
+    }
     return b << 16 | a;
 }
 

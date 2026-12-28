@@ -24,7 +24,8 @@ inline Group ten_plus_four(double repair_hours) { return {14, 4, -std::log(1 - 0
 
 /// The average time to climb from `missing` to `missing + 1` pieces, falls included, for each state.
 /// T is a number type, double or Fraction, and `number` turns a double into it.
-template <class T> std::vector<T> ladder(const Group& g, T (*number)(double)) {
+template <class T>
+std::vector<T> ladder(const Group& g, T (*number)(double)) {
     std::vector<T> climbs;
     T below = number(0);
     for (int i = 0; i <= g.lost; ++i) {

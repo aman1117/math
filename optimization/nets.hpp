@@ -26,8 +26,11 @@ struct Activation {
     double (*slope)(double z);
 };
 inline Activation activation(const std::string& name) {
-    if (name == "relu") return {name, [](double z) { return z <= 0 ? 0.0 : z; }, [](double z) { return z <= 0 ? 0.0 : 1.0; }};  // NaN stays NaN: an overflow must not look like a 0
-    if (name == "tanh") return {name, [](double z) { return std::tanh(z); }, [](double z) { return 1 - std::tanh(z) * std::tanh(z); }};
+    if (name == "relu")
+        return {name, [](double z) { return z <= 0 ? 0.0 : z; },
+                [](double z) { return z <= 0 ? 0.0 : 1.0; }};  // NaN stays NaN: an overflow must not look like a 0
+    if (name == "tanh")
+        return {name, [](double z) { return std::tanh(z); }, [](double z) { return 1 - std::tanh(z) * std::tanh(z); }};
     if (name == "linear") return {name, [](double z) { return z; }, [](double) { return 1.0; }};
     throw std::invalid_argument("unknown activation " + name);
 }
@@ -56,7 +59,8 @@ struct Signal {
 
 /// sizes = {inputs, neurons of layer 1, ..., neurons of the last layer}. The inputs and the gradient
 /// that starts at the end are bell-curve numbers with mean 0 and standard deviation 1.
-inline Signal pass(const std::vector<lab::i64>& sizes, const Rule& sd, const Activation& f, lab::u64 seed, lab::i64 examples = 64) {
+inline Signal pass(const std::vector<lab::i64>& sizes, const Rule& sd, const Activation& f, lab::u64 seed,
+                   lab::i64 examples = 64) {
     using namespace lab;
     Generator rng(seed);
     const std::size_t layers = sizes.size() - 1;
@@ -81,9 +85,12 @@ inline Signal pass(const std::vector<lab::i64>& sizes, const Rule& sd, const Act
     return s;
 }
 /// Does a network of this size fit into the memory of any laptop? (400 MB for the weights)
-inline bool fits(lab::i64 layers, lab::i64 width) { return layers <= 1000 && width <= 7000 && layers * width * width <= 50'000'000; }
+inline bool fits(lab::i64 layers, lab::i64 width) {
+    return layers <= 1000 && width <= 7000 && layers * width * width <= 50'000'000;
+}
 /// The same for `layers` layers of equal width.
-inline Signal pass(int layers, lab::i64 width, const Rule& sd, const Activation& f, lab::u64 seed, lab::i64 examples = 64) {
+inline Signal pass(int layers, lab::i64 width, const Rule& sd, const Activation& f, lab::u64 seed,
+                   lab::i64 examples = 64) {
     return pass(std::vector<lab::i64>(static_cast<std::size_t>(layers) + 1, width), sd, f, seed, examples);
 }
 
@@ -106,7 +113,8 @@ struct TinyNet {
 
     static TinyNet all_equal(double x) {
         TinyNet n;
-        for (auto& neuron : n.w) for (double& a : neuron) a = x;
+        for (auto& neuron : n.w)
+            for (double& a : neuron) a = x;
         for (double& a : n.v) a = x;
         return n;
     }
@@ -114,7 +122,8 @@ struct TinyNet {
     static TinyNet random(lab::u64 seed) {
         lab::Generator rng(seed);
         TinyNet n;
-        for (int i = 0; i < 2; ++i) for (auto& neuron : n.w) neuron[i] = rng.normal(0, std::sqrt(0.5));
+        for (int i = 0; i < 2; ++i)
+            for (auto& neuron : n.w) neuron[i] = rng.normal(0, std::sqrt(0.5));
         for (int j = 0; j < 2; ++j) n.v[j] = rng.normal(0, std::sqrt(0.5));
         return n;
     }
@@ -130,17 +139,22 @@ struct TinyNet {
                 loss += error * error / 8;
                 for (int j = 0; j < 2; ++j) {
                     const double dz = error / 4 * v[j] * (1 - h[j] * h[j]);
-                    dw[j][0] += dz * x1, dw[j][1] += dz * x2, dw[j][2] += dz;
+                    dw[j][0] += dz * x1;
+                    dw[j][1] += dz * x2;
+                    dw[j][2] += dz;
                     dv[j] += error / 4 * h[j];
                 }
                 dv[2] += error / 4;
             }
-        for (int j = 0; j < 2; ++j) for (int i = 0; i < 3; ++i) w[j][i] -= lr * dw[j][i];
+        for (int j = 0; j < 2; ++j)
+            for (int i = 0; i < 3; ++i) w[j][i] -= lr * dw[j][i];
         for (int j = 0; j < 3; ++j) v[j] -= lr * dv[j];
         return loss;
     }
     double loss() { return step(0); }
-    void train(int steps, double lr = 0.2) { for (int t = 0; t < steps; ++t) step(lr); }
+    void train(int steps, double lr = 0.2) {
+        for (int t = 0; t < steps; ++t) step(lr);
+    }
     bool twins() const { return w[0][0] == w[1][0] && w[0][1] == w[1][1] && w[0][2] == w[1][2]; }
 };
 

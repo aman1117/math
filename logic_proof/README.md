@@ -38,8 +38,10 @@ some steps ([Orders: permutations and factorials](../counting/README.md#orders-p
 | [Proof by contradiction](#proof-by-contradiction) | Why can't there be two leaders in one term? |
 | [Induction](#induction) | Do 1,000 small moves of data keep the load even? |
 | [Invariants](#invariants) | How can a lock be safe for any number of threads? |
-| [Bounds](#bounds) | How many requests can get through a rate limit in the worst second? |
+| ★ [Bounds](#bounds) | How many requests can get through a rate limit in the worst second? |
 | [Testing is not proof](#testing-is-not-proof) | 300 runs without an error: what do you know now? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

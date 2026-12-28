@@ -17,14 +17,16 @@ know what undoes "times 3", you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [Exponents](#exponents) | What does "to the power of −0.8" mean? |
+| ★ [Exponents](#exponents) | What does "to the power of −0.8" mean? |
 | [Exponential growth](#exponential-growth) | Is 4% a month the same as 48% a year? |
-| [Logarithms](#logarithms) | How can four page reads find one of a billion rows? |
+| ★ [Logarithms](#logarithms) | How can four page reads find one of a billion rows? |
 | [Rules of logarithms](#rules-of-logarithms) | Why does training code add logarithms instead of multiplying probabilities? |
 | [The number e and the natural logarithm](#the-number-e-and-the-natural-logarithm) | Where does 2.718… come from, and why does all ML code use it? |
 | [Exponential decay and half-life](#exponential-decay-and-half-life) | How can one number remember the recent past and forget the rest? |
 | [Log scales and log-log plots](#log-scales-and-log-log-plots) | How do I read a chart whose axis goes 1, 10, 100? |
 | [Softmax, temperature and log-sum-exp](#softmax-temperature-and-log-sum-exp) | How do scores become probabilities? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

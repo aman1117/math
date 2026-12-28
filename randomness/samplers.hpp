@@ -59,7 +59,8 @@ inline std::size_t on_the_ruler(const Weights& weight, double u) {
     std::size_t last = 0;
     for (std::size_t i = 0; i < weight.size(); ++i) {
         if (weight[i] <= 0) continue;
-        end += weight[i], last = i;
+        end += weight[i];
+        last = i;
         if (at < end) return i;
     }
     return last;  // only when rounding leaves the last end a little too small
@@ -69,7 +70,8 @@ inline std::size_t on_the_ruler(const Weights& weight, double u) {
 inline double waiting_time(double u, double mean) { return -mean * std::log(u); }
 
 /// Rejection: a fair number 0 .. n - 1 from numbers 0 .. size - 1. Too large? Throw it away, draw again.
-template <class Rng> i64 redraw_until_small(i64 n, i64 size, Rng& rng) {
+template <class Rng>
+i64 redraw_until_small(i64 n, i64 size, Rng& rng) {
     i64 x;
     do x = rng.below(size);
     while (x >= n);
@@ -78,8 +80,8 @@ template <class Rng> i64 redraw_until_small(i64 n, i64 size, Rng& rng) {
 
 /// How often each result can be kept so that draws with chances q come out with chances p: p / (M q).
 struct KeepRule {
-    double M = 0;   ///< the largest p / q: the number of tries per result, on average
-    Weights keep;   ///< the chance to keep each result
+    double M = 0;  ///< the largest p / q: the number of tries per result, on average
+    Weights keep;  ///< the chance to keep each result
 };
 inline KeepRule keep_rule(const Weights& p, const Weights& q) {
     KeepRule r;
@@ -97,12 +99,15 @@ inline std::pair<double, double> two_normals(double u1, double u2) {
 // ---------------------------------------------------------------- shuffles and samples
 
 /// Fisher-Yates: fill the places from the last to the first, each with one of the items that are left.
-template <class Rng> std::string shuffled(std::string items, Rng& rng) {
-    for (std::size_t i = items.size(); i-- > 1;) std::swap(items[i], items[static_cast<std::size_t>(rng.below(static_cast<i64>(i) + 1))]);
+template <class Rng>
+std::string shuffled(std::string items, Rng& rng) {
+    for (std::size_t i = items.size(); i-- > 1;)
+        std::swap(items[i], items[static_cast<std::size_t>(rng.below(static_cast<i64>(i) + 1))]);
     return items;
 }
 /// Looks just as good and is not fair: swap every item with any place of the whole list.
-template <class Rng> std::string swapped_with_anyone(std::string items, Rng& rng) {
+template <class Rng>
+std::string swapped_with_anyone(std::string items, Rng& rng) {
     const i64 n = static_cast<i64>(items.size());
     for (char& item : items) std::swap(item, items[static_cast<std::size_t>(rng.below(n))]);
     return items;
@@ -110,20 +115,26 @@ template <class Rng> std::string swapped_with_anyone(std::string items, Rng& rng
 
 /// Reservoir (algorithm R): keep k items of a stream whose length nobody knows. The items are numbered
 /// 1, 2, 3, ... Item i takes a random one of i seats, but only the first k seats exist.
-template <class Rng> std::vector<int> reservoir(int items, int k, Rng& rng) {
+template <class Rng>
+std::vector<int> reservoir(int items, int k, Rng& rng) {
     std::vector<int> seats;
     for (int i = 1; i <= items; ++i) {
-        if (i <= k) seats.push_back(i);
-        else if (const i64 seat = rng.below(i); seat < k) seats[static_cast<std::size_t>(seat)] = i;
+        if (i <= k)
+            seats.push_back(i);
+        else if (const i64 seat = rng.below(i); seat < k)
+            seats[static_cast<std::size_t>(seat)] = i;
     }
     return seats;
 }
 /// Looks plausible and is not fair: every new item gets in with probability 1/2.
-template <class Rng> std::vector<int> coin_reservoir(int items, int k, Rng& rng) {
+template <class Rng>
+std::vector<int> coin_reservoir(int items, int k, Rng& rng) {
     std::vector<int> seats;
     for (int i = 1; i <= items; ++i) {
-        if (i <= k) seats.push_back(i);
-        else if (rng.below(2) == 0) seats[static_cast<std::size_t>(rng.below(k))] = i;
+        if (i <= k)
+            seats.push_back(i);
+        else if (rng.below(2) == 0)
+            seats[static_cast<std::size_t>(rng.below(k))] = i;
     }
     return seats;
 }
@@ -181,7 +192,8 @@ inline std::size_t top_p_count(const Weights& p, double share) {
     double sum = 0;
     std::size_t n = 0;
     for (const std::size_t i : ranked(p)) {
-        sum += p[i], ++n;
+        sum += p[i];
+        ++n;
         if (sum >= share) break;
     }
     return n;
@@ -221,7 +233,8 @@ class EveryPath {
         while (!answers_.empty() && answers_.back().given + 1 == answers_.back().of) answers_.pop_back();
         if (answers_.empty()) return false;
         ++answers_.back().given;
-        at_ = 0, chance_ = 1;
+        at_ = 0;
+        chance_ = 1;
         return true;
     }
 
@@ -248,13 +261,15 @@ inline std::string as_text(std::vector<int> v) {
     for (const int x : v) s += (s.empty() ? "" : " ") + std::to_string(x);
     return s;
 }
-template <class Sampler> Chances every_path(Sampler draw) {
+template <class Sampler>
+Chances every_path(Sampler draw) {
     Chances c;
     EveryPath rng;
     do {
         const std::string result = as_text(draw(rng));
         c.of[result] += rng.chance();
-        ++c.ways[result], ++c.paths;
+        ++c.ways[result];
+        ++c.paths;
     } while (rng.next_path());
     return c;
 }
@@ -262,7 +277,10 @@ template <class Sampler> Chances every_path(Sampler draw) {
 /// The largest chance divided by the smallest: 1 means fair.
 inline double unfairness(const Chances& c) {
     double lo = 1, hi = 0;
-    for (const auto& [result, p] : c.of) lo = std::min(lo, p), hi = std::max(hi, p);
+    for (const auto& [result, p] : c.of) {
+        lo = std::min(lo, p);
+        hi = std::max(hi, p);
+    }
     return hi / lo;
 }
 

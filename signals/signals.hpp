@@ -37,7 +37,8 @@ inline constexpr double TURN = 2 * std::numbers::pi;  // a full turn in radians
 /// do it again, as long as the filter fits.
 inline List slide(const List& x, const List& w, std::size_t step = 1) {
     List y;
-    for (std::size_t i = 0; i + w.size() <= x.size(); i += step) y.push_back(std::inner_product(w.begin(), w.end(), x.begin() + static_cast<std::ptrdiff_t>(i), 0.0));
+    for (std::size_t i = 0; i + w.size() <= x.size(); i += step)
+        y.push_back(std::inner_product(w.begin(), w.end(), x.begin() + static_cast<std::ptrdiff_t>(i), 0.0));
     return y;
 }
 
@@ -58,9 +59,12 @@ inline List combine(const List& a, const List& b) {
 }
 
 /// One number for each block. A last block that is too short is dropped.
-template <class F> List pool(const List& x, std::size_t block, F f) {
+template <class F>
+List pool(const List& x, std::size_t block, F f) {
     List y;
-    for (std::size_t i = 0; i + block <= x.size(); i += block) y.push_back(f(List(x.begin() + static_cast<std::ptrdiff_t>(i), x.begin() + static_cast<std::ptrdiff_t>(i + block))));
+    for (std::size_t i = 0; i + block <= x.size(); i += block)
+        y.push_back(
+            f(List(x.begin() + static_cast<std::ptrdiff_t>(i), x.begin() + static_cast<std::ptrdiff_t>(i + block))));
     return y;
 }
 inline double largest(const List& x) { return *std::max_element(x.begin(), x.end()); }
@@ -72,7 +76,10 @@ struct Layer {
 /// How many neighbouring inputs one output of the last layer can see.
 inline int receptive_field(const std::vector<Layer>& layers) {
     int seen = 1, apart = 1;  // apart: the distance in the input between two neighbours of the current layer
-    for (const Layer& l : layers) seen += (l.width - 1) * apart, apart *= l.step;
+    for (const Layer& l : layers) {
+        seen += (l.width - 1) * apart;
+        apart *= l.step;
+    }
     return seen;
 }
 
@@ -92,7 +99,8 @@ inline std::vector<std::string> fixed_blocks(const std::string& text, std::size_
 inline std::vector<std::string> cut_after_vowels(const std::string& text) {
     std::vector<std::string> out(1);
     for (const char c : text) {
-        if (!out.back().empty() && std::string("aeiou").find(out.back().back()) != std::string::npos) out.emplace_back();
+        if (!out.back().empty() && std::string("aeiou").find(out.back().back()) != std::string::npos)
+            out.emplace_back();
         out.back() += c;
     }
     return out;
@@ -116,21 +124,29 @@ struct Recipe {
     std::size_t n = 0;
     List a, b;  // k = 0, 1, ..., n / 2
 
-    static double cosine(std::size_t k, double t, std::size_t n) { return std::cos(TURN * static_cast<double>(k) * t / static_cast<double>(n)); }
-    static double sine(std::size_t k, double t, std::size_t n) { return std::sin(TURN * static_cast<double>(k) * t / static_cast<double>(n)); }
+    static double cosine(std::size_t k, double t, std::size_t n) {
+        return std::cos(TURN * static_cast<double>(k) * t / static_cast<double>(n));
+    }
+    static double sine(std::size_t k, double t, std::size_t n) {
+        return std::sin(TURN * static_cast<double>(k) * t / static_cast<double>(n));
+    }
 
     double height(std::size_t k) const { return std::hypot(a[k], b[k]); }
     /// The signal, added up from its waves.
     List rebuild() const {
         List x(n, 0.0);
         for (std::size_t t = 0; t < n; ++t)
-            for (std::size_t k = 0; k < a.size(); ++k) x[t] += a[k] * cosine(k, static_cast<double>(t), n) + b[k] * sine(k, static_cast<double>(t), n);
+            for (std::size_t k = 0; k < a.size(); ++k)
+                x[t] += a[k] * cosine(k, static_cast<double>(t), n) + b[k] * sine(k, static_cast<double>(t), n);
         return x;
     }
     /// The same recipe with only these waves; the others get the weight 0.
     Recipe only(const std::vector<std::size_t>& keep) const {
         Recipe r{n, List(a.size(), 0.0), List(b.size(), 0.0)};
-        for (const std::size_t k : keep) r.a[k] = a[k], r.b[k] = b[k];
+        for (const std::size_t k : keep) {
+            r.a[k] = a[k];
+            r.b[k] = b[k];
+        }
         return r;
     }
     /// Wave numbers, the highest wave first (k = 0, the mean, is not a wave and is left out).
@@ -172,11 +188,17 @@ inline std::vector<Complex> fourier(const std::vector<Complex>& x, int direction
     const std::size_t n = x.size();
     if (n == 1) return x;
     std::vector<Complex> even, odd, out(n);
-    for (std::size_t t = 0; t < n; t += 2) even.push_back(x[t]), odd.push_back(x[t + 1]);
-    even = fourier(even, direction), odd = fourier(odd, direction);
+    for (std::size_t t = 0; t < n; t += 2) {
+        even.push_back(x[t]);
+        odd.push_back(x[t + 1]);
+    }
+    even = fourier(even, direction);
+    odd = fourier(odd, direction);
     for (std::size_t k = 0; k < n / 2; ++k) {
-        const Complex turned = std::polar(1.0, direction * TURN * static_cast<double>(k) / static_cast<double>(n)) * odd[k];
-        out[k] = even[k] + turned, out[k + n / 2] = even[k] - turned;
+        const Complex turned =
+            std::polar(1.0, direction * TURN * static_cast<double>(k) / static_cast<double>(n)) * odd[k];
+        out[k] = even[k] + turned;
+        out[k + n / 2] = even[k] - turned;
     }
     return out;
 }
@@ -189,7 +211,8 @@ inline List combine_with_waves(const List& a, const List& b) {
     std::vector<Complex> A(n), B(n);
     std::copy(a.begin(), a.end(), A.begin());
     std::copy(b.begin(), b.end(), B.begin());
-    A = fourier(A), B = fourier(B);
+    A = fourier(A);
+    B = fourier(B);
     for (std::size_t k = 0; k < n; ++k) A[k] *= B[k];
     A = fourier(A, +1);
     List c(length);
@@ -231,10 +254,12 @@ inline List delayed_loop(double start, double target, double gain, int delay, in
     }
     return x;
 }
-/// The largest gain with which such a loop never overshoots (G. Ladas, Ch. G. Philos and Y. G. Sficas, "Sharp conditions
-/// for the oscillation of delay difference equations", 1989), and the gain at which it stops settling (S. A. Levin and
-/// R. M. May, "A note on difference-delay equations", 1976).
-inline double calm_limit(int delay) { return std::pow(delay / (delay + 1.0), delay) / (delay + 1); }  // d^d / (d+1)^(d+1), without huge numbers
+/// The largest gain with which such a loop never overshoots (G. Ladas, Ch. G. Philos and Y. G. Sficas, "Sharp
+/// conditions for the oscillation of delay difference equations", 1989), and the gain at which it stops settling (S. A.
+/// Levin and R. M. May, "A note on difference-delay equations", 1976).
+inline double calm_limit(int delay) {
+    return std::pow(delay / (delay + 1.0), delay) / (delay + 1);
+}  // d^d / (d+1)^(d+1), without huge numbers
 inline double settle_limit(int delay) { return 2 * std::cos(TURN / 2 * delay / (2 * delay + 1)); }
 
 /// Something takes `leak` away in every step. The controller answers with p * gap + i * (sum of all gaps so far).

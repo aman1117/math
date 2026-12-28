@@ -16,7 +16,8 @@ using namespace lab::plot;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1", TRACK = "#eeeeee";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1",
+                  TRACK = "#eeeeee";
 
 void save(Figure& fig, const std::string& name) { fig.save("probability/images/" + name + ".svg"); }
 
@@ -43,13 +44,15 @@ void fig_mod_n() {
         const bool same = before == after;
         stay += same;
         a.rect(after, 3 - before, 1, 1, fc(same ? PALE_GREEN : "#fafafa"), ec("#bbbbbb"), lw(1));
-        a.text(after + 0.5, 3.5 - before, f("{}", h), ha("center"), va("center"), fontsize(13), color(same ? GREEN : "#555555"), same ? bold() : alpha(1));
+        a.text(after + 0.5, 3.5 - before, f("{}", h), ha("center"), va("center"), fontsize(13),
+               color(same ? GREEN : "#555555"), same ? bold() : alpha(1));
     }
     for (int s = 0; s < 4; ++s) a.text(-0.12, 3.5 - s, f("server {}", s), ha("right"), va("center"), fontsize(10.5));
     for (int s = 0; s < 5; ++s) a.text(s + 0.5, 4.1, f("server {}", s), ha("center"), fontsize(10.5));
     a.text(2.5, 4.55, "after: h mod 5", ha("center"), fontsize(11.5), bold());
     a.text(-1.45, 2, "before: h mod 4", ha("center"), va("center"), rotation(90), fontsize(11.5), bold());
-    a.text(2.5, -0.45, f("{} of 20 hash values keep their server", stay), ha("center"), va("center"), fontsize(12), color(GREEN), bold());
+    a.text(2.5, -0.45, f("{} of 20 hash values keep their server", stay), ha("center"), va("center"), fontsize(12),
+           color(GREEN), bold());
     a.set_title("20 equally likely cases");
 
     Axes& b = *ax[1];
@@ -87,9 +90,14 @@ void fig_overlap() {
     ax.set_xlim(-23, 152);
     ax.set_ylim(-0.9, 11.1);
     ax.axis_off();
-    struct Case { double from, to; std::string text; };
+    struct Case {
+        double from, to;
+        std::string text;
+    };
     const double p0 = 20, p1 = 25;  // payment is down for 5 hours, stock for 8 hours
-    const std::vector<Case> cases = {{55, 63, "nothing in common"}, {23, 31, "2 hours in common"}, {18, 26, "payment fails only\nwhile stock is down"}};
+    const std::vector<Case> cases = {{55, 63, "nothing in common"},
+                                     {23, 31, "2 hours in common"},
+                                     {18, 26, "payment fails only\nwhile stock is down"}};
     for (std::size_t k = 0; k < cases.size(); ++k) {
         const double y = 8.2 - 3.9 * static_cast<double>(k), s0 = cases[k].from, s1 = cases[k].to;
         const double both = std::max(0.0, std::min(p1, s1) - std::max(p0, s0)), broken = (p1 - p0) + (s1 - s0) - both;
@@ -107,7 +115,9 @@ void fig_overlap() {
             ax.rect(s0, y, s1 - s0, 0.72, fc(RED), ec("none"));
         }
         ax.text(103, y + 2.36, cases[k].text, va("center"), fontsize(10.5), color(GREY));
-        ax.text(103, y + 0.36, both > 0 ? f("5 + 8 − {:g} = {:g} hours broken", both, broken) : f("5 + 8 = {:g} hours broken", broken), va("center"), fontsize(11.5), color(RED), bold());
+        ax.text(103, y + 0.36,
+                both > 0 ? f("5 + 8 − {:g} = {:g} hours broken", both, broken) : f("5 + 8 = {:g} hours broken", broken),
+                va("center"), fontsize(11.5), color(RED), bold());
     }
     for (int t = 0; t <= 100; t += 20) ax.text(t, 0.1, f("{}", t), ha("center"), va("top"), fontsize(9.5), color(GREY));
     ax.text(50, -0.45, "hour", ha("center"), va("top"), fontsize(10.5), color(GREY));
@@ -123,12 +133,18 @@ void fig_at_least_one() {
     Axes& a = *ax[0];
     const Vec x = {0, 1, 2, 3};
     Vec fine, hit;
-    for (const double n : x) hit.push_back(1000 * probability::at_least_one(n, 0.1)), fine.push_back(1000 - hit.back());
+    for (const double n : x) {
+        hit.push_back(1000 * probability::at_least_one(n, 0.1));
+        fine.push_back(1000 - hit.back());
+    }
     a.bar(x, fine, 0.68, color(GREEN));
     a.bar(x, hit, 0.68, base(fine), color(ORANGE));
     for (std::size_t i = 0; i < x.size(); ++i) {
-        a.text(x[i], fine[i] / 2, f("{:,.0f}", fine[i]), ha("center"), va("center"), fontsize(12.5), color("white"), bold());
-        if (i > 0) a.text(x[i], fine[i] + hit[i] / 2, f("{:.0f}", hit[i]), ha("center"), va("center"), fontsize(11.5), color("white"), bold());
+        a.text(x[i], fine[i] / 2, f("{:,.0f}", fine[i]), ha("center"), va("center"), fontsize(12.5), color("white"),
+               bold());
+        if (i > 0)
+            a.text(x[i], fine[i] + hit[i] / 2, f("{:.0f}", hit[i]), ha("center"), va("center"), fontsize(11.5),
+                   color("white"), bold());
     }
     a.text(0, 1035, "all pages", ha("center"), fontsize(10.5));
     a.set_xticks(x, {"at the start", "server 1", "server 2", "server 3"});
@@ -143,12 +159,16 @@ void fig_at_least_one() {
     const Vec n = log_steps(1, 3000, 160);
     for (const auto& [p, c] : {std::pair{0.01, BLUE}, std::pair{0.001, ORANGE}}) {
         Vec exact, shortcut;
-        for (const double k : n) exact.push_back(probability::at_least_one(k, p)), shortcut.push_back(k * p);
+        for (const double k : n) {
+            exact.push_back(probability::at_least_one(k, p));
+            shortcut.push_back(k * p);
+        }
         b.plot(n, shortcut, color(c), lw(1.4), ls("--"));
         b.plot(n, exact, color(c), lw(2.4));
         b.plot({1 / p}, {probability::at_least_one(1 / p, p)}, "o", color(c), ms(8), zorder(4));
     }
-    b.text(50, 0.70, "100 servers, 1% slow:\n63% of the pages", ha("right"), va("center"), fontsize(10.5), color(BLUE), bold());
+    b.text(50, 0.70, "100 servers, 1% slow:\n63% of the pages", ha("right"), va("center"), fontsize(10.5), color(BLUE),
+           bold());
     b.text(1180, 0.585, "0.1% slow:\nthe same 63%\nat 1,000 servers", va("top"), fontsize(10.5), color(ORANGE), bold());
     b.text(97, 1.045, "shortcut np", ha("right"), fontsize(10), color(BLUE));
     b.set_xscale("log");
@@ -176,16 +196,24 @@ void fig_independence() {
         int both = 0;
         for (int x = 0; x < 10; ++x)
             for (int y = 0; y < 10; ++y) {
-                const bool one = x == 0, two = k == 0 ? y == 0 : x == 0;  // the hours in which copy 1 and copy 2 are down
+                const bool one = x == 0,
+                           two = k == 0 ? y == 0 : x == 0;  // the hours in which copy 1 and copy 2 are down
                 both += one && two;
-                a.rect(x + 0.05, y + 0.05, 0.9, 0.9, fc(one && two ? RED : one ? ORANGE : two ? BLUE : TRACK), ec("none"));
+                a.rect(x + 0.05, y + 0.05, 0.9, 0.9,
+                       fc(one && two ? RED
+                          : one      ? ORANGE
+                          : two      ? BLUE
+                                     : TRACK),
+                       ec("none"));
             }
         if (k == 0) {
-            a.text(1.3, 6, "copy 1 down: 10 hours", va("center"), fontsize(10.5), color(ORANGE), bold(), bbox("white", "none", 0.25));
+            a.text(1.3, 6, "copy 1 down: 10 hours", va("center"), fontsize(10.5), color(ORANGE), bold(),
+                   bbox("white", "none", 0.25));
             a.text(10.4, 0.5, "copy 2 down:\n10 hours", va("center"), fontsize(10.5), color(BLUE), bold());
             a.text(0, -0.75, "both down: 1 hour = 10% of 10%", va("center"), fontsize(11.5), color(RED), bold());
         } else {
-            a.text(1.3, 6, "copy 1 down: 10 hours\ncopy 2 down: the same 10 hours", va("center"), fontsize(10.5), color(RED), bold(), bbox("white", "none", 0.25));
+            a.text(1.3, 6, "copy 1 down: 10 hours\ncopy 2 down: the same 10 hours", va("center"), fontsize(10.5),
+                   color(RED), bold(), bbox("white", "none", 0.25));
             a.text(0, -0.75, f("both down: {} hours", both), va("center"), fontsize(11.5), color(RED), bold());
         }
         a.set_title(k == 0 ? "Independent failures" : "One common cause");
@@ -209,12 +237,14 @@ void fig_common_cause() {
     line(1e-3, RED);
     ax.text(6.15, 1e-3, "common cause\n0.1% of the time", va("center"), fontsize(10.5), color(RED), bold());
     ax.text(6.15, 1e-4, "common cause\n0.01% of the time", va("top"), fontsize(10.5), color(ORANGE), bold());
-    ax.text(4.75, 2e-10, "independent: each new\ncopy makes it 100\ntimes rarer", ha("right"), va("top"), fontsize(10.5), color(BLUE), bold());
+    ax.text(4.75, 2e-10, "independent: each new\ncopy makes it 100\ntimes rarer", ha("right"), va("top"),
+            fontsize(10.5), color(BLUE), bold());
     ax.set_yscale("log");
     ax.set_ylim(3e-13, 0.1);
     ax.set_xlim(0.7, 7.6);
     ax.set_xticks(copies);
-    ax.set_yticks({1e-2, 1e-3, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12}, {"88 hours", "8.8 hours", "53 minutes", "32 seconds", "0.3 seconds", "3 ms", "0.03 ms"});
+    ax.set_yticks({1e-2, 1e-3, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12},
+                  {"88 hours", "8.8 hours", "53 minutes", "32 seconds", "0.3 seconds", "3 ms", "0.03 ms"});
     ax.grid(true, "y");
     ax.set_xlabel("number of copies (each one is down 1% of the time)");
     ax.set_ylabel("time per year with all copies down");
@@ -263,12 +293,14 @@ void fig_alerts() {
     a.set_xlim(0, 100);
     a.set_ylim(0, 64);
     a.axis_off();
-    const auto node = [&](double x, double y, double w, const std::string& s, const std::string& face, const std::string& edge, const std::string& ink = "#1a1a1a") {
+    const auto node = [&](double x, double y, double w, const std::string& s, const std::string& face,
+                          const std::string& edge, const std::string& ink = "#1a1a1a") {
         a.box(x, y, w, 11, s, fc(face), ec(edge), color(ink), lw(1.6), fontsize(11.5));
     };
     const auto edge = [&](Point from, Point to, const std::string& s, double dx, const std::string& side) {
         a.arrow(from, to, color(GREY), lw(1.4), shrink(1));
-        a.text((from.first + to.first) / 2 + dx, (from.second + to.second) / 2 + 0.5, s, ha(side), va("center"), fontsize(10.5), color("#333333"));
+        a.text((from.first + to.first) / 2 + dx, (from.second + to.second) / 2 + 0.5, s, ha(side), va("center"),
+               fontsize(10.5), color("#333333"));
     };
     node(50, 57, 34, "100,000 minutes", "#f4f4f4", "#999999");
     edge({42, 51.5}, {25, 39.5}, "0.1%", -3, "right");
@@ -293,7 +325,8 @@ void fig_alerts() {
     Vec rx, ry, gx, gy;
     for (int i = 0; i < side * side; ++i) {
         const double x = i % side, y = side - 1 - i / side;
-        (i < 90 ? rx : gx).push_back(x), (i < 90 ? ry : gy).push_back(y);
+        (i < 90 ? rx : gx).push_back(x);
+        (i < 90 ? ry : gy).push_back(y);
     }
     b.plot(gx, gy, "o", color("#f2c14e"), ms(4.6));
     b.plot(rx, ry, "o", color(RED), ms(4.6));
@@ -305,7 +338,8 @@ void fig_base_rate() {
     Figure fig(9.6, 4.8);
     Axes& ax = fig.axes();
     const Vec base = log_steps(1e-5, 0.5, 200);
-    const std::vector<std::tuple<double, std::string, std::string>> lines = {{0.01, BLUE, "1% false alarms"}, {0.001, GREEN, "0.1%"}, {0.0001, ORANGE, "0.01%"}};
+    const std::vector<std::tuple<double, std::string, std::string>> lines = {
+        {0.01, BLUE, "1% false alarms"}, {0.001, GREEN, "0.1%"}, {0.0001, ORANGE, "0.01%"}};
     ax.axvline(0.001, color(GREY), ls(":"), lw(1.4));
     ax.text(0.00093, 1.035, "broken 0.1% of the time", ha("right"), fontsize(10.5), color(GREY));
     for (const auto& [wrong, c, name] : lines) {
@@ -316,7 +350,8 @@ void fig_base_rate() {
         ax.plot({0.001}, {at}, "o", color(c), ms(8), zorder(4));
         ax.text(0.00118, at - 0.012, f("{:.0f}%", 100 * at), va("top"), fontsize(11), color(c), bold());
     }
-    ax.text(0.024, 0.60, "false alarms in 1%\nof the healthy minutes", va("center"), fontsize(10.5), color(BLUE), bold());
+    ax.text(0.024, 0.60, "false alarms in 1%\nof the healthy minutes", va("center"), fontsize(10.5), color(BLUE),
+            bold());
     ax.text(0.00042, 0.40, "in 0.1%", ha("right"), va("center"), fontsize(10.5), color(GREEN), bold());
     ax.text(0.000052, 0.45, "in 0.01%", ha("right"), va("center"), fontsize(10.5), color(ORANGE), bold());
     ax.set_xscale("log");
@@ -343,21 +378,30 @@ void fig_birthday() {
     Vec px, py;
     for (int i = 0; i < people; ++i) {
         const double t = 2 * std::numbers::pi * i / people;
-        px.push_back(std::cos(t)), py.push_back(std::sin(t));
+        px.push_back(std::cos(t));
+        py.push_back(std::sin(t));
     }
     int pairs = 0;
     for (std::size_t i = 0; i < px.size(); ++i)
-        for (std::size_t j = i + 1; j < px.size(); ++j) a.plot({px[i], px[j]}, {py[i], py[j]}, color(BLUE), lw(0.6), alpha(0.55), zorder(1)), ++pairs;
+        for (std::size_t j = i + 1; j < px.size(); ++j) {
+            a.plot({px[i], px[j]}, {py[i], py[j]}, color(BLUE), lw(0.6), alpha(0.55), zorder(1));
+            ++pairs;
+        }
     a.plot(px, py, "o", color(ORANGE), ms(9), zorder(3));
     a.set_title(f("{} people are {} pairs", people, pairs));
 
     Axes& b = *ax[1];
     Vec n, any, mine;
-    for (int k = 1; k <= 70; ++k) n.push_back(k), any.push_back(1 - probability::all_different(k, 365)), mine.push_back(probability::at_least_one(k - 1, 1.0 / 365));
+    for (int k = 1; k <= 70; ++k) {
+        n.push_back(k);
+        any.push_back(1 - probability::all_different(k, 365));
+        mine.push_back(probability::at_least_one(k - 1, 1.0 / 365));
+    }
     b.plot(n, any, color(BLUE), lw(2.4));
     b.plot(n, mine, color(GREY), lw(2), ls("--"));
     b.plot({23}, {any[22]}, "o", color(ORANGE), ms(9), zorder(4));
-    b.text(25.5, any[22] - 0.02, f("23 people: {:.0f}%", 100 * any[22]), va("top"), fontsize(10.5), color(ORANGE), bold());
+    b.text(25.5, any[22] - 0.02, f("23 people: {:.0f}%", 100 * any[22]), va("top"), fontsize(10.5), color(ORANGE),
+           bold());
     b.text(16.5, 0.78, "two of them\nshare a birthday", ha("center"), fontsize(10.5), color(BLUE), bold());
     b.text(69, 0.235, "someone shares\nMY birthday", ha("right"), fontsize(10.5), color(GREY), bold());
     b.set_ylim(0, 1.03);
@@ -367,7 +411,8 @@ void fig_birthday() {
     b.set_title("50% long before the year is full");
 
     Axes& c = *ax[2];
-    const std::vector<std::tuple<int, std::string, double>> kinds = {{32, RED, 1.2e3}, {64, BLUE, 8e7}, {122, GREEN, 4e16}};
+    const std::vector<std::tuple<int, std::string, double>> kinds = {
+        {32, RED, 1.2e3}, {64, BLUE, 8e7}, {122, GREEN, 4e16}};
     for (const auto& [bits, col, x] : kinds) {
         const double N = std::pow(2.0, bits), half = std::sqrt(2 * N * std::log(2.0));
         const Vec ids = log_steps(half * 2e-5, half * 30, 160);
@@ -375,7 +420,8 @@ void fig_birthday() {
         for (const double k : ids) y.push_back(probability::collision(k, N));
         c.plot(ids, y, color(col), lw(2.4));
         c.plot({half}, {0.5}, "o", color(col), ms(7), zorder(4));
-        c.text(x, 2e-5, bits == 122 ? "122 bits\n(UUIDv4)" : f("{} bits", bits), va("center"), fontsize(10.5), color(col), bold());
+        c.text(x, 2e-5, bits == 122 ? "122 bits\n(UUIDv4)" : f("{} bits", bits), va("center"), fontsize(10.5),
+               color(col), bold());
     }
     c.axhline(0.5, color(GREY), ls(":"), lw(1.4));
     c.text(1.6, 0.36, "50%", va("top"), fontsize(10), color(GREY));
@@ -402,18 +448,23 @@ void fig_bins() {
     Vec bx, by;
     for (int i = 0; i < m; ++i) {
         const auto k = static_cast<std::size_t>(rng.below(m));
-        bx.push_back(static_cast<double>(k) + 1), by.push_back(++count[k] - 0.5);
+        bx.push_back(static_cast<double>(k) + 1);
+        by.push_back(++count[k] - 0.5);
     }
     int empty = 0;
     for (int k = 0; k < m; ++k)
-        if (count[static_cast<std::size_t>(k)] == 0) a.rect(k + 0.55, 0, 0.9, 4.4, fc(PALE_RED), ec("none"), alpha(0.75), zorder(0)), ++empty;
+        if (count[static_cast<std::size_t>(k)] == 0) {
+            a.rect(k + 0.55, 0, 0.9, 4.4, fc(PALE_RED), ec("none"), alpha(0.75), zorder(0));
+            ++empty;
+        }
     a.plot(bx, by, "o", color(BLUE), ms(8.4), zorder(3));
     a.set_xlim(0, m + 1);
     a.set_ylim(0, 5.3);
     a.set_yticks({0, 1, 2, 3, 4, 5});
     a.set_xlabel("bin");
     a.set_ylabel("balls in the bin");
-    a.text(25.5, 4.75, f("{} bins stay empty (on average {:.0f})", empty, probability::empty_bins(m, m)), ha("center"), va("center"), fontsize(11), color(RED), bold());
+    a.text(25.5, 4.75, f("{} bins stay empty (on average {:.0f})", empty, probability::empty_bins(m, m)), ha("center"),
+           va("center"), fontsize(11), color(RED), bold());
     a.set_title("50 balls thrown at random into 50 bins");
 
     Axes& b = *ax[1];
@@ -426,7 +477,8 @@ void fig_bins() {
         Vec used;
         int distinct = 0, r = 0;
         for (const double upto : at) {
-            for (; r < static_cast<int>(upto); ++r) distinct += hit[static_cast<std::size_t>(other.below(servers))]++ == 0;
+            for (; r < static_cast<int>(upto); ++r)
+                distinct += hit[static_cast<std::size_t>(other.below(servers))]++ == 0;
             used.push_back(distinct);
         }
         b.plot(at, used, color("#9db9e3"), lw(1.1));
@@ -434,11 +486,14 @@ void fig_bins() {
     Vec mean;
     for (const double r : at) mean.push_back(servers - probability::empty_bins(r, servers));
     b.plot(at, mean, color(BLUE), lw(2.4));
-    const double all = probability::balls_until_full(servers), first = servers - probability::empty_bins(servers, servers);
+    const double all = probability::balls_until_full(servers),
+                 first = servers - probability::empty_bins(servers, servers);
     b.plot({100}, {first}, "o", color(ORANGE), ms(9), zorder(4));
-    b.text(122, first - 1, f("after 100 requests\nonly {:.0f} servers were hit", first), va("top"), fontsize(10.5), color(ORANGE), bold());
+    b.text(122, first - 1, f("after 100 requests\nonly {:.0f} servers were hit", first), va("top"), fontsize(10.5),
+           color(ORANGE), bold());
     b.axvline(all, color(RED), ls("--"), lw(1.6));
-    b.text(all - 10, 30, f("the last server is hit\nafter {:.0f} requests\non average", all), ha("right"), va("top"), fontsize(10.5), color(RED), bold());
+    b.text(all - 10, 30, f("the last server is hit\nafter {:.0f} requests\non average", all), ha("right"), va("top"),
+           fontsize(10.5), color(RED), bold());
     b.set_ylim(0, 107);
     b.set_xlim(0, 700);
     b.set_xlabel("requests sent to random servers");

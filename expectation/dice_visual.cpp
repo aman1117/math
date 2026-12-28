@@ -54,7 +54,8 @@ int main(int argc, char** argv) {
         sum += x;
         squares += (x - 3.5) * (x - 3.5);
         const double average = sum / static_cast<double>(n);
-        if (n <= 5 || n == next || n == rolls) print("  {:>8,} {:>6d} {:>12.4f}   {}", n, static_cast<int>(x), average, on_a_line(average, "●"));
+        if (n <= 5 || n == next || n == rolls)
+            print("  {:>8,} {:>6d} {:>12.4f}   {}", n, static_cast<int>(x), average, on_a_line(average, "●"));
         while (next <= n) next *= 10;
     }
     print("\n  It jumps around at first and then settles near {}. We can predict that number", green("3.5"));
@@ -64,7 +65,9 @@ int main(int argc, char** argv) {
     next_step();
 
     print("STEP 2: how far is each face from 3.5?\n");
-    for (int x = 1; x <= 6; ++x) print("  face {}   distance {:>5}   {}", x, f("{:+.1f}", x - 3.5), x < 3.5 ? red(bar(3.5 - x, 2.5, 20)) : green(bar(x - 3.5, 2.5, 20)));
+    for (int x = 1; x <= 6; ++x)
+        print("  face {}   distance {:>5}   {}", x, f("{:+.1f}", x - 3.5),
+              x < 3.5 ? red(bar(3.5 - x, 2.5, 20)) : green(bar(x - 3.5, 2.5, 20)));
     print("\n  Add them: -2.5 - 1.5 - 0.5 + 0.5 + 1.5 + 2.5 = {}.", bold("0"));
     print("  That always happens: the average is the balance point, so the minus side cancels");
     print("  the plus side. The plain average of the distances can't measure spread.");
@@ -77,11 +80,13 @@ int main(int argc, char** argv) {
         total += d * d;
         print("  face {}   {:>4.1f}² = {:>5.2f}   {}", x, std::abs(d), d * d, bar(d * d, 6.25, 25));
     }
-    print("\n  The sum is {:.2f}. Its average over the 6 faces is {:.2f} / 6 = {}: the {}.", total, total, green(f("{:.3f}", total / 6)), bold("variance"));
+    print("\n  The sum is {:.2f}. Its average over the 6 faces is {:.2f} / 6 = {}: the {}.", total, total,
+          green(f("{:.3f}", total / 6)), bold("variance"));
     print("  Why divide by 6? Because it is an average. Write every face down twice and the sum");
     print("  doubles, although the die is just as spread out as before. Dividing by the number of");
     print("  values makes the result independent of how many values you wrote down.");
-    print("  Your {:,} roll{} give{} {:.3f}.", rolls, rolls == 1 ? "" : "s", rolls == 1 ? "s" : "", squares / static_cast<double>(rolls));
+    print("  Your {:,} roll{} give{} {:.3f}.", rolls, rolls == 1 ? "" : "s", rolls == 1 ? "s" : "",
+          squares / static_cast<double>(rolls));
     next_step();
 
     const double sd = std::sqrt(total / 6);
@@ -101,7 +106,8 @@ int main(int argc, char** argv) {
     print("  20² = 400 of it. How many such values fit into the budget?\n");
     for (const int k : {5, 15, 24, 25}) {
         const double used = k * 400.0;
-        print("  {:>2d} values × 400 = {:>6,.0f}  {}{}  {}", k, used, k < 25 ? green(bar(used, 10000, 25)) : red(bar(used, 10000, 25)), repeat("░", 25 - k),
+        print("  {:>2d} values × 400 = {:>6,.0f}  {}{}  {}", k, used,
+              k < 25 ? green(bar(used, 10000, 25)) : red(bar(used, 10000, 25)), repeat("░", 25 - k),
               k < 25 ? "fits" : red("nothing left, but each of them needs MORE than 400"));
     }
     print("\n  So fewer than 25 of the 100 can be that far away, whatever the numbers are.");
@@ -113,10 +119,17 @@ int main(int argc, char** argv) {
     std::vector<int> count(13, 0);
     double v2 = 0;
     for (int a = 1; a <= 6; ++a)
-        for (int b = 1; b <= 6; ++b) ++count[static_cast<std::size_t>(a + b)], v2 += (a + b - 7.0) * (a + b - 7.0) / 36;
-    for (int s = 2; s <= 12; ++s) print("  sum {:>2d}  {:>2d} of 36  {}", s, count[static_cast<std::size_t>(s)], bar(count[static_cast<std::size_t>(s)], 6, 24));
-    print("\n  variance: one die {:.3f}, two dice {:.3f} = 2 × {:.3f}        {}", total / 6, v2, total / 6, green("variances add"));
-    print("  standard deviation: {:.3f} → {:.3f} = √2 × {:.3f}, not 2 ×    (a high roll and a low roll", sd, std::sqrt(v2), sd);
+        for (int b = 1; b <= 6; ++b) {
+            ++count[static_cast<std::size_t>(a + b)];
+            v2 += (a + b - 7.0) * (a + b - 7.0) / 36;
+        }
+    for (int s = 2; s <= 12; ++s)
+        print("  sum {:>2d}  {:>2d} of 36  {}", s, count[static_cast<std::size_t>(s)],
+              bar(count[static_cast<std::size_t>(s)], 6, 24));
+    print("\n  variance: one die {:.3f}, two dice {:.3f} = 2 × {:.3f}        {}", total / 6, v2, total / 6,
+          green("variances add"));
+    print("  standard deviation: {:.3f} → {:.3f} = √2 × {:.3f}, not 2 ×    (a high roll and a low roll", sd,
+          std::sqrt(v2), sd);
     print("  often cancel: 6 + 1 = 7 is right in the middle)");
     print("\nNow read \"Standard deviation\" in expectation/README.md again and explain it to someone.");
 }

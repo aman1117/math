@@ -54,8 +54,10 @@ inline Groups groups_at(const Values& scores, const Labels& truth, double thresh
     Groups g;
     for (std::size_t i = 0; i < scores.size(); ++i) {
         const bool flag = scores[i] >= threshold;
-        if (truth[i]) ++(flag ? g.tp : g.fn);
-        else ++(flag ? g.fp : g.tn);
+        if (truth[i])
+            ++(flag ? g.tp : g.fn);
+        else
+            ++(flag ? g.fp : g.tn);
     }
     return g;
 }
@@ -86,7 +88,8 @@ inline std::vector<Corner> roc(const Values& scores, const Labels& truth) {
 /// Area under a path of straight pieces.
 inline double area_under(const std::vector<Corner>& path) {
     double area = 0;
-    for (std::size_t i = 1; i < path.size(); ++i) area += (path[i].false_alarms - path[i - 1].false_alarms) * (path[i].hits + path[i - 1].hits) / 2;
+    for (std::size_t i = 1; i < path.size(); ++i)
+        area += (path[i].false_alarms - path[i - 1].false_alarms) * (path[i].hits + path[i - 1].hits) / 2;
     return area;
 }
 
@@ -96,12 +99,17 @@ inline double auc(const Values& scores, const Labels& truth) {
     double right = 0, pairs = 0;
     for (std::size_t i = 0; i < scores.size(); ++i)
         for (std::size_t j = 0; j < scores.size(); ++j)
-            if (truth[i] && !truth[j]) right += scores[i] > scores[j] ? 1 : scores[i] == scores[j] ? 0.5 : 0, ++pairs;
+            if (truth[i] && !truth[j]) {
+                right += scores[i] > scores[j] ? 1 : scores[i] == scores[j] ? 0.5 : 0;
+                ++pairs;
+            }
     return right / pairs;
 }
 
 /// The probability of "yes" from which on it is cheaper to act than to do nothing.
-inline double break_even(double cost_of_false_alarm, double cost_of_miss) { return cost_of_false_alarm / (cost_of_false_alarm + cost_of_miss); }
+inline double break_even(double cost_of_false_alarm, double cost_of_miss) {
+    return cost_of_false_alarm / (cost_of_false_alarm + cost_of_miss);
+}
 
 // ---------------------------------------------------------------- calibration
 
@@ -114,16 +122,22 @@ inline std::vector<Bin> reliability(const Values& scores, const Labels& truth, i
     std::vector<Bin> out(static_cast<std::size_t>(bins));
     for (std::size_t i = 0; i < scores.size(); ++i) {
         Bin& b = out[static_cast<std::size_t>(std::min(static_cast<int>(scores[i] * bins), bins - 1))];
-        ++b.n, b.score += scores[i], b.share += truth[i];
+        ++b.n;
+        b.score += scores[i];
+        b.share += truth[i];
     }
     for (Bin& b : out)
-        if (b.n > 0) b.score /= b.n, b.share /= b.n;
+        if (b.n > 0) {
+            b.score /= b.n;
+            b.share /= b.n;
+        }
     return out;
 }
 /// Expected calibration error: the gap of each bin, weighted by its size.
 inline double calibration_error(const Values& scores, const Labels& truth, int bins) {
     double e = 0;
-    for (const Bin& b : reliability(scores, truth, bins)) e += b.n / static_cast<double>(scores.size()) * std::abs(b.share - b.score);
+    for (const Bin& b : reliability(scores, truth, bins))
+        e += b.n / static_cast<double>(scores.size()) * std::abs(b.share - b.score);
     return e;
 }
 /// Average squared distance between the probability and what happened (1 or 0).
@@ -156,14 +170,18 @@ inline Values isotonic(const Values& scores, const Labels& truth) {
     std::map<double, Stair> by_score;  // items with the same score must get the same value
     for (std::size_t i = 0; i < scores.size(); ++i) {
         Stair& s = by_score[scores[i]];
-        s.value = (s.value * s.n + truth[i]) / (s.n + 1), ++s.n;
+        s.value = (s.value * s.n + truth[i]) / (s.n + 1);
+        ++s.n;
     }
     std::vector<Stair> labels;
     for (const auto& [score, s] : by_score) labels.push_back(s);
     std::map<double, double> repaired;
     auto next = by_score.begin();
     for (const Stair& s : rising_stairs(labels))
-        for (double left = s.n; left > 0.5; ++next) repaired[next->first] = s.value, left -= next->second.n;
+        for (double left = s.n; left > 0.5; ++next) {
+            repaired[next->first] = s.value;
+            left -= next->second.n;
+        }
     Values out;
     for (const double x : scores) out.push_back(repaired[x]);
     return out;
@@ -196,11 +214,14 @@ inline double reciprocal_rank(const Values& gains) {
     return 0;
 }
 inline double useful_in_top(const Values& gains, std::size_t k) {
-    return static_cast<double>(std::count_if(gains.begin(), gains.begin() + static_cast<std::ptrdiff_t>(std::min(k, gains.size())), [](double g) { return g > 0; }));
+    return static_cast<double>(std::count_if(gains.begin(),
+                                             gains.begin() + static_cast<std::ptrdiff_t>(std::min(k, gains.size())),
+                                             [](double g) { return g > 0; }));
 }
 
 /// Reciprocal rank fusion: merge several lists by their positions only. The best result comes first.
-inline std::vector<std::pair<std::string, double>> fuse(const std::vector<std::vector<std::string>>& lists, double constant = 60) {
+inline std::vector<std::pair<std::string, double>> fuse(const std::vector<std::vector<std::string>>& lists,
+                                                        double constant = 60) {
     std::vector<std::pair<std::string, double>> out;
     for (const auto& list : lists)
         for (std::size_t i = 0; i < list.size(); ++i) {
@@ -232,7 +253,10 @@ inline double word_f1(const std::string& answer, const std::string& right) {
     for (const std::string& w : b) ++left[w];
     double shared = 0;
     for (const std::string& w : a)
-        if (left[w] > 0) --left[w], ++shared;
+        if (left[w] > 0) {
+            --left[w];
+            ++shared;
+        }
     return 2 * shared / static_cast<double>(a.size() + b.size());
 }
 /// Smallest number of single characters to insert, delete or replace until a becomes b.
@@ -287,7 +311,8 @@ inline Values group_averages(const Values& measured, std::size_t numbers) {
     const std::size_t size = measured.size() / numbers;
     Values out(measured.size());
     for (std::size_t from = 0; from < measured.size(); from += size) {
-        const double sum = std::accumulate(measured.begin() + static_cast<std::ptrdiff_t>(from), measured.begin() + static_cast<std::ptrdiff_t>(from + size), 0.0);
+        const double sum = std::accumulate(measured.begin() + static_cast<std::ptrdiff_t>(from),
+                                           measured.begin() + static_cast<std::ptrdiff_t>(from + size), 0.0);
         for (std::size_t i = from; i < from + size; ++i) out[i] = sum / static_cast<double>(size);
     }
     return out;
@@ -304,7 +329,8 @@ inline double squared_error(const Values& predicted, const Values& measured) {
 inline double score_of_the_best(int models, int questions, double p) {
     double below = 0, sum = 0;
     for (int k = 0; k < questions; ++k) {
-        below += std::exp(std::lgamma(questions + 1.0) - std::lgamma(k + 1.0) - std::lgamma(questions - k + 1.0) + k * std::log(p) + (questions - k) * std::log(1 - p));
+        below += std::exp(std::lgamma(questions + 1.0) - std::lgamma(k + 1.0) - std::lgamma(questions - k + 1.0) +
+                          k * std::log(p) + (questions - k) * std::log(1 - p));
         sum += 1 - std::pow(std::min(below, 1.0), models);
     }
     return sum / questions;

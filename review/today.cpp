@@ -7,6 +7,7 @@
 ///     ./run review/today                        10 problems
 ///     ./run review/today --read expectation     add a module you have finished reading
 ///     ./run review/today --module expectation   practise one module now, due or not
+///     ./run review/today --core 5               only the first 5 lessons of the core route (see README.md)
 ///     ./run review/today --stats                what you know, and what comes back when
 ///
 /// The answer line is a calculator: 1/4, 25%, 2^10, sqrt(2600) and 86,400 are all fine.
@@ -17,6 +18,7 @@
 #include "common/term.hpp"
 #include "review/all.hpp"
 #include "review/schedule.hpp"
+#include "tools/modules.hpp"
 
 using namespace review;
 
@@ -57,9 +59,13 @@ Result pose(const Entry& e, Random& rng, int number, int total) {
     if (p.choices.empty()) {
         std::optional<double> x;
         while (!x) {
-            if (!ask(f("\n  your answer{}: ", p.unit.empty() ? "" : " in " + p.unit), line) || strip(line) == "q") return Result::quit;
+            if (!ask(f("\n  your answer{}: ", p.unit.empty() ? "" : " in " + p.unit), line) || strip(line) == "q")
+                return Result::quit;
             x = typed_answer(p, line);
-            if (!x) print("  I can't read that as a number. Examples: 0.25 (with a point), 1/4, 25%, 86,400, 2^10, sqrt(2600). ('q' stops.)");
+            if (!x)
+                print(
+                    "  I can't read that as a number. Examples: 0.25 (with a point), 1/4, 25%, 86,400, 2^10, "
+                    "sqrt(2600). ('q' stops.)");
         }
         right = is_right(p, *x);
     } else {
@@ -90,10 +96,17 @@ void show_stats(const Progress& p, const std::vector<Entry>& all, i64 day) {
         for (const Entry& e : all) {
             const auto it = p.cards.find(e.id);
             if (module_of(e.id) != m.name || it == p.cards.end()) continue;
-            ++seen, right += it->second.right, wrong += it->second.wrong, due += it->second.due <= day;
+            ++seen;
+            right += it->second.right;
+            wrong += it->second.wrong;
+            due += it->second.due <= day;
             if (next == 0 || it->second.due < next) next = it->second.due;
         }
-        const std::string when = !p.read.contains(m.name) ? "not read yet" : seen == 0 ? "new" : due ? f("{} due now", due) : next - day == 1 ? "tomorrow" : f("in {} days", next - day);
+        const std::string when = !p.read.contains(m.name) ? "not read yet"
+                                 : seen == 0              ? "new"
+                                 : due                    ? f("{} due now", due)
+                                 : next - day == 1        ? "tomorrow"
+                                                          : f("in {} days", next - day);
         print("{:18s} {:>6d} {:>5d} {:>6d} {:>6d}   {}", m.name, m.kinds.size(), seen, right, wrong, when);
     }
 }
@@ -104,25 +117,35 @@ int main(int argc, char** argv) {
     Args args(argc, argv, "Mixed practice from the modules you have read, spread over days.");
     const std::string add = args.str("--read", "", "add a module you have finished reading ('all' for every module)");
     const std::string only = args.str("--module", "", "practise this module now, due or not");
+    const i64 core = args.integer("--core", 0, "practise only the first N lessons of the core route");
     const int count = static_cast<int>(args.integer("--count", 10, "problems in this session"));
     const int fresh = static_cast<int>(args.integer("--new", 5, "at most this many kinds you have never seen"));
     const bool stats = args.flag("--stats", "show what you know and stop");
     const i64 seed = args.integer("--seed", -1, "fixed numbers (default: new ones every time)");
     args.done();
+    if (core < 0 || core > static_cast<i64>(CORE_LESSONS.size())) {
+        eprint("the core route has the lessons 1 to {}", CORE_LESSONS.size());
+        return 2;
+    }
 
     std::vector<Entry> all;
     std::vector<std::string> ids, modules;
     for (const Module& m : all_modules()) {
         modules.push_back(m.name);
-        for (const Kind& k : m.kinds) all.push_back({m.name + "/" + k.name, k}), ids.push_back(all.back().id);
+        for (const Kind& k : m.kinds) {
+            all.push_back({m.name + "/" + k.name, k});
+            ids.push_back(all.back().id);
+        }
     }
     const std::string path = repo_path("review/out/progress.json");
     Progress progress = Progress::load(path);
     const i64 day = today_number();
     const auto mark = [&](const std::string& names) {
         for (const std::string& m : names == "all" ? modules : split(names)) {
-            if (std::find(modules.begin(), modules.end(), m) != modules.end()) progress.read.insert(m);
-            else print("There is no module '{}'. The modules are: {}", m, join(modules, ", "));
+            if (std::find(modules.begin(), modules.end(), m) != modules.end())
+                progress.read.insert(m);
+            else
+                print("There is no module '{}'. The modules are: {}", m, join(modules, ", "));
         }
         progress.save(path);
     };
@@ -133,8 +156,9 @@ int main(int argc, char** argv) {
         return 0;
     }
     std::string line;
-    if (progress.read.empty() && only.empty()) {
-        print("Which modules have you read? Type their names with spaces between them, or 'all'.\n  {}", join(modules, ", "));
+    if (progress.read.empty() && only.empty() && core == 0) {
+        print("Which modules have you read? Type their names with spaces between them, or 'all'.\n  {}",
+              join(modules, ", "));
         if (!ask("\nread: ", line)) return 0;
         mark(strip(line));
     }
@@ -145,13 +169,30 @@ int main(int argc, char** argv) {
         for (const std::string& id : ids)
             if (module_of(id) == only) todo.push_back(id);
         if (todo.empty()) print("There is no module '{}'. The modules are: {}", only, join(modules, ", "));
-        const auto seen = [&](const std::string& id) { const auto c = progress.cards.find(id); return c == progress.cards.end() ? 0 : c->second.right + c->second.wrong; };
+        const auto seen = [&](const std::string& id) {
+            const auto c = progress.cards.find(id);
+            return c == progress.cards.end() ? 0 : c->second.right + c->second.wrong;
+        };
         rng.shuffle(todo);
-        std::stable_sort(todo.begin(), todo.end(), [&](const std::string& a, const std::string& b) { return seen(a) < seen(b); });
+        std::stable_sort(todo.begin(), todo.end(),
+                         [&](const std::string& a, const std::string& b) { return seen(a) < seen(b); });
         if (static_cast<int>(todo.size()) > count) todo.resize(static_cast<std::size_t>(count));
+    } else if (core > 0) {  // the same schedule, but lessons count as read instead of whole modules
+        const std::set<std::string> lessons(CORE_LESSONS.begin(), CORE_LESSONS.begin() + core);
+        Progress scope = progress;
+        std::vector<std::string> known;
+        for (const Entry& e : all) {
+            if (!lessons.contains(e.kind.lesson)) continue;
+            known.push_back(e.id);
+            scope.read.insert(module_of(e.id));
+        }
+        todo = interleave(pick(scope, known, day, count, fresh));
+        if (todo.empty())
+            print("Nothing is due today. Read the next lesson of the core route, then use --core {}.", core + 1);
     } else {
         todo = interleave(pick(progress, ids, day, count, fresh));
-        if (todo.empty()) print("Nothing is due today. Read a new module, then add it: ./run review/today --read <module>");
+        if (todo.empty())
+            print("Nothing is due today. Read a new module, then add it: ./run review/today --read <module>");
     }
 
     std::map<std::string, int> tries;
@@ -163,8 +204,11 @@ int main(int argc, char** argv) {
         const int attempt = ++tries[id];
         if (attempt == 1 || r == Result::wrong) progress.answered(id, r == Result::right, day);
         progress.save(path);
-        solved += r == Result::right, first_try += r == Result::right && attempt == 1;
+        solved += r == Result::right;
+        first_try += r == Result::right && attempt == 1;
         if (r == Result::wrong && attempt < 3) todo.push_back(id);  // once more at the end, with new numbers
     }
-    if (!tries.empty()) print("\n{} of {} kinds right at the first try, {} solved in the end. See you tomorrow: ./run review/today", first_try, tries.size(), solved);
+    if (!tries.empty())
+        print("\n{} of {} kinds right at the first try, {} solved in the end. See you tomorrow: ./run review/today",
+              first_try, tries.size(), solved);
 }

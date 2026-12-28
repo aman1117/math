@@ -60,7 +60,8 @@ inline std::vector<Way> picks(int n, int k, bool order_matters, bool may_repeat)
 /// 0 0 1 0 1: it says who takes the next step.
 inline std::vector<Way> mixed_orders(const std::vector<int>& steps) {
     Way who;
-    for (std::size_t p = 0; p < steps.size(); ++p) who.insert(who.end(), static_cast<std::size_t>(steps[p]), static_cast<int>(p));
+    for (std::size_t p = 0; p < steps.size(); ++p)
+        who.insert(who.end(), static_cast<std::size_t>(steps[p]), static_cast<int>(p));
     std::vector<Way> out;
     do out.push_back(who);
     while (std::next_permutation(who.begin(), who.end()));
@@ -84,8 +85,10 @@ inline int counter_after(const Way& order) {
     std::vector<int> has_read(order.size(), -1);  // -1: this request has not read yet
     for (const int request : order) {
         int& read = has_read[static_cast<std::size_t>(request)];
-        if (read < 0) read = counter;
-        else counter = read + 1;
+        if (read < 0)
+            read = counter;
+        else
+            counter = read + 1;
     }
     return counter;
 }
@@ -100,7 +103,10 @@ inline bool ends_stale(const Way& order) {
         if (who == 0) {
             ++reader;
             if (reader == 2) read_new = database_is_new;
-            if (reader == 3) cached = true, cached_new = read_new;
+            if (reader == 3) {
+                cached = true;
+                cached_new = read_new;
+            }
         } else {
             ++writer;
             if (writer == 1) database_is_new = true;

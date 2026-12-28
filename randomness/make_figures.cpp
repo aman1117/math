@@ -16,7 +16,8 @@ using namespace lab::plot;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", LIGHT = "#d0d0d0";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  LIGHT = "#d0d0d0";
 const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf";
 const std::vector<std::string> ITEM = {BLUE, ORANGE, GREEN}, PALE_ITEM = {PALE, PALE_ORANGE, PALE_GREEN};
 const std::vector<std::string> NAME = {"A", "B", "C"};
@@ -35,10 +36,12 @@ void walk(Axes& a, double from, double to, double r, const std::string& c) {
     std::vector<double> x, y;
     for (double s = from; s <= to; s += 0.05) {
         const auto [px, py] = on_circle(s, r);
-        x.push_back(px), y.push_back(py);
+        x.push_back(px);
+        y.push_back(py);
     }
     a.plot(x, y, color(c), lw(2.4));
-    a.arrow({x[x.size() - 4], y[y.size() - 4]}, on_circle(to + 0.22, r), color(c), lw(2.4), arrowstyle("-|>"), shrink(0));
+    a.arrow({x[x.size() - 4], y[y.size() - 4]}, on_circle(to + 0.22, r), color(c), lw(2.4), arrowstyle("-|>"),
+            shrink(0));
 }
 
 void fig_seed_circle() {
@@ -57,7 +60,8 @@ void fig_seed_circle() {
         const i64 v = order[static_cast<std::size_t>(i)];
         const std::string c = v == 7 ? BLUE : v == 2 ? ORANGE : "";
         a.circle(x, y, 0.135, fc(c.empty() ? "white" : c), ec(c.empty() ? GREY : c), lw(1.3), zorder(2));
-        a.text(x, y, std::to_string(v), ha("center"), va("center"), fontsize(11), bold(), color(c.empty() ? "black" : "white"), zorder(3));
+        a.text(x, y, std::to_string(v), ha("center"), va("center"), fontsize(11), bold(),
+               color(c.empty() ? "black" : "white"), zorder(3));
     }
     walk(a, 0.15, 4.9, 1.24, BLUE);
     walk(a, -2.85, 1.9, 1.4, ORANGE);
@@ -71,7 +75,9 @@ void fig_seed_circle() {
         double last = rng.random();
         for (int i = 0; i < n; ++i) {
             const double next = rng.random();
-            x.push_back(last), y.push_back(next), last = next;
+            x.push_back(last);
+            y.push_back(next);
+            last = next;
         }
         ax.plot(x, y, "o", color(c), ms(size));
         ax.set_xlim(-0.03, 1.03);
@@ -101,7 +107,8 @@ void fig_ruler() {
     double from = 0;
     for (std::size_t i = 0; i < 3; ++i) {
         a.rect(static_cast<double>(i) + 0.62, from, 0.76, p[i], fc(PALE_ITEM[i]), ec(ITEM[i]), lw(1.5), zorder(1));
-        a.text(static_cast<double>(i) + 1, from + p[i] / 2, f("{:g}", p[i]), ha("center"), va("center"), fontsize(12), bold(), color(ITEM[i]), zorder(4));
+        a.text(static_cast<double>(i) + 1, from + p[i] / 2, f("{:g}", p[i]), ha("center"), va("center"), fontsize(12),
+               bold(), color(ITEM[i]), zorder(4));
         from += p[i];
     }
     TinyRng rng(7);
@@ -122,7 +129,10 @@ void fig_ruler() {
 
     Axes& b = *ax[1];
     std::vector<double> t, F;
-    for (double x = 0; x <= 40; x += 0.25) t.push_back(x), F.push_back(1 - std::exp(-x / 10));
+    for (double x = 0; x <= 40; x += 0.25) {
+        t.push_back(x);
+        F.push_back(1 - std::exp(-x / 10));
+    }
     b.plot(t, F, color("black"), lw(2.2), zorder(3));
     for (int k = 0; k < 20; ++k) {
         const double u = (k + 0.5) / 20, x = waiting_time(1 - u, 10);
@@ -130,8 +140,8 @@ void fig_ruler() {
         b.plot({0}, {u}, "o", color(BLUE), ms(4.5), zorder(4), no_clip());
         b.plot({x}, {0}, "o", color(ORANGE), ms(5.5), zorder(4), no_clip());
     }
-    b.text(23.5, 0.62, "equal steps on the left,\nunequal steps at the bottom:\nmany short waits, a few long ones", ha("left"), va("center"), fontsize(10.5),
-           bbox("white", "none", 0.3));
+    b.text(23.5, 0.62, "equal steps on the left,\nunequal steps at the bottom:\nmany short waits, a few long ones",
+           ha("left"), va("center"), fontsize(10.5), bbox("white", "none", 0.3));
     b.set_xlim(0, 40);
     b.set_ylim(0, 1.04);
     b.set_xlabel("waiting time (ms), mean 10 ms");
@@ -151,14 +161,17 @@ void fig_rejection() {
     a.set_ylim(-1.5, 2.75);
     for (int i = 0; i < 8; ++i) {
         const bool keep = i < 6;
-        a.rect(i + 0.06, 0, 0.88, 0.88, fc(keep ? PALE_GREEN : "#eeeeee"), ec(keep ? GREEN : GREY), lw(1.5), rounding(0.08));
-        a.text(i + 0.5, 0.44, std::to_string(i), ha("center"), va("center"), fontsize(15), bold(), color(keep ? GREEN : GREY));
+        a.rect(i + 0.06, 0, 0.88, 0.88, fc(keep ? PALE_GREEN : "#eeeeee"), ec(keep ? GREEN : GREY), lw(1.5),
+               rounding(0.08));
+        a.text(i + 0.5, 0.44, std::to_string(i), ha("center"), va("center"), fontsize(15), bold(),
+               color(keep ? GREEN : GREY));
         a.arrow({4, 1.85}, {i + 0.5, 0.95}, color(keep ? GREEN : GREY), lw(1.1), shrink(2));
     }
     a.box(4, 2.15, 3, 0.56, "draw three random bits", fc("white"), ec("black"), fontsize(11));
     a.arrow({7.98, 0.75}, {5.55, 2.2}, color(RED), lw(1.8), curve(0.55), shrink(1));
     a.text(7, -0.35, "too large:\ndraw again", ha("center"), va("top"), fontsize(11), color(RED), bold());
-    a.text(3, -0.35, "keep: six results,\nall with the same chance", ha("center"), va("top"), fontsize(11), color(GREEN), bold());
+    a.text(3, -0.35, "keep: six results,\nall with the same chance", ha("center"), va("top"), fontsize(11),
+           color(GREEN), bold());
     a.set_title("A fair die from random bits");
 
     Axes& b = *ax[1];
@@ -167,17 +180,23 @@ void fig_rejection() {
     std::vector<double> kx, ky, rx, ry;
     for (int i = 0; i < 700; ++i) {
         const double x = rng.random(), y = rng.uniform(0, 1.5);
-        (y < wanted(x) ? kx : rx).push_back(x), (y < wanted(x) ? ky : ry).push_back(y);
+        (y < wanted(x) ? kx : rx).push_back(x);
+        (y < wanted(x) ? ky : ry).push_back(y);
     }
     b.plot(rx, ry, "o", color("#bdbdbd"), ms(3.2));
     b.plot(kx, ky, "o", color(GREEN), ms(3.2));
     std::vector<double> x, y;
-    for (double v = 0; v <= 1.0001; v += 0.01) x.push_back(v), y.push_back(wanted(std::min(v, 1.0)));
+    for (double v = 0; v <= 1.0001; v += 0.01) {
+        x.push_back(v);
+        y.push_back(wanted(std::min(v, 1.0)));
+    }
     b.plot(x, y, color("black"), lw(2.4));
     b.axhline(1.5, color(GREY), ls("--"), lw(1.4));
     b.text(0.5, 1.55, "the cover: M times what we can draw", ha("center"), va("bottom"), fontsize(10.5), color(GREY));
-    b.text(0.5, 0.45, "keep", ha("center"), va("center"), fontsize(13), bold(), color(GREEN), bbox("white", "none", 0.45));
-    b.text(0.045, 1.22, "throw\naway", ha("left"), va("center"), fontsize(11), bold(), color("#555555"), bbox("white", "none", 0.45));
+    b.text(0.5, 0.45, "keep", ha("center"), va("center"), fontsize(13), bold(), color(GREEN),
+           bbox("white", "none", 0.45));
+    b.text(0.045, 1.22, "throw\naway", ha("left"), va("center"), fontsize(11), bold(), color("#555555"),
+           bbox("white", "none", 0.45));
     b.set_xlim(0, 1);
     b.set_ylim(0, 1.75);
     b.set_xlabel("result x");
@@ -202,7 +221,10 @@ void fig_shuffle() {
     for (int last = 0; last < 3; ++last) {
         const double x = 2.75 + 3.6 * last;
         a.arrow({6, 6.08}, {x, 4.78}, color(BLUE), lw(1.5), shrink(2));
-        a.text((6 + x) / 2 + (last == 1 ? 0.42 : last == 0 ? -0.55 : 0.55), 5.52, "1/3", ha("center"), va("center"), fontsize(10.5), color(BLUE));
+        a.text((6 + x) / 2 + (last == 1   ? 0.42
+                              : last == 0 ? -0.55
+                                          : 0.55),
+               5.52, "1/3", ha("center"), va("center"), fontsize(10.5), color(BLUE));
         std::string rest;
         for (int i = 0; i < 3; ++i)
             if (i != last) rest += abc[static_cast<std::size_t>(i)];
@@ -210,8 +232,11 @@ void fig_shuffle() {
         for (int m = 0; m < 2; ++m) {
             const double lx = x - 0.86 + 1.72 * m;
             a.arrow({x, 3.93}, {lx, 1.95}, color(GREEN), lw(1.5), shrink(2));
-            a.text((x + lx) / 2 + (m ? 0.4 : -0.4), 3.0, "1/2", ha("center"), va("center"), fontsize(10.5), color(GREEN));
-            a.box(lx, 1.5, 1.5, 0.75, f("{}  {}  {}", rest[static_cast<std::size_t>(1 - m)], rest[static_cast<std::size_t>(m)], abc[static_cast<std::size_t>(last)]),
+            a.text((x + lx) / 2 + (m ? 0.4 : -0.4), 3.0, "1/2", ha("center"), va("center"), fontsize(10.5),
+                   color(GREEN));
+            a.box(lx, 1.5, 1.5, 0.75,
+                  f("{}  {}  {}", rest[static_cast<std::size_t>(1 - m)], rest[static_cast<std::size_t>(m)],
+                    abc[static_cast<std::size_t>(last)]),
                   fc(PALE_GREEN), ec(GREEN), fontsize(12));
             a.text(lx, 0.72, "1/6", ha("center"), va("center"), fontsize(11), bold());
         }
@@ -223,9 +248,15 @@ void fig_shuffle() {
     std::vector<std::string> names;
     std::vector<double> runs;
     std::vector<std::string> tone;
-    for (const auto& [order, n] : c.ways) names.push_back(order), runs.push_back(static_cast<double>(n)), tone.push_back(n > 4 ? ORANGE : "#f0b67f");
+    for (const auto& [order, n] : c.ways) {
+        names.push_back(order);
+        runs.push_back(static_cast<double>(n));
+        tone.push_back(n > 4 ? ORANGE : "#f0b67f");
+    }
     b.bar(names, runs, 0.72, colors(tone));
-    for (std::size_t i = 0; i < runs.size(); ++i) b.text(static_cast<double>(i), 2, f("{:g}", runs[i]), ha("center"), va("center"), fontsize(12), bold(), color("white"));
+    for (std::size_t i = 0; i < runs.size(); ++i)
+        b.text(static_cast<double>(i), 2, f("{:g}", runs[i]), ha("center"), va("center"), fontsize(12), bold(),
+               color("white"));
     b.axhline(4.5, color("black"), ls("--"), lw(1.5));
     b.text(2.5, 5.35, "fair would be 27 / 6 = 4.5 runs each", ha("center"), va("center"), fontsize(10.5));
     b.set_ylim(0, 6);
@@ -242,7 +273,8 @@ void fig_reservoir() {
         std::vector<double> p(n);
         for (const auto& [seats, chance] : c.of)
             for (int i = 1; i <= n; ++i)
-                if (seats.find(static_cast<char>('0' + i)) != std::string::npos) p[static_cast<std::size_t>(i - 1)] += chance;
+                if (seats.find(static_cast<char>('0' + i)) != std::string::npos)
+                    p[static_cast<std::size_t>(i - 1)] += chance;
         return p;
     };
     const std::vector<double> fair = kept(every_path([&](auto& rng) { return reservoir(n, k, rng); }));
@@ -255,7 +287,9 @@ void fig_reservoir() {
         Axes& a = *ax[static_cast<std::size_t>(side)];
         const auto& p = side ? coin : fair;
         a.bar(x, p, 0.75, color(side ? ORANGE : GREEN));
-        for (int i = 0; i < n; ++i) a.text(i + 1, 0.045, f("{:.0f}%", 100 * p[static_cast<std::size_t>(i)]), ha("center"), va("center"), fontsize(10.5), color("white"), bold());
+        for (int i = 0; i < n; ++i)
+            a.text(i + 1, 0.045, f("{:.0f}%", 100 * p[static_cast<std::size_t>(i)]), ha("center"), va("center"),
+                   fontsize(10.5), color("white"), bold());
         a.axhline(static_cast<double>(k) / n, color("black"), ls("--"), lw(1.3));
         a.set_ylim(0, 0.6);
         a.set_yticks({0, 0.25, 0.5}, {"0%", "25%", "50%"});
@@ -286,7 +320,9 @@ void fig_race() {
         a.hline(y, 0, 1.0, color("#e3e3e3"), lw(1), zorder(0.5));
         a.hline(y, 0, t[first], color(ITEM[first]), lw(3), zorder(1));
         for (std::size_t i = 0; i < 3; ++i)
-            if (t[i] <= 1) a.plot({t[i]}, {y}, "o", color(i == first ? ITEM[i] : "white"), mec(ITEM[i]), mew(1.8), ms(i == first ? 10 : 7), zorder(3));
+            if (t[i] <= 1)
+                a.plot({t[i]}, {y}, "o", color(i == first ? ITEM[i] : "white"), mec(ITEM[i]), mew(1.8),
+                       ms(i == first ? 10 : 7), zorder(3));
         a.text(1.07, y, NAME[first], ha("center"), va("center"), fontsize(12.5), bold(), color(ITEM[first]));
     }
     a.text(1.07, rows + 0.85, "winner", ha("center"), va("center"), fontsize(10), color(GREY));
@@ -300,10 +336,12 @@ void fig_race() {
     Axes& b = fig.cell(0, 1);
     const int races = 200000;
     std::vector<double> share(3);
-    for (int r = 0; r < races; ++r) share[first_to_ring(weight, {1 - rng.random(), 1 - rng.random(), 1 - rng.random()})] += 1.0 / races;
+    for (int r = 0; r < races; ++r)
+        share[first_to_ring(weight, {1 - rng.random(), 1 - rng.random(), 1 - rng.random()})] += 1.0 / races;
     b.bar({"A, weight 5", "B, weight 3", "C, weight 2"}, share, 0.68, colors(ITEM));
     for (std::size_t i = 0; i < 3; ++i)
-        b.text(static_cast<double>(i), share[i] + 0.015, f("{:.1f}%", 100 * share[i]), ha("center"), va("bottom"), fontsize(11), bold(), color(ITEM[i]));
+        b.text(static_cast<double>(i), share[i] + 0.015, f("{:.1f}%", 100 * share[i]), ha("center"), va("bottom"),
+               fontsize(11), bold(), color(ITEM[i]));
     b.set_ylim(0, 0.62);
     b.set_yticks({0, 0.2, 0.3, 0.5}, {"0%", "20%", "30%", "50%"});
     b.grid(true, "y");
@@ -336,7 +374,8 @@ void fig_monte_carlo() {
         const Car c = random_car(rng);
         const std::string tone = c.moved_out() ? ORANGE : "#8aa7d6";
         out += c.moved_out();
-        a.arrow({c.x, c.y}, {c.to_x, c.to_y}, color(tone), lw(c.moved_out() ? 2 : 1.3), shrink(0), zorder(c.moved_out() ? 3 : 2));
+        a.arrow({c.x, c.y}, {c.to_x, c.to_y}, color(tone), lw(c.moved_out() ? 2 : 1.3), shrink(0),
+                zorder(c.moved_out() ? 3 : 2));
     }
     a.set_xlim(-55, SQUARE + 55);
     a.set_ylim(-55, SQUARE + 55);
@@ -364,7 +403,10 @@ void fig_monte_carlo() {
         b.plot(stops, error, color("#bcd0ee"), lw(1), zorder(1));
     }
     std::vector<double> rms, line;
-    for (std::size_t s = 0; s < stops.size(); ++s) rms.push_back(std::sqrt(square[s])), line.push_back(std::sqrt(truth * (1 - truth) / stops[s]));
+    for (std::size_t s = 0; s < stops.size(); ++s) {
+        rms.push_back(std::sqrt(square[s]));
+        line.push_back(std::sqrt(truth * (1 - truth) / stops[s]));
+    }
     b.plot(stops, line, color(RED), lw(2.4), zorder(3), label("formula: typical error"));
     b.plot(stops, rms, "o", color("black"), ms(6.5), zorder(4), label(f("typical error of the {} runs", runs)));
     b.set_xscale("log");
@@ -387,7 +429,10 @@ void fig_events() {
     Figure fig(12, 4.7);
     Axes& ax = fig.axes();
     std::vector<double> t, inside;
-    for (const Moment& m : run.log) t.push_back(m.time), inside.push_back(m.inside);
+    for (const Moment& m : run.log) {
+        t.push_back(m.time);
+        inside.push_back(m.inside);
+    }
     for (std::size_t i = 0; i + 1 < t.size(); ++i)
         if (inside[i] > 0) ax.rect(t[i], 0, t[i + 1] - t[i], inside[i], fc(PALE), ec("none"), zorder(0.5));
     ax.step(t, inside, where("post"), color(BLUE), lw(2.4), zorder(2));
@@ -395,8 +440,10 @@ void fig_events() {
         const Moment& m = run.log[i];
         const std::string c = m.arrival ? GREEN : ORANGE;
         ax.plot({m.time}, {-0.55}, "o", color(c), ms(9), zorder(4));
-        ax.text(m.time, -0.82, f("{} {}", m.request, m.arrival ? "arrives" : "done"), ha("center"), va("top"), fontsize(10), color(c), bold());
-        if (i + 1 < run.log.size()) ax.arrow({m.time, 3.75}, {run.log[i + 1].time, 3.75}, color(RED), lw(1.6), curve(-0.45), shrink(3));
+        ax.text(m.time, -0.82, f("{} {}", m.request, m.arrival ? "arrives" : "done"), ha("center"), va("top"),
+                fontsize(10), color(c), bold());
+        if (i + 1 < run.log.size())
+            ax.arrow({m.time, 3.75}, {run.log[i + 1].time, 3.75}, color(RED), lw(1.6), curve(-0.45), shrink(3));
         ax.text(m.time, 3.62, f("{:g}", m.time), ha("center"), va("top"), fontsize(11), color(RED), bold());
         ax.vline(m.time, -0.45, 3.2, color(LIGHT), ls(":"), lw(1.1), zorder(0.4));
     }
@@ -433,8 +480,8 @@ void fig_next_word() {
         for (std::size_t i = 0; i < 5; ++i) {
             a.rect(0, y[i] - 0.44, 1, 0.88, fc("#f2f2f2"), ec("none"), zorder(0.2));  // ties the number to its bar
             if (w > 0) a.vline(p[i], y[i] - 0.44, y[i] + 0.44, color("black"), lw(1.8));
-            a.text(0.97, y[i], q[i] == 0 ? "0" : f("{:.{}f}%", 100 * q[i], q[i] < 0.01 ? 1 : 0), ha("right"), va("center"), fontsize(10.5), color(q[i] == 0 ? RED : "black"),
-                   bold());
+            a.text(0.97, y[i], q[i] == 0 ? "0" : f("{:.{}f}%", 100 * q[i], q[i] < 0.01 ? 1 : 0), ha("right"),
+                   va("center"), fontsize(10.5), color(q[i] == 0 ? RED : "black"), bold());
         }
         a.set_xlim(0, 1.04);
         a.set_ylim(-0.6, 4.6);
@@ -456,18 +503,21 @@ void fig_speculative() {
     for (std::size_t i = 0; i < 3; ++i) {
         const double x = 1.6 * static_cast<double>(i), both = std::min(p[i], q[i]);
         ax.rect(x - 0.45, 0, 0.9, both, fc(PALE_GREEN), ec(GREEN), lw(1.5), zorder(2));
-        ax.text(x, both / 2, f("accepted\n{:g}", both), ha("center"), va("center"), fontsize(10.5), color(GREEN), bold(), zorder(4));
+        ax.text(x, both / 2, f("accepted\n{:g}", both), ha("center"), va("center"), fontsize(10.5), color(GREEN),
+                bold(), zorder(4));
         if (q[i] > p[i]) {
             ax.rect(x - 0.45, both, 0.9, q[i] - both, fc(PALE_ORANGE), ec(ORANGE), lw(1.5), hatch("///"), zorder(2));
-            ax.text(x, both + (q[i] - both) / 2, f("rejected\n{:g}", round_to(q[i] - both, 3)), ha("center"), va("center"), fontsize(10.5), color(ORANGE), bold(), zorder(4),
-                    bbox("white", "none", 0.2, 0.9));
+            ax.text(x, both + (q[i] - both) / 2, f("rejected\n{:g}", round_to(q[i] - both, 3)), ha("center"),
+                    va("center"), fontsize(10.5), color(ORANGE), bold(), zorder(4), bbox("white", "none", 0.2, 0.9));
         } else {
             ax.rect(x - 0.45, both, 0.9, p[i] - both, fc(PALE), ec(BLUE), lw(1.5), ls("--"), zorder(2));
-            ax.text(x, both + (p[i] - both) / 2, f("missing {:g}", round_to(p[i] - both, 3)), ha("center"), va("center"), fontsize(10.5), color(BLUE), bold(), zorder(4));
+            ax.text(x, both + (p[i] - both) / 2, f("missing {:g}", round_to(p[i] - both, 3)), ha("center"),
+                    va("center"), fontsize(10.5), color(BLUE), bold(), zorder(4));
         }
         ax.hline(p[i], x - 0.55, x + 0.55, color("black"), lw(2.6), zorder(5));
         ax.text(x + 0.58, p[i], f("p = {:g}", p[i]), ha("left"), va("center"), fontsize(10.5), bold());
-        ax.text(x + 0.58, q[i] + (std::abs(q[i] - p[i]) < 0.12 ? -0.01 : 0), f("q = {:g}", q[i]), ha("left"), va("center"), fontsize(10.5), color(GREY));
+        ax.text(x + 0.58, q[i] + (std::abs(q[i] - p[i]) < 0.12 ? -0.01 : 0), f("q = {:g}", q[i]), ha("left"),
+                va("center"), fontsize(10.5), color(GREY));
     }
     ax.arrow({1.12, 0.47}, {0.5, 0.42}, color(ORANGE), lw(2), curve(0.25), shrink(1));
     ax.arrow({2.08, 0.5}, {3.1, 0.22}, color(ORANGE), lw(2), curve(-0.3), shrink(1));
@@ -489,17 +539,21 @@ void fig_jitter() {
     fig.grid(2, 2, {.width_ratios = {1.25, 1}});
     const Crowd c;
     const double seconds = 16;
-    const std::vector<std::tuple<Rule, std::string, std::string>> two = {{Rule::Fixed, "everybody waits exactly 1 s", RED},
-                                                                         {Rule::Full, "everybody waits a random time (full jitter)", BLUE}};
+    const std::vector<std::tuple<Rule, std::string, std::string>> two = {
+        {Rule::Fixed, "everybody waits exactly 1 s", RED},
+        {Rule::Full, "everybody waits a random time (full jitter)", BLUE}};
     for (int row = 0; row < 2; ++row) {
         const auto& [rule, name, tone] = two[static_cast<std::size_t>(row)];
         Random rng(1);
         const CrowdRun run = crowd(c, rule, rng);
         Axes& a = fig.cell(row, 0);
         for (std::size_t i = 0; i < run.per_tick.size() && static_cast<double>(i) * c.tick < seconds; ++i)
-            if (run.per_tick[i] > 0) a.vline((static_cast<double>(i) + 0.5) * c.tick, 0.6, run.per_tick[i], color(tone), lw(row == 0 ? 2.6 : 2.2));
+            if (run.per_tick[i] > 0)
+                a.vline((static_cast<double>(i) + 0.5) * c.tick, 0.6, run.per_tick[i], color(tone),
+                        lw(row == 0 ? 2.6 : 2.2));
         a.axhline(c.per_tick, color("black"), ls("--"), lw(1.5));
-        a.text(seconds + 0.25, 10, "the server\nlets in 10", ha("left"), va("center"), fontsize(10), bbox("white", "none", 0.2), zorder(6));
+        a.text(seconds + 0.25, 10, "the server\nlets in 10", ha("left"), va("center"), fontsize(10),
+               bbox("white", "none", 0.2), zorder(6));
         a.set_yscale("log");
         a.set_ylim(0.6, 2500);
         a.set_xlim(-0.2, seconds + 2.7);
@@ -510,17 +564,20 @@ void fig_jitter() {
         if (row == 1) a.set_xlabel("seconds after the crash");
     }
     Axes& b = fig.cell(0, 1, 2, 1);
-    const std::vector<std::tuple<Rule, std::string, std::string>> all = {{Rule::Full, "full jitter", BLUE},
-                                                                         {Rule::Equal, "equal jitter", GREEN},
-                                                                         {Rule::Percent, "doubling ± 10%", "#7b4fb3"},
-                                                                         {Rule::Fixed, "always 1 s", RED},
-                                                                         {Rule::Doubling, "doubling, no jitter", ORANGE}};
+    const std::vector<std::tuple<Rule, std::string, std::string>> all = {
+        {Rule::Full, "full jitter", BLUE},
+        {Rule::Equal, "equal jitter", GREEN},
+        {Rule::Percent, "doubling ± 10%", "#7b4fb3"},
+        {Rule::Fixed, "always 1 s", RED},
+        {Rule::Doubling, "doubling, no jitter", ORANGE}};
     for (const auto& [rule, name, tone] : all) {
         Random rng(1);
         const CrowdRun run = crowd(c, rule, rng);
         std::vector<double> t, share;
-        for (std::size_t i = 0; i < run.in_at.size(); ++i)
-            t.push_back(std::max(run.in_at[i], 0.1)), share.push_back(static_cast<double>(i + 1) / static_cast<double>(run.in_at.size()));
+        for (std::size_t i = 0; i < run.in_at.size(); ++i) {
+            t.push_back(std::max(run.in_at[i], 0.1));
+            share.push_back(static_cast<double>(i + 1) / static_cast<double>(run.in_at.size()));
+        }
         b.step(t, share, where("post"), color(tone), lw(2.2), label(name));
     }
     b.axvline(10, color("black"), ls(":"), lw(1.4));

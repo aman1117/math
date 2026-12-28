@@ -43,8 +43,10 @@ Theme& theme();
 
 /// All options of all drawing functions; each function reads the ones it needs.
 struct Style {
-    std::optional<std::string> color, fc, ec, ls, marker, mfc, mec, label, hatch, cmap, loc, where, ha, va, arrow, title;
-    std::optional<double> lw, ms, mew, alpha, zorder, fontsize, rotation, vmin, vmax, capsize, linespacing, rad, shrink, rounding, pad;
+    std::optional<std::string> color, fc, ec, ls, marker, mfc, mec, label, hatch, cmap, loc, where, ha, va, arrow,
+        title;
+    std::optional<double> lw, ms, mew, alpha, zorder, fontsize, rotation, vmin, vmax, capsize, linespacing, rad, shrink,
+        rounding, pad;
     std::optional<Vec> yerr, xerr, base, values, levels;
     std::optional<std::vector<std::string>> colors;
     std::optional<std::array<double, 4>> extent;
@@ -91,7 +93,7 @@ inline Opt xaxes_ydata()         { return [](Style& s) { s.coords = 3; }; }
 inline Opt offset(double dx, double dy) { return [=](Style& s) { s.offset = Point{dx, dy}; }; }  ///< in points
 /// A box behind the text.
 inline Opt bbox(std::string face = "white", std::string edge = "none", double pad = 0.3, double opacity = 1) {
-    return [=](Style& s) { s.boxed = true, s.box_fc = face, s.box_ec = edge, s.box_pad = pad, s.box_alpha = opacity; };
+    return [=](Style& s) { s.boxed = true; s.box_fc = face; s.box_ec = edge; s.box_pad = pad; s.box_alpha = opacity; };
 }
 inline Opt no_clip()             { return [](Style& s) { s.clip = false; }; }
 inline Opt yerr(Vec v)           { return [=](Style& s) { s.yerr = v; }; }
@@ -109,7 +111,7 @@ inline Opt extent(double l, double r, double b, double t) { return [=](Style& s)
 inline Opt lower_origin()        { return [](Style& s) { s.lower_origin = true; }; }
 inline Opt auto_aspect()         { return [](Style& s) { s.equal_aspect = false; }; }
 /// Write each cell's number into a heatmap.
-inline Opt cell_text(int decimals = 2) { return [=](Style& s) { s.write_cells = true, s.cells = decimals; }; }
+inline Opt cell_text(int decimals = 2) { return [=](Style& s) { s.write_cells = true; s.cells = decimals; }; }
 inline Opt levels(Vec v)         { return [=](Style& s) { s.levels = v; }; }
 inline Opt density()             { return [](Style& s) { s.density = true; }; }
 inline Opt outline_only()        { return [](Style& s) { s.step_hist = true; }; }
@@ -131,19 +133,24 @@ void parse_fmt(Style& s, const std::string& fmt);
 inline void apply(Style& s, const Opt& o) { o(s); }
 inline void apply(Style& s, const std::string& fmt) { parse_fmt(s, fmt); }  ///< "o-", "k--", "s:"
 inline void apply(Style& s, const char* fmt) { parse_fmt(s, fmt); }
-template <class... O> Style make(const O&... o) {
+template <class... O>
+Style make(const O&... o) {
     Style s;
     (apply(s, o), ...);
     return s;
 }
-template <class T> concept Numbers = requires(const T& t) {
+template <class T>
+concept Numbers = requires(const T& t) {
     std::begin(t);
     std::end(t);
     static_cast<double>(*std::begin(t));
 } && !std::is_convertible_v<T, std::string>;
-template <class T> Vec vec(const T& t) {
-    if constexpr (std::is_arithmetic_v<T>) return {static_cast<double>(t)};
-    else return to_vec(t);
+template <class T>
+Vec vec(const T& t) {
+    if constexpr (std::is_arithmetic_v<T>)
+        return {static_cast<double>(t)};
+    else
+        return to_vec(t);
 }
 }  // namespace detail
 
@@ -162,8 +169,14 @@ struct Handle {
     Style style;
     std::string label;
 };
-template <class... O> Handle line_handle(const std::string& text, const O&... o) { return {Handle::Line, detail::make(o...), text}; }
-template <class... O> Handle patch_handle(const std::string& text, const O&... o) { return {Handle::Patch, detail::make(o...), text}; }
+template <class... O>
+Handle line_handle(const std::string& text, const O&... o) {
+    return {Handle::Line, detail::make(o...), text};
+}
+template <class... O>
+Handle patch_handle(const std::string& text, const O&... o) {
+    return {Handle::Patch, detail::make(o...), text};
+}
 
 /// How an axis maps numbers to positions.
 struct Scale {
@@ -176,25 +189,31 @@ struct Scale {
 class Axes {
   public:
     // ---- data -------------------------------------------------------------------------------
-    template <detail::Numbers X, detail::Numbers Y, class... O> Axes& plot(const X& x, const Y& y, const O&... o) {
+    template <detail::Numbers X, detail::Numbers Y, class... O>
+    Axes& plot(const X& x, const Y& y, const O&... o) {
         return add_line(detail::vec(x), detail::vec(y), detail::make(o...));
     }
-    template <class... O> Axes& plot(std::initializer_list<double> x, std::initializer_list<double> y, const O&... o) {
+    template <class... O>
+    Axes& plot(std::initializer_list<double> x, std::initializer_list<double> y, const O&... o) {
         return add_line(x, y, detail::make(o...));
     }
     /// A step curve; where("post") keeps each value until the next x.
-    template <detail::Numbers X, detail::Numbers Y, class... O> Axes& step(const X& x, const Y& y, const O&... o) {
+    template <detail::Numbers X, detail::Numbers Y, class... O>
+    Axes& step(const X& x, const Y& y, const O&... o) {
         Style s = detail::make(o...);
         if (!s.where) s.where = "pre";
         return add_line(detail::vec(x), detail::vec(y), s);
     }
-    template <detail::Numbers X, detail::Numbers Y, class... O> Axes& scatter(const X& x, const Y& y, const O&... o) {
+    template <detail::Numbers X, detail::Numbers Y, class... O>
+    Axes& scatter(const X& x, const Y& y, const O&... o) {
         return add_scatter(detail::vec(x), detail::vec(y), detail::make(o...));
     }
-    template <class... O> Axes& scatter(std::initializer_list<double> x, std::initializer_list<double> y, const O&... o) {
+    template <class... O>
+    Axes& scatter(std::initializer_list<double> x, std::initializer_list<double> y, const O&... o) {
         return add_scatter(x, y, detail::make(o...));
     }
-    template <detail::Numbers X, detail::Numbers H, class... O> Axes& bar(const X& x, const H& h, double width, const O&... o) {
+    template <detail::Numbers X, detail::Numbers H, class... O>
+    Axes& bar(const X& x, const H& h, double width, const O&... o) {
         return add_bars(detail::vec(x), detail::vec(h), width, false, detail::make(o...));
     }
     /// Bars named on the axis: bar(names, heights, 0.8, ...).
@@ -202,7 +221,8 @@ class Axes {
     Axes& bar(const std::vector<std::string>& names, const H& h, double width, const O&... o) {
         return named_bars(names, detail::vec(h), width, false, detail::make(o...));
     }
-    template <detail::Numbers Y, detail::Numbers W, class... O> Axes& barh(const Y& y, const W& w, double height, const O&... o) {
+    template <detail::Numbers Y, detail::Numbers W, class... O>
+    Axes& barh(const Y& y, const W& w, double height, const O&... o) {
         return add_bars(detail::vec(y), detail::vec(w), height, true, detail::make(o...));
     }
     template <detail::Numbers W, class... O>
@@ -219,68 +239,122 @@ class Axes {
         const Vec v = detail::vec(y);
         return add_band(detail::vec(x), v, Vec(v.size(), level), detail::make(o...));
     }
-    template <detail::Numbers X, class... O> Axes& hist(const X& data, int bins, const O&... o) {
+    template <detail::Numbers X, class... O>
+    Axes& hist(const X& data, int bins, const O&... o) {
         const Vec v = detail::vec(data);
         const auto [lo, hi] = std::minmax_element(v.begin(), v.end());
         return add_hist(v, histogram(v, bins, *lo, *hi).edges, detail::make(o...));
     }
-    template <detail::Numbers X, class... O> Axes& hist(const X& data, const Vec& edges, const O&... o) {
+    template <detail::Numbers X, class... O>
+    Axes& hist(const X& data, const Vec& edges, const O&... o) {
         return add_hist(detail::vec(data), edges, detail::make(o...));
     }
-    template <class... O> Axes& boxplot(const std::vector<Vec>& groups, const O&... o) { return add_boxes(groups, detail::make(o...)); }
+    template <class... O>
+    Axes& boxplot(const std::vector<Vec>& groups, const O&... o) {
+        return add_boxes(groups, detail::make(o...));
+    }
     /// A matrix as coloured cells; NaN cells are light grey.
-    template <class T, class... O> Axes& imshow(const Array<T>& m, const O&... o) {
+    template <class T, class... O>
+    Axes& imshow(const Array<T>& m, const O&... o) {
         return add_image(m.template as<double>(), detail::make(o...));
     }
     /// Level curves / filled bands of z over the grid xs x ys, with z(row = y, column = x).
-    template <class... O> Axes& contour(const Vec& xs, const Vec& ys, const ArrD& z, const O&... o) {
+    template <class... O>
+    Axes& contour(const Vec& xs, const Vec& ys, const ArrD& z, const O&... o) {
         return add_contour(xs, ys, z, false, detail::make(o...));
     }
-    template <class... O> Axes& contourf(const Vec& xs, const Vec& ys, const ArrD& z, const O&... o) {
+    template <class... O>
+    Axes& contourf(const Vec& xs, const Vec& ys, const ArrD& z, const O&... o) {
         return add_contour(xs, ys, z, true, detail::make(o...));
     }
 
     // ---- reference lines, shapes, text ----------------------------------------------------------
-    template <class... O> Axes& axhline(double y, const O&... o) { return add_ref(y, y, true, detail::make(o...)); }
-    template <class... O> Axes& axvline(double x, const O&... o) { return add_ref(x, x, false, detail::make(o...)); }
-    template <class... O> Axes& axhspan(double lo, double hi, const O&... o) { return add_ref(lo, hi, true, detail::make(o...)); }
-    template <class... O> Axes& axvspan(double lo, double hi, const O&... o) { return add_ref(lo, hi, false, detail::make(o...)); }
-    template <class... O> Axes& hline(double y, double x0, double x1, const O&... o) { return add_line({x0, x1}, {y, y}, detail::make(o...)); }
-    template <class... O> Axes& vline(double x, double y0, double y1, const O&... o) { return add_line({x, x}, {y0, y1}, detail::make(o...)); }
+    template <class... O>
+    Axes& axhline(double y, const O&... o) {
+        return add_ref(y, y, true, detail::make(o...));
+    }
+    template <class... O>
+    Axes& axvline(double x, const O&... o) {
+        return add_ref(x, x, false, detail::make(o...));
+    }
+    template <class... O>
+    Axes& axhspan(double lo, double hi, const O&... o) {
+        return add_ref(lo, hi, true, detail::make(o...));
+    }
+    template <class... O>
+    Axes& axvspan(double lo, double hi, const O&... o) {
+        return add_ref(lo, hi, false, detail::make(o...));
+    }
+    template <class... O>
+    Axes& hline(double y, double x0, double x1, const O&... o) {
+        return add_line({x0, x1}, {y, y}, detail::make(o...));
+    }
+    template <class... O>
+    Axes& vline(double x, double y0, double y1, const O&... o) {
+        return add_line({x, x}, {y0, y1}, detail::make(o...));
+    }
     /// A rectangle by its bottom-left corner; rounding(r) rounds it.
-    template <class... O> Axes& rect(double x, double y, double w, double h, const O&... o) {
+    template <class... O>
+    Axes& rect(double x, double y, double w, double h, const O&... o) {
         return add_poly({{x, y}, {x + w, y}, {x + w, y + h}, {x, y + h}}, true, detail::make(o...));
     }
-    template <class... O> Axes& polygon(const std::vector<Point>& p, const O&... o) { return add_poly(p, false, detail::make(o...)); }
+    template <class... O>
+    Axes& polygon(const std::vector<Point>& p, const O&... o) {
+        return add_poly(p, false, detail::make(o...));
+    }
     /// Radius in x data units; the circle is round on screen.
-    template <class... O> Axes& circle(double x, double y, double r, const O&... o) { return add_circle(x, y, r, r, detail::make(o...)); }
-    template <class... O> Axes& ellipse(double x, double y, double rx, double ry, const O&... o) {
+    template <class... O>
+    Axes& circle(double x, double y, double r, const O&... o) {
+        return add_circle(x, y, r, r, detail::make(o...));
+    }
+    template <class... O>
+    Axes& ellipse(double x, double y, double rx, double ry, const O&... o) {
         Style s = detail::make(o...);
         return add_circle(x, y, rx, -ry, s);
     }
-    template <class... O> Axes& text(double x, double y, const std::string& s, const O&... o) { return add_text(x, y, s, detail::make(o...)); }
-    template <class... O> Axes& arrow(Point from, Point to, const O&... o) { return add_arrow(from, to, detail::make(o...)); }
+    template <class... O>
+    Axes& text(double x, double y, const std::string& s, const O&... o) {
+        return add_text(x, y, s, detail::make(o...));
+    }
+    template <class... O>
+    Axes& arrow(Point from, Point to, const O&... o) {
+        return add_arrow(from, to, detail::make(o...));
+    }
     /// Text at `at` with an arrow to the point `xy`.
-    template <class... O> Axes& annotate(const std::string& s, Point xy, Point at, const O&... o) {
+    template <class... O>
+    Axes& annotate(const std::string& s, Point xy, Point at, const O&... o) {
         return add_note(s, xy, at, detail::make(o...));
     }
     /// A labelled rounded box centred on (x, y): the building block of the diagrams.
-    template <class... O> Axes& box(double x, double y, double w, double h, const std::string& s, const O&... o) {
+    template <class... O>
+    Axes& box(double x, double y, double w, double h, const std::string& s, const O&... o) {
         return add_box(x, y, w, h, s, detail::make(o...));
     }
 
     // ---- axis ------------------------------------------------------------------------------------
-    template <class... O> Axes& set_title(const std::string& s, const O&... o) { return title_ = {s, detail::make(o...)}, *this; }
-    template <class... O> Axes& set_xlabel(const std::string& s, const O&... o) { return xlabel_ = {s, detail::make(o...)}, *this; }
-    template <class... O> Axes& set_ylabel(const std::string& s, const O&... o) { return ylabel_ = {s, detail::make(o...)}, *this; }
+    template <class... O>
+    Axes& set_title(const std::string& s, const O&... o) {
+        return title_ = {s, detail::make(o...)}, *this;
+    }
+    template <class... O>
+    Axes& set_xlabel(const std::string& s, const O&... o) {
+        return xlabel_ = {s, detail::make(o...)}, *this;
+    }
+    template <class... O>
+    Axes& set_ylabel(const std::string& s, const O&... o) {
+        return ylabel_ = {s, detail::make(o...)}, *this;
+    }
     Axes& set_xlim(std::optional<double> lo, std::optional<double> hi);
     Axes& set_ylim(std::optional<double> lo, std::optional<double> hi);
-    Axes& set_xscale(const std::string& kind, double param = 0);  ///< "log" (param = base), "symlog" (param = linear zone)
+    Axes& set_xscale(const std::string& kind,
+                     double param = 0);  ///< "log" (param = base), "symlog" (param = linear zone)
     Axes& set_yscale(const std::string& kind, double param = 0);
-    template <class... O> Axes& set_xticks(const Vec& at, const std::vector<std::string>& names, const O&... o) {
+    template <class... O>
+    Axes& set_xticks(const Vec& at, const std::vector<std::string>& names, const O&... o) {
         return x_.ticks = at, x_.names = names, x_.style = detail::make(o...), *this;
     }
-    template <class... O> Axes& set_yticks(const Vec& at, const std::vector<std::string>& names, const O&... o) {
+    template <class... O>
+    Axes& set_yticks(const Vec& at, const std::vector<std::string>& names, const O&... o) {
         return y_.ticks = at, y_.names = names, y_.style = detail::make(o...), *this;
     }
     Axes& set_xticks(const Vec& at) { return x_.ticks = at, x_.names.reset(), *this; }
@@ -292,8 +366,12 @@ class Axes {
     Axes& xticks_on_top(bool on = true) { return x_top_ = on, *this; }
     /// Light grid lines; axis is "both", "x" or "y".
     Axes& grid(bool on = true, const std::string& axis = "both", bool minor = false);
-    template <class... O> Axes& legend(const O&... o) { return legend_ = detail::make(o...), *this; }
-    template <class... O> Axes& legend(const std::vector<Handle>& h, const O&... o) {
+    template <class... O>
+    Axes& legend(const O&... o) {
+        return legend_ = detail::make(o...), *this;
+    }
+    template <class... O>
+    Axes& legend(const std::vector<Handle>& h, const O&... o) {
         return legend_ = detail::make(o...), manual_ = h, *this;
     }
     const std::vector<Handle>& handles() const { return handles_; }
@@ -308,7 +386,8 @@ class Axes {
     Axes& spine_color(const std::string& c) { return spine_color_ = c, *this; }
     /// A small plot inside this one; position in axes fractions.
     Axes& inset(double left, double bottom, double width, double height);
-    template <class... O> Axes& colorbar(const std::string& text = "", const O&... o) {
+    template <class... O>
+    Axes& colorbar(const std::string& text = "", const O&... o) {
         return cbar_ = true, cbar_label_ = {text, detail::make(o...)}, *this;
     }
     Point xlim() const;
@@ -326,9 +405,9 @@ class Axes {
     };
     struct Axis {
         Scale scale;
-        std::optional<double> lo, hi;            // limits set by hand
-        double dlo = 1e300, dhi = -1e300;        // limits of the data
-        double plo = 1e300;                      // smallest positive value, for log scales
+        std::optional<double> lo, hi;      // limits set by hand
+        double dlo = 1e300, dhi = -1e300;  // limits of the data
+        double plo = 1e300;                // smallest positive value, for log scales
         bool sticky_lo = false, sticky_hi = false;
         bool invert = false;
         std::optional<Vec> ticks;
@@ -426,9 +505,14 @@ class Figure {
     /// A panel at a fixed position, as fractions of the figure.
     Axes& add_axes(double left, double bottom, double width, double height);
 
-    template <class... O> void suptitle(const std::string& s, const O&... o) { suptitle_ = s, suptitle_style_ = detail::make(o...); }
+    template <class... O>
+    void suptitle(const std::string& s, const O&... o) {
+        suptitle_ = s;
+        suptitle_style_ = detail::make(o...);
+    }
     /// Text at a position given as fractions of the figure.
-    template <class... O> void text(double x, double y, const std::string& s, const O&... o) {
+    template <class... O>
+    void text(double x, double y, const std::string& s, const O&... o) {
         texts_.push_back({x, y, s, detail::make(o...)});
     }
     std::string svg();

@@ -24,11 +24,14 @@ namespace {
 volatile i64 keep_result = 0;  // somebody reads the results, so the compiler may not drop the work
 volatile int zero = 0;         // the compiler does not know that this is 0
 
-double nanoseconds_since(std::chrono::steady_clock::time_point start) { return std::chrono::duration<double, std::nano>(std::chrono::steady_clock::now() - start).count(); }
+double nanoseconds_since(std::chrono::steady_clock::time_point start) {
+    return std::chrono::duration<double, std::nano>(std::chrono::steady_clock::now() - start).count();
+}
 
 /// Time of one call of work(i), i = 0, 1, ..., count - 1. The best of five rounds: other programs can
 /// only make a round slower.
-template <class F> double time_each(int count, F work) {
+template <class F>
+double time_each(int count, F work) {
     double best = 1e300;
     for (int round = 0; round < 5; ++round) {
         const auto start = std::chrono::steady_clock::now();
@@ -59,7 +62,8 @@ i64 with_hash_table(const Keys& a, const Keys& b) {
 
 void join_race(int most_rows, Random& rng) {
     print("1. Join two tables with n rows each. Times in nanoseconds (billionths of a second).\n");
-    print("  {:>8s} {:>14s} {:>12s} {:>16s} {:>16s}", "n", "all pairs", "hash table", "one comparison", "one hash step");
+    print("  {:>8s} {:>14s} {:>12s} {:>16s} {:>16s}", "n", "all pairs", "hash table", "one comparison",
+          "one hash step");
     int first_win = 0;
     for (int n = 4; n <= most_rows; n *= 2) {
         const int joins = std::clamp(200000 / n, 1, 2000);  // different tables, or the compiler would join only once
@@ -67,14 +71,20 @@ void join_race(int most_rows, Random& rng) {
         for (auto* tables : {&a, &b})
             for (Keys& t : *tables)
                 for (int i = 0; i < n; ++i) t.push_back(static_cast<int>(rng.below(4 * n)));
-        const double pairs = time_each(joins, [&](int i) { return all_pairs(a[static_cast<std::size_t>(i)], b[static_cast<std::size_t>(i)]); });
-        const double hash = time_each(joins, [&](int i) { return with_hash_table(a[static_cast<std::size_t>(i)], b[static_cast<std::size_t>(i)]); });
+        const double pairs = time_each(
+            joins, [&](int i) { return all_pairs(a[static_cast<std::size_t>(i)], b[static_cast<std::size_t>(i)]); });
+        const double hash = time_each(joins, [&](int i) {
+            return with_hash_table(a[static_cast<std::size_t>(i)], b[static_cast<std::size_t>(i)]);
+        });
         if (hash < pairs && first_win == 0) first_win = n;
         if (hash >= pairs) first_win = 0;
-        print("  {:>8,d} {:>14,.0f} {:>12,.0f} {:>16.2f} {:>16.1f}   {}", n, pairs, hash, pairs / n / n, hash / 2 / n, hash < pairs ? green("the hash table wins") : blue("all pairs win"));
+        print("  {:>8,d} {:>14,.0f} {:>12,.0f} {:>16.2f} {:>16.1f}   {}", n, pairs, hash, pairs / n / n, hash / 2 / n,
+              hash < pairs ? green("the hash table wins") : blue("all pairs win"));
     }
-    if (first_win) print("\n   The clever plan wins from about n = {} on. Below that its expensive steps don't pay.\n", first_win);
-    else print("\n   Even at the last size the simple plan wins. Try more rows: --rows 16384\n");
+    if (first_win)
+        print("\n   The clever plan wins from about n = {} on. Below that its expensive steps don't pay.\n", first_win);
+    else
+        print("\n   Even at the last size the simple plan wins. Try more rows: --rows 16384\n");
 }
 
 void search_race(int longest, Random& rng) {
@@ -89,7 +99,9 @@ void search_race(int longest, Random& rng) {
         // Each search needs the result of the one before it (times 0). So they can't overlap.
         const int none = zero;
         i64 found = 0;
-        const double halving = time_each(static_cast<int>(wanted.size()), [&](int i) { return found = first_at_least(list, wanted[static_cast<std::size_t>(i)] + static_cast<int>(found) * none); });
+        const double halving = time_each(static_cast<int>(wanted.size()), [&](int i) {
+            return found = first_at_least(list, wanted[static_cast<std::size_t>(i)] + static_cast<int>(found) * none);
+        });
         std::string front = "-";
         double scan = 1e300;
         if (n < 10000) {
@@ -104,9 +116,12 @@ void search_race(int longest, Random& rng) {
         }
         if (n == 8191) at_8k = halving;
         last = halving;
-        print("  {:>12,d} {:>10,.0f} {:>10s} {:>8d} {:>10.1f} {:>10.1f}{}", n, n * 4 / 1024.0, front, looks_needed(n), halving, halving / looks_needed(n), scan < halving ? blue("   the front wins") : "");
+        print("  {:>12,d} {:>10,.0f} {:>10s} {:>8d} {:>10.1f} {:>10.1f}{}", n, n * 4 / 1024.0, front, looks_needed(n),
+              halving, halving / looks_needed(n), scan < halving ? blue("   the front wins") : "");
     }
-    if (last > 3 * at_8k && at_8k > 0) print("\n   From 8,191 numbers to the last line: {} looks instead of 13, but {:.0f} times the time.", longest, last / at_8k);
+    if (last > 3 * at_8k && at_8k > 0)
+        print("\n   From 8,191 numbers to the last line: {} looks instead of 13, but {:.0f} times the time.", longest,
+              last / at_8k);
     print("   O(log n) counts the looks. It says nothing about how long the memory needs for one of them.");
 }
 
@@ -114,8 +129,10 @@ void search_race(int longest, Random& rng) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Simple method against clever method, with a stopwatch.");
-    const int rows = static_cast<int>(std::clamp<i64>(args.integer("--rows", 4096, "largest table of the join (4 to 65,536)"), 4, 65536));
-    const int longest = static_cast<int>(std::clamp<i64>(args.integer("--longest", 25, "the longest list has 2^this numbers (2 to 28)"), 2, 28));
+    const int rows = static_cast<int>(
+        std::clamp<i64>(args.integer("--rows", 4096, "largest table of the join (4 to 65,536)"), 4, 65536));
+    const int longest = static_cast<int>(
+        std::clamp<i64>(args.integer("--longest", 25, "the longest list has 2^this numbers (2 to 28)"), 2, 28));
     args.done();
     Random rng(1);
     join_race(rows, rng);

@@ -25,7 +25,8 @@ Matrix curve_code_modulo_2(int k, int m) {
     Matrix g = identity(k);
     for (int x = k; x < k + m; ++x) {
         g.emplace_back();
-        for (const double w : weights(Ordinary{}, places, static_cast<double>(x))) g.back().push_back(static_cast<int>(floormod(static_cast<i64>(std::llround(w)), 2)));
+        for (const double w : weights(Ordinary{}, places, static_cast<double>(x)))
+            g.back().push_back(static_cast<int>(floormod(static_cast<i64>(std::llround(w)), 2)));
     }
     return g;
 }
@@ -53,7 +54,8 @@ int main(int argc, char** argv) {
     print("  {:<58s} {:>12s}   {}", "how the extra shards are made", "data lost in", "for example");
     const auto line = [&](const std::string& how, const std::vector<std::vector<int>>& fatal) {
         const std::string count = f("{:>12,}", fatal.size());
-        print("  {:<58s} {}{}", how, fatal.empty() ? green(count) : red(count), fatal.empty() ? "" : "   without " + shard_names(fatal[0], k));
+        print("  {:<58s} {}{}", how, fatal.empty() ? green(count) : red(count),
+              fatal.empty() ? "" : "   without " + shard_names(fatal[0], k));
     };
     line("more points of the curve through the data, GF(256)", fatal_losses(FAST, curve_code(k, m), m));
     line("the same without fixed factors: 1 / (x + y), GF(256)", fatal_losses(FAST, cauchy_code(k, m), m));
@@ -68,7 +70,8 @@ int main(int argc, char** argv) {
     if (wrapped.empty() || careless.empty()) print("  A 0 in one of these two lines is luck. Try --k 10 --m 4.");
 
     print("\nThe same protection with copies, and the price of a repair:\n");
-    print("  {:<16s} {:>20s} {:>26s} {:>32s}", "", "losses it survives", "bytes on disk per byte", "bytes read per lost byte");
+    print("  {:<16s} {:>20s} {:>26s} {:>32s}", "", "losses it survives", "bytes on disk per byte",
+          "bytes read per lost byte");
     print("  {:<16s} {:>20d} {:>26.2f} {:>32d}", f("{} copies", m + 1), m, static_cast<double>(m + 1), 1);
     print("  {:<16s} {:>20d} {:>26.2f} {:>32d}", f("{} + {} shards", k, m), m, static_cast<double>(k + m) / k, k);
 
@@ -76,7 +79,8 @@ int main(int argc, char** argv) {
     const Matrix azure = local_groups_code();
     for (int losses = 1; losses <= 4; ++losses) {
         const std::size_t all = choices(16, losses).size(), bad = fatal_losses(FAST, azure, losses).size();
-        print("  {} lost: {:>5,} of {:>5,} ways can be repaired ({:.1%})", losses, all - bad, all, static_cast<double>(all - bad) / static_cast<double>(all));
+        print("  {} lost: {:>5,} of {:>5,} ways can be repaired ({:.1%})", losses, all - bad, all,
+              static_cast<double>(all - bad) / static_cast<double>(all));
     }
     print("\n  A single lost shard of a group is the XOR of the 6 others: read 6 shards, not 12. The price: not");
     print("  every loss of 4 shards can be repaired, although there are 4 extra shards.");

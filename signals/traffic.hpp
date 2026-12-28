@@ -1,6 +1,7 @@
 #pragma once
 /// @file
-/// Made-up traffic of a web shop, one number per hour, for the lesson on waves: a daily wave, quieter weekends, and noise.
+/// Made-up traffic of a web shop, one number per hour, for the lesson on waves: a daily wave, quieter weekends, and
+/// noise.
 
 #include <cstddef>
 #include <cstdint>

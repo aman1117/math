@@ -21,11 +21,13 @@ using namespace geometry;
 
 namespace {
 
-const std::vector<std::pair<std::string, Curve>> ORDERS = {{"row by row", row_key}, {"Z-order", z_key}, {"Hilbert", hilbert_key}};
+const std::vector<std::pair<std::string, Curve>> ORDERS = {
+    {"row by row", row_key}, {"Z-order", z_key}, {"Hilbert", hilbert_key}};
 
 void one_square(Cell corner, int side, int bits) {
     const int cells = 1 << bits;
-    print("PART 1: a map with {} × {} cells. You need the marked square, {} cell{} wide and high.\n", cells, cells, side, side == 1 ? "" : "s");
+    print("PART 1: a map with {} × {} cells. You need the marked square, {} cell{} wide and high.\n", cells, cells,
+          side, side == 1 ? "" : "s");
     std::string head = "  ";
     for (const auto& [name, key] : ORDERS) head += bold(ljust(name, static_cast<std::size_t>(4 * cells + 3)));
     print("{}", rstrip(head, " "));
@@ -43,7 +45,8 @@ void one_square(Cell corner, int side, int bits) {
     print();
     for (const auto& [name, key] : ORDERS) {
         std::vector<std::string> parts;
-        for (const auto& [lo, hi] : key_ranges(key, corner, side, side, bits)) parts.push_back(lo == hi ? f("{}", lo) : f("{}-{}", lo, hi));
+        for (const auto& [lo, hi] : key_ranges(key, corner, side, side, bits))
+            parts.push_back(lo == hi ? f("{}", lo) : f("{}-{}", lo, hi));
         print("  {:11s} {} piece{} {}", name, parts.size(), parts.size() == 1 ? ": " : "s:", bold(join(parts, ", ")));
     }
 }
@@ -52,7 +55,8 @@ void all_places() {
     const int bits = 8;
     print("\nPART 2: now 256 × 256 cells and a q × q square at EVERY possible place. The average number of pieces:");
     if (stdin_is_terminal()) {
-        std::cout << "  Guess first. For q = 16, how many pieces on the Z-order curve, and how many on Hilbert? " << std::flush;
+        std::cout << "  Guess first. For q = 16, how many pieces on the Z-order curve, and how many on Hilbert? "
+                  << std::flush;
         std::string line;
         std::getline(std::cin, line);
     }
@@ -67,10 +71,14 @@ void all_places() {
 
 void size_of_the_cells() {
     print("\nPART 3: a square of 1 km × 1 km at a random place, covered with cells of different sizes.\n");
-    print("  {:>10s} {:>12s} {:>20s} {:>10s} {:>10s}", "cell side", "cells to read", "area read / wanted", "Z-order", "Hilbert");
-    for (const int m : {1, 2, 4, 8, 16}) {  // cells per kilometre; a square in general position touches m + 1 columns and m + 1 rows
+    print("  {:>10s} {:>12s} {:>20s} {:>10s} {:>10s}", "cell side", "cells to read", "area read / wanted", "Z-order",
+          "Hilbert");
+    for (const int m :
+         {1, 2, 4, 8, 16}) {  // cells per kilometre; a square in general position touches m + 1 columns and m + 1 rows
         const int touched = m + 1;
-        print("  {:>8g} m {:>12d} {:>19.2f}× {:>10.1f} {:>10.1f}", 1000.0 / m, touched * touched, static_cast<double>(touched * touched) / (m * m), average_ranges(z_cell, touched, 8), average_ranges(hilbert_cell, touched, 8));
+        print("  {:>8g} m {:>12d} {:>19.2f}× {:>10.1f} {:>10.1f}", 1000.0 / m, touched * touched,
+              static_cast<double>(touched * touched) / (m * m), average_ranges(z_cell, touched, 8),
+              average_ranges(hilbert_cell, touched, 8));
     }
     print("\n  Large cells: few seeks, but you read up to 4 times as much as you need and throw the rest away.");
     print("  Small cells: little waste, but many seeks. A good index chooses something in between.");
@@ -88,7 +96,8 @@ int main(int argc, char** argv) {
     args.done();
     const int bits = 3, cells = 1 << bits;
     if (side < 1 || side > cells || x < 0 || x > cells - side || y < 0 || y > cells - side) {
-        eprint("The square needs a side of at least 1 and must lie inside the map: columns and rows are 0 to {}.", cells - 1);
+        eprint("The square needs a side of at least 1 and must lie inside the map: columns and rows are 0 to {}.",
+               cells - 1);
         return 2;
     }
     one_square({static_cast<int>(x), static_cast<int>(y)}, static_cast<int>(side), bits);

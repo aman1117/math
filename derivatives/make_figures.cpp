@@ -21,7 +21,8 @@ using derivatives::TinyNet;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1";
 
 void save(Figure& fig, const std::string& name) { fig.save("derivatives/images/" + name + ".svg"); }
 
@@ -46,12 +47,17 @@ Vec at_each(const Vec& x, const Fn& fn) {
 std::string number(double x, const std::string& spec = "{:g}") { return replace_all(f(spec, x), "-", "−"); }
 
 /// The straight line through (x, y) with this slope, drawn from x − left to x + right.
-void slope_line(Axes& a, double x, double y, double slope, double left, double right, const std::string& c, double width = 2, const std::string& style = "-") {
+void slope_line(Axes& a, double x, double y, double slope, double left, double right, const std::string& c,
+                double width = 2, const std::string& style = "-") {
     a.plot({x - left, x + right}, {y - slope * left, y + slope * right}, color(c), lw(width), ls(style), zorder(2.4));
 }
-void dot(Axes& a, double x, double y, const std::string& c, double size = 8) { a.plot({x}, {y}, "o", color(c), ms(size), zorder(3)); }
+void dot(Axes& a, double x, double y, const std::string& c, double size = 8) {
+    a.plot({x}, {y}, "o", color(c), ms(size), zorder(3));
+}
 /// A hole in a curve: the place where the formula has no value.
-void hole(Axes& a, double x, double y, const std::string& c, double size = 10) { a.plot({x}, {y}, "o", color(c), mfc("white"), mec(c), mew(2), ms(size), zorder(3.5)); }
+void hole(Axes& a, double x, double y, const std::string& c, double size = 10) {
+    a.plot({x}, {y}, "o", color(c), mfc("white"), mec(c), mew(2), ms(size), zorder(3.5));
+}
 
 // ---------------------------------------------------------------- 1. three kinds of limits
 
@@ -193,7 +199,10 @@ void fig_zoom() {
             a.set_ylim(fn(x0) - r, fn(x0) + r);
             a.set_xticks({x0 - r / 2, x0, x0 + r / 2}, {number(x0 - r / 2), number(x0), number(x0 + r / 2)});
             a.set_yticks({});
-            const std::vector<std::string> top = {"a smooth curve", "10 times closer", f("100 times closer: a line, slope {:.2f}", slope)}, bottom = {"ReLU: max(0, x)", "10 times closer", "100 times closer: still a corner"};
+            const std::vector<std::string> top = {"a smooth curve", "10 times closer",
+                                                  f("100 times closer: a line, slope {:.2f}", slope)},
+                                           bottom = {"ReLU: max(0, x)", "10 times closer",
+                                                     "100 times closer: still a corner"};
             a.set_title((row == 0 ? top : bottom)[static_cast<std::size_t>(k)], fontsize(12));
             if (row == 1) {
                 a.text(-0.55 * r, 0.14 * r, "slope 0", ha("center"), fontsize(10.5), color(GREY));
@@ -218,8 +227,10 @@ void fig_finite_difference() {
     slope_line(a, 1, 1, derivatives::one_sided(cube, 1, h), 0, h, ORANGE, 2.2);
     a.plot({1 - h, 1 + h}, {cube(1 - h), cube(1 + h)}, color(GREEN), lw(2.2));
     for (const double v : {1 - h, 1.0, 1 + h}) dot(a, v, cube(v), v == 1 ? "black" : BLUE, 8);
-    a.text(0.36, 3.65, f("one side: slope {:.2f}", derivatives::one_sided(cube, 1, h)), fontsize(11), color(ORANGE), bold());
-    a.text(0.36, 3.33, f("both sides: slope {:.2f}", derivatives::two_sided(cube, 1, h)), fontsize(11), color(GREEN), bold());
+    a.text(0.36, 3.65, f("one side: slope {:.2f}", derivatives::one_sided(cube, 1, h)), fontsize(11), color(ORANGE),
+           bold());
+    a.text(0.36, 3.33, f("both sides: slope {:.2f}", derivatives::two_sided(cube, 1, h)), fontsize(11), color(GREEN),
+           bold());
     a.text(0.36, 3.01, "the truth: slope 3 (dashed)", fontsize(11), color(RED), bold());
     a.set_xticks({0.5, 1, 1.5}, {"1 − h", "1", "1 + h"});
     a.set_xlim(0.3, 1.68);
@@ -247,14 +258,19 @@ void fig_finite_difference() {
     b.text(0.16, 0.0032, "0.01", fontsize(10.5), color(GREEN), bold());
     b.text(3e-16, 3e-9, "too small:\nrounding, about 10⁻¹⁶ / h", fontsize(11), color("#a5570a"), bold(), va("center"));
     b.text(4e-4, 3e-12, "too large:\nthe curve bends", fontsize(11), color(BLUE), bold(), va("center"));
-    b.text(6e-6, 80, "10⁻⁵: the usual step in the ml repo", ha("right"), va("center"), fontsize(10.5), color("#444444"));
+    b.text(6e-6, 80, "10⁻⁵: the usual step in the ml repo", ha("right"), va("center"), fontsize(10.5),
+           color("#444444"));
     b.set_xscale("log");
     b.set_yscale("log");
     b.set_xlim(1e-16, 1);
     b.set_ylim(1e-13, 1e3);
     Vec ticks;
     std::vector<std::string> names;
-    for (const auto& [e, s] : std::vector<std::pair<int, std::string>>{{-15, "10⁻¹⁵"}, {-12, "10⁻¹²"}, {-9, "10⁻⁹"}, {-6, "10⁻⁶"}, {-3, "10⁻³"}, {0, "1"}}) ticks.push_back(std::pow(10, e)), names.push_back(s);
+    for (const auto& [e, s] : std::vector<std::pair<int, std::string>>{
+             {-15, "10⁻¹⁵"}, {-12, "10⁻¹²"}, {-9, "10⁻⁹"}, {-6, "10⁻⁶"}, {-3, "10⁻³"}, {0, "1"}}) {
+        ticks.push_back(std::pow(10, e));
+        names.push_back(s);
+    }
     b.set_xticks(ticks, names);
     b.set_yticks({1e-12, 1e-9, 1e-6, 1e-3, 1}, {"10⁻¹²", "10⁻⁹", "10⁻⁶", "10⁻³", "1"});
     b.set_xlabel("step h");
@@ -270,7 +286,8 @@ void fig_finite_difference() {
 Point iso(double x, double y, double z) { return {(y - x) * std::cos(std::numbers::pi / 6), z - (x + y) * 0.5}; }
 
 /// A box with its three visible sides.
-void iso_box(Axes& a, double x, double y, double z, double dx, double dy, double dz, const std::string& top, const std::string& left, const std::string& right, const std::string& edge) {
+void iso_box(Axes& a, double x, double y, double z, double dx, double dy, double dz, const std::string& top,
+             const std::string& left, const std::string& right, const std::string& edge) {
     const double X = x + dx, Y = y + dy, Z = z + dz;
     a.polygon({iso(X, y, z), iso(X, Y, z), iso(X, Y, Z), iso(X, y, Z)}, fc(left), ec(edge), lw(1.2));
     a.polygon({iso(x, Y, z), iso(X, Y, z), iso(X, Y, Z), iso(x, Y, Z)}, fc(right), ec(edge), lw(1.2));
@@ -280,7 +297,10 @@ void iso_box(Axes& a, double x, double y, double z, double dx, double dy, double
 void fig_rules() {
     Figure fig(13, 4.7);
     auto ax = fig.subplots(1, 3);
-    for (Axes* a : ax) a->axis_off(), a->set_aspect_equal();
+    for (Axes* a : ax) {
+        a->axis_off();
+        a->set_aspect_equal();
+    }
 
     Axes& a = *ax[0];  // a growing square
     const double x = 3, h = 0.55;
@@ -305,7 +325,9 @@ void fig_rules() {
     iso_box(b, 0, 0, s + gap, s, s, t, "#fdeedd", "#f9cf9f", "#f5bd80", ORANGE);
     iso_box(b, s + gap, 0, 0, t, s, s, "#fdeedd", "#f9cf9f", "#f5bd80", ORANGE);
     iso_box(b, 0, s + gap, 0, s, t, s, "#fdeedd", "#f9cf9f", "#f5bd80", ORANGE);
-    const auto label = [&](const Point& p, const std::string& text, double size, const std::string& c) { b.text(p.first, p.second, text, ha("center"), va("center"), fontsize(size), color(c), bold()); };
+    const auto label = [&](const Point& p, const std::string& text, double size, const std::string& c) {
+        b.text(p.first, p.second, text, ha("center"), va("center"), fontsize(size), color(c), bold());
+    };
     label(iso(s / 2, s / 2, s + gap + t), "x²·h", 12, "#a5570a");
     label(iso(s + gap + t, s / 2, s / 2), "x²·h", 12, "#a5570a");
     label(iso(s / 2, s + gap + t, s / 2), "x²·h", 12, "#a5570a");
@@ -347,8 +369,10 @@ void fig_chain() {
     a.set_xlim(-0.2, 13.2);
     a.set_ylim(-0.4, 5);
     const std::vector<double> at = {2.2, 5.4, 8.6, 11.8};
-    const std::vector<std::string> value = {number(w, "w = {:g}"), number(yhat, "prediction = {:g}"), number(e, "error = {:g}"), number(L, "loss = {:g}")};
-    const std::vector<std::string> moved = {"+0.01", f("+{:.2f}", net.predict(w + nudge) - yhat), f("+{:.2f}", e2 - e), number(L2 - L, "{:.2f}")};
+    const std::vector<std::string> value = {number(w, "w = {:g}"), number(yhat, "prediction = {:g}"),
+                                            number(e, "error = {:g}"), number(L, "loss = {:g}")};
+    const std::vector<std::string> moved = {"+0.01", f("+{:.2f}", net.predict(w + nudge) - yhat), f("+{:.2f}", e2 - e),
+                                            number(L2 - L, "{:.2f}")};
     const std::vector<std::string> back = {number(net.slope(w)), number(2 * e), number(2 * e), "1"};
     const std::vector<std::string> step = {"times 2", "minus 10", "squared"}, local = {"2", "1", number(2 * e)};
     a.text(0.95, 3.6, "values", ha("right"), va("center"), fontsize(11), bold());
@@ -365,7 +389,8 @@ void fig_chain() {
         a.text(m, 4.12, step[i], ha("center"), fontsize(11), color("#333333"));
         a.arrow({l + 0.68, 2.2}, {r - 0.68, 2.2}, color(BLUE), lw(1.8));
         a.arrow({r - 0.68, 0.6}, {l + 0.68, 0.6}, color(RED), lw(1.8));
-        a.box(m, 1.4, 0.95, 0.52, "× " + (local[i][0] == '2' || local[i][0] == '1' ? local[i] : "(" + local[i] + ")"), fc(PALE_ORANGE), ec(ORANGE), fontsize(12), color("#a5570a"), bold());
+        a.box(m, 1.4, 0.95, 0.52, "× " + (local[i][0] == '2' || local[i][0] == '1' ? local[i] : "(" + local[i] + ")"),
+              fc(PALE_ORANGE), ec(ORANGE), fontsize(12), color("#a5570a"), bold());
         a.plot({m, m}, {1.68, 2.13}, color(ORANGE), lw(1.2), ls(":"));
         a.plot({m, m}, {1.12, 0.67}, color(ORANGE), lw(1.2), ls(":"));
     }
@@ -389,12 +414,15 @@ void fig_exp_log() {
         a.plot({p - 1, p + 0.12}, {0, 1.12 * y}, color(ORANGE), lw(2));
         a.plot({p, p}, {0, y}, color(GREEN), lw(2.4));
         dot(a, p, y, "black", 7);
-        if (y < 1) a.text(p + 0.07, y / 2, f("{:.2f}", y), va("center"), fontsize(10.5), color(GREEN), bold());
-        else a.text(p - 0.06, 0.28 * y, f("{:.2f}", y), ha("right"), va("center"), fontsize(10.5), color(GREEN), bold());
+        if (y < 1)
+            a.text(p + 0.07, y / 2, f("{:.2f}", y), va("center"), fontsize(10.5), color(GREEN), bold());
+        else
+            a.text(p - 0.06, 0.28 * y, f("{:.2f}", y), ha("right"), va("center"), fontsize(10.5), color(GREEN), bold());
         a.text(p - 0.5, -0.12, "1", ha("center"), va("top"), fontsize(10.5), color("#a5570a"), bold());
         a.plot({p - 1, p}, {0, 0}, color(ORANGE), lw(3));
     }
-    a.text(-2.3, 4.6, "the tangent goes 1 to the side\nand the whole height up:\nslope = height / 1 = height", va("center"), fontsize(11));
+    a.text(-2.3, 4.6, "the tangent goes 1 to the side\nand the whole height up:\nslope = height / 1 = height",
+           va("center"), fontsize(11));
     a.set_xlim(-2.4, 2);
     a.set_ylim(-0.55, 5.6);
     a.set_xticks({-2, -1, 0, 1, 2});
@@ -404,7 +432,8 @@ void fig_exp_log() {
     Axes& b = *ax[1];
     const Vec t = points(0.13, 6.2, 300);
     b.plot(t, at_each(t, curve("log").value), color(BLUE), lw(2.6));
-    for (const auto& [p, reach] : std::vector<std::pair<double, double>>{{0.5, 0.24}, {1, 0.42}, {2, 0.75}, {5, 0.95}}) {
+    for (const auto& [p, reach] :
+         std::vector<std::pair<double, double>>{{0.5, 0.24}, {1, 0.42}, {2, 0.75}, {5, 0.95}}) {
         slope_line(b, p, std::log(p), 1 / p, reach, reach, ORANGE, 2.2);
         dot(b, p, std::log(p), "black", 7);
     }
@@ -464,7 +493,8 @@ void fig_s_slopes() {
     c.text(0.5, 0.1, "a(1 − a)", ha("center"), fontsize(12), color(BLUE), bold());
     const double out = std::tanh(2.0);
     dot(c, out, 1 - out * out, ORANGE, 7);
-    c.annotate(f("tanh, z = 2: output {:.2f},\nslope {:.2f}", out, 1 - out * out), {out, 1 - out * out}, {0.12, 0.58}, fontsize(10.5), color("#a5570a"));
+    c.annotate(f("tanh, z = 2: output {:.2f},\nslope {:.2f}", out, 1 - out * out), {out, 1 - out * out}, {0.12, 0.58},
+               fontsize(10.5), color("#a5570a"));
     c.set_ylim(0, 1.1);
     c.set_xlabel("a: the unit's own output");
     c.set_ylabel("slope");
@@ -479,7 +509,9 @@ void fig_pull() {
     Axes& a = fig.axes();
     const Vec z = points(-8, 8, 300);
     const Fn log_loss = [](double v) { return derivatives::sigmoid(-v); };
-    const Fn squared = [](double v) { return (1 - derivatives::sigmoid(v)) * derivatives::sigmoid(v) * (1 - derivatives::sigmoid(v)); };
+    const Fn squared = [](double v) {
+        return (1 - derivatives::sigmoid(v)) * derivatives::sigmoid(v) * (1 - derivatives::sigmoid(v));
+    };
     a.axvspan(-8, 0, color(PALE_RED), alpha(0.35));
     a.axvspan(0, 8, color(PALE_GREEN), alpha(0.4));
     a.plot(z, at_each(z, log_loss), color(BLUE), lw(2.6));
@@ -509,7 +541,8 @@ void fig_small_changes() {
 
     Axes& a = *ax[0];
     const Vec x = points(-2.2, 2, 200);
-    a.plot(x, at_each(x, [](double v) { return 1 + v + v * v / 2 + v * v * v / 6; }), color("#8e63b5"), lw(1.8), ls("--"));
+    a.plot(x, at_each(x, [](double v) { return 1 + v + v * v / 2 + v * v * v / 6; }), color("#8e63b5"), lw(1.8),
+           ls("--"));
     a.plot(x, at_each(x, [](double v) { return 1 + v + v * v / 2; }), color(GREEN), lw(1.8), ls("--"));
     a.plot(x, at_each(x, [](double v) { return 1 + v; }), color(ORANGE), lw(2.2));
     a.plot(x, at_each(x, curve("exp").value), color(BLUE), lw(2.8));
@@ -531,7 +564,8 @@ void fig_small_changes() {
     b.plot(n, at_each(n, [&](double k) { return std::exp(-k * p); }), color(GREEN), lw(4.5), alpha(0.45));
     b.plot(n, at_each(n, [&](double k) { return std::pow(1 - p, k); }), color(BLUE), lw(2));
     b.axhline(0, color(GREY), lw(1), ls(":"));
-    b.text(112, 0.52, "0.99 to the power n,\nand under it, in green,\ne to the power −n/100", va("center"), fontsize(10.5), color(BLUE), bold());
+    b.text(112, 0.52, "0.99 to the power n,\nand under it, in green,\ne to the power −n/100", va("center"),
+           fontsize(10.5), color(BLUE), bold());
     b.text(149, -0.24, "1 − n/100: a negative\nprobability!", va("center"), fontsize(10.5), color("#a5570a"), bold());
     b.annotate("good up to\nabout n = 20", {20, 0.81}, {34, 0.22}, fontsize(10.5));
     b.set_xlim(0, 250);
@@ -543,7 +577,9 @@ void fig_small_changes() {
     Axes& c = *ax[2];
     const Vec q = log_points(1e-3, 1, 60);
     c.plot(q, at_each(q, [](double v) { return std::expm1(v) - v; }), color(ORANGE), lw(2.4));
-    c.plot(q, at_each(q, [](double v) { return v < 0.02 ? v * v * v / 6 * (1 + v / 4) : std::expm1(v) - v - v * v / 2; }), color(GREEN), lw(2.4));
+    c.plot(q,
+           at_each(q, [](double v) { return v < 0.02 ? v * v * v / 6 * (1 + v / 4) : std::expm1(v) - v - v * v / 2; }),
+           color(GREEN), lw(2.4));
     c.set_xscale("log");
     c.set_yscale("log");
     for (const double v : {0.01, 0.1}) {
@@ -574,9 +610,11 @@ void fig_minimum() {
     Axes& a = *ax[0];
     const Vec t = points(5, 52, 200);
     a.plot(t, at_each(t, [&](double v) { return 100 * job.save / v; }), color("#6d9ad6"), lw(1.6), ls("--"));
-    a.plot(t, at_each(t, [&](double v) { return 100 * v / (2 * job.between_failures); }), color("#79b37c"), lw(1.6), ls("--"));
+    a.plot(t, at_each(t, [&](double v) { return 100 * v / (2 * job.between_failures); }), color("#79b37c"), lw(1.6),
+           ls("--"));
     a.plot(t, at_each(t, [&](double v) { return 100 * job.waste(v); }), color(BLUE), lw(2.8));
-    for (const auto& [v, reach, c] : std::vector<std::tuple<double, double, std::string>>{{10, 3.2, RED}, {20, 6.5, "black"}, {40, 7, GREEN}}) {
+    for (const auto& [v, reach, c] :
+         std::vector<std::tuple<double, double, std::string>>{{10, 3.2, RED}, {20, 6.5, "black"}, {40, 7, GREEN}}) {
         slope_line(a, v, 100 * job.waste(v), 100 * job.slope(v), reach, reach, c, 2.4);
         dot(a, v, 100 * job.waste(v), c);
     }
@@ -600,7 +638,8 @@ void fig_minimum() {
     dot(b, 20, 0, "black");
     dot(b, 40, 100 * job.slope(40), GREEN);
     b.annotate("0 at the best value", {20, 0}, {25, -0.75}, fontsize(10.5), ha("left"));
-    b.text(24, -1.6, "The slope only grows.\nThat is what \"bends upward\"\nmeans: second derivative > 0", va("center"), fontsize(10.5), color(BLUE));
+    b.text(24, -1.6, "The slope only grows.\nThat is what \"bends upward\"\nmeans: second derivative > 0", va("center"),
+           fontsize(10.5), color(BLUE));
     b.set_xlim(0, 52);
     b.set_ylim(-2.7, 0.9);
     b.yformat([](double v) { return number(v); });
@@ -611,10 +650,14 @@ void fig_minimum() {
     Axes& c = *ax[2];
     const Vec off = points(-40, 60, 200);
     const double best = job.best();
-    c.plot(off, at_each(off, [](double v) { return 100 * 0.5 * (v / 100) * (v / 100); }), color(ORANGE), lw(2), ls("--"));
-    c.plot(off, at_each(off, [&](double v) { return 100 * (job.waste(best * (1 + v / 100)) / job.waste(best) - 1); }), color(BLUE), lw(2.6));
-    for (const double v : {-25.0, 10.0, 50.0}) dot(c, v, 100 * (job.waste(best * (1 + v / 100)) / job.waste(best) - 1), BLUE, 7);
-    c.annotate("22 min: 0.45% more", {10, 100 * (job.waste(1.1 * best) / job.waste(best) - 1)}, {41, 0.5}, fontsize(10.5));
+    c.plot(off, at_each(off, [](double v) { return 100 * 0.5 * (v / 100) * (v / 100); }), color(ORANGE), lw(2),
+           ls("--"));
+    c.plot(off, at_each(off, [&](double v) { return 100 * (job.waste(best * (1 + v / 100)) / job.waste(best) - 1); }),
+           color(BLUE), lw(2.6));
+    for (const double v : {-25.0, 10.0, 50.0})
+        dot(c, v, 100 * (job.waste(best * (1 + v / 100)) / job.waste(best) - 1), BLUE, 7);
+    c.annotate("22 min: 0.45% more", {10, 100 * (job.waste(1.1 * best) / job.waste(best) - 1)}, {41, 0.5},
+               fontsize(10.5));
     c.text(-22.5, 4.6, "15 min:\n4.2% more", fontsize(10.5), va("center"));
     c.text(59, 5.2, "30 min:\n8.3% more", ha("right"), fontsize(10.5), va("center"));
     c.text(47, 14.6, "shortcut:\n½·(share off)²", ha("right"), fontsize(10.5), color("#a5570a"), va("center"));
@@ -644,7 +687,12 @@ void fig_slope_zero() {
         {"valley", "slope − 0 +\nsecond derivative > 0", [](double x) { return 0.5 * x * x; }, {0}, 2.2, -1.3},
         {"hill", "slope + 0 −\nsecond derivative < 0", [](double x) { return 1.2 - 0.5 * x * x; }, {0}, 1.9, -1.6},
         {"step", "slope + 0 +\nsecond derivative = 0", [](double x) { return 0.2 * x * x * x; }, {0}, 1.75, -1.75},
-        {"two valleys", "slope 0 three times,\nonly one is the best", [](double x) { return 0.42 * (x * x - 1) * (x * x - 1) + 0.18 * x; }, {}, 2.0, -1.5}};
+        {"two valleys",
+         "slope 0 three times,\nonly one is the best",
+         [](double x) { return 0.42 * (x * x - 1) * (x * x - 1) + 0.18 * x; },
+         {},
+         2.0,
+         -1.5}};
     for (std::size_t i = 0; i < cases.size(); ++i) {
         Axes& a = *ax[i];
         const Case& k = cases[i];
@@ -653,7 +701,8 @@ void fig_slope_zero() {
         std::vector<double> flat = k.flat;
         if (flat.empty())  // find the places with slope 0 by walking along the curve
             for (double v = -1.7; v < 1.7; v += 1e-4)
-                if (derivatives::two_sided(k.fn, v, 1e-5) * derivatives::two_sided(k.fn, v + 1e-4, 1e-5) <= 0) flat.push_back(v);
+                if (derivatives::two_sided(k.fn, v, 1e-5) * derivatives::two_sided(k.fn, v + 1e-4, 1e-5) <= 0)
+                    flat.push_back(v);
         for (const double v : flat) {
             slope_line(a, v, k.fn(v), 0, 0.42, 0.42, ORANGE, 3);
             dot(a, v, k.fn(v), "black", 7);

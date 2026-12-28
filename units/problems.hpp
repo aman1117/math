@@ -148,7 +148,9 @@ inline Problem two_regions(Random& rng) {
     for (std::size_t i = 0; i < 4; ++i) {
         const int x = a[i] * size_a, y = b[i] * size_b;
         const std::string gap = i ? ", " : "";
-        rows_a += gap + std::to_string(x), rows_b += gap + std::to_string(y), both += gap + std::to_string(x + y);
+        rows_a += gap + std::to_string(x);
+        rows_b += gap + std::to_string(y);
+        both += gap + std::to_string(x + y);
         top = std::max(top, x + y);
     }
     const double mean = 3.0 * (size_a + size_b), x = top / mean;
@@ -231,7 +233,10 @@ inline Problem page_budget(Random& rng) {
 inline Problem split_by_weight(Random& rng) {
     std::vector<int> w;
     int sum = 0;
-    for (int i = 0; i < 4; ++i) w.push_back(static_cast<int>(rng.randint(1, 8))), sum += w.back();
+    for (int i = 0; i < 4; ++i) {
+        w.push_back(static_cast<int>(rng.randint(1, 8)));
+        sum += w.back();
+    }
     const int total = static_cast<int>(rng.randint(3, 40)) * 100;
     const double x = total * w[3] / static_cast<double>(sum);
     return {f("Four customers share {:,} requests per second in the ratio {} : {} : {} : {}. How many does the last "
@@ -288,7 +293,8 @@ inline Problem peak_bandwidth(Random& rng) {
 inline Problem part_of_a_bill(Random& rng) {
     int storage, servers, traffic;
     do {
-        storage = static_cast<int>(rng.randint(5, 60)), servers = static_cast<int>(rng.randint(5, 60)),
+        storage = static_cast<int>(rng.randint(5, 60));
+        servers = static_cast<int>(rng.randint(5, 60));
         traffic = static_cast<int>(rng.randint(5, 60));
     } while (std::abs(storage + servers + traffic - 100) < 5);  // with 100 you could forget to divide by the total
     const int cheaper = static_cast<int>(rng.randint(2, 8)) * 5;

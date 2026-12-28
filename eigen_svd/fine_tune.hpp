@@ -18,9 +18,9 @@ namespace eigen_svd {
 
 struct Task {
     i64 inputs = 64, outputs = 48;
-    i64 needed = 4;       ///< the rank of the change that the task really needs
+    i64 needed = 4;  ///< the rank of the change that the task really needs
     i64 examples = 200;
-    double noise = 1;     ///< standard deviation of the noise in every output
+    double noise = 1;  ///< standard deviation of the noise in every output
     u64 seed = 0;
 };
 
@@ -32,8 +32,11 @@ class FineTune {
         const double scale = 1 / std::sqrt(static_cast<double>(t_.inputs * t_.needed));
         const ArrD down = randn(rng, {t_.inputs, t_.needed}), up = randn(rng, {t_.needed, t_.outputs});
         needed_ = matmul(down, up) * scale;
-        const ArrD X = randn(rng, {t_.examples, t_.inputs}), rest = matmul(X, needed_) + randn(rng, {t_.examples, t_.outputs}) * t_.noise;
-        XtX_ = matmul(X.t(), X), Xt_rest_ = matmul(X.t(), rest), rest_squares_ = sum(rest * rest);
+        const ArrD X = randn(rng, {t_.examples, t_.inputs}),
+                   rest = matmul(X, needed_) + randn(rng, {t_.examples, t_.outputs}) * t_.noise;
+        XtX_ = matmul(X.t(), X);
+        Xt_rest_ = matmul(X.t(), rest);
+        rest_squares_ = sum(rest * rest);
         X_new_ = randn(rng, {2000, t_.inputs});
         rest_new_ = matmul(X_new_, needed_) + randn(rng, {2000, t_.outputs}) * t_.noise;
     }
@@ -51,8 +54,9 @@ class FineTune {
         const ArrD free = full_update();
         ArrD B = svd(free).Vt.slice(0, r, 0), A;
         for (int round = 0; round < 60; ++round) {
-            A = solve(matmul(B, B.t()), matmul(B, free.t())).t();                // A B as close as possible to the free update
-            B = solve(matmul(A.t(), matmul(XtX_, A)), matmul(A.t(), Xt_rest_));  // (X A) B as close as possible to the examples
+            A = solve(matmul(B, B.t()), matmul(B, free.t())).t();  // A B as close as possible to the free update
+            B = solve(matmul(A.t(), matmul(XtX_, A)),
+                      matmul(A.t(), Xt_rest_));  // (X A) B as close as possible to the examples
         }
         return matmul(A, B);
     }

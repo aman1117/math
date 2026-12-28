@@ -33,10 +33,13 @@ int main(int argc, char** argv) {
 
     print("The thing is worth {:g} dollars to you.\n", value);
     print("1. Second price, case by case. You win {:g} minus the price if your bid is the highest.\n", value);
-    print("   {:>26s} | {:>12s} {:>12s} {:>12s}", "highest bid of the others", f("you bid {:g}", value / 2), f("you bid {:g}", value), f("you bid {:g}", value * 1.5));
+    print("   {:>26s} | {:>12s} {:>12s} {:>12s}", "highest bid of the others", f("you bid {:g}", value / 2),
+          f("you bid {:g}", value), f("you bid {:g}", value * 1.5));
     for (const double share : {0.25, 0.75, 1.25, 1.75}) {
         const double other = share * value;
-        const auto cell = [&](double bid) { return bid > other ? f("{:+.2f}", decisions::second_price_gain(value, bid, other)) : std::string("lost: 0"); };
+        const auto cell = [&](double bid) {
+            return bid > other ? f("{:+.2f}", decisions::second_price_gain(value, bid, other)) : std::string("lost: 0");
+        };
         print("   {:>26.2f} | {:>12s} {:>12s} {:>12s}", other, cell(value / 2), cell(value), cell(value * 1.5));
     }
     print("\n   No column is better than the honest one in any row. A lower bid misses a good deal,");
@@ -52,18 +55,22 @@ int main(int argc, char** argv) {
         for (int k = 0; k < rivals; ++k) best = std::max(best, rng.uniform(0, most));
         top.push_back(best);
     }
-    print("2. Many auctions against {} rival{}, each with a random value between 0 and {:g} dollars.", rivals, rivals == 1 ? "" : "s", most);
+    print("2. Many auctions against {} rival{}, each with a random value between 0 and {:g} dollars.", rivals,
+          rivals == 1 ? "" : "s", most);
     print("   Second price: the rivals bid their value. First price: they bid {}/{} of it.\n", rivals, rivals + 1);
     print("   {:>9s} | {:^24s} | {:^24s}", "", "second price", "first price");
-    print("   {:>9s} | {:>10s} {:>13s} | {:>10s} {:>13s}", "your bid", "you win", "average gain", "you win", "average gain");
+    print("   {:>9s} | {:>10s} {:>13s} | {:>10s} {:>13s}", "your bid", "you win", "average gain", "you win",
+          "average gain");
     const int steps = 12;
     std::vector<std::array<double, 4>> rows;
     for (int i = 1; i <= steps; ++i) {
         const double bid = value * 1.5 * i / steps;
         std::array<double, 4> r{};
         for (const double t : top) {
-            r[0] += (bid > t) / static_cast<double>(rounds), r[1] += decisions::second_price_gain(value, bid, t) / rounds;
-            r[2] += (bid > part * t) / static_cast<double>(rounds), r[3] += decisions::first_price_gain(value, bid, part * t) / rounds;
+            r[0] += (bid > t) / static_cast<double>(rounds);
+            r[1] += decisions::second_price_gain(value, bid, t) / rounds;
+            r[2] += (bid > part * t) / static_cast<double>(rounds);
+            r[3] += decisions::first_price_gain(value, bid, part * t) / rounds;
         }
         rows.push_back(r);
     }
@@ -77,12 +84,21 @@ int main(int argc, char** argv) {
     }
     const bool won = rows[best1][3] > 0;
     for (std::size_t i = 0; i < rows.size(); ++i) {
-        const auto cell = [&](double gain, bool best) { return best ? green(f("{:>13.3f}", gain)) : f("{:>13.3f}", gain); };
-        print("   {:>9.3f} | {:>10.0%} {} | {:>10.0%} {} {}", value * 1.5 * static_cast<double>(i + 1) / steps, rows[i][0], cell(rows[i][1], i == best2), rows[i][2], cell(rows[i][3], won && i == best1),
-              i == best2 ? i == honest ? "← best with second price: your value" : "← best with second price" : won && i == best1 ? "← best with first price" : "");
+        const auto cell = [&](double gain, bool best) {
+            return best ? green(f("{:>13.3f}", gain)) : f("{:>13.3f}", gain);
+        };
+        print("   {:>9.3f} | {:>10.0%} {} | {:>10.0%} {} {}", value * 1.5 * static_cast<double>(i + 1) / steps,
+              rows[i][0], cell(rows[i][1], i == best2), rows[i][2], cell(rows[i][3], won && i == best1),
+              i == best2          ? i == honest ? "← best with second price: your value" : "← best with second price"
+              : won && i == best1 ? "← best with first price"
+                                  : "");
     }
     if (const double wins = std::round(rows[honest][0] * rounds); wins < 1000)
-        print("\n   Careful: with an honest bid you won only {:,.0f} of these {:,} auctions, so the averages say little.\n   Take fewer rivals or more --rounds.", wins, rounds);
-    print("\n   First price: the best bid is {}/{} of your value, here {:.4g}. More rivals push it up towards {:g}.", rivals, rivals + 1, part * value, value);
+        print(
+            "\n   Careful: with an honest bid you won only {:,.0f} of these {:,} auctions, so the averages say "
+            "little.\n   Take fewer rivals or more --rounds.",
+            wins, rounds);
+    print("\n   First price: the best bid is {}/{} of your value, here {:.4g}. More rivals push it up towards {:g}.",
+          rivals, rivals + 1, part * value, value);
     print("   Second price: the best bid is {:g}, for any number of rivals and whatever they bid.", value);
 }

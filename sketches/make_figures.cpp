@@ -13,8 +13,10 @@ using namespace lab::plot;
 
 namespace {
 
-const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777", BLACK = "#222222";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1", EMPTY = "#f1f1f1";
+const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777",
+                  BLACK = "#222222";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1",
+                  EMPTY = "#f1f1f1";
 
 void save(Figure& fig, const std::string& name) { fig.save("sketches/images/" + name + ".svg"); }
 
@@ -55,8 +57,12 @@ void fig_fair() {
         a.set_ylabel("keys in the bucket");
         a.set_title(f("{:,} keys: {:g} ± {:.0f} per bucket", keys, mean, sd));
         const auto empty = std::count(count.begin(), count.end(), 0.0);
-        a.text(buckets / 2.0 - 0.5, keys == 32 ? 4.75 : 131, keys == 32 ? f("{} buckets are empty, the fullest holds {:g}", empty, *std::max_element(count.begin(), count.end()))
-                                                                    : f("the emptiest bucket holds {:g}, the fullest {:g}", *std::min_element(count.begin(), count.end()), *std::max_element(count.begin(), count.end())),
+        a.text(buckets / 2.0 - 0.5, keys == 32 ? 4.75 : 131,
+               keys == 32
+                   ? f("{} buckets are empty, the fullest holds {:g}", empty,
+                       *std::max_element(count.begin(), count.end()))
+                   : f("the emptiest bucket holds {:g}, the fullest {:g}",
+                       *std::min_element(count.begin(), count.end()), *std::max_element(count.begin(), count.end())),
                ha("center"), va("center"), fontsize(11), color(BLACK));
     }
     save(fig, "fair_not_equal");
@@ -74,7 +80,8 @@ void arc(Axes& ax, double cx, double from, double to, const std::string& c, doub
     const int steps = std::max(2, static_cast<int>((to - from) * 200));
     for (int i = 0; i <= steps; ++i) {
         const Point p = on_circle(from + (to - from) * i / steps, 1, cx);
-        x.push_back(p.first), y.push_back(p.second);
+        x.push_back(p.first);
+        y.push_back(p.second);
     }
     ax.plot(x, y, color(c), lw(width), zorder(1));
 }
@@ -100,17 +107,22 @@ void fig_ring() {
         for (const auto& [at, s] : servers) {
             const Point p = on_circle(at, 1, cx), t = on_circle(at, 1.27, cx);
             ax.plot({p.first}, {p.second}, "o", color(c[static_cast<std::size_t>(s)]), ms(15), zorder(3));
-            ax.text(t.first, t.second, std::string(1, "ABCD"[s]), ha("center"), va("center"), fontsize(14), color(c[static_cast<std::size_t>(s)]), bold());
+            ax.text(t.first, t.second, std::string(1, "ABCD"[s]), ha("center"), va("center"), fontsize(14),
+                    color(c[static_cast<std::size_t>(s)]), bold());
         }
         for (const std::string& n : names) {
-            const double u = spot(n), label_at = n == "ana" ? u - 0.02 : n == "finn" ? u + 0.008 : u;  // two names are close together
+            const double u = spot(n), label_at = n == "ana"    ? u - 0.02
+                                                 : n == "finn" ? u + 0.008
+                                                               : u;  // two names are close together
             const bool moves = k == 1 && n == "ben";
             const Point p = on_circle(u, 1, cx), t = on_circle(label_at, 0.77, cx);
             ax.plot({p.first}, {p.second}, "o", color(moves ? RED : BLACK), ms(moves ? 8 : 6), zorder(4));
             const Opt weight = moves ? bold() : color(BLACK);
-            ax.text(t.first, t.second, n, ha("center"), va("center"), fontsize(10.5), color(moves ? RED : BLACK), weight);
+            ax.text(t.first, t.second, n, ha("center"), va("center"), fontsize(10.5), color(moves ? RED : BLACK),
+                    weight);
         }
-        ax.text(cx, 1.62, k == 0 ? "three servers" : "D joins: only ben moves", ha("center"), va("center"), fontsize(12.5), bold());
+        ax.text(cx, 1.62, k == 0 ? "three servers" : "D joins: only ben moves", ha("center"), va("center"),
+                fontsize(12.5), bold());
     }
     // Many points per server: every server gets many short arcs from all around the ring.
     const double cx = 6.4;
@@ -125,7 +137,10 @@ void fig_ring() {
     }
     const Vec share = ring.shares(3);
     ax.text(cx, 1.62, "12 points per server", ha("center"), va("center"), fontsize(12.5), bold());
-    for (int s = 0; s < 3; ++s) ax.text(cx, 0.28 - 0.28 * s, f("{}: {:.0%} of the ring", std::string(1, "ABC"[s]), share[static_cast<std::size_t>(s)]), ha("center"), va("center"), fontsize(11), color(c[static_cast<std::size_t>(s)]), bold());
+    for (int s = 0; s < 3; ++s)
+        ax.text(cx, 0.28 - 0.28 * s,
+                f("{}: {:.0%} of the ring", std::string(1, "ABC"[s]), share[static_cast<std::size_t>(s)]), ha("center"),
+                va("center"), fontsize(11), color(c[static_cast<std::size_t>(s)]), bold());
     save(fig, "ring");
 }
 
@@ -149,18 +164,26 @@ void fig_shares() {
     for (std::size_t i = 0; i < marks.size(); ++i) {
         const bool blue = marks[i].who == 0 || marks[i].who == -1;  // walking right from this gap leads to blue
         a.rect(left, -0.28, marks[i].x - left, 0.56, fc(blue ? PALE : EMPTY), ec("none"), zorder(1));
-        a.text((left + marks[i].x) / 2, -0.62, "1/7", ha("center"), va("center"), fontsize(11), color(blue ? BLUE : GREY), blue ? bold() : color(GREY));
+        a.text((left + marks[i].x) / 2, -0.62, "1/7", ha("center"), va("center"), fontsize(11),
+               color(blue ? BLUE : GREY), blue ? bold() : color(GREY));
         left = marks[i].x;
     }
-    a.rect(left, -0.28, 10 - left, 0.56, fc(EMPTY), ec("none"), zorder(1));  // the end of the line is the start of the first gap
+    a.rect(left, -0.28, 10 - left, 0.56, fc(EMPTY), ec("none"),
+           zorder(1));  // the end of the line is the start of the first gap
     a.plot({0, 10}, {0, 0}, color(GREY), lw(1.6), zorder(2));
     for (const Mark& m : marks) {
-        if (m.who >= 0) a.plot({m.x}, {0}, "o", color(c[static_cast<std::size_t>(m.who)]), ms(14), zorder(3));
-        else a.plot({m.x}, {0}, "D", color(BLACK), ms(9), zorder(3));
+        if (m.who >= 0)
+            a.plot({m.x}, {0}, "o", color(c[static_cast<std::size_t>(m.who)]), ms(14), zorder(3));
+        else
+            a.plot({m.x}, {0}, "D", color(BLACK), ms(9), zorder(3));
     }
-    a.annotate("first key: it walks right\nto the blue server", {6.6, 0.18}, {6.6, 1.35}, ha("center"), va("center"), fontsize(10.5), color(BLACK));
+    a.annotate("first key: it walks right\nto the blue server", {6.6, 0.18}, {6.6, 1.35}, ha("center"), va("center"),
+               fontsize(10.5), color(BLACK));
     a.text(1.9, 1.35, "6 server points and 1 key\nmake 7 gaps", ha("center"), va("center"), fontsize(10.5));
-    a.text(5, -1.35, "The second key is equally likely to fall into each gap.\nFrom 3 of the 7 gaps it also reaches the blue server.", ha("center"), va("center"), fontsize(11));
+    a.text(5, -1.35,
+           "The second key is equally likely to fall into each gap.\nFrom 3 of the 7 gaps it also reaches the blue "
+           "server.",
+           ha("center"), va("center"), fontsize(11));
     a.set_title("Do two random keys meet on the blue server?");
 
     Axes& b = fig.cell(0, 1);
@@ -172,13 +195,17 @@ void fig_shares() {
         for (int r = 0; r < rings; ++r) {
             Ring ring;
             for (int s = 0; s < servers; ++s) ring.add(s, v, static_cast<u64>(r));
-            for (const double x : ring.shares(servers)) squares += (x * servers - 1) * (x * servers - 1) / (servers * static_cast<double>(rings));
+            for (const double x : ring.shares(servers))
+                squares += (x * servers - 1) * (x * servers - 1) / (servers * static_cast<double>(rings));
         }
-        tokens.push_back(v), measured.push_back(std::sqrt(squares)), rule.push_back(std::sqrt((servers - 1.0) / (servers * v + 1.0)));
+        tokens.push_back(v);
+        measured.push_back(std::sqrt(squares));
+        rule.push_back(std::sqrt((servers - 1.0) / (servers * v + 1.0)));
     }
     b.plot(tokens, rule, color(ORANGE), lw(2.4), label("formula"));
     b.plot(tokens, measured, "o", color(BLUE), ms(6.5), label("measured on random rings"));
-    b.set_xscale("log"), b.set_yscale("log");
+    b.set_xscale("log");
+    b.set_yscale("log");
     b.set_xticks({1, 10, 100, 1000}, {"1", "10", "100", "1,000"});
     b.set_yticks({0.03, 0.1, 0.3, 1}, {"3%", "10%", "30%", "100%"});
     b.set_ylim(0.022, 1.4);
@@ -205,13 +232,15 @@ void fig_bloom_bits() {
     const auto center = [](std::size_t bit) { return static_cast<double>(bit) + 0.5; };
     for (std::size_t i = 0; i < 10; ++i) {
         ax.rect(static_cast<double>(i), -0.5, 1, 1, fc(filter.bits[i] ? PALE : "white"), ec(BLACK), lw(1.3));
-        ax.text(center(i), 0, filter.bits[i] ? "1" : "0", ha("center"), va("center"), fontsize(15), bold(), color(filter.bits[i] ? BLUE : GREY));
+        ax.text(center(i), 0, filter.bits[i] ? "1" : "0", ha("center"), va("center"), fontsize(15), bold(),
+                color(filter.bits[i] ? BLUE : GREY));
         ax.text(static_cast<double>(i) + 0.13, -0.33, f("{}", i), ha("center"), va("center"), fontsize(9), color(GREY));
     }
     const std::vector<double> top = {2.6, 5.2, 7.8};
     for (std::size_t k = 0; k < members.size(); ++k) {
         ax.box(top[k], 2.45, 1.5, 0.66, members[k], fc(PALE), ec(BLUE), fontsize(12.5), bold(), rounding(0.15));
-        for (const u64 s : seeds) ax.arrow({top[k], 2.12}, {center(filter.place(members[k], s)), 0.56}, color(BLUE), lw(1.6), shrink(0));
+        for (const u64 s : seeds)
+            ax.arrow({top[k], 2.12}, {center(filter.place(members[k], s)), 0.56}, color(BLUE), lw(1.6), shrink(0));
     }
     ax.text(-0.35, 2.45, "added", ha("right"), va("center"), fontsize(12), color(BLUE));
     const std::vector<std::pair<std::string, double>> strangers = {{"dan", 2.6}, {"eva", 7.6}};
@@ -221,9 +250,11 @@ void fig_bloom_bits() {
         ax.box(x, -2.1, 1.5, 0.66, n, fc(maybe ? "#fbe3e3" : "#e4f2e4"), ec(c), fontsize(12.5), bold(), rounding(0.15));
         for (const u64 s : seeds) {
             const std::size_t bit = filter.place(n, s);
-            ax.arrow({x, -1.77}, {center(bit) + (maybe ? 0.12 : -0.12), -0.56}, color(c), lw(1.6), ls(filter.bits[bit] ? "-" : "--"), shrink(0));
+            ax.arrow({x, -1.77}, {center(bit) + (maybe ? 0.12 : -0.12), -0.56}, color(c), lw(1.6),
+                     ls(filter.bits[bit] ? "-" : "--"), shrink(0));
         }
-        ax.text(x, -2.72, maybe ? "both bits are 1: \"maybe\" (wrong!)" : "one bit is 0: \"certainly not\"", ha("center"), va("center"), fontsize(11), color(c));
+        ax.text(x, -2.72, maybe ? "both bits are 1: \"maybe\" (wrong!)" : "one bit is 0: \"certainly not\"",
+                ha("center"), va("center"), fontsize(11), color(c));
     }
     ax.text(-0.35, -2.1, "asked", ha("right"), va("center"), fontsize(12), color(BLACK));
     save(fig, "bloom_bits");
@@ -242,14 +273,19 @@ void fig_bloom_best() {
         for (int i = 0; i < keys; ++i) filter.add(static_cast<u64>(i));
         int maybe = 0;
         for (int i = 0; i < asked; ++i) maybe += filter.maybe(static_cast<u64>(keys + i));
-        ks.push_back(k), measured.push_back(100.0 * maybe / asked), ones.push_back(filter.share_of_ones());
+        ks.push_back(k);
+        measured.push_back(100.0 * maybe / asked);
+        ones.push_back(filter.share_of_ones());
         formula.push_back(100 * std::pow(1 - std::exp(-k / 10.0), k));
     }
     a.plot(ks, formula, color(ORANGE), lw(2.4), label("formula"));
     a.plot(ks, measured, "o", color(BLUE), ms(6.5), label("measured"));
     for (const std::size_t i : {std::size_t{0}, std::size_t{6}, std::size_t{14}})
-        a.text(ks[i] + (i == 0 ? 0.35 : 0), formula[i] + (i == 0 ? 0.1 : 0.55), f("{:.0%} of the bits are 1", ones[i]), ha(i == 0 ? "left" : i == 6 ? "center" : "right"), va("center"), fontsize(10.5), color(i == 6 ? GREEN : BLACK),
-               i == 6 ? bold() : color(BLACK));
+        a.text(ks[i] + (i == 0 ? 0.35 : 0), formula[i] + (i == 0 ? 0.1 : 0.55), f("{:.0%} of the bits are 1", ones[i]),
+               ha(i == 0   ? "left"
+                  : i == 6 ? "center"
+                           : "right"),
+               va("center"), fontsize(10.5), color(i == 6 ? GREEN : BLACK), i == 6 ? bold() : color(BLACK));
     a.set_ylim(0, 10.6);
     a.set_xticks({1, 3, 5, 7, 9, 11, 13, 15});
     a.set_xlabel("number of hash functions k (10 bits per key)");
@@ -258,14 +294,18 @@ void fig_bloom_best() {
     a.legend(loc("upper right"));
     Axes& b = *ax[1];
     Vec z, g;
-    for (double x = 0.0005; x < 0.99951; x += 0.0005) z.push_back(x), g.push_back(std::log(x) * std::log(1 - x));
+    for (double x = 0.0005; x < 0.99951; x += 0.0005) {
+        z.push_back(x);
+        g.push_back(std::log(x) * std::log(1 - x));
+    }
     b.plot(z, g, color(BLUE), lw(2.4));
     b.axvline(0.5, color(GREEN), ls("--"), lw(1.6));
     const double left = std::log(0.2) * std::log(0.8);
     b.plot({0.2, 0.8}, {left, left}, color(GREY), ls(":"), lw(1.6));
     b.plot({0.2, 0.8}, {left, left}, "o", color(ORANGE), ms(8), zorder(3));
     b.plot({0.5}, {std::log(2) * std::log(2)}, "o", color(GREEN), ms(9), zorder(3));
-    b.text(0.5, 0.18, "z and 1 − z\ngive the same value", ha("center"), va("center"), fontsize(10.5), bbox("white", "none", 0.25), zorder(4));
+    b.text(0.5, 0.18, "z and 1 − z\ngive the same value", ha("center"), va("center"), fontsize(10.5),
+           bbox("white", "none", 0.25), zorder(4));
     b.text(0.515, 0.515, "highest in the middle: 0.48", fontsize(10.5), color(GREEN), bold());
     b.set_ylim(0, 0.56);
     b.set_xlim(0, 1);
@@ -300,8 +340,11 @@ void fig_count_min() {
             int k = 0;  // one small square per event, in the colour of its name
             for (const auto& [n, times] : counts)
                 if (bucket(spot(n, seeds[row]), 4) == col)
-                    for (int t = 0; t < times; ++t, ++k) a.rect(2.1 * col + 0.14 + 0.36 * (k % 5), y + 0.12 + 0.36 * (k / 5), 0.31, 0.31, fc(INK.at(n)), ec("none"), zorder(3));
-            a.text(2.1 * col + 1.0, y + 1.32, f("{}", table.rows[row][static_cast<std::size_t>(col)]), ha("center"), va("center"), fontsize(16), bold(), color(dan ? RED : BLACK));
+                    for (int t = 0; t < times; ++t, ++k)
+                        a.rect(2.1 * col + 0.14 + 0.36 * (k % 5), y + 0.12 + 0.36 * (k / 5), 0.31, 0.31, fc(INK.at(n)),
+                               ec("none"), zorder(3));
+            a.text(2.1 * col + 1.0, y + 1.32, f("{}", table.rows[row][static_cast<std::size_t>(col)]), ha("center"),
+                   va("center"), fontsize(16), bold(), color(dan ? RED : BLACK));
         }
     }
     double x = 0.3;
@@ -310,7 +353,11 @@ void fig_count_min() {
         a.text(x + 0.45, 4.77, f("{} × {}", n, times), va("center"), fontsize(11));
         x += 2.05;
     }
-    a.text(4.15, -0.85, f("dan came once. His two counters say 4 and 6.\nThe answer is the smaller one: {}. Never too low, sometimes too high.", table.estimate("dan")), ha("center"), va("center"), fontsize(11), color(RED));
+    a.text(4.15, -0.85,
+           f("dan came once. His two counters say 4 and 6.\nThe answer is the smaller one: {}. Never too low, "
+             "sometimes too high.",
+             table.estimate("dan")),
+           ha("center"), va("center"), fontsize(11), color(RED));
     a.set_title("Count-Min: two rows of four counters");
 
     Axes& b = *ax[1];
@@ -328,14 +375,16 @@ void fig_count_min() {
         }
         group[i] = ++cancelled;
         for (auto it = waiting.begin(); it != waiting.end();) {
-            group[it->second.front()] = cancelled, it->second.erase(it->second.begin());
+            group[it->second.front()] = cancelled;
+            it->second.erase(it->second.begin());
             it = it->second.empty() ? waiting.erase(it) : std::next(it);
         }
     }
     for (std::size_t i = 0; i < STREAM.size(); ++i) {
         const double at = static_cast<double>(i);
         b.rect(at + 0.05, 0.6, 0.9, 0.9, fc(INK.at(STREAM[i])), ec("none"), alpha(group[i] ? 0.35 : 1));
-        b.text(at + 0.5, 1.05, STREAM[i], ha("center"), va("center"), fontsize(10.5), color(group[i] ? BLACK : "white"), bold());
+        b.text(at + 0.5, 1.05, STREAM[i], ha("center"), va("center"), fontsize(10.5), color(group[i] ? BLACK : "white"),
+               bold());
         if (group[i]) {
             const double y = group[i] == 1 ? 1.95 : 0.15;
             b.plot({at + 0.5, at + 0.5}, {group[i] == 1 ? 1.55 : 0.55, y}, color(GREY), lw(1.3));
@@ -344,12 +393,20 @@ void fig_count_min() {
     }
     for (int g = 1; g <= cancelled; ++g) {
         double lo = 100, hi = 0;
-        for (std::size_t i = 0; i < group.size(); ++i) if (group[i] == g) lo = std::min(lo, static_cast<double>(i) + 0.5), hi = std::max(hi, static_cast<double>(i) + 0.5);
+        for (std::size_t i = 0; i < group.size(); ++i)
+            if (group[i] == g) {
+                lo = std::min(lo, static_cast<double>(i) + 0.5);
+                hi = std::max(hi, static_cast<double>(i) + 0.5);
+            }
         const double y = g == 1 ? 1.95 : 0.15;
         b.plot({lo, hi}, {y, y}, color(GREY), lw(1.3));
-        b.text(hi + 0.25, y, g == 1 ? "cleo cancels one ana and one ben" : "dan cancels one of each", va("center"), fontsize(10.5), color("#555555"));
+        b.text(hi + 0.25, y, g == 1 ? "cleo cancels one ana and one ben" : "dan cancels one of each", va("center"),
+               fontsize(10.5), color("#555555"));
     }
-    b.text(5, -1.2, "Every cancellation removes 3 different names.\n10 events have room for at most 3 cancellations,\nso ana (5 times) must survive.", ha("center"), va("center"), fontsize(11));
+    b.text(5, -1.2,
+           "Every cancellation removes 3 different names.\n10 events have room for at most 3 cancellations,\nso ana (5 "
+           "times) must survive.",
+           ha("center"), va("center"), fontsize(11));
     b.set_title("Misra-Gries: two counters for 10 events");
     save(fig, "count_min");
 }
@@ -377,12 +434,19 @@ void fig_smallest() {
     ax.set_yticks({});
     Vec ticks;
     std::vector<std::string> names;
-    for (int k = 12; k >= 0; k -= 2) ticks.push_back(std::exp2(-k)), names.push_back(k == 0 ? "1" : f("1/{:,}", static_cast<i64>(1) << k));
+    for (int k = 12; k >= 0; k -= 2) {
+        ticks.push_back(std::exp2(-k));
+        names.push_back(k == 0 ? "1" : f("1/{:,}", static_cast<i64>(1) << k));
+    }
     ax.set_xticks(ticks, names);
-    for (int k = 1; k <= 12; ++k) ax.text(std::exp2(-k + 0.5), 5.75, f("{}", k), ha("center"), va("center"), fontsize(10.5), color(GREEN), bold());
+    for (int k = 1; k <= 12; ++k)
+        ax.text(std::exp2(-k + 0.5), 5.75, f("{}", k), ha("center"), va("center"), fontsize(10.5), color(GREEN),
+                bold());
     ax.text(1.22, 5.75, "place of the first 1", va("center"), fontsize(11), color(GREEN), no_clip());
     ax.set_xlabel("hash number (each step to the left is half as large)");
-    ax.legend({line_handle("the smallest number", "o", color(BLUE), ms(9), ls("")), line_handle("1/n", "D", mfc("white"), mec(ORANGE), mew(2), ms(10), ls("")), line_handle("the other visitors", "o", color("#9bb8e4"), ms(5), ls(""))},
+    ax.legend({line_handle("the smallest number", "o", color(BLUE), ms(9), ls("")),
+               line_handle("1/n", "D", mfc("white"), mec(ORANGE), mew(2), ms(10), ls("")),
+               line_handle("the other visitors", "o", color("#9bb8e4"), ms(5), ls(""))},
               loc("center left"));
     ax.set_title("Four times the visitors: the smallest number has about two more zeros", bold());
     save(fig, "smallest");
@@ -398,7 +462,8 @@ void fig_error() {
     std::vector<std::string> names;
     for (int k = 3; k >= -5; --k) {
         const double t = std::exp2(k);
-        place.push_back(-k), chance.push_back(100 * (std::exp(-t) - std::exp(-2 * t)));
+        place.push_back(-k);
+        chance.push_back(100 * (std::exp(-t) - std::exp(-2 * t)));
         names.push_back(k > 0 ? f("{:g}/n", t) : k == 0 ? "1/n" : f("1/({:g}n)", 1 / t));
     }
     a.bar(place, chance, 0.8, color(BLUE));
@@ -418,11 +483,14 @@ void fig_error() {
             for (i64 run = lo; run < hi; ++run) {
                 Distinct d(m);
                 for (i64 v = 0; v < visitors; ++v) d.see(spot(static_cast<u64>(v), static_cast<u64>(run)));
-                e[static_cast<std::size_t>(run)] = d.from_exact() / static_cast<double>(visitors), z[static_cast<std::size_t>(run)] = d.from_zeros() / static_cast<double>(visitors);
+                e[static_cast<std::size_t>(run)] = d.from_exact() / static_cast<double>(visitors);
+                z[static_cast<std::size_t>(run)] = d.from_zeros() / static_cast<double>(visitors);
             }
         });
         const double root = std::sqrt(static_cast<double>(m));
-        ms_.push_back(m), exact.push_back(typical_error(e, 1) * root), zeros.push_back(typical_error(z, 1) * root);
+        ms_.push_back(m);
+        exact.push_back(typical_error(e, 1) * root);
+        zeros.push_back(typical_error(z, 1) * root);
     }
     b.axhline(1, color(BLUE), ls("--"), lw(1.8));
     b.axhline(std::sqrt(3 * std::log(2) - 1), color(ORANGE), ls("--"), lw(1.8));
@@ -453,14 +521,21 @@ void fig_minhash() {
     a.ellipse(4.1, 2.3, 3.5, 2.0, fc(PALE), ec(BLUE), lw(2), alpha(0.55), zorder(1));
     a.ellipse(5.9, 2.3, 3.5, 2.0, fc(PALE_ORANGE), ec(ORANGE), lw(2), alpha(0.55), zorder(1.1));
     const auto word = [&](double x, double y, const std::string& w, bool both) {
-        a.box(x, y, 1.15, 0.62, w, fc(both ? PALE_GREEN : "white"), ec(both ? GREEN : GREY), fontsize(12), bold(), rounding(0.12), zorder(3));
+        a.box(x, y, 1.15, 0.62, w, fc(both ? PALE_GREEN : "white"), ec(both ? GREEN : GREY), fontsize(12), bold(),
+              rounding(0.12), zorder(3));
     };
-    word(4.35, 2.8, "the", true), word(5.65, 2.8, "cat", true), word(4.35, 1.8, "sat", true), word(5.65, 1.8, "on", true);
-    word(1.55, 2.3, "mat", false), word(8.45, 2.3, "sofa", false);
+    word(4.35, 2.8, "the", true);
+    word(5.65, 2.8, "cat", true);
+    word(4.35, 1.8, "sat", true);
+    word(5.65, 1.8, "on", true);
+    word(1.55, 2.3, "mat", false);
+    word(8.45, 2.3, "sofa", false);
     a.text(2.0, 4.6, "text A", ha("center"), fontsize(12), color(BLUE), bold());
     a.text(8.0, 4.6, "text B", ha("center"), fontsize(12), color(ORANGE), bold());
-    a.text(5, -0.45, "One of the 6 words has the smallest number, each with probability 1/6.", ha("center"), va("center"), fontsize(11));
-    a.text(5, -1.1, "If it is one of the 4 green words, both texts find the same one.", ha("center"), va("center"), fontsize(11), color(GREEN), bold());
+    a.text(5, -0.45, "One of the 6 words has the smallest number, each with probability 1/6.", ha("center"),
+           va("center"), fontsize(11));
+    a.text(5, -1.1, "If it is one of the 4 green words, both texts find the same one.", ha("center"), va("center"),
+           fontsize(11), color(GREEN), bold());
     a.set_title("P(the smallest numbers are equal) = 4/6");
     Axes& b = *ax[1];
     // Pairs of sets with a known similarity: `common` shared elements and `own` elements each.
@@ -470,21 +545,31 @@ void fig_minhash() {
     for (int pair = 0; pair < 250; ++pair) {
         const i64 common = rng.integers(0, 101), own = (100 - common + 1) / 2, base = 1000 * pair;
         std::vector<u64> s, t;
-        for (i64 i = 0; i < common; ++i) s.push_back(static_cast<u64>(base + i)), t.push_back(static_cast<u64>(base + i));
-        for (i64 i = 0; i < own; ++i) s.push_back(static_cast<u64>(base + 300 + i)), t.push_back(static_cast<u64>(base + 600 + i));
+        for (i64 i = 0; i < common; ++i) {
+            s.push_back(static_cast<u64>(base + i));
+            t.push_back(static_cast<u64>(base + i));
+        }
+        for (i64 i = 0; i < own; ++i) {
+            s.push_back(static_cast<u64>(base + 300 + i));
+            t.push_back(static_cast<u64>(base + 600 + i));
+        }
         int equal = 0;
         for (int h = 0; h < k; ++h) equal += min_hash(s, static_cast<u64>(h)) == min_hash(t, static_cast<u64>(h));
-        truth.push_back(static_cast<double>(common) / static_cast<double>(common + 2 * own)), estimate.push_back(static_cast<double>(equal) / k);
+        truth.push_back(static_cast<double>(common) / static_cast<double>(common + 2 * own));
+        estimate.push_back(static_cast<double>(equal) / k);
     }
     Vec j, lo, hi;
     for (double x = 0; x <= 1.0001; x += 0.01) {
         const double e = 2 * std::sqrt(std::max(0.0, x * (1 - x)) / k);
-        j.push_back(x), lo.push_back(x - e), hi.push_back(x + e);
+        j.push_back(x);
+        lo.push_back(x - e);
+        hi.push_back(x + e);
     }
     b.fill_between(j, lo, hi, color(PALE_ORANGE), label("± 2 standard errors"));
     b.plot({0, 1}, {0, 1}, color(ORANGE), lw(1.6), label("exact"));
     b.plot(truth, estimate, "o", color(BLUE), ms(4.2), alpha(0.75), label("250 pairs of sets"));
-    b.set_xlim(-0.02, 1.02), b.set_ylim(-0.03, 1.05);
+    b.set_xlim(-0.02, 1.02);
+    b.set_ylim(-0.03, 1.05);
     b.set_xlabel("true similarity");
     b.set_ylabel("share of equal smallest numbers");
     b.set_title("128 hash functions measure the similarity");
@@ -504,12 +589,17 @@ void fig_s_curve() {
     };
     for (const Choice& c : {Choice{50, 2, GREY}, Choice{20, 5, BLUE}, Choice{5, 20, ORANGE}}) {
         Vec s, p;
-        for (double x = 0; x <= 1.0001; x += 0.005) s.push_back(x), p.push_back(1 - std::pow(1 - std::pow(std::min(x, 1.0), c.r), c.b));
+        for (double x = 0; x <= 1.0001; x += 0.005) {
+            s.push_back(x);
+            p.push_back(1 - std::pow(1 - std::pow(std::min(x, 1.0), c.r), c.b));
+        }
         a.plot(s, p, color(c.ink), lw(2.4));
     }
     a.text(0.175, 0.62, "50 bands of 2", fontsize(11), color("#555555"), bold(), bbox("white", "none", 0.2));
-    a.text(0.565, 0.5, "20 bands of 5\n(dots: measured)", va("center"), fontsize(11), color(BLUE), bold(), bbox("white", "none", 0.2));
-    a.text(0.835, 0.25, "5 bands of 20", ha("right"), va("center"), fontsize(11), color(ORANGE), bold(), bbox("white", "none", 0.2));
+    a.text(0.565, 0.5, "20 bands of 5\n(dots: measured)", va("center"), fontsize(11), color(BLUE), bold(),
+           bbox("white", "none", 0.2));
+    a.text(0.835, 0.25, "5 bands of 20", ha("right"), va("center"), fontsize(11), color(ORANGE), bold(),
+           bbox("white", "none", 0.2));
     // Measured for 20 bands of 5: two sets with 200 elements in total.
     Vec at, met;
     for (int common = 20; common <= 180; common += 20) {
@@ -519,42 +609,61 @@ void fig_s_curve() {
             const u64 base = static_cast<u64>(common) * 1000000 + static_cast<u64>(q) * 1000;
             const int own = (200 - common) / 2;
             std::vector<u64> s, t;
-            for (int i = 0; i < common; ++i) s.push_back(base + static_cast<u64>(i)), t.push_back(base + static_cast<u64>(i));
-            for (int i = 0; i < own; ++i) s.push_back(base + 300 + static_cast<u64>(i)), t.push_back(base + 600 + static_cast<u64>(i));
+            for (int i = 0; i < common; ++i) {
+                s.push_back(base + static_cast<u64>(i));
+                t.push_back(base + static_cast<u64>(i));
+            }
+            for (int i = 0; i < own; ++i) {
+                s.push_back(base + 300 + static_cast<u64>(i));
+                t.push_back(base + 600 + static_cast<u64>(i));
+            }
             bool any = false;
             for (int band = 0; band < 20 && !any; ++band) {
                 bool all = true;
-                for (int row = 0; row < 5 && all; ++row) all = min_hash(s, static_cast<u64>(band * 5 + row)) == min_hash(t, static_cast<u64>(band * 5 + row));
+                for (int row = 0; row < 5 && all; ++row)
+                    all =
+                        min_hash(s, static_cast<u64>(band * 5 + row)) == min_hash(t, static_cast<u64>(band * 5 + row));
                 any = all;
             }
             hits += any;
         }
-        at.push_back(common / 200.0), met.push_back(static_cast<double>(hits) / pairs);
+        at.push_back(common / 200.0);
+        met.push_back(static_cast<double>(hits) / pairs);
     }
     a.plot(at, met, "o", color(BLUE), ms(7));
     a.set_xlabel("similarity s of two sets");
     a.set_ylabel("probability that they are compared");
-    a.set_xlim(0, 1), a.set_ylim(-0.02, 1.05);
+    a.set_xlim(0, 1);
+    a.set_ylim(-0.02, 1.05);
     a.set_title("100 smallest numbers, cut into bands");
     a.grid();
     Axes& b = fig.cell(0, 1);
     b.axis_off();
     b.set_aspect_equal();
-    b.set_xlim(-1.45, 1.45), b.set_ylim(-1.5, 1.35);
+    b.set_xlim(-1.45, 1.45);
+    b.set_ylim(-1.5, 1.35);
     const double from = 25, to = 65, rad = std::numbers::pi / 180;
     for (const double turn : {0.0, 180.0}) {  // the lines that pass between the two arrows
         std::vector<Point> wedge = {{0, 0}};
-        for (double d = from; d <= to; d += 1) wedge.emplace_back(std::cos((d + turn) * rad), std::sin((d + turn) * rad));
+        for (double d = from; d <= to; d += 1)
+            wedge.emplace_back(std::cos((d + turn) * rad), std::sin((d + turn) * rad));
         b.polygon(wedge, fc(PALE_RED), ec("none"), zorder(1));
     }
     b.circle(0, 0, 1, fc("none"), ec("#bbbbbb"), lw(1.2));
-    b.plot({-1.12 * std::cos(140 * rad), 1.12 * std::cos(140 * rad)}, {-1.12 * std::sin(140 * rad), 1.12 * std::sin(140 * rad)}, color(GREEN), ls("--"), lw(1.8));
-    b.plot({-1.12 * std::cos(47 * rad), 1.12 * std::cos(47 * rad)}, {-1.12 * std::sin(47 * rad), 1.12 * std::sin(47 * rad)}, color(RED), ls("--"), lw(1.8));
-    for (const double d : {from, to}) b.arrow({0, 0}, {std::cos(d * rad), std::sin(d * rad)}, color(BLUE), lw(2.6), shrink(0));
-    b.text(0.36 * std::cos(36 * rad), 0.36 * std::sin(36 * rad), "θ", ha("center"), va("center"), fontsize(14), bold(), zorder(5));
-    b.text(1.2 * std::cos(47 * rad), 1.17 * std::sin(47 * rad), "separates", ha("left"), va("bottom"), fontsize(10.5), color(RED));
-    b.text(1.0 * std::cos(140 * rad) - 0.1, 1.17 * std::sin(140 * rad), "does not", ha("right"), va("bottom"), fontsize(10.5), color(GREEN));
-    b.text(0, -1.38, "a random line separates the arrows\nin θ out of 180 degrees", ha("center"), va("center"), fontsize(10.5));
+    b.plot({-1.12 * std::cos(140 * rad), 1.12 * std::cos(140 * rad)},
+           {-1.12 * std::sin(140 * rad), 1.12 * std::sin(140 * rad)}, color(GREEN), ls("--"), lw(1.8));
+    b.plot({-1.12 * std::cos(47 * rad), 1.12 * std::cos(47 * rad)},
+           {-1.12 * std::sin(47 * rad), 1.12 * std::sin(47 * rad)}, color(RED), ls("--"), lw(1.8));
+    for (const double d : {from, to})
+        b.arrow({0, 0}, {std::cos(d * rad), std::sin(d * rad)}, color(BLUE), lw(2.6), shrink(0));
+    b.text(0.36 * std::cos(36 * rad), 0.36 * std::sin(36 * rad), "θ", ha("center"), va("center"), fontsize(14), bold(),
+           zorder(5));
+    b.text(1.2 * std::cos(47 * rad), 1.17 * std::sin(47 * rad), "separates", ha("left"), va("bottom"), fontsize(10.5),
+           color(RED));
+    b.text(1.0 * std::cos(140 * rad) - 0.1, 1.17 * std::sin(140 * rad), "does not", ha("right"), va("bottom"),
+           fontsize(10.5), color(GREEN));
+    b.text(0, -1.38, "a random line separates the arrows\nin θ out of 180 degrees", ha("center"), va("center"),
+           fontsize(10.5));
     b.set_title("SimHash: one bit per random line");
     save(fig, "s_curve");
 }
@@ -570,7 +679,8 @@ void fig_log_buckets() {
     for (int i = 1; i <= 8; ++i) {
         const double lo = std::pow(sketch.gamma, i - 1), hi = std::pow(sketch.gamma, i);
         a.rect(lo, 0, hi - lo, 1, fc(i % 2 ? PALE : "white"), ec(BLUE), lw(1.2));
-        if (i >= 3) a.text((lo + hi) / 2, 0.86, f("{}", i), ha("center"), va("center"), fontsize(10.5), color(BLUE), bold());
+        if (i >= 3)
+            a.text((lo + hi) / 2, 0.86, f("{}", i), ha("center"), va("center"), fontsize(10.5), color(BLUE), bold());
         a.plot({sketch.answer(i)}, {0.2}, "D", color(ORANGE), ms(6), zorder(3));
     }
     std::map<double, int> stacked;
@@ -599,7 +709,8 @@ void fig_log_buckets() {
     b.text(lo, -0.2, f("{:.1f} ms", lo), ha("center"), va("center"), fontsize(11));
     b.text(hi, -0.2, f("{:.1f} ms", hi), ha("center"), va("center"), fontsize(11));
     b.text((mid + hi) / 2, 0.3, "bucket 8", ha("center"), va("center"), fontsize(11.5), color(BLUE), bold(), zorder(4));
-    b.text((lo + hi) / 2, -0.68, f("1.2 × {:.1f} = {:.1f} = 0.8 × {:.1f}", lo, mid, hi), ha("center"), va("center"), fontsize(11.5));
+    b.text((lo + hi) / 2, -0.68, f("1.2 × {:.1f} = {:.1f} = 0.8 × {:.1f}", lo, mid, hi), ha("center"), va("center"),
+           fontsize(11.5));
     b.set_title("The answer is 20% off at both ends");
     save(fig, "log_buckets");
 }
@@ -613,7 +724,10 @@ void fig_half_circle() {
     ax.set_xlim(-0.08, 1.08);
     ax.set_ylim(-0.17, 0.56);
     Vec x, y;
-    for (double d = 0; d <= 180; d += 1) x.push_back(0.5 - 0.5 * std::cos(d * std::numbers::pi / 180)), y.push_back(0.5 * std::sin(d * std::numbers::pi / 180));
+    for (double d = 0; d <= 180; d += 1) {
+        x.push_back(0.5 - 0.5 * std::cos(d * std::numbers::pi / 180));
+        y.push_back(0.5 * std::sin(d * std::numbers::pi / 180));
+    }
     ax.plot(x, y, color(BLUE), lw(2));
     const int pieces = 12;
     double before = 0;
@@ -627,8 +741,10 @@ void fig_half_circle() {
     ax.text(0, -0.085, "fastest", ha("center"), va("center"), fontsize(10.5));
     ax.text(0.5, -0.085, "median", ha("center"), va("center"), fontsize(10.5));
     ax.text(1, -0.085, "slowest", ha("center"), va("center"), fontsize(10.5));
-    ax.text(0.5, -0.145, "all values in sorted order: each piece becomes one cluster", ha("center"), va("center"), fontsize(10.5), color(ORANGE));
-    ax.text(0.5, 0.31, "12 equal steps\non the half circle", ha("center"), va("center"), fontsize(11), color(BLUE), bbox("white", "none", 0.25), zorder(4));
+    ax.text(0.5, -0.145, "all values in sorted order: each piece becomes one cluster", ha("center"), va("center"),
+            fontsize(10.5), color(ORANGE));
+    ax.text(0.5, 0.31, "12 equal steps\non the half circle", ha("center"), va("center"), fontsize(11), color(BLUE),
+            bbox("white", "none", 0.25), zorder(4));
     save(fig, "half_circle");
 }
 
@@ -644,16 +760,20 @@ void fig_two_choices() {
     for (const int choices : {1, 2})
         for (int r = 0; r < runs; ++r)
             for (const int load : spread_requests(servers, servers, choices, rng))
-                for (int k = 0; k <= std::min(load, 9); ++k) share[static_cast<std::size_t>(choices)][static_cast<std::size_t>(k)] += 1.0 / static_cast<double>(servers) / runs;
+                for (int k = 0; k <= std::min(load, 9); ++k)
+                    share[static_cast<std::size_t>(choices)][static_cast<std::size_t>(k)] +=
+                        1.0 / static_cast<double>(servers) / runs;
     Axes& a = fig.cell(0, 0);
     const double s = share[2][2];
     a.set_aspect_equal();
-    a.set_xlim(-0.02, 1.02), a.set_ylim(-0.02, 1.02);
+    a.set_xlim(-0.02, 1.02);
+    a.set_ylim(-0.02, 1.02);
     a.rect(0, 0, 1, 1, fc("white"), ec(BLACK), lw(1.4));
     a.rect(0, 0, s, 1, fc(PALE), ec("none"));
     a.rect(0, 0, 1, s, fc(PALE), ec("none"));
     a.rect(0, 0, s, s, fc(RED), ec("none"), alpha(0.8));
-    a.annotate(f("both have 2 or more:\n{:.2f} × {:.2f} = {:.3f}", s, s, s * s), {s * 0.75, s * 0.75}, {0.62, 0.62}, ha("center"), va("center"), fontsize(11), color(RED));
+    a.annotate(f("both have 2 or more:\n{:.2f} × {:.2f} = {:.3f}", s, s, s * s), {s * 0.75, s * 0.75}, {0.62, 0.62},
+               ha("center"), va("center"), fontsize(11), color(RED));
     a.set_xticks({0, s, 1}, {"0", f("{:.2f}", s), "1"});
     a.set_yticks({0, s, 1}, {"0", f("{:.2f}", s), "1"});
     a.set_xlabel("first random server");
@@ -664,8 +784,13 @@ void fig_two_choices() {
     double factorial = 1;
     for (int k = 1; k <= 8; ++k) {
         factorial *= k;
-        k1.push_back(k), limit1.push_back(1 / factorial), one.push_back(share[1][static_cast<std::size_t>(k)]);
-        if (k <= 6) k2.push_back(k), limit2.push_back(k == 1 ? 1 : std::pow(0.5, std::exp2(k - 2)));
+        k1.push_back(k);
+        limit1.push_back(1 / factorial);
+        one.push_back(share[1][static_cast<std::size_t>(k)]);
+        if (k <= 6) {
+            k2.push_back(k);
+            limit2.push_back(k == 1 ? 1 : std::pow(0.5, std::exp2(k - 2)));
+        }
         if (k <= 4) two.push_back(share[2][static_cast<std::size_t>(k)]);
     }
     b.plot(k1, limit1, "--", color(BLUE), lw(1.6), label("one choice: limit 1/k!"));

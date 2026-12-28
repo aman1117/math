@@ -47,7 +47,9 @@ int larger(const std::vector<int>& reports) {
     for (const int k : reports) total = std::max(total, k);
     return total;
 }
-int ids(const std::vector<int>& reports) { return static_cast<int>(std::set<int>(reports.begin(), reports.end()).size()); }
+int ids(const std::vector<int>& reports) {
+    return static_cast<int>(std::set<int>(reports.begin(), reports.end()).size());
+}
 
 std::string verdict(int got, int truth) {
     const std::string s = f("{:>8,} {:<6s}", got, got == truth ? "right" : "wrong");
@@ -64,15 +66,18 @@ int main(int argc, char** argv) {
     const i64 longest = args.integer("--delay", 20, "a late report arrives up to this many reports after its turn");
     const i64 seed = args.integer("--seed", 1, "another seed gives other accidents");
     args.done();
-    if (n_likes < 1 || n_likes > 2000000 || !(twice >= 0 && twice <= 1) || !(late >= 0 && late <= 1) || longest < 1 || longest > 1000000) {
+    if (n_likes < 1 || n_likes > 2000000 || !(twice >= 0 && twice <= 1) || !(late >= 0 && late <= 1) || longest < 1 ||
+        longest > 1000000) {
         print("--likes must be from 1 to 2,000,000, --twice and --late from 0 to 1, and --delay from 1 to 1,000,000");
         return 2;
     }
     const int likes = static_cast<int>(n_likes), delay = static_cast<int>(longest);
 
-    print("1. One worker counts {:,} likes. {:.0%} of the reports arrive twice, {:.0%} arrive late.\n", likes, twice, late);
+    print("1. One worker counts {:,} likes. {:.0%} of the reports arrive twice, {:.0%} arrive late.\n", likes, twice,
+          late);
     print("  {:<8s} {:>12s}  {:>14s} {:>14s} {:>14s}", "", "perfect", "some twice", "some late", "both");
-    const std::vector<std::pair<const char*, int (*)(const std::vector<int>&)>> ways = {{"add", add}, {"newest", newest}, {"larger", larger}, {"ids", ids}};
+    const std::vector<std::pair<const char*, int (*)(const std::vector<int>&)>> ways = {
+        {"add", add}, {"newest", newest}, {"larger", larger}, {"ids", ids}};
     for (const auto& [name, count] : ways) {
         out("  {:<8s}", name);
         for (const auto& [t, l] : {std::pair(0.0, 0.0), {twice, 0.0}, {0.0, late}, {twice, late}}) {
@@ -92,19 +97,23 @@ int main(int argc, char** argv) {
     int one_number = 0, slots = 0;
     for (const int n : per_worker) {
         const int total = larger(deliver(n, twice, late, delay, rng));
-        one_number = std::max(one_number, total), slots += total;
+        one_number = std::max(one_number, total);
+        slots += total;
     }
     print("   the workers counted {}, together {:,}", repr(per_worker), likes);
     print("   one number for all of them    {}   it only knows the busiest worker", verdict(one_number, likes));
-    print("   one number per worker, added  {}   this is the grow-only counter of the next lesson\n", verdict(slots, likes));
+    print("   one number per worker, added  {}   this is the grow-only counter of the next lesson\n",
+          verdict(slots, likes));
 
     print("3. The average of 4, 8 and 3 seconds, computed in two steps by a tree of machines.\n");
     const auto mean = [](double x, double y) { return (x + y) / 2; };
-    print("   averages of averages:   (4, 8) first: {}     (8, 3) first: {}     truth: {}", red(f("{}", mean(mean(4, 8), 3))), red(f("{}", mean(4, mean(8, 3)))), green("5.0"));
+    print("   averages of averages:   (4, 8) first: {}     (8, 3) first: {}     truth: {}",
+          red(f("{}", mean(mean(4, 8), 3))), red(f("{}", mean(4, mean(8, 3)))), green("5.0"));
     using Part = std::pair<double, int>;  // (sum, count)
     const auto join = [](Part x, Part y) { return Part{x.first + y.first, x.second + y.second}; };
     const Part left = join(join({4, 1}, {8, 1}), {3, 1}), right = join({4, 1}, join({8, 1}, {3, 1}));
-    print("   (sum, count) pairs:     {} → {}         {} → {}", repr(left), green(f("{}", left.first / left.second)), repr(right), green(f("{}", right.first / right.second)));
+    print("   (sum, count) pairs:     {} → {}         {} → {}", repr(left), green(f("{}", left.first / left.second)),
+          repr(right), green(f("{}", right.first / right.second)));
     print("\n   The average of two numbers is commutative, but not associative: the groups change the");
     print("   result. Sum and count are both associative, so carry them and divide at the very end.");
 }

@@ -38,9 +38,15 @@ inline double at_place(const Values& s, double place) {
 inline double nearest_place(double n, double q) { return std::max(1.0, std::ceil(q * n - 1e-9)); }
 
 /// Three rules for the q-quantile (0 < q < 1) of sorted values. They agree for large samples.
-inline double nearest_rank(const Values& s, double q) { return at_place(s, nearest_place(static_cast<double>(s.size()), q)); }
-inline double linear_inclusive(const Values& s, double q) { return at_place(s, 1 + q * (static_cast<double>(s.size()) - 1)); }
-inline double linear_exclusive(const Values& s, double q) { return at_place(s, q * (static_cast<double>(s.size()) + 1)); }
+inline double nearest_rank(const Values& s, double q) {
+    return at_place(s, nearest_place(static_cast<double>(s.size()), q));
+}
+inline double linear_inclusive(const Values& s, double q) {
+    return at_place(s, 1 + q * (static_cast<double>(s.size()) - 1));
+}
+inline double linear_exclusive(const Values& s, double q) {
+    return at_place(s, q * (static_cast<double>(s.size()) + 1));
+}
 
 /// nearest_rank() of an unsorted list without sorting all of it: time proportional to N.
 inline double quick_percentile(Values v, double q) {
@@ -95,7 +101,8 @@ inline Interval simple_interval(double successes, double n, double z = 1.96) {
 /// standard error computed from p itself. It stays honest for few trials and for shares near 0 or 1.
 inline Interval wilson_interval(double successes, double n, double z = 1.96) {
     const double p = successes / n, zz = z * z;
-    const double middle = (p + zz / (2 * n)) / (1 + zz / n), half = z * std::sqrt(p * (1 - p) / n + zz / (4 * n * n)) / (1 + zz / n);
+    const double middle = (p + zz / (2 * n)) / (1 + zz / n),
+                 half = z * std::sqrt(p * (1 - p) / n + zz / (4 * n * n)) / (1 + zz / n);
     return {middle - half, middle + half};
 }
 
@@ -106,13 +113,16 @@ inline Values resample(const Values& data, lab::Generator& rng) {
     return r;
 }
 /// The statistic of many resamples, sorted.
-template <class F> Values bootstrap(const Values& data, F statistic, int resamples, lab::Generator& rng) {
+template <class F>
+Values bootstrap(const Values& data, F statistic, int resamples, lab::Generator& rng) {
     Values out;
     for (int b = 0; b < resamples; ++b) out.push_back(statistic(resample(data, rng)));
     return sorted(std::move(out));
 }
 /// The middle 95% of the resampled statistics.
-inline Interval middle_95(const Values& sorted_values) { return {nearest_rank(sorted_values, 0.025), nearest_rank(sorted_values, 0.975)}; }
+inline Interval middle_95(const Values& sorted_values) {
+    return {nearest_rank(sorted_values, 0.025), nearest_rank(sorted_values, 0.975)};
+}
 
 // ---------------------------------------------------------------- moving averages
 
@@ -137,7 +147,9 @@ inline Values exponential_average(const Values& x, double beta, double start) {
 // ---------------------------------------------------------------- likelihood
 
 /// ln of the probability to see exactly this series of `successes` hits and `failures` misses.
-inline double log_likelihood(double p, double successes, double failures) { return successes * std::log(p) + failures * std::log(1 - p); }
+inline double log_likelihood(double p, double successes, double failures) {
+    return successes * std::log(p) + failures * std::log(1 - p);
+}
 inline double sigmoid(double z) { return 1 / (1 + std::exp(-z)); }
 /// The surprise about one yes/no answer (label 1 or 0) for a model that said "yes" with sigmoid(z).
 inline double logistic_loss(double z, bool yes) { return -std::log(sigmoid(yes ? z : -z)); }

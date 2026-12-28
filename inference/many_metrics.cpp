@@ -27,17 +27,22 @@ int main(int argc, char** argv) {
     const i64 seed = args.integer("--seed", 193, "another seed gives another example");
     args.done();
     if (metrics < 1 || moved < 0 || moved > metrics || many < 1 || !std::isfinite(world.shift)) {
-        eprint("--metrics and --cards must be above 0, --moved must lie between 0 and --metrics, and --shift must be a number");
+        eprint(
+            "--metrics and --cards must be above 0, --moved must lie between 0 and --metrics, and --shift must be a "
+            "number");
         return 2;
     }
     if (static_cast<double>(metrics) * static_cast<double>(many) > 5e7) {
         eprint("that would take very long: --metrics times --cards must stay below 50 million");
         return 2;
     }
-    world.metrics = static_cast<int>(metrics), world.moved = static_cast<int>(moved);
+    world.metrics = static_cast<int>(metrics);
+    world.moved = static_cast<int>(moved);
     const int cards = static_cast<int>(many);
-    const std::vector<std::pair<std::string, Rule>> rules = {
-        {"none", Rule::none}, {"Bonferroni", Rule::bonferroni}, {"Holm", Rule::holm}, {"Benjamini-Hochberg", Rule::benjamini_hochberg}};
+    const std::vector<std::pair<std::string, Rule>> rules = {{"none", Rule::none},
+                                                             {"Bonferroni", Rule::bonferroni},
+                                                             {"Holm", Rule::holm},
+                                                             {"Benjamini-Hochberg", Rule::benjamini_hochberg}};
 
     Generator rng(static_cast<u64>(seed));
     const Values p = world.draw(rng);
@@ -45,10 +50,13 @@ int main(int argc, char** argv) {
     std::vector<std::size_t> order(p.size());
     std::iota(order.begin(), order.end(), std::size_t{0});
     std::sort(order.begin(), order.end(), [&](std::size_t a, std::size_t b) { return p[a] < p[b]; });
-    print("1. One scorecard with {} metrics, sorted by p-value ({} of them really changed).\n", world.metrics, world.moved);
-    print("   {:>5s} {:>9s} {:>9s} | {:>22s} {:>22s} {:>22s}", "place", "p", "truth", "Bonferroni", "Holm", "Benjamini-Hochberg");
+    print("1. One scorecard with {} metrics, sorted by p-value ({} of them really changed).\n", world.metrics,
+          world.moved);
+    print("   {:>5s} {:>9s} {:>9s} | {:>22s} {:>22s} {:>22s}", "place", "p", "truth", "Bonferroni", "Holm",
+          "Benjamini-Hochberg");
     const std::size_t shown = std::min<std::size_t>(p.size(), 10);
-    const int digits = std::max(4, static_cast<int>(std::ceil(std::log10(m / 0.05))) + 1);  // the limits of 1,000 metrics start at 0.000050
+    const int digits = std::max(
+        4, static_cast<int>(std::ceil(std::log10(m / 0.05))) + 1);  // the limits of 1,000 metrics start at 0.000050
     for (std::size_t i = 0; i < shown; ++i) {
         const double k = static_cast<double>(i + 1);
         const auto cell = [&](Rule rule, double limit) {
@@ -57,8 +65,9 @@ int main(int argc, char** argv) {
             return win ? green(text) : dim(text);
         };
         const bool real = order[i] < static_cast<std::size_t>(world.moved);
-        print("   {:>5d} {:>9.{}f} {} |{}{}{}", i + 1, p[order[i]], digits, real ? green("  changed") : red("  no change"), cell(Rule::bonferroni, 0.05 / m), cell(Rule::holm, 0.05 / (m - k + 1)),
-              cell(Rule::benjamini_hochberg, 0.05 * k / m));
+        print("   {:>5d} {:>9.{}f} {} |{}{}{}", i + 1, p[order[i]], digits,
+              real ? green("  changed") : red("  no change"), cell(Rule::bonferroni, 0.05 / m),
+              cell(Rule::holm, 0.05 / (m - k + 1)), cell(Rule::benjamini_hochberg, 0.05 * k / m));
     }
     if (p.size() > shown) print("   ... and {} more with larger p-values", p.size() - shown);
 
@@ -67,9 +76,11 @@ int main(int argc, char** argv) {
     for (const auto& [name, rule] : rules) {
         Generator same(1);  // every rule judges the same scorecards
         const Quality q = judge(world, rule, cards, same);
-        print("   {:<20s} {:>22.1%} {:>24.1%} {:>20s}", name, q.any_false, q.false_share, world.moved ? f("{:.0%}", q.found) : "-");
+        print("   {:<20s} {:>22.1%} {:>24.1%} {:>20s}", name, q.any_false, q.false_share,
+              world.moved ? f("{:.0%}", q.found) : "-");
     }
     const double quiet = m - world.moved;
     print("\n   Without a rule, {:g} metrics that did not change give a false win with probability", quiet);
-    print("   1 - 0.95^{:g} = {:.0%}, and {:.1f} false wins per scorecard on average.", quiet, 1 - std::pow(0.95, quiet), 0.05 * quiet);
+    print("   1 - 0.95^{:g} = {:.0%}, and {:.1f} false wins per scorecard on average.", quiet,
+          1 - std::pow(0.95, quiet), 0.05 * quiet);
 }

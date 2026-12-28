@@ -41,32 +41,43 @@ int main(int argc, char** argv) {
     }
     const int requests = static_cast<int>(wanted);
 
-    print("1. {} 1 to a counter: first READ the number, then WRITE it back plus 1.\n", requests == 1 ? std::string("One request adds") : f("{} requests each add", requests));
+    print("1. {} 1 to a counter: first READ the number, then WRITE it back plus 1.\n",
+          requests == 1 ? std::string("One request adds") : f("{} requests each add", requests));
     std::vector<std::vector<std::string>> names;
-    for (int r = 0; r < requests; ++r) names.push_back({f("read {}", static_cast<char>('A' + r)), f("write {}", static_cast<char>('A' + r))});
+    for (int r = 0; r < requests; ++r)
+        names.push_back({f("read {}", static_cast<char>('A' + r)), f("write {}", static_cast<char>('A' + r))});
     const std::vector<Way> orders = mixed_orders(std::vector<int>(static_cast<std::size_t>(requests), 2));
     const std::size_t shown = std::min<std::size_t>(orders.size(), 12);
     for (std::size_t i = 0; i < shown; ++i) {
         const int end = counter_after(orders[i]);
-        print("   {}  counter = {}   {}", in_words(orders[i], names, 9), end, end == requests ? green("right") : red(f("{} lost", requests - end)));
+        print("   {}  counter = {}   {}", in_words(orders[i], names, 9), end,
+              end == requests ? green("right") : red(f("{} lost", requests - end)));
     }
     if (shown < orders.size()) print("   ... and {:,} more orders", orders.size() - shown);
 
     print("\n2. More requests. \"All orders\" ignores that a request reads before it writes. Swapping its two");
     print("   steps makes 2 orders out of each possible one, so we divide by 2 once per request.\n");
-    print("   {:>8s} {:>14s} {:>17s} {:>14s} {:>10s}", "requests", "all orders", "possible orders", "right orders", "share");
+    print("   {:>8s} {:>14s} {:>17s} {:>14s} {:>10s}", "requests", "all orders", "possible orders", "right orders",
+          "share");
     for (int n = 1; n <= 5; ++n) {
         i64 possible = 0, right = 0;
-        for (const Way& order : mixed_orders(std::vector<int>(static_cast<std::size_t>(n), 2))) ++possible, right += counter_after(order) == n;
-        print("   {:>8d} {:>14,} {:>17,} {:>14,} {:>10.2%}", n, factorial(2 * n), possible, right, static_cast<double>(right) / static_cast<double>(possible));
+        for (const Way& order : mixed_orders(std::vector<int>(static_cast<std::size_t>(n), 2))) {
+            ++possible;
+            right += counter_after(order) == n;
+        }
+        print("   {:>8d} {:>14,} {:>17,} {:>14,} {:>10.2%}", n, factorial(2 * n), possible, right,
+              static_cast<double>(right) / static_cast<double>(possible));
     }
     print("\n   Only the orders in which the requests run one after the other are right: n! of them.");
     print("   This does not mean that most real runs fail. The orders are not equally likely: two requests");
     print("   rarely overlap. So a test almost never shows the bug, and heavy traffic does.");
 
     print("\n3. A reader takes 3 steps, a writer 2: 5! / (3! · 2!) = {} orders.\n", binomial(5, 3));
-    const std::vector<std::vector<std::string>> cache = {{"look in cache", "read database", "fill cache"}, {"write database", "delete cached"}};
-    for (const Way& order : mixed_orders({3, 2})) print("   {} {}", in_words(order, cache, 16), ends_stale(order) ? red("the old value stays in the cache") : green("ok"));
+    const std::vector<std::vector<std::string>> cache = {{"look in cache", "read database", "fill cache"},
+                                                         {"write database", "delete cached"}};
+    for (const Way& order : mixed_orders({3, 2}))
+        print("   {} {}", in_words(order, cache, 16),
+              ends_stale(order) ? red("the old value stays in the cache") : green("ok"));
     print("\n   The bad one: the reader takes the old value, the writer finishes, and only then the reader");
     print("   fills the cache.");
 }

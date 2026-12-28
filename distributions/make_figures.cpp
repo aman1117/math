@@ -20,7 +20,10 @@ const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED =
 const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7c1c1";
 
 int saved = 0;
-void save(Figure& fig, const std::string& name) { fig.save("distributions/images/" + name + ".svg"), ++saved; }
+void save(Figure& fig, const std::string& name) {
+    fig.save("distributions/images/" + name + ".svg");
+    ++saved;
+}
 
 using Fn = std::function<double(double)>;
 Vec curve(const Vec& x, const Fn& fn) {
@@ -57,7 +60,8 @@ void fig_three_views() {
     Axes& a = *ax[0];
     a.fill_between(part, curve(part, density), 0.0, fc(PALE_ORANGE), ec("none"));
     a.plot(t, curve(t, density), color(BLUE), lw(2.4));
-    a.annotate(f("this area is {:.2f}:\n{:.0%} of the requests\ntake 40 to 60 ms", F(60) - F(40), F(60) - F(40)), {51, density(51) * 0.55}, {78, density(34)}, fontsize(10.5), color(ORANGE), ha("left"), va("center"));
+    a.annotate(f("this area is {:.2f}:\n{:.0%} of the requests\ntake 40 to 60 ms", F(60) - F(40), F(60) - F(40)),
+               {51, density(51) * 0.55}, {78, density(34)}, fontsize(10.5), color(ORANGE), ha("left"), va("center"));
     a.set_xlim(0, 150);
     a.set_ylim(0, density(21) * 1.12);
     a.set_xlabel("response time (ms)");
@@ -71,7 +75,8 @@ void fig_three_views() {
     b.arrow({0, 0.99}, {120, 0.99}, color(GREEN), lw(1.8), ls("--"), shrink(0));
     b.arrow({120, 0.99}, {120, 0}, color(GREEN), lw(1.8), ls("--"), shrink(0));
     b.text(63, 0.40, f("forwards:\n{:.0%} are done\nafter 60 ms", F(60)), fontsize(10.5), color(ORANGE), va("center"));
-    b.text(117, 0.13, "backwards:\n99% are done\nafter 120 ms", fontsize(10.5), color(GREEN), ha("right"), va("center"));
+    b.text(117, 0.13, "backwards:\n99% are done\nafter 120 ms", fontsize(10.5), color(GREEN), ha("right"),
+           va("center"));
     b.set_xlim(0, 150);
     b.set_ylim(0, 1.08);
     b.yformat([](double v) { return f("{:.0f}%", 100 * v); });
@@ -112,8 +117,10 @@ void fig_binomial() {
         a.axvline(2.5, color(GREY), ls("--"), lw(1.4));
         const Stats s = binomial_stats(n, 0.01);
         a.text(2.7, 0.56, "two spares are\nnot enough", fontsize(10.5), color(RED), va("center"));
-        a.text(6.4, 0.36, f("more than 2 down:\n{:.1f}% of the time", 100 * at_least(n, 3, 0.01)), fontsize(12.5), color(RED), bold(), va("center"), ha("center"));
-        a.text(6.4, 0.25, f("on average {:g} down, ± {:.1f}", s.mean, s.sd), fontsize(10.5), va("center"), ha("center"));
+        a.text(6.4, 0.36, f("more than 2 down:\n{:.1f}% of the time", 100 * at_least(n, 3, 0.01)), fontsize(12.5),
+               color(RED), bold(), va("center"), ha("center"));
+        a.text(6.4, 0.25, f("on average {:g} down, ± {:.1f}", s.mean, s.sd), fontsize(10.5), va("center"),
+               ha("center"));
         a.set_ylim(0, 0.62);
         a.set_xticks(k);
         a.yformat([](double v) { return f("{:.0f}%", 100 * v); });
@@ -137,7 +144,8 @@ void fig_geometric() {
         a.text(left + 18, y, left < 2 ? f("{:.1f}", left) : f("{:,.0f}", left), va("center"), fontsize(11));
     }
     a.set_yticks({4, 3, 2, 1, 0}, {"1st charge", "2nd charge", "3rd charge", "4th charge", "5th charge"});
-    a.text(620, 1.35, "together 1,250 charges\nfor 1,000 customers:\n1.25 on average", fontsize(12), bold(), ha("center"), va("center"), color(ORANGE));
+    a.text(620, 1.35, "together 1,250 charges\nfor 1,000 customers:\n1.25 on average", fontsize(12), bold(),
+           ha("center"), va("center"), color(ORANGE));
     a.set_xlim(0, 1180);
     a.set_ylim(-0.6, 4.7);
     a.set_xlabel("customers");
@@ -147,13 +155,18 @@ void fig_geometric() {
     const double p = 1.0 / 8192;
     const Vec bytes = grid(1, 45000, 500);
     Vec kib, height;
-    for (const double x : bytes) kib.push_back(x / 1024), height.push_back(100 * 1024 * geometric(x, p));
+    for (const double x : bytes) {
+        kib.push_back(x / 1024);
+        height.push_back(100 * 1024 * geometric(x, p));
+    }
     const Vec tail = grid(24, 44, 100);
-    b.fill_between(tail, curve(tail, [&](double x) { return 100 * 1024 * geometric(x * 1024, p); }), 0.0, fc(PALE_RED), ec("none"));
+    b.fill_between(tail, curve(tail, [&](double x) { return 100 * 1024 * geometric(x * 1024, p); }), 0.0, fc(PALE_RED),
+                   ec("none"));
     b.plot(kib, height, color(BLUE), lw(2.4));
     b.axvline(8, color(GREEN), ls("--"), lw(1.8));
     b.text(8.7, 9.6, "mean: 8 KiB", fontsize(11), color(GREEN), bold());
-    b.annotate(f("{:.0%} of the chunks are longer\nthan 3 times the mean", std::pow(1 - p, 3 * 8192)), {27, 0.25}, {29, 3.6}, fontsize(10.5), color(RED), ha("center"));
+    b.annotate(f("{:.0%} of the chunks are longer\nthan 3 times the mean", std::pow(1 - p, 3 * 8192)), {27, 0.25},
+               {29, 3.6}, fontsize(10.5), color(RED), ha("center"));
     b.set_xlim(0, 44);
     b.set_ylim(0, 13.4);
     b.set_xticks({0, 8, 16, 24, 32, 40});
@@ -170,13 +183,17 @@ void fig_poisson() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const Vec k = whole(0, 5);
-    const std::vector<std::tuple<double, std::string, std::string>> kinds = {{10, "10 writes, each lost with 1/10", "#9ec1f2"}, {100, "100 writes, 1/100", BLUE}, {0, "Poisson with average 1", ORANGE}};
+    const std::vector<std::tuple<double, std::string, std::string>> kinds = {
+        {10, "10 writes, each lost with 1/10", "#9ec1f2"},
+        {100, "100 writes, 1/100", BLUE},
+        {0, "Poisson with average 1", ORANGE}};
     int j = 0;
     for (const auto& [n, name, c] : kinds) {
         Vec at;
         for (const double x : k) at.push_back(x + 0.27 * (j - 1));
         const double tries = n;
-        a.bar(at, curve(k, [tries](double x) { return tries > 0 ? binomial(tries, x, 1 / tries) : poisson(x, 1); }), 0.26, color(c), label(name));
+        a.bar(at, curve(k, [tries](double x) { return tries > 0 ? binomial(tries, x, 1 / tries) : poisson(x, 1); }),
+              0.26, color(c), label(name));
         ++j;
     }
     a.set_xticks(k);
@@ -195,8 +212,10 @@ void fig_poisson() {
     b.bar(c, curve(c, [](double x) { return poisson(x, 50); }), 0.85, colors(cs));
     b.arrow({s.mean - s.sd, 0.0605}, {s.mean + s.sd, 0.0605}, color(BLUE), arrowstyle("<->"), lw(1.8), shrink(0));
     b.text(50, 0.0632, f("50 ± {:.1f}", s.sd), ha("center"), fontsize(11.5), color(BLUE), bold());
-    b.annotate("60: 1.4 standard\ndeviations, luck", {60, poisson(60, 50) + 0.001}, {76, 0.045}, fontsize(10.5), color(GREEN), ha("center"));
-    b.annotate("100: 7 standard\ndeviations, not luck", {100, 0.0006}, {92, 0.019}, fontsize(10.5), color(RED), ha("center"));
+    b.annotate("60: 1.4 standard\ndeviations, luck", {60, poisson(60, 50) + 0.001}, {76, 0.045}, fontsize(10.5),
+               color(GREEN), ha("center"));
+    b.annotate("100: 7 standard\ndeviations, not luck", {100, 0.0006}, {92, 0.019}, fontsize(10.5), color(RED),
+               ha("center"));
     b.set_ylim(0, 0.069);
     b.set_xlim(22, 105);
     b.yformat([](double v) { return f("{:.0f}%", 100 * v); });
@@ -230,10 +249,12 @@ void fig_uniform() {
     Axes& b = *ax[1];
     const double lo = 150, hi = 300, near = 10;
     b.rect(lo, lo, hi - lo, hi - lo, fc(PALE), ec(BLUE), lw(1.8));
-    b.polygon({{lo, lo}, {lo + near, lo}, {hi, hi - near}, {hi, hi}, {hi - near, hi}, {lo, lo + near}}, fc("#f2a5a5"), ec(RED), lw(1.2));
+    b.polygon({{lo, lo}, {lo + near, lo}, {hi, hi - near}, {hi, hi}, {hi - near, hi}, {lo, lo + near}}, fc("#f2a5a5"),
+              ec(RED), lw(1.2));
     b.text(188, 262, "server 2 is\nclearly later", ha("center"), va("center"), fontsize(11), color(BLUE));
     b.text(262, 188, "server 1 is\nclearly later", ha("center"), va("center"), fontsize(11), color(BLUE));
-    b.text(225, 225, f("less than 10 ms apart: {:.0f}%", 100 * (1 - std::pow(140 / 150.0, 2))), ha("center"), va("center"), fontsize(10.5), color(RED), bold(), rotation(45), bbox("white", "none", 0.15, 0.85));
+    b.text(225, 225, f("less than 10 ms apart: {:.0f}%", 100 * (1 - std::pow(140 / 150.0, 2))), ha("center"),
+           va("center"), fontsize(10.5), color(RED), bold(), rotation(45), bbox("white", "none", 0.15, 0.85));
     b.arrow({lo + near, 145}, {hi, 145}, color(BLUE), arrowstyle("<->"), lw(1.4), shrink(0));
     b.text((lo + near + hi) / 2, 138.5, "140 ms", ha("center"), va("center"), fontsize(10), color(BLUE));
     b.set_aspect_equal();
@@ -254,13 +275,16 @@ void fig_exponential() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const Vec t = grid(0, 45), later = grid(10, 45);
-    a.fill_between(later, curve(later, [](double x) { return still_waiting(x, 10); }), 0.0, fc(PALE_ORANGE), ec("none"));
+    a.fill_between(later, curve(later, [](double x) { return still_waiting(x, 10); }), 0.0, fc(PALE_ORANGE),
+                   ec("none"));
     a.plot(t, curve(t, [](double x) { return still_waiting(x, 10); }), color(BLUE), lw(2.4));
     a.plot(later, curve(later, [](double x) { return still_waiting(x - 10, 10); }), color(ORANGE), lw(2.4), ls("--"));
     a.plot({10, 10}, {0, 1}, color(GREY), ls(":"), lw(1.4));
     a.plot({10}, {still_waiting(10, 10)}, "o", color(BLUE), ms(8), zorder(3));
-    a.text(1.2, 0.12, f("after 10 min\n{:.0f}% are left", 100 * std::exp(-1.0)), fontsize(10.5), color(BLUE), va("center"));
-    a.annotate("the ones that are left, counted as 100%:\nthe same curve starts again", {15.5, still_waiting(5.5, 10)}, {29, 0.84}, fontsize(10.5), color(ORANGE), ha("center"));
+    a.text(1.2, 0.12, f("after 10 min\n{:.0f}% are left", 100 * std::exp(-1.0)), fontsize(10.5), color(BLUE),
+           va("center"));
+    a.annotate("the ones that are left, counted as 100%:\nthe same curve starts again", {15.5, still_waiting(5.5, 10)},
+               {29, 0.84}, fontsize(10.5), color(ORANGE), ha("center"));
     a.set_xlim(0, 45);
     a.set_ylim(0, 1.05);
     a.yformat([](double v) { return f("{:.0f}%", 100 * v); });
@@ -272,7 +296,8 @@ void fig_exponential() {
     const double one = 54 * 24 / 419.0 * 16384;  // hours between interruptions, for one GPU (Llama 3)
     const Vec n = log_grid(1, 200000);
     b.plot(n, curve(n, [&](double x) { return one / x; }), color(BLUE), lw(2.4));
-    for (const auto& [x, name] : {std::pair<double, const char*>{1, "1 GPU: 5.8 years"}, {16384, "16,384 GPUs:\n3.1 hours"}}) {
+    for (const auto& [x, name] :
+         {std::pair<double, const char*>{1, "1 GPU: 5.8 years"}, {16384, "16,384 GPUs:\n3.1 hours"}}) {
         b.plot({x}, {one / x}, "o", color(RED), ms(9), zorder(3), no_clip());
         b.text(x * 1.25, one / x * 1.55, name, fontsize(11), color(RED), bold(), va("bottom"));
     }
@@ -299,7 +324,10 @@ void fig_normal() {
     for (const auto& [n, c] : coins) {
         const Stats s = binomial_stats(n, 0.5);
         Vec x, y;
-        for (int k = 0; k <= n; ++k) x.push_back((k - s.mean) / s.sd), y.push_back(binomial(n, k, 0.5) * s.sd);
+        for (int k = 0; k <= n; ++k) {
+            x.push_back((k - s.mean) / s.sd);
+            y.push_back(binomial(n, k, 0.5) * s.sd);
+        }
         a.plot(x, y, "o", color(c), ms(n == 4 ? 9 : n == 16 ? 7 : 5), label(f("{} coins", n)), zorder(2));
     }
     a.plot(z, curve(z, bell), color(ORANGE), lw(2.2), label("the bell curve"), zorder(3));
@@ -321,7 +349,8 @@ void fig_normal() {
         b.arrow({-k, at}, {k, at}, color("#1a1a1a"), arrowstyle("<->"), lw(1.2), shrink(0));
         b.text(0, at + 0.012, f("{:.1f}%", 100 * (normal_cdf(k) - normal_cdf(-k))), ha("center"), fontsize(11), bold());
     }
-    for (const auto& [q, name, top] : {std::tuple<double, const char*, double>{0.90, "90%", 0.245}, {0.975, "97.5%", 0.155}, {0.99, "99%", 0.075}}) {
+    for (const auto& [q, name, top] :
+         {std::tuple<double, const char*, double>{0.90, "90%", 0.245}, {0.975, "97.5%", 0.155}, {0.99, "99%", 0.075}}) {
         const double at = normal_quantile(q);
         b.plot({at, at}, {0, top + 0.03}, color(RED), lw(1.4), ls("--"));
         b.text(at + 0.07, top, f("{} lie\nbelow {:.2f}", name, at), fontsize(10), color(RED), va("bottom"));
@@ -350,7 +379,10 @@ void fig_lognormal() {
     for (double e = 0; e <= 260; e += 5) edges.push_back(e);
     a.hist(x, edges, color("#9ec1f2"));
     const double top = 40000 * 5 * 0.0149;
-    for (const auto& [at, name, c, h] : {std::tuple<double, std::string, std::string, double>{40, "median: 40", BLUE, 1.18}, {m, f("mean: {:.0f}", m), ORANGE, 1.02}, {p99, f("p99: {:.0f}", p99), RED, 0.40}}) {
+    for (const auto& [at, name, c, h] :
+         {std::tuple<double, std::string, std::string, double>{40, "median: 40", BLUE, 1.18},
+          {m, f("mean: {:.0f}", m), ORANGE, 1.02},
+          {p99, f("p99: {:.0f}", p99), RED, 0.40}}) {
         a.plot({at, at}, {0, top * h}, color(c), lw(2), ls("--"));
         a.text(at + 4, top * h, name, fontsize(11.5), color(c), bold(), va("top"));
     }
@@ -368,8 +400,10 @@ void fig_lognormal() {
     const double peak = 40000 * 0.1 * 0.57;
     b.plot({40, 40}, {0, peak * 1.12}, color(BLUE), lw(2), ls("--"));
     b.text(40, peak * 1.14, "median: 40", ha("center"), va("bottom"), fontsize(11.5), color(BLUE), bold());
-    b.arrow({40 / std::exp(sigma), peak * 0.45}, {40 * std::exp(sigma), peak * 0.45}, color(GREEN), arrowstyle("<->"), lw(2), shrink(0));
-    b.text(40, peak * 0.5, "68% within a\nfactor of 2", ha("center"), va("bottom"), fontsize(11), color(GREEN), bold(), bbox("#9ec1f2", "none", 0.1));
+    b.arrow({40 / std::exp(sigma), peak * 0.45}, {40 * std::exp(sigma), peak * 0.45}, color(GREEN), arrowstyle("<->"),
+            lw(2), shrink(0));
+    b.text(40, peak * 0.5, "68% within a\nfactor of 2", ha("center"), va("bottom"), fontsize(11), color(GREEN), bold(),
+           bbox("#9ec1f2", "none", 0.1));
     b.set_xlim(3, 560);
     b.set_ylim(0, peak * 1.32);
     b.set_xticks({5, 10, 20, 40, 80, 160, 320}, {"5", "10", "20", "40", "80", "160", "320"});
@@ -388,7 +422,8 @@ void fig_zipf() {
     const double H = harmonic(N);
     const Vec r = log_grid(1, N, 60);
     a.plot(r, curve(r, [&](double x) { return 1 / x / H; }), color(BLUE), lw(2.4));
-    for (const double x : {1.0, 10.0, 100.0, 1000.0}) a.plot({x}, {1 / x / H}, "o", color(BLUE), ms(7), zorder(3), no_clip());
+    for (const double x : {1.0, 10.0, 100.0, 1000.0})
+        a.plot({x}, {1 / x / H}, "o", color(BLUE), ms(7), zorder(3), no_clip());
     a.text(1.7, 1.15 / H, f("item 1: {:.1f}% of the reads", 100 / H), fontsize(10.5), color(BLUE), va("center"));
     a.text(17, 0.115 / H, f("item 10: {:.2f}%", 10 / H), fontsize(10.5), color(BLUE), va("center"));
     a.text(170, 0.0115 / H, f("item 100: {:.3f}%", 1 / H), fontsize(10.5), color(BLUE), va("center"));
@@ -404,10 +439,12 @@ void fig_zipf() {
     const Vec share = log_grid(1e-5, 1, 80);
     for (const auto& [s, c] : {std::pair<double, std::string>{1.2, RED}, {1.0, BLUE}, {0.8, GREEN}, {0.6, ORANGE}}) {
         const double all = harmonic(N, s), at1 = harmonic(0.01 * N, s) / all, power = s;
-        b.plot(share, curve(share, [&](double x) { return harmonic(std::max(1.0, std::round(x * N)), power) / all; }), color(c), lw(2.2));
+        b.plot(share, curve(share, [&](double x) { return harmonic(std::max(1.0, std::round(x * N)), power) / all; }),
+               color(c), lw(2.2));
         b.plot({0.01}, {at1}, "o", color(c), ms(7), zorder(3));
         const bool lowest = s < 0.7;  // its label fits only on the right of the line
-        b.text(lowest ? 0.014 : 0.0082, at1 + (lowest ? -0.045 : 0.05), f("s = {:g}: {:.0f}%", s, 100 * at1), fontsize(10.5), color(c), bold(), ha(lowest ? "left" : "right"), va("center"));
+        b.text(lowest ? 0.014 : 0.0082, at1 + (lowest ? -0.045 : 0.05), f("s = {:g}: {:.0f}%", s, 100 * at1),
+               fontsize(10.5), color(c), bold(), ha(lowest ? "left" : "right"), va("center"));
     }
     b.axvline(0.01, color(GREY), ls("--"), lw(1.3));
     b.set_xscale("log");
@@ -424,7 +461,10 @@ void fig_zipf() {
     const Vec q = grid(0, 1, 400);
     c.plot({0, 1}, {0, 1}, color(GREY), ls(":"), lw(1.4));
     c.plot(q, curve(q, [&](double x) { return std::pow(x, e); }), color(BLUE), lw(2.4));
-    for (const auto& [x, name, dx, dy] : {std::tuple<double, const char*, double, double>{0.2, "top 20%: 80%", 0.04, -0.045}, {0.04, "top 4%: 64%", 0.05, -0.045}, {0.008, "top 0.8%: 51%", 0.05, -0.045}}) {
+    for (const auto& [x, name, dx, dy] :
+         {std::tuple<double, const char*, double, double>{0.2, "top 20%: 80%", 0.04, -0.045},
+          {0.04, "top 4%: 64%", 0.05, -0.045},
+          {0.008, "top 0.8%: 51%", 0.05, -0.045}}) {
         c.plot({x}, {std::pow(x, e)}, "o", color(RED), ms(7), zorder(3));
         c.text(x + dx, std::pow(x, e) + dy, name, fontsize(10.5), color(RED), va("center"));
     }
@@ -454,16 +494,22 @@ void fig_overlap() {
         for (int y = x + 1; y < 5; ++y, ++i) {
             const double left = 2.1 * (i % 5), top = i < 5 ? 3.4 : 0.9;
             const bool miss = x >= 2;
-            a.rect(left - 0.08, top - 1.35, 1.94, 1.95, fc(miss ? "#fbdcdc" : "#f1f7f1"), ec(miss ? RED : "#b8d4b8"), lw(1.2), rounding(0.12));
+            a.rect(left - 0.08, top - 1.35, 1.94, 1.95, fc(miss ? "#fbdcdc" : "#f1f7f1"), ec(miss ? RED : "#b8d4b8"),
+                   lw(1.2), rounding(0.12));
             for (int s = 0; s < 5; ++s) {
                 const double cx = left + 0.21 + 0.34 * s;
                 const bool asked = s == x || s == y;
                 a.circle(cx, top + 0.1, 0.145, fc(s < 2 ? BLUE : "white"), ec(s < 2 ? BLUE : GREY), lw(1.2));
                 if (asked) a.arrow({cx, top - 0.62}, {cx, top - 0.12}, color(ORANGE), lw(2), shrink(0));
             }
-            a.text(left + 0.89, top - 1.0, miss ? "misses" : x == 0 && y == 1 ? "finds it twice" : "finds it", ha("center"), va("center"), fontsize(10), color(miss ? RED : GREEN), bold());
+            a.text(left + 0.89, top - 1.0,
+                   miss               ? "misses"
+                   : x == 0 && y == 1 ? "finds it twice"
+                                      : "finds it",
+                   ha("center"), va("center"), fontsize(10), color(miss ? RED : GREEN), bold());
         }
-    a.text(5.1, 4.45, "Blue: the 2 servers that have the write. Arrows: the 2 servers that are asked.", ha("center"), va("center"), fontsize(10.5));
+    a.text(5.1, 4.45, "Blue: the 2 servers that have the write. Arrows: the 2 servers that are asked.", ha("center"),
+           va("center"), fontsize(10.5));
     a.set_title("All 10 ways to ask 2 of 5 servers: 3 miss the write", bold(), fontsize(12.5));
 
     Axes& b = fig.cell(0, 1);
@@ -472,7 +518,12 @@ void fig_overlap() {
     b.bar(m, curve(m, [](double x) { return hypergeometric(100, 5, 5, x); }), 0.75, colors(cs));
     for (const double x : m) {
         const double p = hypergeometric(100, 5, 5, x);
-        b.text(x, p * 1.6, p > 0.001 ? f("{:.1f}%", 100 * p) : p > 1e-4 ? "0.06%" : p > 1e-7 ? "6 in a\nmillion" : "1 in 75\nmillion", ha("center"), va("bottom"), fontsize(10));
+        b.text(x, p * 1.6,
+               p > 0.001  ? f("{:.1f}%", 100 * p)
+               : p > 1e-4 ? "0.06%"
+               : p > 1e-7 ? "6 in a\nmillion"
+                          : "1 in 75\nmillion",
+               ha("center"), va("bottom"), fontsize(10));
     }
     b.set_yscale("log");
     b.set_ylim(1e-9, 90);
@@ -497,7 +548,8 @@ void fig_fan_out() {
         bool slow = false;
         for (int c = 0; c < calls; ++c) {
             const bool bad = rng.random() < 0.01;
-            (bad ? rx : gx).push_back(c + 1), (bad ? ry : gy).push_back(pages - p);
+            (bad ? rx : gx).push_back(c + 1);
+            (bad ? ry : gy).push_back(pages - p);
             slow |= bad;
         }
         slow_pages += slow;
@@ -515,13 +567,16 @@ void fig_fan_out() {
 
     Axes& b = fig.cell(0, 1);
     const Vec n = log_grid(1, 1000);
-    for (const auto& [p, c, name] : {std::tuple<double, std::string, const char*>{0.05, ORANGE, "5% slow calls"}, {0.01, RED, "1%"}, {0.001, BLUE, "0.1%"}}) {
+    for (const auto& [p, c, name] : {std::tuple<double, std::string, const char*>{0.05, ORANGE, "5% slow calls"},
+                                     {0.01, RED, "1%"},
+                                     {0.001, BLUE, "0.1%"}}) {
         const double share = p;
         b.plot(n, curve(n, [share](double x) { return 1 - std::pow(1 - share, x); }), color(c), lw(2.3), label(name));
     }
     const double at = 1 - std::pow(0.99, 100);
     b.plot({100}, {at}, "o", color(RED), ms(9), zorder(3));
-    b.text(113, at - 0.03, f("100 calls:\n{:.0f}% of the pages", 100 * at), fontsize(11), color(RED), bold(), va("top"));
+    b.text(113, at - 0.03, f("100 calls:\n{:.0f}% of the pages", 100 * at), fontsize(11), color(RED), bold(),
+           va("top"));
     b.set_xscale("log");
     b.set_xlim(1, 1000);
     b.set_ylim(0, 1.03);
@@ -543,7 +598,10 @@ void fig_kth() {
     const double mu = std::log(10.0), sigma = 0.5;
     const Fn F = [&](double t) { return t <= 0 ? 0.0 : normal_cdf((std::log(t) - mu) / sigma); };
     const Vec t = grid(0, 45);
-    const std::vector<std::tuple<int, std::string, std::string>> kinds = {{1, "fastest of 4", GREEN}, {2, "2nd of 4 (majority of 5)", BLUE}, {0, "one replica alone", GREY}, {4, "slowest of 4", RED}};
+    const std::vector<std::tuple<int, std::string, std::string>> kinds = {{1, "fastest of 4", GREEN},
+                                                                          {2, "2nd of 4 (majority of 5)", BLUE},
+                                                                          {0, "one replica alone", GREY},
+                                                                          {4, "slowest of 4", RED}};
     for (const auto& [k, name, c] : kinds) {
         const int need = k;
         const Fn G = [&F, need](double x) { return need == 0 ? F(x) : at_least(4, need, F(x)); };
@@ -601,7 +659,8 @@ void fig_mixture() {
     a.plot({60, 60}, {0.975, 0.99}, color(RED), lw(1.8), ls("--"));
     a.plot({60}, {0.99}, "o", color(RED), ms(9), zorder(3));
     a.text(63, 0.9885, "p99 = 60 s:\nthe middle of the slow 2%", fontsize(11), color(RED), bold(), va("top"));
-    a.annotate("98% are done\nafter 0.2 s", {0.9, 0.9785}, {24, 0.9782}, fontsize(10.5), color(BLUE), ha("center"), va("center"));
+    a.annotate("98% are done\nafter 0.2 s", {0.9, 0.9785}, {24, 0.9782}, fontsize(10.5), color(BLUE), ha("center"),
+               va("center"));
     a.set_xlim(0, 130);
     a.set_ylim(0.975, 1.0012);
     a.yformat([](double v) { return f("{:.1f}%", 100 * v); });
@@ -611,7 +670,10 @@ void fig_mixture() {
 
     Axes& b = *ax[1];
     Vec w, p99;
-    for (double x = 0.0; x <= 0.1001; x += 0.0002) w.push_back(100 * x), p99.push_back(x <= 0.01 ? 0.2 : 120 * (1 - 0.01 / x));
+    for (double x = 0.0; x <= 0.1001; x += 0.0002) {
+        w.push_back(100 * x);
+        p99.push_back(x <= 0.01 ? 0.2 : 120 * (1 - 0.01 / x));
+    }
     b.plot(w, p99, color(RED), lw(2.5));
     b.axvline(1, color(GREY), ls("--"), lw(1.3));
     b.text(1.25, 4, "1%: the cliff", fontsize(10.5), color(GREY), va("center"));
@@ -636,12 +698,14 @@ void fig_map() {
     ax.set_xlim(0, 130);
     ax.set_ylim(5, 60);
     ax.axis_off();
-    const auto node = [&](double x, double y, const std::string& name, const std::string& story, const std::string& face, const std::string& edge) {
+    const auto node = [&](double x, double y, const std::string& name, const std::string& story,
+                          const std::string& face, const std::string& edge) {
         ax.box(x, y, 23, 8.6, "", fc(face), ec(edge), lw(1.6), rounding(1.4));
         ax.text(x, y + 1.7, name, ha("center"), va("center"), fontsize(12), bold());
         ax.text(x, y - 1.9, story, ha("center"), va("center"), fontsize(9.5));
     };
-    const auto link = [&](Point from, Point to, const std::string& text, double tx, double ty, const std::string& side = "center") {
+    const auto link = [&](Point from, Point to, const std::string& text, double tx, double ty,
+                          const std::string& side = "center") {
         ax.arrow(from, to, color("#444444"), lw(1.6), shrink(0));
         ax.text(tx, ty, text, ha(side), va("center"), fontsize(10), color("#444444"), linespacing(1.15));
     };

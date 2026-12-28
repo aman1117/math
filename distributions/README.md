@@ -23,7 +23,7 @@ $0.99^{100} \approx e^{-1} \approx 0.37$ make sense to you, you are ready.
 | [Bernoulli and binomial](#bernoulli-and-binomial) | How often are more than 2 of 60 servers down? |
 | [Geometric: waiting for a success](#geometric-waiting-for-a-success) | How many tries until it works? |
 | [Poisson: counting rare events](#poisson-counting-rare-events) | Usually 50 crashes, now 60. Is that an alarm? |
-| [Uniform](#uniform) | How much work is lost when a crash comes at a random moment? |
+| ★ [Uniform](#uniform) | How much work is lost when a crash comes at a random moment? |
 | [Exponential: waiting without memory](#exponential-waiting-without-memory) | One GPU fails every 5.8 years. When does the first of 16,384 fail? |
 | [The normal distribution](#the-normal-distribution) | How unusual is a value 2.5 standard deviations above the mean? |
 | [Lognormal: products of many factors](#lognormal-products-of-many-factors) | Why is the mean length of an answer larger than the median? |
@@ -31,6 +31,8 @@ $0.99^{100} \approx e^{-1} \approx 0.37$ make sense to you, you are ready.
 | [Sampling without putting back](#sampling-without-putting-back) | How many customers share a machine with the one that crashes everything? |
 | [The fastest, the slowest, the k-th](#the-fastest-the-slowest-the-k-th) | Why are 63% of the pages slow if only 1% of the calls are? |
 | [Mixtures](#mixtures) | 98% are done after 0.2 seconds. How can the p99 be one minute? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

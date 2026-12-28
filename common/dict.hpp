@@ -22,24 +22,33 @@ namespace lab {
 
 /// Hash for keys the standard library does not cover: pairs, tuples and vectors.
 struct KeyHash {
-    static std::size_t mix(std::size_t h, std::size_t v) { return h ^ (v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2)); }
-    template <class T> std::size_t operator()(const T& v) const { return std::hash<T>{}(v); }
-    template <class A, class B> std::size_t operator()(const std::pair<A, B>& p) const {
+    static std::size_t mix(std::size_t h, std::size_t v) {
+        return h ^ (v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2));
+    }
+    template <class T>
+    std::size_t operator()(const T& v) const {
+        return std::hash<T>{}(v);
+    }
+    template <class A, class B>
+    std::size_t operator()(const std::pair<A, B>& p) const {
         return mix((*this)(p.first), (*this)(p.second));
     }
-    template <class... T> std::size_t operator()(const std::tuple<T...>& t) const {
+    template <class... T>
+    std::size_t operator()(const std::tuple<T...>& t) const {
         std::size_t h = 0;
         std::apply([&](const auto&... e) { ((h = mix(h, (*this)(e))), ...); }, t);
         return h;
     }
-    template <class T> std::size_t operator()(const std::vector<T>& v) const {
+    template <class T>
+    std::size_t operator()(const std::vector<T>& v) const {
         std::size_t h = v.size();
         for (const T& e : v) h = mix(h, (*this)(e));
         return h;
     }
 };
 
-template <class K, class V> class Dict {
+template <class K, class V>
+class Dict {
   public:
     using Item = std::pair<const K, V>;
     using iterator = typename std::list<Item>::iterator;
@@ -162,19 +171,22 @@ template <class K, class V> class Dict {
     std::unordered_map<K, iterator, KeyHash> at_;
 };
 
-template <class K, class V> std::string repr(const Dict<K, V>& d) {
+template <class K, class V>
+std::string repr(const Dict<K, V>& d) {
     std::string s = "{";
     for (const auto& [k, v] : d) s += (s.size() > 1 ? ", " : "") + repr(k) + ": " + repr(v);
     return s + "}";
 }
 
 /// Counts of each value, most common first (ties keep first-seen order).
-template <class C> auto tally(const C& items) {
+template <class C>
+auto tally(const C& items) {
     Dict<std::decay_t<decltype(*std::begin(items))>, i64> d;
     for (const auto& x : items) ++d[x];
     return d;
 }
-template <class K, class V> std::vector<std::pair<K, V>> most_common(const Dict<K, V>& d, std::size_t n = SIZE_MAX) {
+template <class K, class V>
+std::vector<std::pair<K, V>> most_common(const Dict<K, V>& d, std::size_t n = SIZE_MAX) {
     std::vector<std::pair<K, V>> v(d.begin(), d.end());
     std::stable_sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
     if (v.size() > n) v.resize(n);

@@ -19,13 +19,15 @@ you are ready.
 
 | Lesson | The question it answers |
 |---|---|
-| [Multiply choices, add cases](#multiply-choices-add-cases) | How many time series does one more label create? |
+| ★ [Multiply choices, add cases](#multiply-choices-add-cases) | How many time series does one more label create? |
 | [Orders: permutations and factorials](#orders-permutations-and-factorials) | In how many orders can two requests mix, and how many of them lose data? |
 | [Choices: combinations](#choices-combinations) | How likely is it that two customers get the same 5 of 100 workers? |
 | [Counting links and pairs](#counting-links-and-pairs) | What happens to the connections when the number of servers doubles? |
-| [The pigeonhole principle](#the-pigeonhole-principle) | Why can two majorities never miss each other? |
+| ★ [The pigeonhole principle](#the-pigeonhole-principle) | Why can two majorities never miss each other? |
 | [Inclusion and exclusion](#inclusion-and-exclusion) | How can 86 and 37 make 101? |
 | [Fenceposts and windows](#fenceposts-and-windows) | Are there 28,231 or 28,232 ports? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

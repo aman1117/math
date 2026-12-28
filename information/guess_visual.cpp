@@ -40,7 +40,8 @@ void step_halving(int secret) {
         const bool yes = secret > middle;
         (yes ? lo : hi) = yes ? middle + 1 : middle;
         ++asked;
-        print("  {:<20} {:<7}{}   {} left", f("\"Larger than {}?\"", middle), yes ? "yes" : "no", candidates(lo, hi), hi - lo + 1);
+        print("  {:<20} {:<7}{}   {} left", f("\"Larger than {}?\"", middle), yes ? "yes" : "no", candidates(lo, hi),
+              hi - lo + 1);
     }
     print("\n  {} questions, whatever the number is. Each answer removes half: 8, 4, 2, 1.", bold(f("{}", asked)));
     print("  One such fifty-fifty answer is one {}. Ten of them are enough for 1,024 numbers.", bold("bit"));
@@ -50,9 +51,15 @@ void step_surprise() {
     print("STEP 2: turn it around. How surprising is something that had the chance p?\n");
     print("  Count how many times you must halve 1 to get p.\n");
     print("  {:<34} {:>8} {:>7} {:>7}", "what you learn", "p", "bits", "nats");
-    const std::vector<std::tuple<std::string, std::string, double>> news = {{"the sun came up", "1", 1}, {"heads", "1/2", 0.5}, {"your number is 6 (one of 8)", "1/8", 1.0 / 8},
-        {"a request failed (1% do)", "0.01", 0.01}, {"we have the same id (1 of 1,024)", "1/1024", 1.0 / 1024}};
-    for (const auto& [what, chance, p] : news) print("  {:<34} {:>8} {:>7.2f} {:>7.2f}   {}", what, chance, surprise(p) + 0.0, -std::log(p) + 0.0, bar(surprise(p), 10, 20));
+    const std::vector<std::tuple<std::string, std::string, double>> news = {
+        {"the sun came up", "1", 1},
+        {"heads", "1/2", 0.5},
+        {"your number is 6 (one of 8)", "1/8", 1.0 / 8},
+        {"a request failed (1% do)", "0.01", 0.01},
+        {"we have the same id (1 of 1,024)", "1/1024", 1.0 / 1024}};
+    for (const auto& [what, chance, p] : news)
+        print("  {:<34} {:>8} {:>7.2f} {:>7.2f}   {}", what, chance, surprise(p) + 0.0, -std::log(p) + 0.0,
+              bar(surprise(p), 10, 20));
     print("\n  In a formula: surprise = log2(1/p) = -log2 p, measured in {}.", bold("bits"));
     print("  The ml repo uses the natural logarithm, -ln p. The unit is then the {}.", bold("nat"));
     print("  1 bit = {:.3f} nats, just as 1 inch = 2.54 cm: another ruler, the same length.", LN2);
@@ -69,11 +76,15 @@ void step_entropy(const std::vector<i64>& drawn) {
     print("  I draw one, you ask. Two questions are always enough for four letters. But you can do");
     print("  better: first \"Is it A?\", then \"Is it B?\", then \"Is it C?\"\n");
     print("  {:>6} {:>7} {:>11} {:>17}", "letter", "share", "questions", "surprise (bits)");
-    for (std::size_t i = 0; i < 4; ++i) print("  {:>6} {:>7} {:>11} {:>17.0f}", LETTERS[i], std::vector<std::string>{"1/2", "1/4", "1/8", "1/8"}[i], GOOD[i], surprise(TRUTH[i]));
+    for (std::size_t i = 0; i < 4; ++i)
+        print("  {:>6} {:>7} {:>11} {:>17.0f}", LETTERS[i], std::vector<std::string>{"1/2", "1/4", "1/8", "1/8"}[i],
+              GOOD[i], surprise(TRUTH[i]));
     double total = 0;
     for (const i64 i : drawn) total += GOOD[static_cast<std::size_t>(i)];
-    print("\n  I drew {:,} letters. You needed {:.3f} questions on average, not 2.", drawn.size(), total / static_cast<double>(drawn.size()));
-    print("  Exactly: 1/2·1 + 1/4·2 + 1/8·3 + 1/8·3 = {}. The average surprise is called {}.", green(f("{:.2f}", entropy(TRUTH))), bold("entropy"));
+    print("\n  I drew {:,} letters. You needed {:.3f} questions on average, not 2.", drawn.size(),
+          total / static_cast<double>(drawn.size()));
+    print("  Exactly: 1/2·1 + 1/4·2 + 1/8·3 + 1/8·3 = {}. The average surprise is called {}.",
+          green(f("{:.2f}", entropy(TRUTH))), bold("entropy"));
 }
 
 void step_code() {
@@ -82,9 +93,13 @@ void step_code() {
     for (std::size_t i = 0; i < 4; ++i) print("  {}  {}", LETTERS[i], cyan(word[i]));
     const std::string message = "ABACADAB";
     std::string bits, spaced;
-    for (const char c : message) bits += word[LETTERS.find(c)], spaced += word[LETTERS.find(c)] + " ";
+    for (const char c : message) {
+        bits += word[LETTERS.find(c)];
+        spaced += word[LETTERS.find(c)] + " ";
+    }
     print("\n  {} becomes {}", message, cyan(bits));
-    print("  {} bits for {} letters, {:.2f} each. Two bits per letter would need {}.", bits.size(), message.size(), static_cast<double>(bits.size()) / static_cast<double>(message.size()), 2 * message.size());
+    print("  {} bits for {} letters, {:.2f} each. Two bits per letter would need {}.", bits.size(), message.size(),
+          static_cast<double>(bits.size()) / static_cast<double>(message.size()), 2 * message.size());
     print("\n  Read it back from the left. No comma is needed, because no word is the beginning of");
     print("  another one: {}", spaced);
     std::string back;
@@ -97,13 +112,17 @@ void step_wrong_belief(const std::vector<i64>& drawn) {
     print("STEP 5: the same bag, but you believe the opposite: D is common, A is rare.\n");
     print("  So you ask \"Is it D?\" first, then \"Is it C?\", then \"Is it B?\"\n");
     double good = 0, wrong = 0;
-    for (const i64 i : drawn) good += GOOD[static_cast<std::size_t>(i)], wrong += WRONG[static_cast<std::size_t>(i)];
+    for (const i64 i : drawn) {
+        good += GOOD[static_cast<std::size_t>(i)];
+        wrong += WRONG[static_cast<std::size_t>(i)];
+    }
     const double n = static_cast<double>(drawn.size()), h = entropy(TRUTH), ce = cross_entropy(TRUTH, believed);
     print("  believing the truth  {:.3f} questions  {}", good / n, green(bar(good / n, 3, 36)));
     print("  believing the wrong  {:.3f} questions  {}", wrong / n, red(bar(wrong / n, 3, 36)));
     print("\n  The bag decides how often each letter comes. Your belief decides what it costs.");
     print("  Exactly: 1/2·3 + 1/4·3 + 1/8·2 + 1/8·1 = {}: the {}.", bold(f("{:.3f}", ce)), bold("cross-entropy"));
-    print("  {:.3f} = {:.3f} (nobody can avoid it) + {} (the price of your wrong belief).", ce, h, red(f("{:.3f}", kl(TRUTH, believed))));
+    print("  {:.3f} = {:.3f} (nobody can avoid it) + {} (the price of your wrong belief).", ce, h,
+          red(f("{:.3f}", kl(TRUTH, believed))));
     print("  The second part is the {}. It is 0 only if your belief is right.", bold("Kullback-Leibler divergence"));
 }
 
@@ -119,12 +138,17 @@ void step_language_model() {
     for (std::size_t i = 4; i < text.size(); ++i) {
         const double p = model.probability(text, i);
         nats -= std::log(p);
-        print("  {:<18} {:>5} {:>12.1%}  {:>8.2f} {:>7.2f}   {}", "\"" + text.substr(0, i) + "\"", f("{}", text[i] == ' ' ? "␣" : std::string(1, text[i])), p, -std::log(p), surprise(p), bar(surprise(p), 6, 24));
+        print("  {:<18} {:>5} {:>12.1%}  {:>8.2f} {:>7.2f}   {}", "\"" + text.substr(0, i) + "\"",
+              f("{}", text[i] == ' ' ? "␣" : std::string(1, text[i])), p, -std::log(p), surprise(p),
+              bar(surprise(p), 6, 24));
     }
     const double n = static_cast<double>(text.size() - 4), loss = nats / n;
-    print("\n  The {} is the average surprise: {:.2f} nats per character ({:.2f} bits).", bold("loss"), loss, loss / LN2);
-    print("  {} = e^loss = {:.2f}: on average it was as unsure as in a fair choice among", bold("perplexity"), std::exp(loss));
-    print("  {:.2f} characters. Knowing nothing would give ln {} = {:.2f} nats, perplexity {}.", std::exp(loss), story.alphabet.size(), std::log(static_cast<double>(story.alphabet.size())), story.alphabet.size());
+    print("\n  The {} is the average surprise: {:.2f} nats per character ({:.2f} bits).", bold("loss"), loss,
+          loss / LN2);
+    print("  {} = e^loss = {:.2f}: on average it was as unsure as in a fair choice among", bold("perplexity"),
+          std::exp(loss));
+    print("  {:.2f} characters. Knowing nothing would give ln {} = {:.2f} nats, perplexity {}.", std::exp(loss),
+          story.alphabet.size(), std::log(static_cast<double>(story.alphabet.size())), story.alphabet.size());
     print("\n  It has read these words before, so this is easy. ./run information/next_letter tests");
     print("  it on new text.");
     print("\nNow read \"Cross-entropy and perplexity\" in information/README.md and explain a training");

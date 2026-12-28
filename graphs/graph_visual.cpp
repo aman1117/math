@@ -38,7 +38,8 @@ void next_step() {
 // ---------------------------------------------------------------- step 1
 
 void roads(const Graph& g) {
-    print("STEP 1: a road map with {} places and {} roads. A computer stores one list per place:\n", g.size(), g.arrows() / 2);
+    print("STEP 1: a road map with {} places and {} roads. A computer stores one list per place:\n", g.size(),
+          g.arrows() / 2);
     i64 sum = 0;
     for (int v = 0; v < g.size(); ++v) {
         std::string line = f("    {}: ", g.name(v));
@@ -48,8 +49,10 @@ void roads(const Graph& g) {
         print("{} {}", ljust(line, 48), cyan(f("{} road{}", degree, degree == 1 ? "" : "s")));
     }
     guess("add up the numbers on the right. What do you get, and why?");
-    print("  {}, which is 2 × {}. Every road has two ends, so it is in two lists.", green(f("{}", sum)), g.arrows() / 2);
-    print("  A table with a row and a column for every place would have {} × {} = {} cells.", g.size(), g.size(), g.size() * g.size());
+    print("  {}, which is 2 × {}. Every road has two ends, so it is in two lists.", green(f("{}", sum)),
+          g.arrows() / 2);
+    print("  A table with a row and a column for every place would have {} × {} = {} cells.", g.size(), g.size(),
+          g.size() * g.size());
     print("  For the road map of the world (500 million crossings, 1.1 billion one-way roads):");
     print("    lists: 1.1 billion entries.    table: 250,000,000 billion cells.");
 }
@@ -73,10 +76,16 @@ void hashes(int changed) {
             std::string line = "  ";
             for (int i = 0; i < (1 << level); ++i) {
                 const std::string word = hex(t.at(level, i)).substr(0, 4);
-                const bool sent = c && std::find(c->sent[level].begin(), c->sent[level].end(), i) != c->sent[level].end();
+                const bool sent =
+                    c && std::find(c->sent[level].begin(), c->sent[level].end(), i) != c->sent[level].end();
                 const bool same = a.at(level, i) == b.at(level, i);
                 const int left = (width - 4) / 2;
-                line += repeat(" ", left) + (!c ? word : !sent ? dim("····") : same ? green(word) : red(word)) + repeat(" ", width - 4 - left);
+                line += repeat(" ", left) +
+                        (!c      ? word
+                         : !sent ? dim("····")
+                         : same  ? green(word)
+                                 : red(word)) +
+                        repeat(" ", width - 4 - left);
             }
             print("{}", rstrip(line));
         }
@@ -85,8 +94,10 @@ void hashes(int changed) {
     guess("copy 1 sends hashes, and copy 2 compares them with its own. How many must it send?");
     const Comparison c = compare(a, b);
     draw(a, &c);
-    print("\n  {} different   {} equal: everything below is equal too   {} never sent", red("red"), green("green"), dim("····"));
-    print("  1 + 2 + 2 + 2 = {} hashes, and value {} is found. With a billion values it would be 61 hashes.", green(f("{}", c.hashes)), c.leaves[0] + 1);
+    print("\n  {} different   {} equal: everything below is equal too   {} never sent", red("red"), green("green"),
+          dim("····"));
+    print("  1 + 2 + 2 + 2 = {} hashes, and value {} is found. With a billion values it would be 61 hashes.",
+          green(f("{}", c.hashes)), c.leaves[0] + 1);
 }
 
 // ---------------------------------------------------------------- step 3
@@ -106,8 +117,13 @@ void reachable() {
         queue.erase(queue.begin());
         std::string fresh;
         for (const Arrow& a : g.from(v))
-            if (!known[a.to]) known[a.to] = true, queue.push_back(a.to), fresh += g.name(a.to) + " ";
-        print("    {:12s} {:16s} {}", g.name(v), fresh.empty() ? "nothing" : fresh, queue.empty() ? "nobody: finished" : g.name(queue));
+            if (!known[a.to]) {
+                known[a.to] = true;
+                queue.push_back(a.to);
+                fresh += g.name(a.to) + " ";
+            }
+        print("    {:12s} {:16s} {}", g.name(v), fresh.empty() ? "nothing" : fresh,
+              queue.empty() ? "nobody: finished" : g.name(queue));
     }
     std::string garbage;
     for (int v = 0; v < g.size(); ++v)
@@ -132,11 +148,16 @@ void circles() {
         if (m.kind == Move::Enter) path.push_back(m.to);
         const std::string way = g.name(path, " > ");
         if (m.kind == Move::Enter) print("    {:30s} {}", way, "go deeper");
-        if (m.kind == Move::Leave) path.pop_back(), print("    {:30s} {} has no more arrows: finished, go back", way, g.name(m.from));
+        if (m.kind == Move::Leave) {
+            path.pop_back();
+            print("    {:30s} {} has no more arrows: finished, go back", way, g.name(m.from));
+        }
         if (m.kind == Move::Finished) print("    {:30s} arrow to {}: finished before, so no circle", way, g.name(m.to));
-        if (m.kind == Move::Circle) print("    {:30s} {}", way, red(f("arrow to {}: it is on the path!", g.name(m.to))));
+        if (m.kind == Move::Circle)
+            print("    {:30s} {}", way, red(f("arrow to {}: it is on the path!", g.name(m.to))));
     }
-    print("\n  The circle: {} > {}. These three wait for each other for ever.", red(g.name(d.circle, " > ")), g.name(d.circle[0]));
+    print("\n  The circle: {} > {}. These three wait for each other for ever.", red(g.name(d.circle, " > ")),
+          g.name(d.circle[0]));
     const std::vector<int> ends = topological_order(turned_around(g));
     std::vector<int> stuck;
     for (int v = 0; v < g.size(); ++v)
@@ -156,7 +177,8 @@ void jobs() {
     for (int v = 0; v < g.size(); ++v) {
         std::vector<int> inputs;
         for (const Arrow& a : needs.from(v)) inputs.push_back(a.to);
-        print("    {:9s} {:g} min   {}", g.name(v), minutes[v], inputs.empty() ? "needs nothing" : "needs " + g.name(inputs, ", "));
+        print("    {:9s} {:g} min   {}", g.name(v), minutes[v],
+              inputs.empty() ? "needs nothing" : "needs " + g.name(inputs, ", "));
     }
     print("\n  First an order. Count for every job how many inputs are missing. Take a job with 0, again and again:\n");
     std::string line = f("    {:14s}", "take");
@@ -164,7 +186,8 @@ void jobs() {
     print("{}", line);
     const auto show = [&](const std::string& taken, const std::vector<bool>& done) {
         std::string l = f("    {:14s}", taken);
-        for (int v = 0; v < g.size(); ++v) l += done[v] ? dim(f(" {:>8s}", "·")) : waits[v] == 0 ? green(f(" {:>8d}", 0)) : f(" {:>8d}", waits[v]);
+        for (int v = 0; v < g.size(); ++v)
+            l += done[v] ? dim(f(" {:>8s}", "·")) : waits[v] == 0 ? green(f(" {:>8d}", 0)) : f(" {:>8d}", waits[v]);
         print("{}", l);
     };
     std::vector<bool> done(g.size(), false);
@@ -180,16 +203,19 @@ void jobs() {
         for (int v = 0; v < g.size(); ++v) {
             const bool critical = std::find(p.critical.begin(), p.critical.end(), v) != p.critical.end();
             const std::string bar_text = repeat("█", static_cast<long long>(4 * m[v]));
-            print("    {:9s} {}{}  {:g} to {:g}", g.name(v), repeat(" ", static_cast<long long>(4 * p.start[v])), critical ? red(bar_text) : blue(bar_text), p.start[v], p.finish[v]);
+            print("    {:9s} {}{}  {:g} to {:g}", g.name(v), repeat(" ", static_cast<long long>(4 * p.start[v])),
+                  critical ? red(bar_text) : blue(bar_text), p.start[v], p.finish[v]);
         }
         return p;
     };
     const Plan p = chart(minutes);
-    print("\n  {} minutes. The red jobs form a chain in which nobody can start earlier: the critical path.", green(f("{:g}", p.total)));
+    print("\n  {} minutes. The red jobs form a chain in which nobody can start earlier: the critical path.",
+          green(f("{:g}", p.total)));
     print("  A faster lint job changes nothing. And a faster test job?\n");
     minutes[3] = 2;
     const Plan q = chart(minutes);
-    print("\n  4 minutes less for the tests, but only {:g} minutes less for the build: now another chain is critical.", p.total - q.total);
+    print("\n  4 minutes less for the tests, but only {:g} minutes less for the build: now another chain is critical.",
+          p.total - q.total);
 }
 
 // ---------------------------------------------------------------- step 6
@@ -210,7 +236,9 @@ void ways(const Graph& g, bool own_map) {
             std::string line = f("    {:7s}", g.name(v));
             for (int u = 0; u < g.size(); ++u) {
                 const std::string word = s.best(u) == NO_WAY ? "-" : f("{:g}", s.best(u));
-                line += u == v ? green(f("{:>7s}", word + "!")) : s.done(u) ? dim(f("{:>7s}", word)) : f("{:>7s}", word);
+                line += u == v      ? green(f("{:>7s}", word + "!"))
+                        : s.done(u) ? dim(f("{:>7s}", word))
+                                    : f("{:>7s}", word);
             }
             print("{}", line);
             if (v == to) break;
@@ -218,12 +246,15 @@ void ways(const Graph& g, bool own_map) {
         print("\n    way: {}   {:g} minutes, {} places looked at", green(g.name(s.path(to), " > ")), s.best(to), taken);
         return s.best(to);
     };
-    print("STEP 6: {} again, now with minutes. What is the fastest way from {} to T?\n", own_map ? "your road map" : "the road map", g.name(from));
+    print("STEP 6: {} again, now with minutes. What is the fastest way from {} to T?\n",
+          own_map ? "your road map" : "the road map", g.name(from));
     for (int v = 0; v < g.size(); ++v)
         for (const Arrow& a : g.from(v)) {
             const auto& back = g.from(a.to);
-            const bool both_ways = std::any_of(back.begin(), back.end(), [&](const Arrow& b) { return b.to == v && b.cost == a.cost; });
-            if (!both_ways || v < a.to) out("    {}{}{} {:g} min", g.name(v), both_ways ? "-" : ">", g.name(a.to), a.cost);
+            const bool both_ways =
+                std::any_of(back.begin(), back.end(), [&](const Arrow& b) { return b.to == v && b.cost == a.cost; });
+            if (!both_ways || v < a.to)
+                out("    {}{}{} {:g} min", g.name(v), both_ways ? "-" : ">", g.name(a.to), a.cost);
         }
     print();
     guess("find a way with your eyes and add up its minutes.");
@@ -243,7 +274,8 @@ void ways(const Graph& g, bool own_map) {
     const std::vector<double> h = straight_line_to_t();
     std::string line = "    kilometres to T in a straight line:";
     for (int v = 0; v < g.size(); ++v) line += f("  {} {:g}", g.name(v), h[v]);
-    print("  A*: no road is faster than 1 km per minute, so the straight line tells how long it takes AT LEAST.\n{}", line);
+    print("  A*: no road is faster than 1 km per minute, so the straight line tells how long it takes AT LEAST.\n{}",
+          line);
     print("  Take the place with the smallest \"minutes so far + kilometres left\":\n");
     search(h);
     print("    E was never taken: 2 minutes so far + 10 km left = 12, and the whole way takes only 10.");
@@ -268,9 +300,12 @@ void words(const std::string& text) {
         for (const std::string& w : m.found(s)) found += w + " ";
         const std::string letter(1, c);
         const bool plain = static_cast<unsigned char>(c) < 128;  // é is two bytes, and the machine reads bytes
-        print("    {:8s} {:10s} {:10s} {}", plain ? letter : "byte " + hex(letter), "\"" + m.text(s) + "\"", tree ? "" : "jumped", green(found));
+        print("    {:8s} {:10s} {:10s} {}", plain ? letter : "byte " + hex(letter), "\"" + m.text(s) + "\"",
+              tree ? "" : "jumped", green(found));
     }
-    print("\n  \"cab\" + c: no word begins with \"cabc\", but \"abc\" is a word. So the machine jumps to the state \"abc\"");
+    print(
+        "\n  \"cab\" + c: no word begins with \"cabc\", but \"abc\" is a word. So the machine jumps to the state "
+        "\"abc\"");
     print("  and has found it. It never goes back in the text, even with 20,000 words.");
 }
 

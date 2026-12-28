@@ -40,7 +40,8 @@ std::string on_a_line(const std::vector<double>& moments, double until, int widt
 }
 
 /// Share of the numbers for which `wanted` is true.
-template <class F> double share_of(const std::vector<double>& v, F wanted) {
+template <class F>
+double share_of(const std::vector<double>& v, F wanted) {
     return static_cast<double>(std::count_if(v.begin(), v.end(), wanted)) / static_cast<double>(v.size());
 }
 
@@ -48,17 +49,23 @@ void which_row_is_random(Random& rng) {
     print("STEP 1: requests during one minute, 30 in each row (a digit = several at almost the same moment).");
     print("  One row is random. The other one only looks random.\n");
     std::vector<double> random, even;
-    for (int i = 0; i < 30; ++i) random.push_back(rng.uniform(0, 60)), even.push_back(2 * (i + rng.uniform(0.15, 0.85)));
+    for (int i = 0; i < 30; ++i) {
+        random.push_back(rng.uniform(0, 60));
+        even.push_back(2 * (i + rng.uniform(0.15, 0.85)));
+    }
     print("  A  {}", blue(on_a_line(random, 60, 84)));
     print("  B  {}", green(on_a_line(even, 60, 84)));
     print("\n  Which one is random?");
     pause("\n  [Enter] ");
-    print("\n  {}. Real chance makes crowds and holes. Row B was made with one request in every 2 seconds.", bold("Row A"));
+    print("\n  {}. Real chance makes crowds and holes. Row B was made with one request in every 2 seconds.",
+          bold("Row A"));
     std::vector<double> gaps;
     for (int i = 0; i < 200000; ++i) gaps.push_back(rng.expovariate(1));
     print("\n  200,000 gaps between random arrivals, one per second on average:");
-    print("    shorter than half a second   {:>5.1%}   (formula 1 − e^−0.5 = {:.1%})", share_of(gaps, [](double g) { return g < 0.5; }), 1 - nothing_comes(1, 0.5));
-    print("    longer than three seconds    {:>5.1%}   (formula e^−3 = {:.1%})", share_of(gaps, [](double g) { return g > 3; }), nothing_comes(1, 3));
+    print("    shorter than half a second   {:>5.1%}   (formula 1 − e^−0.5 = {:.1%})",
+          share_of(gaps, [](double g) { return g < 0.5; }), 1 - nothing_comes(1, 0.5));
+    print("    longer than three seconds    {:>5.1%}   (formula e^−3 = {:.1%})",
+          share_of(gaps, [](double g) { return g > 3; }), nothing_comes(1, 3));
 }
 
 void a_value_expires(Random& rng) {
@@ -69,11 +76,14 @@ void a_value_expires(Random& rng) {
     std::vector<double> queries, rare;
     for (int i = 0; i < 200000; ++i) rare.push_back(1 + static_cast<double>(arrivals(rng, 1, 0.2).size()));
     for (int i = 0; i < 20000; ++i) {
-        queries.push_back(1 + static_cast<double>(arrivals(rng, 2000, 0.2).size()));  // the first miss and everybody after it
+        queries.push_back(
+            1 + static_cast<double>(arrivals(rng, 2000, 0.2).size()));  // the first miss and everybody after it
         if (i < 5) print("  expiry {}: {:>4.0f} queries  {}", i + 1, queries.back(), red(bar(queries.back(), 500, 50)));
     }
-    print("\n  20,000 expiries: {} queries on average, ± {:.1f}. The formula: 1 + 2,000 × 0.2 = {}, ± √400 = 20.", bold(f("{:.1f}", average(queries))), std_dev(queries), bold("401"));
-    print("  A key that is read once per second is different: a second query comes in only {:.1%} of the expiries", share_of(rare, [](double n) { return n > 1; }));
+    print("\n  20,000 expiries: {} queries on average, ± {:.1f}. The formula: 1 + 2,000 × 0.2 = {}, ± √400 = 20.",
+          bold(f("{:.1f}", average(queries))), std_dev(queries), bold("401"));
+    print("  A key that is read once per second is different: a second query comes in only {:.1%} of the expiries",
+          share_of(rare, [](double n) { return n > 1; }));
     print("  (1 − e^−0.2 = {:.1%}).", 1 - nothing_comes(1, 0.2));
 }
 
@@ -81,7 +91,8 @@ void a_random_byte(Random& rng) {
     print("STEP 3: a file of 16 KB in four chunks. The average chunk has 4 KB. You change one random byte, and");
     print("  its chunk must be uploaded again. How many KB is that on average?\n");
     const std::vector<double> size = {2, 2, 2, 10};
-    print("  {}{}{}{}   4 letters = 1 KB", blue("AAAAAAAA"), green("BBBBBBBB"), blue("CCCCCCCC"), yellow(repeat("D", 40)));
+    print("  {}{}{}{}   4 letters = 1 KB", blue("AAAAAAAA"), green("BBBBBBBB"), blue("CCCCCCCC"),
+          yellow(repeat("D", 40)));
     pause("\n  [Enter] ");
     std::vector<int> hit(4, 0);
     double uploaded = 0;
@@ -90,12 +101,15 @@ void a_random_byte(Random& rng) {
         double at = rng.uniform(0, 16);
         std::size_t chunk = 0;
         while (at >= size[chunk]) at -= size[chunk++];
-        ++hit[chunk], uploaded += size[chunk];
+        ++hit[chunk];
+        uploaded += size[chunk];
     }
     print("\n  {:,} edits at random places:\n", edits);
     for (std::size_t c = 0; c < 4; ++c)
-        print("  chunk {}  {:>2.0f} KB   hit by {:>5.1%} of the edits  {}", static_cast<char>('A' + c), size[c], static_cast<double>(hit[c]) / edits, bar(hit[c], edits, 50));
-    print("\n  Uploaded per edit: {} KB. Every KB \"votes\" for the size of its chunk: (4 + 4 + 4 + 100) / 16 = {}.", bold(f("{:.2f}", uploaded / edits)), bold("7"));
+        print("  chunk {}  {:>2.0f} KB   hit by {:>5.1%} of the edits  {}", static_cast<char>('A' + c), size[c],
+              static_cast<double>(hit[c]) / edits, bar(hit[c], edits, 50));
+    print("\n  Uploaded per edit: {} KB. Every KB \"votes\" for the size of its chunk: (4 + 4 + 4 + 100) / 16 = {}.",
+          bold(f("{:.2f}", uploaded / edits)), bold("7"));
     print("  There is only one large chunk, but it is hard to miss.");
 }
 
@@ -108,7 +122,11 @@ void a_cache(Random& rng) {
         const auto at = static_cast<std::size_t>(4 * t);
         const bool hit = t < fresh_until;
         marks[at] = hit ? 'h' : 'M';
-        if (!hit) fresh_until = t + 5, std::fill_n(life.begin() + static_cast<std::ptrdiff_t>(at), std::min<std::size_t>(20, life.size() - at), '=');
+        if (!hit) {
+            fresh_until = t + 5;
+            std::fill_n(life.begin() + static_cast<std::ptrdiff_t>(at), std::min<std::size_t>(20, life.size() - at),
+                        '=');
+        }
     }
     print("  {}   M = miss, h = hit", marks);
     print("  {}   = a fresh copy is there", green(life));
@@ -117,17 +135,21 @@ void a_cache(Random& rng) {
     print("  On average a cycle has 1 miss and (rate × time to live) hits. Which share of the requests are");
     print("  hits if one request comes per second and a copy lives for 10 seconds?");
     pause("\n  [Enter] ");
-    print("\n  {:>10s} {:>10s} {:>14s} {:>11s} {:>14s}", "rate", "lives for", "per lifetime", "simulated", "x / (1 + x)");
+    print("\n  {:>10s} {:>10s} {:>14s} {:>11s} {:>14s}", "rate", "lives for", "per lifetime", "simulated",
+          "x / (1 + x)");
     for (const auto& [rate, ttl] : {std::pair{0.5, 5.0}, {1.0, 10.0}, {0.1, 10.0}, {1.0, 100.0}}) {
         const std::vector<double> moments = arrivals(rng, rate, 400000 / rate);
-        print("  {:>6g} / s {:>8g} s {:>14g} {:>11.1%} {:>14.1%}  {}", rate, ttl, rate * ttl, ttl_cache(moments, ttl).hit_ratio(), ttl_hit_ratio(rate, ttl), green(bar(ttl_hit_ratio(rate, ttl), 1, 25)));
+        print("  {:>6g} / s {:>8g} s {:>14g} {:>11.1%} {:>14.1%}  {}", rate, ttl, rate * ttl,
+              ttl_cache(moments, ttl).hit_ratio(), ttl_hit_ratio(rate, ttl),
+              green(bar(ttl_hit_ratio(rate, ttl), 1, 25)));
     }
     print("\n  Only the number of requests per lifetime matters. Ten caches that share the traffic see a tenth");
     print("  of it each: row 2 becomes row 3.");
 }
 
 void walks(Random& rng) {
-    print("STEP 5: a value goes up or down by 1, like a coin. Three walks of 8,000 steps, drawn one above the other:\n");
+    print(
+        "STEP 5: a value goes up or down by 1, like a coin. Three walks of 8,000 steps, drawn one above the other:\n");
     for (int k = 0; k < 3; ++k) {
         std::vector<double> path;
         int at = 0;
@@ -173,7 +195,8 @@ void an_alert(Random& rng) {
             while (at > 0 && at < w) at += rng.random() < 0.5 ? 1 : -1;
             alerts += at == w;
         }
-        print("  {:>4d} {:>16.0f} {:>10.0f}  {}", w, 1000.0 * alerts / trials, 1000 * reaches_top(1, w), red(bar(reaches_top(1, w), 1, 50)));
+        print("  {:>4d} {:>16.0f} {:>10.0f}  {}", w, 1000.0 * alerts / trials, 1000 * reaches_top(1, w),
+              red(bar(reaches_top(1, w), 1, 50)));
     }
     print("\n  With w = 1 every crossing is an alert. With \"on at +10, off at the line\" one in ten is left.");
 }
@@ -184,17 +207,22 @@ void fast_or_slow(Random& rng) {
     const Table table = {{0.9, 0.1}, {0.3, 0.7}};
     std::vector<double> a = {1, 0}, b = {0, 1};
     int fast = 1000;
-    print("  {:>6s} | {:>26s} {:>10s} | {:>26s} {:>10s} | {:>14s}", "", "all start fast: average", "from 750", "all start slow: average", "from 750", "one simulation");
+    print("  {:>6s} | {:>26s} {:>10s} | {:>26s} {:>10s} | {:>14s}", "", "all start fast: average", "from 750",
+          "all start slow: average", "from 750", "one simulation");
     for (int second = 0; second <= 12; ++second) {
-        if (second <= 6 || second == 12) print("  {:>6d} | {:>26.1f} {:>+10.1f} | {:>26.1f} {:>+10.1f} | {:>14d}", second, 1000 * a[0], 1000 * a[0] - 750, 1000 * b[0], 1000 * b[0] - 750, fast);
+        if (second <= 6 || second == 12)
+            print("  {:>6d} | {:>26.1f} {:>+10.1f} | {:>26.1f} {:>+10.1f} | {:>14d}", second, 1000 * a[0],
+                  1000 * a[0] - 750, 1000 * b[0], 1000 * b[0] - 750, fast);
         if (second == 6) print("  {:>6s} |", "...");
-        a = next_shares(a, table), b = next_shares(b, table);
+        a = next_shares(a, table);
+        b = next_shares(b, table);
         int next = 0;
         for (int i = 0; i < 1000; ++i) next += rng.random() < (i < fast ? 0.9 : 0.3);
         fast = next;
     }
     print("\n  In each second the distance from 750 becomes 0.6 times as large (1 − 0.1 − 0.3), from both sides.");
-    print("  The servers forget how they started. (One simulation varies by about ± {:.0f} around the average.)", std::sqrt(1000 * 0.75 * 0.25));
+    print("  The servers forget how they started. (One simulation varies by about ± {:.0f} around the average.)",
+          std::sqrt(1000 * 0.75 * 0.25));
     print("  At 750 the flows are equal: 750 × 0.1 = 75 become slow, 250 × 0.3 = 75 become fast.");
 }
 
@@ -202,7 +230,8 @@ void dead_keys(Random& rng) {
     print("STEP 8: a store holds 5,000 keys. 5 more of them die per second. The store looks at 200 random keys");
     print("  per second and deletes the dead ones. Do the dead keys pile up?");
     pause("\n  [Enter] ");
-    print("\n  {:>7s} | {:>12s} {:>10s} {:>10s} | {:>12s} {:>10s} {:>10s}", "second", "dead keys", "new", "deleted", "dead keys", "new", "deleted");
+    print("\n  {:>7s} | {:>12s} {:>10s} {:>10s} | {:>12s} {:>10s} {:>10s}", "second", "dead keys", "new", "deleted",
+          "dead keys", "new", "deleted");
     int low = 0, high = 500;
     const auto one_second = [&](int dead) {
         int deleted = 0;
@@ -211,10 +240,14 @@ void dead_keys(Random& rng) {
     };
     for (int second = 0; second <= 200; ++second) {
         const int from_low = one_second(low), from_high = one_second(high);
-        if (second % 25 == 0) print("  {:>7d} | {:>12d} {:>10d} {:>10d} | {:>12d} {:>10d} {:>10d}", second, low, 5, from_low, high, 5, from_high);
-        low += 5 - from_low, high += 5 - from_high;
+        if (second % 25 == 0)
+            print("  {:>7d} | {:>12d} {:>10d} {:>10d} | {:>12d} {:>10d} {:>10d}", second, low, 5, from_low, high, 5,
+                  from_high);
+        low += 5 - from_low;
+        high += 5 - from_high;
     }
-    print("\n  Both starts end near {}. There 200 looks × 125 / 5,000 = 5 dead keys are found per second,", bold("125"));
+    print("\n  Both starts end near {}. There 200 looks × 125 / 5,000 = 5 dead keys are found per second,",
+          bold("125"));
     print("  as many as die. Flow in equals flow out.");
 }
 
@@ -232,7 +265,9 @@ void a_surfer(Random& rng) {
         ++visits[static_cast<std::size_t>(page)];
     }
     print("\n  {:>6s} {:>22s} {:>14s}", "page", f("{:,} clicks", clicks), "flow in = out");
-    for (std::size_t i = 0; i < 4; ++i) print("  {:>6} {:>22.1%} {:>14.1%}  {}", static_cast<char>('A' + i), static_cast<double>(visits[i]) / clicks, rule[i], blue(bar(rule[i], 0.4, 40)));
+    for (std::size_t i = 0; i < 4; ++i)
+        print("  {:>6} {:>22.1%} {:>14.1%}  {}", static_cast<char>('A' + i), static_cast<double>(visits[i]) / clicks,
+              rule[i], blue(bar(rule[i], 0.4, 40)));
     print("\n  Three pages link to C. Only one links to A, but it is C, and C sends all of its visitors there.");
 }
 
@@ -243,7 +278,8 @@ void a_rumour(Random& rng) {
     print();
     const std::vector<int> count = rumour(rng, 1000);
     for (std::size_t r = 0; r < count.size(); ++r)
-        print("  round {:>2d} {:>6,}  {}{}", r, count[r], green(bar(count[r], 1000, 60)), count[r] > 985 && count[r] < 1000 ? red(f("  {} left", 1000 - count[r])) : "");
+        print("  round {:>2d} {:>6,}  {}{}", r, count[r], green(bar(count[r], 1000, 60)),
+              count[r] > 985 && count[r] < 1000 ? red(f("  {} left", 1000 - count[r])) : "");
     double rounds = 0;
     for (int k = 0; k < 2000; ++k) rounds += static_cast<double>(rumour(rng, 1000).size() - 1) / 2000;
     print("\n  At first the number doubles: log₂ 1,000 ≈ 10 rounds. At the end each round misses about 37% of the");
@@ -258,7 +294,10 @@ void a_tipping_point() {
     RetryLoop careful;
     careful.budget = 0.1;
     print("  {:>16s} {:>10s} {:>12s}", "calls arriving", "too late", "calls sent");
-    for (const double x : {75.0, 85.0, 90.0, 93.0, 94.0, 96.0, 100.0}) print("  {:>16.0f} {:>10.1%} {:>12.1f}   {}", x, loop.too_late(x), loop.created(x, 70), loop.created(x, 70) < x ? green("less than before: the load falls") : red("more than before: the load grows"));
+    for (const double x : {75.0, 85.0, 90.0, 93.0, 94.0, 96.0, 100.0})
+        print("  {:>16.0f} {:>10.1%} {:>12.1f}   {}", x, loop.too_late(x), loop.created(x, 70),
+              loop.created(x, 70) < x ? green("less than before: the load falls")
+                                      : red("more than before: the load grows"));
     print("\n  Now follow the load. A short pause pushes it up. Does it come back?");
     pause("\n  [Enter] ");
     const auto follow = [](const RetryLoop& l, double x) {
@@ -273,7 +312,10 @@ void a_tipping_point() {
     print("\n  start at  92: {}", green(follow(loop, 92)));
     print("  start at  94: {}", red(follow(loop, 94)));
     const std::vector<double> balance = loop.balances(70);
-    print("\n  Three loads create exactly themselves: {:.0f} (good and stable), {:.0f} (the tipping point) and {:.0f} (stable", balance[0], balance[1], balance[2]);
+    print(
+        "\n  Three loads create exactly themselves: {:.0f} (good and stable), {:.0f} (the tipping point) and {:.0f} "
+        "(stable",
+        balance[0], balance[1], balance[2]);
     print("  too, but every answer is too late). With at most one retry per ten new calls only the good one is left:");
     print("\n  start at 200: {}", green(follow(careful, 200)));
 }
@@ -285,16 +327,26 @@ int main(int argc, char** argv) {
     const i64 seed = args.integer("--seed", 1, "another seed gives other random numbers");
     args.done();
     Random rng(seed);
-    which_row_is_random(rng), next_step();
-    a_value_expires(rng), next_step();
-    a_random_byte(rng), next_step();
-    a_cache(rng), next_step();
-    walks(rng), next_step();
-    an_alert(rng), next_step();
-    fast_or_slow(rng), next_step();
-    dead_keys(rng), next_step();
-    a_surfer(rng), next_step();
-    a_rumour(rng), next_step();
+    which_row_is_random(rng);
+    next_step();
+    a_value_expires(rng);
+    next_step();
+    a_random_byte(rng);
+    next_step();
+    a_cache(rng);
+    next_step();
+    walks(rng);
+    next_step();
+    an_alert(rng);
+    next_step();
+    fast_or_slow(rng);
+    next_step();
+    dead_keys(rng);
+    next_step();
+    a_surfer(rng);
+    next_step();
+    a_rumour(rng);
+    next_step();
     a_tipping_point();
     print("\nNow read \"Feedback, growth and epidemics\" in stochastic/README.md again and explain it to someone.");
 }

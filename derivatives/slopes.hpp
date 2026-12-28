@@ -58,15 +58,20 @@ inline const std::vector<Curve>& curves() {
     static const std::vector<Curve> all = {
         {"square", "x²", "2x", [](double x) { return x * x; }, [](double x) { return 2 * x; }},
         {"cube", "x³", "3x²", [](double x) { return x * x * x; }, [](double x) { return 3 * x * x; }},
-        {"root", "√x", "1 / (2√x)", [](double x) { return std::sqrt(x); }, [](double x) { return 1 / (2 * std::sqrt(x)); }},
+        {"root", "√x", "1 / (2√x)", [](double x) { return std::sqrt(x); },
+         [](double x) { return 1 / (2 * std::sqrt(x)); }},
         {"reciprocal", "1/x", "−1/x²", [](double x) { return 1 / x; }, [](double x) { return -1 / (x * x); }},
         {"exp", "e^x", "e^x", [](double x) { return std::exp(x); }, [](double x) { return std::exp(x); }},
         {"log", "ln x", "1/x", [](double x) { return std::log(x); }, [](double x) { return 1 / x; }},
-        {"sigmoid", "a = 1 / (1 + e^(−x))", "a(1 − a)", sigmoid, [](double x) { return sigmoid(x) * (1 - sigmoid(x)); }},
-        {"tanh", "a = tanh x", "1 − a²", [](double x) { return std::tanh(x); }, [](double x) { return 1 - std::tanh(x) * std::tanh(x); }},
+        {"sigmoid", "a = 1 / (1 + e^(−x))", "a(1 − a)", sigmoid,
+         [](double x) { return sigmoid(x) * (1 - sigmoid(x)); }},
+        {"tanh", "a = tanh x", "1 − a²", [](double x) { return std::tanh(x); },
+         [](double x) { return 1 - std::tanh(x) * std::tanh(x); }},
         {"logsigmoid", "ln σ(x)", "1 − σ(x) = σ(−x)", log_sigmoid, [](double x) { return sigmoid(-x); }},
-        {"silu", "x·σ(x)", "σ + x·σ(1 − σ)", [](double x) { return x * sigmoid(x); }, [](double x) { return sigmoid(x) + x * sigmoid(x) * (1 - sigmoid(x)); }},
-        {"relu", "max(0, x)", "1 if x > 0, else 0", [](double x) { return x > 0 ? x : 0.0; }, [](double x) { return x > 0 ? 1.0 : 0.0; }}};
+        {"silu", "x·σ(x)", "σ + x·σ(1 − σ)", [](double x) { return x * sigmoid(x); },
+         [](double x) { return sigmoid(x) + x * sigmoid(x) * (1 - sigmoid(x)); }},
+        {"relu", "max(0, x)", "1 if x > 0, else 0", [](double x) { return x > 0 ? x : 0.0; },
+         [](double x) { return x > 0 ? 1.0 : 0.0; }}};
     return all;
 }
 inline const Curve& curve(std::string_view name) {

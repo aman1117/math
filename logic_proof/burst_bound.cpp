@@ -38,7 +38,8 @@ int main(int argc, char** argv) {
     args.done();
     const double bound = static_cast<double>(burst) + rate * window;
     if (burst < 1 || !(rate > 0) || !(window > 0) || !(bound <= 1e6)) {
-        print("--burst must be at least 1, --rate and --window more than 0, and burst + rate × window at most 1,000,000");
+        print(
+            "--burst must be at least 1, --rate and --window more than 0, and burst + rate × window at most 1,000,000");
         return 2;
     }
     const TokenBucket bucket{static_cast<double>(burst), rate};
@@ -46,8 +47,10 @@ int main(int argc, char** argv) {
     print("The bucket holds at most {} tokens and gets {:g} per second. A request takes one token.\n", burst, rate);
     print("How many requests can get through in {:g} s?", window);
     print("  1. When the {:g} s begin, there are at most {} tokens in the bucket.", window, bold(f("{}", burst)));
-    print("  2. During the {:g} s at most {:g} × {:g} = {} new tokens arrive.", window, rate, window, bold(exact(rate * window)));
-    print("  3. Every request takes one token, so at most {} + {} = {} get through.\n", burst, exact(rate * window), green(exact(bound)));
+    print("  2. During the {:g} s at most {:g} × {:g} = {} new tokens arrive.", window, rate, window,
+          bold(exact(rate * window)));
+    print("  3. Every request takes one token, so at most {} + {} = {} get through.\n", burst, exact(rate * window),
+          green(exact(bound)));
 
     // Ordinary and extreme traffic, long enough for about 200 windows (fewer for a very large limiter).
     Random rng(seed);
@@ -64,18 +67,24 @@ int main(int argc, char** argv) {
 
     print("{:34s} {:>12s} {:>13s} {:>22s}", "traffic", "sent per s", "let through", f("most in any {:g} s", window));
     const std::vector<std::pair<std::string, const std::vector<double>*>> kinds = {
-        {"steady, exactly the rate", &steady}, {"steady, twice the rate", &fast}, {"random, twice the rate", &random}, {"a full bucket in every wave", &waves}, {"the attack", &attack}};
+        {"steady, exactly the rate", &steady},
+        {"steady, twice the rate", &fast},
+        {"random, twice the rate", &random},
+        {"a full bucket in every wave", &waves},
+        {"the attack", &attack}};
     for (const auto& [name, sent] : kinds) {
         const std::vector<double> in = let_through(bucket, *sent);
         const int most = most_in_a_window(in, window);
         const double seconds = sent == &attack ? window : end;
-        print("{:34s} {:>12.4g} {:>13,d} {:>10d}  {}", name, static_cast<double>(sent->size()) / seconds, in.size(), most, bar(most, bound, 24, "█", "░"));
+        print("{:34s} {:>12.4g} {:>13,d} {:>10d}  {}", name, static_cast<double>(sent->size()) / seconds, in.size(),
+              most, bar(most, bound, 24, "█", "░"));
     }
     print("{:34s} {:>12s} {:>13s} {:>10s}\n", "the bound", "", "", exact(bound));
     const int reached = most_in_a_window(let_through(bucket, attack), window);
     print("Nobody gets more than the bound.");
     if (reached == static_cast<int>(bound + 1e-9)) {
-        print("The attack reaches it{}, so {} is exactly the worst case:", reached < bound ? " (as far as whole requests can)" : "", green(f("{}", reached)));
+        print("The attack reaches it{}, so {} is exactly the worst case:",
+              reached < bound ? " (as far as whole requests can)" : "", green(f("{}", reached)));
         print("the bound is {}.", bold("tight"));
     }
     print("\nThe attack, request by request:");
@@ -85,6 +94,8 @@ int main(int argc, char** argv) {
         const double before = std::min(b.size, b.tokens + (attack[i] - b.last) * b.rate);
         const bool in = b.allow(attack[i]);
         if (n > 12 && i == 3) print("    ...");
-        if (n <= 12 || i < 3 || i + 4 > n) print("  at {:>6.3f} s   tokens: {:>4s}   {}", attack[i], before < 1e4 ? f("{:.4g}", before) : f("{:.0f}", before), in ? green("in") : red("refused"));
+        if (n <= 12 || i < 3 || i + 4 > n)
+            print("  at {:>6.3f} s   tokens: {:>4s}   {}", attack[i],
+                  before < 1e4 ? f("{:.4g}", before) : f("{:.0f}", before), in ? green("in") : red("refused"));
     }
 }

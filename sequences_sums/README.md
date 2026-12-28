@@ -22,7 +22,9 @@ $0.2^3 = 0.008$ and $\sum_{k=1}^{4} k = 10$ make sense to you, you are ready.
 | [Harmonic sums](#harmonic-sums) | How can a cache for 1% of the products answer 62% of the views? |
 | [Recurrences and fixed points](#recurrences-and-fixed-points) | The next value is made from the last one. Where does that end? |
 | [Differences and running totals](#differences-and-running-totals) | How many requests came between two moments, with one subtraction? |
-| [Monotone sequences and limits](#monotone-sequences-and-limits) | What can you do with a number that only goes up? And what does "approaches" mean? |
+| ★ [Monotone sequences and limits](#monotone-sequences-and-limits) | What can you do with a number that only goes up? And what does "approaches" mean? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

@@ -21,14 +21,16 @@ and which guess matters most.
 
 | Lesson | The question it answers |
 |---|---|
-| [Units and conversions](#units-and-conversions) | How long does it take to copy 300 GB at 60 Mbit/s? |
-| [Rates: amount, time and rate](#rates-amount-time-and-rate) | A cable becomes ten times as fast. Does the data arrive ten times earlier? |
-| [Ratios and amplification](#ratios-and-amplification) | How can saving 16 kB write 7.8 MB to disk? |
-| [Peaks, averages and headroom](#peaks-averages-and-headroom) | Six servers can carry the average load. How many do you buy? |
-| [Cost models](#cost-models) | What do a million tokens cost on a rented GPU? |
+| ★ [Units and conversions](#units-and-conversions) | How long does it take to copy 300 GB at 60 Mbit/s? |
+| ★ [Rates: amount, time and rate](#rates-amount-time-and-rate) | A cable becomes ten times as fast. Does the data arrive ten times earlier? |
+| ★ [Ratios and amplification](#ratios-and-amplification) | How can saving 16 kB write 7.8 MB to disk? |
+| ★ [Peaks, averages and headroom](#peaks-averages-and-headroom) | Six servers can carry the average load. How many do you buy? |
+| ★ [Cost models](#cost-models) | What do a million tokens cost on a rented GPU? |
 | [Budgets: splitting a total](#budgets-splitting-a-total) | Ten calls of 30 ms each: do they fit into 200 ms? |
-| [Rounding, significant digits and error](#rounding-significant-digits-and-error) | A day does not have 100,000 seconds. When does that matter? |
+| ★ [Rounding, significant digits and error](#rounding-significant-digits-and-error) | A day does not have 100,000 seconds. When does that matter? |
 | [Fermi estimates](#fermi-estimates) | How large is the network of a video site, from two numbers? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

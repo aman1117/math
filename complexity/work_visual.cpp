@@ -34,7 +34,10 @@ void loops() {
     int runs = 0;
     for (int click = 1; click <= 3; ++click) {
         out("  click {}  ", click);
-        for (int user = 1; user <= 4; ++user) ++runs, out("■ ");
+        for (int user = 1; user <= 4; ++user) {
+            ++runs;
+            out("■ ");
+        }
         print("{}", click == 2 ? "      a loop INSIDE a loop: 3 rows of 4" : "");
     }
     print("  3 × 4 = {} comparisons: every click with every user\n", bold(f("{}", runs)));
@@ -43,7 +46,10 @@ void loops() {
     runs = 0;
     for (int round = 1; round <= 4; ++round) {
         out("  round {}  ", round);
-        for (int step = 1; step <= round; ++step) ++runs, out("■ ");
+        for (int step = 1; step <= round; ++step) {
+            ++runs;
+            out("■ ");
+        }
         print("{}", round == 2 ? "          the inner loop GROWS: a staircase" : "");
     }
     print("  1 + 2 + 3 + 4 = {} steps: half of a 4 × 5 rectangle", bold(f("{}", runs)));
@@ -57,7 +63,10 @@ void two_plans() {
     print("  {:>10s} {:>14s} {:>12s}", "n", "plan A", "plan B");
     for (const double n : {4.0, 10.0, 50.0, 100.0, 200.0, 1000.0, 10000.0}) {
         const double a = compare_all(n), b = hash_and_look_up(n);
-        print("  {:>10,.0f} {:>14,.0f} {:>12,.0f}   {}", n, a, b, a < b ? blue(f("A is {:g} times cheaper", b / a)) : a > b ? green(f("B is {:g} times cheaper", a / b)) : bold("equal"));
+        print("  {:>10,.0f} {:>14,.0f} {:>12,.0f}   {}", n, a, b,
+              a < b   ? blue(f("A is {:g} times cheaper", b / a))
+              : a > b ? green(f("B is {:g} times cheaper", a / b))
+                      : bold("equal"));
     }
     print("\n  For small n the price of one step decides, for large n the growth. Go from 100 to 200:");
     print("  A costs 4 times as much, B only 2 times. That is what O(n²) and O(n) say, and all they say.");
@@ -72,15 +81,19 @@ void halving(i64 x) {
         const Look& l = looks[k];
         out("  look {} ", k + 1);
         for (int i = 0; i < 15; ++i)
-            out("{}", i < l.from || i >= l.to ? dim("  · ") : i == l.middle ? yellow(f("[{:>2d}]", sorted[i])) : f(" {:>2d} ", sorted[i]));
+            out("{}", i < l.from || i >= l.to ? dim("  · ")
+                      : i == l.middle         ? yellow(f("[{:>2d}]", sorted[i]))
+                                              : f(" {:>2d} ", sorted[i]));
         print("  {} is {}", sorted[l.middle], l.too_small ? "too small" : "large enough");
     }
-    print("\n  Found: {}. {} looks for 15 numbers.", at < 15 ? green(f("{}, at position {}", sorted[at], at + 1)) : red("no number is that large"), looks.size());
+    print("\n  Found: {}. {} looks for 15 numbers.",
+          at < 15 ? green(f("{}, at position {}", sorted[at], at + 1)) : red("no number is that large"), looks.size());
     out("  Places where the answer could still be: ");
     for (const Look& l : looks) out("{} → ", l.possible());
     print("1\n");
     print("  Every look cuts the possible places in half. So 4 looks are enough for 15 numbers,");
-    print("  {} for a thousand, {} for a million and {} for 200 million.", looks_needed(1e3), looks_needed(1e6), looks_needed(2e8));
+    print("  {} for a thousand, {} for a million and {} for 200 million.", looks_needed(1e3), looks_needed(1e6),
+          looks_needed(2e8));
 }
 
 void doubling() {
@@ -93,11 +106,13 @@ void doubling() {
     i64 box = 0, total = 0;
     for (std::size_t i = 0; i < steps.size(); ++i) {
         const i64 copies = steps[i] - 1;
-        box += 2 - copies, total += steps[i];
+        box += 2 - copies;
+        total += steps[i];
         const std::string row = ljust(repeat("█", steps[i]) + f(" {}", steps[i]), 26);
         print("  {:>6d} {:>6d}  {} {:>10d}", i + 1, copies, copies ? red(row) : green(row), box);
     }
-    print("\n  {} steps for 17 appends: {:.2f} per append, and never more than 3 on average.", total, static_cast<double>(total) / 17);
+    print("\n  {} steps for 17 appends: {:.2f} per append, and never more than 3 on average.", total,
+          static_cast<double>(total) / 17);
     print("  When an array of size 16 is full, 8 records are new since the last move. They saved");
     print("  2 coins each: 16 coins, exactly enough to copy all 16.");
 }
@@ -112,9 +127,11 @@ void sorting(Random& rng) {
             row += " |";
         }
         row.pop_back();
-        print("  {} {}", ljust(row, 34), r ? f("{} comparisons", s.comparisons[r - 1]) : std::string("8 lists of one number"));
+        print("  {} {}", ljust(row, 34),
+              r ? f("{} comparisons", s.comparisons[r - 1]) : std::string("8 lists of one number"));
     }
-    print("\n  {} comparisons. Three rounds, because 8 = 2 · 2 · 2, and at most 8 comparisons in each:", bold(f("{}", s.total)));
+    print("\n  {} comparisons. Three rounds, because 8 = 2 · 2 · 2, and at most 8 comparisons in each:",
+          bold(f("{}", s.total)));
     print("  never more than n · log2(n) = 24.\n");
     std::vector<double> scores(1000000);
     for (double& x : scores) x = rng.random();
@@ -122,17 +139,21 @@ void sorting(Random& rng) {
     print("  Now a million scores, and only the best 10 are wanted. Keep the best 10 so far in a heap,");
     print("  with the worst of them on top. Almost every new score loses against that one.\n");
     print("    sort everything      {:>12,d} comparisons", merge_sort(scores, false).total);
-    print("    heap of 10           {:>12,d} comparisons: only {} scores ever got into the heap", b.comparisons, b.entered);
+    print("    heap of 10           {:>12,d} comparisons: only {} scores ever got into the heap", b.comparisons,
+          b.entered);
 }
 
 void remembering(const std::string& a, const std::string& b) {
     print("STEP 6: a model writes 6 tokens. For each new one it needs all the tokens before it.\n");
-    const auto two_columns = [](const std::string& left, const std::string& right) { print("  {} {}", ljust(left, 22), right); };
+    const auto two_columns = [](const std::string& left, const std::string& right) {
+        print("  {} {}", ljust(left, 22), right);
+    };
     two_columns("without a cache", "with a cache        ■ goes through the model, · is remembered");
     int again = 0, once = 0;
     for (int t = 1; t <= 6; ++t) {
         two_columns(repeat("■ ", t), dim(repeat("· ", t - 1)) + green("■"));
-        again += t, once += 1;
+        again += t;
+        once += 1;
     }
     two_columns(f("{} tokens", again), f("{} tokens\n", once));
     const auto d = edit_table(a, b);
@@ -161,7 +182,10 @@ void remembering(const std::string& a, const std::string& b) {
 void greedy() {
     const std::vector<Post> posts = {{"A", 6, 10}, {"B", 4, 2}, {"C", 3, 3}};
     print("STEP 7: three reported posts wait for one reviewer. People see a post until it is reviewed.\n");
-    for (const Post& p : posts) print("    {}: {:g} people per minute, {:>2g} minutes to review   → {:.1f} people per minute, per minute of work", p.name, p.views, p.minutes, p.urgency());
+    for (const Post& p : posts)
+        print(
+            "    {}: {:g} people per minute, {:>2g} minutes to review   → {:.1f} people per minute, per minute of work",
+            p.name, p.views, p.minutes, p.urgency());
     print("\n  Before you read on: which post should be first? Here are all orders:\n");
     double best = 1e9;
     std::vector<int> order = {0, 1, 2};
@@ -171,7 +195,9 @@ void greedy() {
         all.push_back({people_reached(o), o[0].name + " " + o[1].name + " " + o[2].name});
         best = std::min(best, all.back().first);
     } while (std::next_permutation(order.begin(), order.end()));
-    for (const auto& [people, name] : all) print("    {}   {:>4g} people  {}", name, people, people == best ? green(bar(people, 160, 40)) + "  the fewest" : bar(people, 160, 40));
+    for (const auto& [people, name] : all)
+        print("    {}   {:>4g} people  {}", name, people,
+              people == best ? green(bar(people, 160, 40)) + "  the fewest" : bar(people, 160, 40));
     print("\n  B, C, A is the order of the last column above. One rule, no search. And it is always right:");
     print("  if two neighbours stand in the other order, swapping them makes it better.");
 }
@@ -181,12 +207,22 @@ void workers(double alone) {
     print("  {:>8s} {:>12s} {:>9s}   {:>30s}", "workers", "minutes", "speed-up", "if each talks to all others");
     for (const int n : {1, 2, 4, 8, 16, 32, 64, 128, 1024}) {
         const double s = speed_up(n, alone), t = speed_up_with_talk(n, alone, 0.001);
-        print("  {:>8,d} {:>12.1f} {:>8.1f}x   {:>6.1f}x {}", n, 100 * alone + (100 - 100 * alone) / n, s, t, t >= 1 ? bar(t, 20, 30) : red("slower than one worker"));
+        print("  {:>8,d} {:>12.1f} {:>8.1f}x   {:>6.1f}x {}", n, 100 * alone + (100 - 100 * alone) / n, s, t,
+              t >= 1 ? bar(t, 20, 30) : red("slower than one worker"));
     }
-    if (alone > 0) print("\n  The {:g} minutes never shrink. So no number of workers makes the job more than {:g} times faster.", 100 * alone, 1 / alone);
+    if (alone > 0)
+        print("\n  The {:g} minutes never shrink. So no number of workers makes the job more than {:g} times faster.",
+              100 * alone, 1 / alone);
     const double best = std::sqrt((1 - alone) / 0.001);
-    if (best >= 2) print("  And if each worker must talk to every other one (6 seconds each time), then more than {:.0f} workers\n  make the job slower again.", best);
-    else print("  And if each worker must talk to every other one (6 seconds each time), then one worker alone is the fastest.");
+    if (best >= 2)
+        print(
+            "  And if each worker must talk to every other one (6 seconds each time), then more than {:.0f} workers\n  "
+            "make the job slower again.",
+            best);
+    else
+        print(
+            "  And if each worker must talk to every other one (6 seconds each time), then one worker alone is the "
+            "fastest.");
 }
 
 }  // namespace
@@ -194,12 +230,16 @@ void workers(double alone) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "Counting work, one step for each lesson.");
     const i64 find = args.integer("--find", 34, "the number to look for in step 3");
-    const std::string a = args.str("--from", "sytem", "first word of step 6"), b = args.str("--to", "system", "second word of step 6");
-    const double alone = std::clamp(args.real("--alone", 0.05, "share of the job in step 8 that cannot be divided (0 to 1)"), 0.0, 1.0);
+    const std::string a = args.str("--from", "sytem", "first word of step 6"),
+                      b = args.str("--to", "system", "second word of step 6");
+    const double alone =
+        std::clamp(args.real("--alone", 0.05, "share of the job in step 8 that cannot be divided (0 to 1)"), 0.0, 1.0);
     args.done();
     for (const std::string& word : {a, b})
-        if (word.size() > 30 || std::any_of(word.begin(), word.end(), [](unsigned char c) { return c < ' ' || c > '~'; })) {
-            eprint("--from and --to: please use at most 30 plain letters (a to z)");  // step 6 prints one column per byte
+        if (word.size() > 30 ||
+            std::any_of(word.begin(), word.end(), [](unsigned char c) { return c < ' ' || c > '~'; })) {
+            eprint(
+                "--from and --to: please use at most 30 plain letters (a to z)");  // step 6 prints one column per byte
             return 2;
         }
     Random rng(1);

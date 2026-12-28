@@ -34,7 +34,8 @@ void next_step() {
 }
 
 /// "  label          3     6     9    12": one line of a table; the disks in `lost` show a red cross.
-void row(const std::string& label, const std::vector<int>& values, const std::vector<int>& lost = {}, const std::vector<int>& rebuilt = {}) {
+void row(const std::string& label, const std::vector<int>& values, const std::vector<int>& lost = {},
+         const std::vector<int>& rebuilt = {}) {
     std::string line = "    " + ljust(label, 14);
     const auto has = [](const std::vector<int>& v, int i) { return std::find(v.begin(), v.end(), i) != v.end(); };
     for (int i = 0; i < static_cast<int>(values.size()); ++i) {
@@ -75,7 +76,8 @@ void ordinary(int a, int b) {
     const int climb = b - a;
     const std::vector<int> disks = {0, 1, 2, 3}, y = {a, b, a + 2 * climb, a + 3 * climb};
     print("STEP 1: two numbers, four disks. Any two disks may die, and both numbers must survive.\n");
-    print("  Read the numbers {} and {} as the heights of a line at x = 0 and x = 1. It climbs {} per step.", a, b, climb);
+    print("  Read the numbers {} and {} as the heights of a line at x = 0 and x = 1. It climbs {} per step.", a, b,
+          climb);
     print("  Two more points of this line go to two more disks:\n");
     row("disk x", disks);
     row("height", y);
@@ -83,7 +85,8 @@ void ordinary(int a, int b) {
     row("disk x", disks);
     row("height", y, {1, 2});
     guess("are the two points that are left enough to get everything back?");
-    print("  From x = 0 to x = 3 the line climbs {} - {} = {}. That is {} / 3 = {} per step:\n", y[3], a, 3 * climb, 3 * climb, climb);
+    print("  From x = 0 to x = 3 the line climbs {} - {} = {}. That is {} / 3 = {} per step:\n", y[3], a, 3 * climb,
+          3 * climb, climb);
     row("height", y, {}, {1, 2});
     print("\n  {}, whichever two points are left. So any two disks are enough.", green("Two points fix a line"));
 }
@@ -106,7 +109,8 @@ void modulo_7(int a, int b) {
     guess(f("how much is \"{} divided by 3\" if there are only the numbers 0 to 6?", rise));
     print("  Dividing means: find the number s with 3 · s = {}. Try all seven:\n", rise);
     products(7, 3, rise);
-    print("\n  Exactly one fits: s = {}. So the line climbs {} per step, and everything is back:\n", green(std::to_string(m.div(rise, 3))), m.div(rise, 3));
+    print("\n  Exactly one fits: s = {}. So the line climbs {} per step, and everything is back:\n",
+          green(std::to_string(m.div(rise, 3))), m.div(rise, 3));
     row("modulo 7", y, {}, {1, 2});
 }
 
@@ -121,7 +125,8 @@ void modulo_8(int a, int b) {
     row("modulo 8", y, {0, 2});
     const int rise = m.sub(y[3], y[1]);
     guess("two points are left, as before. Is that enough?");
-    print("  From x = 1 to x = 3 the line climbs {}, in 2 steps. Find s with 2 · s = {}:\n", difference(y[3], y[1], 8), rise);
+    print("  From x = 1 to x = 3 the line climbs {}, in 2 steps. Find s with 2 · s = {}:\n", difference(y[3], y[1], 8),
+          rise);
     products(8, 2, rise);
     print("\n  {} The two lines are:\n", red("Two answers!"));
     for (const int s : m.quotients(rise, 2)) row(f("s = {}", s), line_heights(m, m.sub(y[1], s), s, 4), {}, {1, 3});
@@ -168,10 +173,12 @@ void bytes() {
     std::string list = "   ";
     for (std::size_t i = 0; i < 16; ++i) list += f(" {}", FAST.power[i]);
     print("{} ...", list);
-    print("\n  After {} steps you are back at 1, and you have met {} except 0 exactly once.", order(BYTES, 2), green("every byte"));
+    print("\n  After {} steps you are back at 1, and you have met {} except 0 exactly once.", order(BYTES, 2),
+          green("every byte"));
     print("  So every byte is a power of 2, and to multiply you add the exponents, as with logarithms:\n");
     const int sum = FAST.exponent(71) + FAST.exponent(69);
-    print("    71 = 2^{}   69 = 2^{}   {} + {} = {} = 255 + {}   71 · 69 = 2^{} = {}", FAST.exponent(71), FAST.exponent(69), FAST.exponent(71), FAST.exponent(69), sum, sum - 255, sum - 255, FAST.mul(71, 69));
+    print("    71 = 2^{}   69 = 2^{}   {} + {} = {} = 255 + {}   71 · 69 = 2^{} = {}", FAST.exponent(71),
+          FAST.exponent(69), FAST.exponent(71), FAST.exponent(69), sum, sum - 255, sum - 255, FAST.mul(71, 69));
     print("\n  With one table for the exponents and one for the powers, a product costs three look-ups and one");
     print("  addition.");
 }
@@ -209,7 +216,8 @@ void reed_solomon(const std::string& message, const std::vector<int>& lost) {
     for (int x = k; x < n; ++x) {
         std::vector<int> shard;
         const std::vector<int> w = weights(FAST, data_places, x);
-        for (std::size_t c = 0; c < shards[0].size(); ++c) shard.push_back(weighted_sum(FAST, w, column(data_places, c)));
+        for (std::size_t c = 0; c < shards[0].size(); ++c)
+            shard.push_back(weighted_sum(FAST, w, column(data_places, c)));
         shards.push_back(shard);
     }
     for (int x = k; x < n; ++x) shard_line(x, k, shards[static_cast<std::size_t>(x)], false, false);
@@ -229,14 +237,16 @@ void reed_solomon(const std::string& message, const std::vector<int>& lost) {
         print("    {}  =  {}", join(terms, " ⊕ "), green(std::to_string(weighted_sum(FAST, w, y))));
         std::vector<int> rebuilt;
         for (std::size_t c = 0; c < shards[0].size(); ++c) rebuilt.push_back(weighted_sum(FAST, w, column(left, c)));
-        print("  The factors {} stay the same for all columns:", join({f("{}", w[0]), f("{}", w[1]), f("{}", w[2]), f("{}", w[3])}, ", "));
+        print("  The factors {} stay the same for all columns:",
+              join({f("{}", w[0]), f("{}", w[1]), f("{}", w[2]), f("{}", w[3])}, ", "));
         shard_line(x, k, rebuilt, false, true);
         print();
     }
     print("  6 disks for the data of 4: 1.5 bytes on disk per byte. Three copies also survive two losses,");
     print("  but they cost 3 bytes per byte.\n");
     const int p0 = shards[4][0], p1 = shards[5][0];
-    print("  (system-design/blob_storage stores {} and {} in the first column, not {} and {}: the same numbers", FAST.div(p0, 108), FAST.div(p1, 108), p0, p1);
+    print("  (system-design/blob_storage stores {} and {} in the first column, not {} and {}: the same numbers",
+          FAST.div(p0, 108), FAST.div(p1, 108), p0, p1);
     print("  without the fixed factor 108. The README explains why such a factor changes nothing.)");
 }
 
@@ -256,12 +266,14 @@ void a_disk_that_lies() {
     for (const auto& pair : choices(4, 2)) {
         std::vector<int> y;
         int agree = 0;
-        const std::vector<int> heights = {read[static_cast<std::size_t>(pair[0])], read[static_cast<std::size_t>(pair[1])]};
+        const std::vector<int> heights = {read[static_cast<std::size_t>(pair[0])],
+                                          read[static_cast<std::size_t>(pair[1])]};
         for (const int x : places) {
             y.push_back(height(FAST, pair, heights, x));
             agree += y.back() == read[static_cast<std::size_t>(x)];
         }
-        print("    disks {} and {}:  line {:>3d} {:>3d} {:>3d} {:>3d}   {}", pair[0], pair[1], y[0], y[1], y[2], y[3], agree == 3 ? green("3 disks agree") : "2 disks agree");
+        print("    disks {} and {}:  line {:>3d} {:>3d} {:>3d} {:>3d}   {}", pair[0], pair[1], y[0], y[1], y[2], y[3],
+              agree == 3 ? green("3 disks agree") : "2 disks agree");
     }
     print("\n  Only one line has three disks on it: 69 101 5 37. So disk 2 is wrong, and 5 is right.");
     print("  With two wrong disks this fails, because then every line may have only two disks on it. If a");
@@ -276,12 +288,14 @@ void a_secret(int secret) {
     const int climb = 3;
     const std::vector<int> y = line_heights(m, secret, climb, 4);
     print("STEP 8: a key for three people. Any two of them can open the safe, one alone can't. (Modulo 7 again.)\n");
-    print("  The secret is {}: the height at x = 0. The climb is chosen by chance from 0 to 6, here {}. Everybody", secret, climb);
+    print("  The secret is {}: the height at x = 0. The climb is chosen by chance from 0 to 6, here {}. Everybody",
+          secret, climb);
     print("  gets one point:  Ana (x = 1) gets {}   Ben (x = 2) gets {}   Cem (x = 3) gets {}", y[1], y[2], y[3]);
     guess(f("what does Ana know about the secret, now that she has the {}?", y[1]));
     print("  She tries every secret:\n");
     for (int s = 0; s < 7; ++s) {
-        print("    secret {}  →  the climb is {}{}", s, difference(y[1], s, 7), s == secret ? green("   (the truth)") : "");
+        print("    secret {}  →  the climb is {}{}", s, difference(y[1], s, 7),
+              s == secret ? green("   (the truth)") : "");
     }
     print("\n  All seven secrets are still possible, each with exactly one climb. She knows {}.", green("nothing"));
     print("  When Ben adds his point, two points fix the line, and with it the height at x = 0.");
@@ -296,7 +310,9 @@ int main(int argc, char** argv) {
     const std::string message = args.str("--message", "Erasure codes save $$$!", "step 6: the text to store");
     const std::vector<i64> lose = args.integers("--lose", {1, 4}, "step 6: the two disks that die (0 to 5)");
     args.done();
-    const auto between = [](const std::vector<i64>& v, i64 lo, i64 hi) { return v.size() == 2 && std::min(v[0], v[1]) >= lo && std::max(v[0], v[1]) <= hi; };
+    const auto between = [](const std::vector<i64>& v, i64 lo, i64 hi) {
+        return v.size() == 2 && std::min(v[0], v[1]) >= lo && std::max(v[0], v[1]) <= hi;
+    };
     if (!between(data, 0, 6) || !between(lose, 0, 5) || lose[0] == lose[1] || message.empty()) {
         eprint("need two data numbers from 0 to 6, two different disks from 0 to 5, and a text");
         return 2;

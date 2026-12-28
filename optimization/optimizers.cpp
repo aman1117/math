@@ -22,7 +22,8 @@ namespace {
 void race(const Valley& valley, double mu) {
     const int limit = 5000;
     const Numbers start = valley.point(-10, 1);
-    print("1. A valley that is {:g} times steeper across than along, turned by {:g} degrees.", valley.ratio, valley.angle);
+    print("1. A valley that is {:g} times steeper across than along, turned by {:g} degrees.", valley.ratio,
+          valley.angle);
     print("   How many steps until the loss stays below a thousandth of its first value?\n");
     print("   {:<16s} {:>20s} {:>8s}", "optimizer", "best learning rate", "steps");
     int most = 1;
@@ -33,9 +34,12 @@ void race(const Valley& valley, double mu) {
         if (b.steps <= limit) most = std::max(most, b.steps);
     }
     for (const auto& [name, b] : table)
-        print("   {:<16s} {:>20s} {:>8s}  {}", name, b.steps > limit ? "none" : f("{:.3g}", b.lr), b.steps > limit ? f("> {:,}", limit) : f("{:,}", b.steps), blue(bar(std::min(b.steps, most), most, 40)));
+        print("   {:<16s} {:>20s} {:>8s}  {}", name, b.steps > limit ? "none" : f("{:.3g}", b.lr),
+              b.steps > limit ? f("> {:,}", limit) : f("{:,}", b.steps), blue(bar(std::min(b.steps, most), most, 40)));
     if (valley.ratio < 4) {
-        print("\n   This valley is almost as wide as it is long, so one learning rate suits both directions. Plain SGD is");
+        print(
+            "\n   This valley is almost as wide as it is long, so one learning rate suits both directions. Plain SGD "
+            "is");
         print("   hard to beat here. Try a larger --ratio.\n");
         return;
     }
@@ -84,8 +88,11 @@ int main(int argc, char** argv) {
     const double mu = args.real("--momentum", 0.9, "the momentum μ, from 0 to just below 1");
     const i64 runs = args.integer("--runs", 5000, "part 2: over how many runs the distance is averaged");
     args.done();
-    if (!(valley.ratio >= 1 && valley.ratio <= 10'000) || !std::isfinite(valley.angle) || !(mu >= 0 && mu < 1) || runs < 1 || runs > 1'000'000) {
-        eprint("the ratio must be from 1 to 10000, the angle a number, the momentum from 0 to just below 1, and runs from 1 to a million");
+    if (!(valley.ratio >= 1 && valley.ratio <= 10'000) || !std::isfinite(valley.angle) || !(mu >= 0 && mu < 1) ||
+        runs < 1 || runs > 1'000'000) {
+        eprint(
+            "the ratio must be from 1 to 10000, the angle a number, the momentum from 0 to just below 1, and runs from "
+            "1 to a million");
         return 2;
     }
     race(valley, mu);

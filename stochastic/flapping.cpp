@@ -30,12 +30,16 @@ void draw(const std::vector<int>& path, Alert one, Alert two, std::size_t column
         double sum = 0;
         i64 with_one = 0, with_two = 0;
         for (std::size_t i = from; i < to; ++i) {
-            one.see(path[i]), two.see(path[i]);
-            sum += path[i], with_one += one.on, with_two += two.on;
+            one.see(path[i]);
+            two.see(path[i]);
+            sum += path[i];
+            with_one += one.on;
+            with_two += two.on;
         }
         length.push_back(sum / static_cast<double>(piece));
         const auto mark = [&](i64 steps) { return steps == 0 ? "·" : 2 * steps < static_cast<i64>(piece) ? "▄" : "█"; };
-        on_one += mark(with_one), on_two += mark(with_two);
+        on_one += mark(with_one);
+        on_two += mark(with_two);
     }
     print("  queue length  {}", blue(sparkline(length)));
     print("  one limit     {}  on {}", red(on_one), times(one.fired));
@@ -52,8 +56,11 @@ int main(int argc, char** argv) {
     const int steps = static_cast<int>(args.integer("--steps", 6000, "arrivals and departures in one night"));
     const i64 seed = args.integer("--seed", 11898, "another seed gives another night");
     args.done();
-    if (distance < 1 || distance > 1000000 || line < 1 || line > 1000000 || load <= 0 || load > 1.5 || steps < 100 || steps > 10000000) {
-        eprint("need --distance and --line between 1 and 1,000,000, --load above 0 and up to 1.5, and --steps between 100 and 10,000,000");
+    if (distance < 1 || distance > 1000000 || line < 1 || line > 1000000 || load <= 0 || load > 1.5 || steps < 100 ||
+        steps > 10000000) {
+        eprint(
+            "need --distance and --line between 1 and 1,000,000, --load above 0 and up to 1.5, and --steps between 100 "
+            "and 10,000,000");
         return 2;
     }
     const int full = std::max(2 * std::max(line, distance), line + 20);  // the queue has room for this many
@@ -63,12 +70,15 @@ int main(int argc, char** argv) {
     QueueWalk queue{load, full, line};
     std::vector<int> night;
     for (int i = 0; i < steps; ++i) night.push_back(queue.step(rng));
-    print("One night with {:,} arrivals and departures at {:g}% load. The line is at {} request{}.\n", steps, 100 * load, line, line == 1 ? "" : "s");
+    print("One night with {:,} arrivals and departures at {:g}% load. The line is at {} request{}.\n", steps,
+          100 * load, line, line == 1 ? "" : "s");
     draw(night, {line + 1, line}, {line + distance, line}, 84);
-    print("\n  One limit: on at {}, off at {}. Two limits: on at {}, off at {}.", line + 1, line, line + distance, line);
+    print("\n  One limit: on at {}, off at {}. Two limits: on at {}, off at {}.", line + 1, line, line + distance,
+          line);
 
     print("\nMany nights ({:,} steps each, on average):\n", steps);
-    print("  {:>9s} {:>9s} {:>9s} {:>14s} {:>26s}", "distance", "on at", "alerts", "share left", "chance to get from +1 to w");
+    print("  {:>9s} {:>9s} {:>9s} {:>14s} {:>26s}", "distance", "on at", "alerts", "share left",
+          "chance to get from +1 to w");
     std::vector<int> distances = {1, 2, 3, 5, 10, 20, distance};
     std::sort(distances.begin(), distances.end());
     distances.erase(std::unique(distances.begin(), distances.end()), distances.end());
@@ -82,10 +92,19 @@ int main(int argc, char** argv) {
     }
     const double nights = static_cast<double>(total_steps) / steps;
     for (std::size_t k = 0; k < distances.size(); ++k) {
-        const double left = alerts[0].fired ? static_cast<double>(alerts[k].fired) / static_cast<double>(alerts[0].fired) : 0;
-        print("  {:>9d} {:>9d} {:>9.3g} {:>14.1%} {:>26.1%}  {}", distances[k], line + distances[k], static_cast<double>(alerts[k].fired) / nights, left, reaches_top(1, distances[k], up), red(bar(left, 1, 24)));
+        const double left =
+            alerts[0].fired ? static_cast<double>(alerts[k].fired) / static_cast<double>(alerts[0].fired) : 0;
+        print("  {:>9d} {:>9d} {:>9.3g} {:>14.1%} {:>26.1%}  {}", distances[k], line + distances[k],
+              static_cast<double>(alerts[k].fired) / nights, left, reaches_top(1, distances[k], up),
+              red(bar(left, 1, 24)));
     }
-    if (alerts[0].fired < 1000) print("\nThe line was crossed only {} in all these nights. That is too few to compare the two columns: move --load closer to 1 or make --line smaller.", times(alerts[0].fired));
-    if (load == 1) print("\nAt 100% load the walk is fair, and the chance is 1/w. The price: the alert comes w − 1 steps higher.");
-    else print("\nWith a drift the chance is (r − 1) / (r^w − 1) with r = down / up = {:.3g}.", (1 - up) / up);
+    if (alerts[0].fired < 1000)
+        print(
+            "\nThe line was crossed only {} in all these nights. That is too few to compare the two columns: move "
+            "--load closer to 1 or make --line smaller.",
+            times(alerts[0].fired));
+    if (load == 1)
+        print("\nAt 100% load the walk is fair, and the chance is 1/w. The price: the alert comes w − 1 steps higher.");
+    else
+        print("\nWith a drift the chance is (r − 1) / (r^w − 1) with r = down / up = {:.3g}.", (1 - up) / up);
 }

@@ -116,8 +116,14 @@ int main(int argc, char** argv) {
         for (int bits = 0; bits < 16; ++bits) {
             std::string one;
             int ones = 0;
-            for (int i = 0; i < 4; ++i) one += bits >> i & 1 ? "●" : "○", ones += bits >> i & 1;
-            if (ones == yes) lists += one + "  ", ++count;
+            for (int i = 0; i < 4; ++i) {
+                one += bits >> i & 1 ? "●" : "○";
+                ones += bits >> i & 1;
+            }
+            if (ones == yes) {
+                lists += one + "  ";
+                ++count;
+            }
         }
         const double off = yes / 4.0 - 0.5;
         squares += count * off * off;

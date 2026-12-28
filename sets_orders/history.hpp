@@ -34,7 +34,10 @@ inline Relation compare(const Clock& v, const Clock& w) {
     return le ? Relation::before : ge ? Relation::after : Relation::concurrent;
 }
 inline std::string say(Relation r) {
-    return r == Relation::before ? "before" : r == Relation::after ? "after" : r == Relation::same ? "the same" : "concurrent";
+    return r == Relation::before  ? "before"
+           : r == Relation::after ? "after"
+           : r == Relation::same  ? "the same"
+                                  : "concurrent";
 }
 
 struct Event {
@@ -55,7 +58,9 @@ class History {
     /// added in an order that could have happened: the sending first, then the receipt.
     int add(int server, int sender = -1) {
         Event e;
-        e.server = server, e.previous = last_[server], e.sender = sender;
+        e.server = server;
+        e.previous = last_[server];
+        e.sender = sender;
         e.number = e.previous < 0 ? 1 : events[e.previous].number + 1;
         e.clock = e.previous < 0 ? Clock(last_.size(), 0) : events[e.previous].clock;
         if (sender >= 0) e.clock = larger_entries(e.clock, events[sender].clock);
@@ -74,7 +79,8 @@ class History {
             open.pop_back();
             if (x < 0 || seen[x]) continue;
             seen[x] = true;
-            open.push_back(events[x].previous), open.push_back(events[x].sender);
+            open.push_back(events[x].previous);
+            open.push_back(events[x].sender);
         }
         return seen;
     }
@@ -119,8 +125,8 @@ class History {
 inline History readme_history() {
     History h(3);
     const int a1 = h.add(0);
-    h.add(1);  // b1
-    h.add(2);  // c1
+    h.add(1);      // b1
+    h.add(2);      // c1
     h.add(1, a1);  // b2 receives the message of a1
     h.add(0);      // a2
     const int b3 = h.add(1);
@@ -131,7 +137,8 @@ inline History readme_history() {
 }
 
 /// A history with random messages. A message may arrive late and overtake others.
-template <class Rng> History random_history(int servers, int events, Rng& rng) {
+template <class Rng>
+History random_history(int servers, int events, Rng& rng) {
     History h(servers);
     for (int k = 0; k < events; ++k) {
         const int server = static_cast<int>(rng.below(servers));

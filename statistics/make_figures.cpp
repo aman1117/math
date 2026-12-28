@@ -20,7 +20,8 @@ void save(Figure& fig, const std::string& name) { fig.save("statistics/images/" 
 const Values TEN = {12, 14, 15, 15, 17, 18, 20, 25, 90, 300};
 
 Values grid(double lo, double hi, int n) { return linspace(lo, hi, n).vec(); }
-template <class F> Values map(const Values& x, F fn) {
+template <class F>
+Values map(const Values& x, F fn) {
     Values y;
     for (const double v : x) y.push_back(fn(v));
     return y;
@@ -83,9 +84,13 @@ void fig_percentiles() {
     Axes& a = *ax[0];
     Values place;
     std::vector<std::string> cs;
-    for (int i = 1; i <= 10; ++i) place.push_back(i), cs.push_back(i <= 5 ? BLUE : i <= 9 ? LIGHT : ORANGE);
+    for (int i = 1; i <= 10; ++i) {
+        place.push_back(i);
+        cs.push_back(i <= 5 ? BLUE : i <= 9 ? LIGHT : ORANGE);
+    }
     a.bar(place, TEN, 0.78, colors(cs));
-    for (std::size_t i = 0; i < TEN.size(); ++i) a.text(place[i], TEN[i] + 5, f("{:g}", TEN[i]), ha("center"), fontsize(10.5));
+    for (std::size_t i = 0; i < TEN.size(); ++i)
+        a.text(place[i], TEN[i] + 5, f("{:g}", TEN[i]), ha("center"), fontsize(10.5));
     a.plot({5.5, 5.5}, {0, 150}, color(GREEN), ls("--"), lw(1.6));
     a.plot({9.5, 9.5}, {0, 235}, color(RED), ls("--"), lw(1.6));
     a.text(5.4, 153, "p50 = 17 ms:\n5 of 10 are done", color(GREEN), ha("right"), va("top"), fontsize(11), bold());
@@ -98,17 +103,23 @@ void fig_percentiles() {
 
     Axes& b = *ax[1];
     Values x = {8}, y = {0};
-    for (std::size_t i = 0; i < TEN.size(); ++i) x.push_back(TEN[i]), y.push_back(static_cast<double>(i + 1) / 10);
-    x.push_back(500), y.push_back(1);
+    for (std::size_t i = 0; i < TEN.size(); ++i) {
+        x.push_back(TEN[i]);
+        y.push_back(static_cast<double>(i + 1) / 10);
+    }
+    x.push_back(500);
+    y.push_back(1);
     b.step(x, y, where("post"), color(BLUE), lw(2.4));
     b.plot({8, 17}, {0.5, 0.5}, color(GREEN), ls("--"), lw(1.5));
     b.plot({17, 17}, {0, 0.5}, color(GREEN), ls("--"), lw(1.5));
     b.text(18.3, 0.06, "p50: from 0.5 across to\nthe curve, then down", color(GREEN), fontsize(10.5));
-    for (const double v : {nearest_rank(TEN, 0.9), linear_inclusive(TEN, 0.9), linear_exclusive(TEN, 0.9)}) b.plot({v}, {0.9}, "o", color(RED), ms(8), zorder(3));
+    for (const double v : {nearest_rank(TEN, 0.9), linear_inclusive(TEN, 0.9), linear_exclusive(TEN, 0.9)})
+        b.plot({v}, {0.9}, "o", color(RED), ms(8), zorder(3));
     b.text(94, 0.935, "90", color(RED), ha("right"), fontsize(10.5), bold());
     b.text(106, 0.935, "111", color(RED), fontsize(10.5), bold());
     b.text(284, 0.935, "279", color(RED), ha("right"), fontsize(10.5), bold());
-    b.text(97, 0.80, "three tools, three p90s:\nthe curve is flat between\n90 and 300 ms", color(RED), va("top"), fontsize(10.5));
+    b.text(97, 0.80, "three tools, three p90s:\nthe curve is flat between\n90 and 300 ms", color(RED), va("top"),
+           fontsize(10.5));
     b.set_xscale("log");
     b.set_xlim(8, 500);
     b.set_ylim(0, 1.06);
@@ -132,7 +143,9 @@ void fig_tail_samples() {
     Values lo, hi, at;
     for (double e = 3.3; e <= 6.001; e += 0.1) {  // the rule for places, where the sample is large enough
         const double n = std::pow(10.0, e), wobble = 1.96 * std::sqrt(n * q * (1 - q)), place = q * n;
-        at.push_back(n), lo.push_back(latency((place - wobble) / (n + 1))), hi.push_back(latency(std::min((place + wobble) / (n + 1), 1 - 0.3 / n)));
+        at.push_back(n);
+        lo.push_back(latency((place - wobble) / (n + 1)));
+        hi.push_back(latency(std::min((place + wobble) / (n + 1), 1 - 0.3 / n)));
     }
     ax.fill_between(at, lo, hi, color(PALE), lw(0), zorder(0.5));
     for (const double n : sizes) {
@@ -148,9 +161,11 @@ void fig_tail_samples() {
     ax.axhline(truth, color(GREEN), ls("--"), lw(1.8));
     ax.text(1.15e6 * 1.35, truth + 22, f("truth: {:.0f} ms", truth), color(GREEN), ha("right"), fontsize(11), bold());
     const std::vector<std::string> beyond = {"0.1", "1", "10", "100", "1,000"};
-    for (std::size_t i = 0; i < sizes.size(); ++i) ax.text(sizes[i], 1255, beyond[i], ha("center"), fontsize(11), bold());
+    for (std::size_t i = 0; i < sizes.size(); ++i)
+        ax.text(sizes[i], 1255, beyond[i], ha("center"), fontsize(11), bold());
     ax.text(66, 1335, "requests above the true p99.9, on average:", fontsize(10.5), color(GREY));
-    ax.text(1.25e4 * 3.2, 790, "light blue: what the rule\nfor places predicts", color(BLUE), fontsize(10.5), ha("center"), va("center"));
+    ax.text(1.25e4 * 3.2, 790, "light blue: what the rule\nfor places predicts", color(BLUE), fontsize(10.5),
+            ha("center"), va("center"));
     ax.set_xscale("log");
     ax.set_xlim(60, 1.7e6);
     ax.set_ylim(0, 1420);
@@ -201,7 +216,8 @@ void fig_simpson() {
         ax.plot({x}, {y}, "o", color(c), ms(13), zorder(3));
     }
     ax.text(a_share + 0.025, a - 0.35, f("A in total: {:.1f}%", a), color(ORANGE), va("top"), fontsize(11.5), bold());
-    ax.text(b_share - 0.02, b + 0.35, f("B in total: {:.1f}%", b), color(BLUE), ha("right"), va("bottom"), fontsize(11.5), bold());
+    ax.text(b_share - 0.02, b + 0.35, f("B in total: {:.1f}%", b), color(BLUE), ha("right"), va("bottom"),
+            fontsize(11.5), bold());
     ax.text(a_share + 0.012, 0.35, "64% of A's users\ncame on Friday", color(ORANGE), fontsize(10));
     ax.text(b_share + 0.012, 0.35, "17% of B's users\ncame on Friday", color(BLUE), fontsize(10));
     ax.text(1.015, a_fri, "A: 10%", color(ORANGE), va("center"), fontsize(11));
@@ -221,7 +237,8 @@ void fig_simpson() {
 
 void fig_buckets() {
     const auto cdf = [](double x) { return normal_cdf(std::log(x / 50) / 0.8); };
-    const double truth = 50 * std::exp(0.8 * normal_quantile(0.99)), read = 250 + 250 * (0.99 - cdf(250)) / (cdf(500) - cdf(250));
+    const double truth = 50 * std::exp(0.8 * normal_quantile(0.99)),
+                 read = 250 + 250 * (0.99 - cdf(250)) / (cdf(500) - cdf(250));
     Figure fig(12.4, 4.6);
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
@@ -274,7 +291,9 @@ void fig_bucket_width() {
     for (int i = 0; i < 220; ++i) v.push_back(rng.normal(16, 1.5));
     Figure fig(12.4, 3.8);
     auto ax = fig.subplots(1, 3);
-    const std::vector<std::tuple<double, std::string, std::string>> panels = {{4, "4 ms wide: one hump", GREY}, {1, "1 ms wide: two groups", GREEN}, {0.1, "0.1 ms wide: mostly noise", GREY}};
+    const std::vector<std::tuple<double, std::string, std::string>> panels = {{4, "4 ms wide: one hump", GREY},
+                                                                              {1, "1 ms wide: two groups", GREEN},
+                                                                              {0.1, "0.1 ms wide: mostly noise", GREY}};
     for (std::size_t k = 0; k < 3; ++k) {
         const auto& [w, name, c] = panels[k];
         Values edges;
@@ -295,7 +314,10 @@ void fig_smoothing() {
     Generator rng(3);
     Values t, x;
     const int jump = 60;
-    for (int i = -60; i < 150; ++i) t.push_back(i), x.push_back(rng.normal(i < jump ? 20 : 50, 7));  // the picture starts at step 0
+    for (int i = -60; i < 150; ++i) {
+        t.push_back(i);
+        x.push_back(rng.normal(i < jump ? 20 : 50, 7));
+    }  // the picture starts at step 0
     Figure fig(12.6, 4.5);
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
@@ -313,13 +335,18 @@ void fig_smoothing() {
 
     Axes& b = *ax[1];
     Values age, box, decay;
-    for (int k = 0; k < 40; ++k) age.push_back(k), box.push_back(k < 19 ? 100.0 / 19 : 0), decay.push_back(10 * std::pow(0.9, k));
+    for (int k = 0; k < 40; ++k) {
+        age.push_back(k);
+        box.push_back(k < 19 ? 100.0 / 19 : 0);
+        decay.push_back(10 * std::pow(0.9, k));
+    }
     b.bar(age, decay, 0.8, color(ORANGE), alpha(0.75));
     b.plot({-0.5, 18.5, 18.5, 39}, {100.0 / 19, 100.0 / 19, 0, 0}, color(GREEN), lw(2.4));
     b.axvline(9, color(GREY), ls("--"), lw(1.6));
     b.text(9.6, 9.3, "average age of both: 9 steps", fontsize(11), color("#444444"), bold());
     b.text(19.2, 5.0, "window: 19 equal weights", color(GREEN), fontsize(10.5));
-    b.text(19.2, 2.7, "exponential: 10% for the newest value,\nthen 0.9 times as much per step", color(ORANGE), fontsize(10.5));
+    b.text(19.2, 2.7, "exponential: 10% for the newest value,\nthen 0.9 times as much per step", color(ORANGE),
+           fontsize(10.5));
     b.set_xlim(-0.8, 39);
     b.set_ylim(0, 10.6);
     b.set_xlabel("age of a value (steps ago)");
@@ -337,12 +364,20 @@ void fig_tanks() {
     for (int r = 0; r < runs; ++r) {
         const std::vector<i64> ids = rng.choice(N, k, false);
         double m = 0, sum = 0;
-        for (const i64 id : ids) m = std::max(m, static_cast<double>(id + 1)), sum += static_cast<double>(id + 1);
-        top.push_back(m), corrected.push_back(m * (1 + 1.0 / k) - 1), twice.push_back(2 * sum / k - 1);
+        for (const i64 id : ids) {
+            m = std::max(m, static_cast<double>(id + 1));
+            sum += static_cast<double>(id + 1);
+        }
+        top.push_back(m);
+        corrected.push_back(m * (1 + 1.0 / k) - 1);
+        twice.push_back(2 * sum / k - 1);
     }
     Figure fig(13, 4);
     auto ax = fig.subplots(1, 3);
-    const std::vector<std::tuple<std::string, const Values*, std::string>> rows = {{"the largest number m", &top, RED}, {"m · (1 + 1/k) − 1", &corrected, GREEN}, {"twice the mean, minus 1", &twice, BLUE}};
+    const std::vector<std::tuple<std::string, const Values*, std::string>> rows = {
+        {"the largest number m", &top, RED},
+        {"m · (1 + 1/k) − 1", &corrected, GREEN},
+        {"twice the mean, minus 1", &twice, BLUE}};
     Values edges;
     for (double e = 0.5; e <= 2000; e += 40) edges.push_back(e);
     for (std::size_t i = 0; i < 3; ++i) {
@@ -353,7 +388,8 @@ void fig_tanks() {
         a.axvline(N, color("black"), lw(1.8));
         a.axvline(m, color(c), ls("--"), lw(2));
         a.set_ylim(0, 21000);
-        a.text(60, 20200, f("average {:,.0f}\nspread ± {:.0f}\ntypical miss {:.0f}", m, s, miss), va("top"), fontsize(10.5), color(c), bold());
+        a.text(60, 20200, f("average {:,.0f}\nspread ± {:.0f}\ntypical miss {:.0f}", m, s, miss), va("top"),
+               fontsize(10.5), color(c), bold());
         a.text(1030, 20200, "truth: 1,000", va("top"), fontsize(10.5));
         a.set_xlim(0, 1900);
         a.set_xticks({0, 500, 1000, 1500}, {"0", "500", "1,000", "1,500"});
@@ -372,10 +408,12 @@ void fig_likelihood() {
     auto ax = fig.subplots(1, 2);
     Axes& a = *ax[0];
     const Values p = grid(0.001, 0.999, 800);
-    const std::vector<std::tuple<double, double, std::string, std::string>> rows = {{3, 1, "3 of 4", BLUE}, {30, 10, "30 of 40", ORANGE}, {300, 100, "300 of 400", GREEN}};
+    const std::vector<std::tuple<double, double, std::string, std::string>> rows = {
+        {3, 1, "3 of 4", BLUE}, {30, 10, "30 of 40", ORANGE}, {300, 100, "300 of 400", GREEN}};
     for (const auto& [hits, misses, name, c] : rows) {
         const double top = log_likelihood(hits / (hits + misses), hits, misses), h = hits, m = misses;
-        a.plot(p, map(p, [&](double v) { return std::exp(log_likelihood(v, h, m) - top); }), color(c), lw(2.4), label(name));
+        a.plot(p, map(p, [&](double v) { return std::exp(log_likelihood(v, h, m) - top); }), color(c), lw(2.4),
+               label(name));
     }
     a.legend(loc("upper left"), title("successes"));
     a.plot({0.75, 0.75}, {0, 1}, color(GREY), ls("--"), lw(1.4));
@@ -391,16 +429,19 @@ void fig_likelihood() {
     Values score, label;
     for (int i = 0; i < 40; ++i) {
         const double s = rng.uniform(0, 10);
-        score.push_back(s), label.push_back(rng.random() < sigmoid(1.3 * (s - 5)) ? 1 : 0);
+        score.push_back(s);
+        label.push_back(rng.random() < sigmoid(1.3 * (s - 5)) ? 1 : 0);
     }
     double w = 0, c0 = 0;
     for (int step = 0; step < 200000; ++step) {  // gradient ascent on the log-likelihood
         double gw = 0, gb = 0;
         for (std::size_t i = 0; i < score.size(); ++i) {
             const double e = label[i] - sigmoid(w * score[i] + c0);
-            gw += e * score[i], gb += e;
+            gw += e * score[i];
+            gb += e;
         }
-        w += 0.002 * gw, c0 += 0.002 * gb;
+        w += 0.002 * gw;
+        c0 += 0.002 * gb;
     }
     const auto fit = [&](double ww, double bb) {
         double l = 0;
@@ -412,11 +453,14 @@ void fig_likelihood() {
     const double w2 = 0.35, b2 = -0.35 * 3;
     b.plot(x, map(x, [&](double v) { return sigmoid(w2 * v + b2); }), color(GREY), ls("--"), lw(2));
     b.plot(x, map(x, [&](double v) { return sigmoid(w * v + c0); }), color(GREEN), lw(2.6));
-    for (std::size_t i = 0; i < score.size(); ++i) b.plot({score[i]}, {label[i]}, "o", color(label[i] > 0.5 ? BLUE : ORANGE), ms(6), alpha(0.8), no_clip());
+    for (std::size_t i = 0; i < score.size(); ++i)
+        b.plot({score[i]}, {label[i]}, "o", color(label[i] > 0.5 ? BLUE : ORANGE), ms(6), alpha(0.8), no_clip());
     b.text(9.95, 1.05, "relevant chunks (y = 1)", color(BLUE), ha("right"), fontsize(10.5));
     b.text(0.05, -0.05, "irrelevant chunks (y = 0)", color(ORANGE), va("top"), fontsize(10.5));
-    b.text(3.95, 0.72, f("best curve:\nlog-likelihood −{:.1f}", -fit(w, c0)), color(GREEN), ha("right"), va("center"), fontsize(11), bold());
-    b.text(7.3, 0.6, f("another curve:\nlog-likelihood −{:.1f}", -fit(w2, b2)), color(GREY), va("center"), fontsize(11));
+    b.text(3.95, 0.72, f("best curve:\nlog-likelihood −{:.1f}", -fit(w, c0)), color(GREEN), ha("right"), va("center"),
+           fontsize(11), bold());
+    b.text(7.3, 0.6, f("another curve:\nlog-likelihood −{:.1f}", -fit(w2, b2)), color(GREY), va("center"),
+           fontsize(11));
     b.set_xlim(0, 10);
     b.set_ylim(-0.13, 1.14);
     b.set_yticks({0, 0.2, 0.4, 0.6, 0.8, 1});
@@ -432,7 +476,9 @@ void fig_likelihood() {
 double coverage(Interval (*recipe)(double, double, double), int n, double p) {
     double sum = 0;
     for (int c = 0; c <= n; ++c)
-        if (recipe(c, n, 1.96).contains(p)) sum += std::exp(log_factorial(n) - log_factorial(c) - log_factorial(n - c) + c * std::log(p) + (n - c) * std::log(1 - p));
+        if (recipe(c, n, 1.96).contains(p))
+            sum += std::exp(log_factorial(n) - log_factorial(c) - log_factorial(n - c) + c * std::log(p) +
+                            (n - c) * std::log(1 - p));
     return sum;
 }
 
@@ -462,7 +508,11 @@ void fig_coverage() {
 
     Axes& b = *ax[1];
     Values n, simple, wilson;
-    for (int k = 5; k <= 400; k += k < 60 ? 1 : k < 150 ? 3 : 8) n.push_back(k), simple.push_back(100 * coverage(simple_interval, k, 0.95)), wilson.push_back(100 * coverage(wilson_interval, k, 0.95));
+    for (int k = 5; k <= 400; k += k < 60 ? 1 : k < 150 ? 3 : 8) {
+        n.push_back(k);
+        simple.push_back(100 * coverage(simple_interval, k, 0.95));
+        wilson.push_back(100 * coverage(wilson_interval, k, 0.95));
+    }
     b.axhline(95, color(GREY), ls("--"), lw(1.5));
     b.plot(n, simple, color(RED), lw(1.9));
     b.plot(n, wilson, color(GREEN), lw(1.9));
@@ -519,9 +569,11 @@ void fig_bootstrap() {
     Values edges;
     for (double e = 20; e <= 100; e += 2) edges.push_back(e);
     b.hist(medians, edges, color(ORANGE), alpha(0.6), label("medians of 20,000 resamples of ONE sample"));
-    b.hist(fresh, edges, color("black"), outline_only(), lw(1.6), label("medians of 20,000 NEW samples (normally unknown)"));
+    b.hist(fresh, edges, color("black"), outline_only(), lw(1.6),
+           label("medians of 20,000 NEW samples (normally unknown)"));
     b.plot({i95.lo, i95.hi}, {4150, 4150}, color(GREEN), lw(4));
-    b.text((i95.lo + i95.hi) / 2, 4300, f("middle 95%: {:.0f} to {:.0f} ms", i95.lo, i95.hi), ha("center"), color(GREEN), bold(), fontsize(11));
+    b.text((i95.lo + i95.hi) / 2, 4300, f("middle 95%: {:.0f} to {:.0f} ms", i95.lo, i95.hi), ha("center"),
+           color(GREEN), bold(), fontsize(11));
     b.set_xlim(20, 100);
     b.set_ylim(0, 6300);
     b.set_yticks({});
@@ -537,7 +589,9 @@ void fig_bootstrap() {
 void fig_closed_loop() {
     // One request per second for 12 s; a request takes 0.1 s, but the server freezes from 3.5 s to 8.5 s.
     const double from = 3.5, to = 8.5, service = 0.1;
-    const auto done = [&](double start) { return start + service > from && start < to ? to + service : start + service; };
+    const auto done = [&](double start) {
+        return start + service > from && start < to ? to + service : start + service;
+    };
     Figure fig(12.6, 4.2);
     auto ax = fig.subplots(1, 2);
     for (int k = 0; k < 2; ++k) {
@@ -564,7 +618,8 @@ void fig_closed_loop() {
         a.set_xticks({0, 2, 4, 6, 8, 10, 12});
         a.set_xlabel("time (s)");
         a.set_ylabel("one row per request");
-        a.set_title(k == 0 ? f("Test client that waits for each answer: {} of {} slow", slow, waits.size()) : f("Users who arrive every second: {} of {} slow", slow, waits.size()));
+        a.set_title(k == 0 ? f("Test client that waits for each answer: {} of {} slow", slow, waits.size())
+                           : f("Users who arrive every second: {} of {} slow", slow, waits.size()));
     }
     save(fig, "closed_loop");
 }

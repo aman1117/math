@@ -15,7 +15,8 @@ using namespace counting;
 namespace {
 
 const std::string BLUE = "#1f5fbf", ORANGE = "#d9730d", GREEN = "#2e7d32", RED = "#c62828", GREY = "#777777";
-const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7d4d4", LIGHT = "#f4f4f4", EDGE = "#bbbbbb";
+const std::string PALE = "#dbe8fb", PALE_ORANGE = "#fde5cc", PALE_GREEN = "#cfe8cf", PALE_RED = "#f7d4d4",
+                  LIGHT = "#f4f4f4", EDGE = "#bbbbbb";
 
 void save(Figure& fig, const std::string& name) { fig.save("counting/images/" + name + ".svg"); }
 
@@ -60,8 +61,10 @@ void fig_choices_tree() {
         }
         const double y = (lo + hi) / 2;
         for (std::size_t i = 0; i < ys.size(); ++i) {
-            ax.plot({x + (level ? w / 2 : 0.12), at[level + 1] - w / 2}, {y, ys[i]}, color(colours[level]), lw(1.3), zorder(1));
-            ax.box(at[level + 1], ys[i], w, h, levels[level][i], ec(colours[level]), fc("white"), lw(1.3), fontsize(10));
+            ax.plot({x + (level ? w / 2 : 0.12), at[level + 1] - w / 2}, {y, ys[i]}, color(colours[level]), lw(1.3),
+                    zorder(1));
+            ax.box(at[level + 1], ys[i], w, h, levels[level][i], ec(colours[level]), fc("white"), lw(1.3),
+                   fontsize(10));
         }
         return y;
     };
@@ -82,7 +85,8 @@ void fig_choices_tree() {
     ax.plot({0}, {middle}, "o", color("black"), ms(8), zorder(3));
     ax.text(-0.25, middle + 1.2, "metric 2", ha("center"), fontsize(10.5), bold());
     ax.text(3.1, middle, "4 ends", va("center"), fontsize(13), bold());
-    ax.text(7.75, middle, f("together {} + 4 = {} series", leaves, leaves + 4), va("center"), fontsize(13), bold(), color(RED));
+    ax.text(7.75, middle, f("together {} + 4 = {} series", leaves, leaves + 4), va("center"), fontsize(13), bold(),
+            color(RED));
     ax.plot({-0.8, 11.1}, {4.25, 4.25}, color(EDGE), ls("--"), lw(1.1));
     save(fig, "choices_tree");
 }
@@ -91,7 +95,8 @@ void fig_choices_tree() {
 
 void fig_interleavings() {
     std::vector<Way> orders = mixed_orders({2, 2});
-    std::stable_sort(orders.begin(), orders.end(), [](const Way& a, const Way& b) { return counter_after(a) > counter_after(b); });
+    std::stable_sort(orders.begin(), orders.end(),
+                     [](const Way& a, const Way& b) { return counter_after(a) > counter_after(b); });
     Figure fig(10.5, 4.4);
     Axes& ax = fig.axes();
     board(ax, 0, 12.6, 0.2, 7.3, false);
@@ -104,12 +109,17 @@ void fig_interleavings() {
         for (std::size_t s = 0; s < 4; ++s) {
             const int who = orders[r][s];
             const bool reads = has_read[who] < 0;
-            if (reads) has_read[who] = counter;
-            else counter = has_read[who] + 1;
-            ax.box(1.65 + 1.85 * static_cast<double>(s), y, 1.7, 0.74, f("{} {} {}", who ? "B" : "A", reads ? "reads" : "writes", counter), fc(who ? PALE_ORANGE : PALE), ec(who ? ORANGE : BLUE), fontsize(10.5));
+            if (reads)
+                has_read[who] = counter;
+            else
+                counter = has_read[who] + 1;
+            ax.box(1.65 + 1.85 * static_cast<double>(s), y, 1.7, 0.74,
+                   f("{} {} {}", who ? "B" : "A", reads ? "reads" : "writes", counter), fc(who ? PALE_ORANGE : PALE),
+                   ec(who ? ORANGE : BLUE), fontsize(10.5));
         }
         const bool right = counter == 2;
-        ax.text(8.4, y, right ? "counter = 2, right" : "counter = 1, one update is lost", va("center"), fontsize(11), bold(), color(right ? GREEN : RED));
+        ax.text(8.4, y, right ? "counter = 2, right" : "counter = 1, one update is lost", va("center"), fontsize(11),
+                bold(), color(right ? GREEN : RED));
     }
     ax.set_title("Two requests add 1 to the same counter: 6 possible orders, 4 of them wrong", bold());
     save(fig, "interleavings");
@@ -130,16 +140,20 @@ void fig_four_ways() {
                     const Way cell = {first, second};
                     const bool counts = std::find(ways.begin(), ways.end(), cell) != ways.end();
                     const double x = x0 + second, y = y0 + 2 - first;
-                    ax.rect(x, y, 1, 1, fc(counts ? PALE : "white"), ec(counts ? BLUE : EDGE), lw(counts ? 1.6 : 0.8), zorder(counts ? 2 : 1));
-                    ax.text(x + 0.5, y + 0.5, letters(cell), ha("center"), va("center"), fontsize(12.5), color(counts ? "black" : "#b5b5b5"));
+                    ax.rect(x, y, 1, 1, fc(counts ? PALE : "white"), ec(counts ? BLUE : EDGE), lw(counts ? 1.6 : 0.8),
+                            zorder(counts ? 2 : 1));
+                    ax.text(x + 0.5, y + 0.5, letters(cell), ha("center"), va("center"), fontsize(12.5),
+                            color(counts ? "black" : "#b5b5b5"));
                 }
             const std::string formula = order ? (repeat ? "3 · 3" : "3 · 2") : (repeat ? "4 choose 2" : "3 choose 2");
-            ax.text(x0 + 1.5, y0 - 0.45, f("{} = {}", formula, ways.size()), ha("center"), va("center"), fontsize(13), bold(), color(BLUE));
+            ax.text(x0 + 1.5, y0 - 0.45, f("{} = {}", formula, ways.size()), ha("center"), va("center"), fontsize(13),
+                    bold(), color(BLUE));
         }
     ax.text(1.5, 8.25, "the same letter\nmay come twice", ha("center"), va("center"), fontsize(11.5), bold());
     ax.text(6.5, 8.25, "every letter\nonly once", ha("center"), va("center"), fontsize(11.5), bold());
     ax.text(-0.35, 6.0, "order matters:\nAB and BA are\ntwo ways", ha("right"), va("center"), fontsize(11.5), bold());
-    ax.text(-0.35, 1.5, "order makes\nno difference:\nAB and BA are\none way", ha("right"), va("center"), fontsize(11.5), bold());
+    ax.text(-0.35, 1.5, "order makes\nno difference:\nAB and BA are\none way", ha("right"), va("center"),
+            fontsize(11.5), bold());
     save(fig, "four_ways");
 }
 
@@ -161,8 +175,10 @@ void fig_links() {
         ++links;
     }
     for (int i = 0; i < n; ++i) {
-        a.circle(at[static_cast<std::size_t>(i)].first, at[static_cast<std::size_t>(i)].second, 0.17, fc("white"), ec("black"), lw(1.5), zorder(2));
-        a.text(at[static_cast<std::size_t>(i)].first, at[static_cast<std::size_t>(i)].second, f("{}", i + 1), ha("center"), va("center"), fontsize(12), bold());
+        a.circle(at[static_cast<std::size_t>(i)].first, at[static_cast<std::size_t>(i)].second, 0.17, fc("white"),
+                 ec("black"), lw(1.5), zorder(2));
+        a.text(at[static_cast<std::size_t>(i)].first, at[static_cast<std::size_t>(i)].second, f("{}", i + 1),
+               ha("center"), va("center"), fontsize(12), bold());
     }
     a.set_title(f("{} servers, each linked to 4 others: {} links", n, links), fontsize(11.5));
     // The table.
@@ -170,20 +186,33 @@ void fig_links() {
     board(b, -1.0, 5.2, -1.15, 6.0);
     for (int r = 0; r < n; ++r)
         for (int c = 0; c < n; ++c) {
-            b.rect(c, 4 - r, 1, 1, fc(r == c ? "#dddddd" : c > r ? PALE : "white"), ec(r == c ? EDGE : c > r ? BLUE : EDGE), lw(1), zorder(c > r ? 2 : 1));
-            if (r != c) b.text(c + 0.5, 4.5 - r, f("{}–{}", r + 1, c + 1), ha("center"), va("center"), fontsize(10), color(c > r ? "black" : "#999999"));
+            b.rect(c, 4 - r, 1, 1,
+                   fc(r == c  ? "#dddddd"
+                      : c > r ? PALE
+                              : "white"),
+                   ec(r == c  ? EDGE
+                      : c > r ? BLUE
+                              : EDGE),
+                   lw(1), zorder(c > r ? 2 : 1));
+            if (r != c)
+                b.text(c + 0.5, 4.5 - r, f("{}–{}", r + 1, c + 1), ha("center"), va("center"), fontsize(10),
+                       color(c > r ? "black" : "#999999"));
         }
     for (int i = 0; i < n; ++i) {
         b.text(i + 0.5, 5.25, f("{}", i + 1), ha("center"), va("center"), fontsize(10.5), bold());
         b.text(-0.3, 4.5 - i, f("{}", i + 1), ha("center"), va("center"), fontsize(10.5), bold());
     }
-    b.text(2.5, -0.35, "blue: every link once, 5 · 4 / 2 = 10", ha("center"), va("center"), fontsize(10.5), color(BLUE), bold());
+    b.text(2.5, -0.35, "blue: every link once, 5 · 4 / 2 = 10", ha("center"), va("center"), fontsize(10.5), color(BLUE),
+           bold());
     b.text(2.5, -0.85, "white: the same 10 links again", ha("center"), va("center"), fontsize(10.5), color(GREY));
     b.set_title("The same links in a table", fontsize(11.5));
     // The growth.
     Axes& c = *ax[2];
     std::vector<double> servers, threads;
-    for (int k = 0; k <= 220; k += 2) servers.push_back(k), threads.push_back(std::max(0, k * (k - 1)));
+    for (int k = 0; k <= 220; k += 2) {
+        servers.push_back(k);
+        threads.push_back(std::max(0, k * (k - 1)));
+    }
     c.plot(servers, threads, color(BLUE), lw(2.4));
     for (const int k : {100, 200}) {
         const double t = k * (k - 1);
@@ -216,21 +245,25 @@ void fig_two_ways() {
         const double y = 2 - static_cast<double>(c);
         for (int m = 0; m < 6; ++m) {
             const bool here = m >= stay[c].first && m < stay[c].second;
-            ax.rect(m, y, 1, 1, fc(here ? PALE : "white"), ec(here ? BLUE : "#dddddd"), lw(here ? 1.4 : 0.7), zorder(here ? 2 : 1));
+            ax.rect(m, y, 1, 1, fc(here ? PALE : "white"), ec(here ? BLUE : "#dddddd"), lw(here ? 1.4 : 0.7),
+                    zorder(here ? 2 : 1));
             inside[static_cast<std::size_t>(m)] += here;
         }
         ax.text(-0.25, y + 0.5, f("customer {}", c + 1), ha("right"), va("center"), fontsize(11));
-        ax.text(6.35, y + 0.5, f("{} minutes", stay[c].second - stay[c].first), va("center"), fontsize(11.5), color(ORANGE), bold());
+        ax.text(6.35, y + 0.5, f("{} minutes", stay[c].second - stay[c].first), va("center"), fontsize(11.5),
+                color(ORANGE), bold());
         total += stay[c].second - stay[c].first;
     }
     int columns = 0;
     for (int m = 0; m < 6; ++m) {
         ax.text(m + 0.5, 3.3, f("minute {}", m + 1), ha("center"), va("center"), fontsize(9.5), color(GREY));
-        ax.text(m + 0.5, -0.4, f("{}", inside[static_cast<std::size_t>(m)]), ha("center"), va("center"), fontsize(12), color(GREEN), bold());
+        ax.text(m + 0.5, -0.4, f("{}", inside[static_cast<std::size_t>(m)]), ha("center"), va("center"), fontsize(12),
+                color(GREEN), bold());
         columns += inside[static_cast<std::size_t>(m)];
     }
     ax.text(-0.25, -0.4, "people inside", ha("right"), va("center"), fontsize(11), color(GREEN), bold());
-    ax.text(3, -1.15, f("columns: 1 + 2 + 3 + 2 + 1 + 1 = {}", columns), ha("center"), va("center"), fontsize(12), color(GREEN), bold());
+    ax.text(3, -1.15, f("columns: 1 + 2 + 3 + 2 + 1 + 1 = {}", columns), ha("center"), va("center"), fontsize(12),
+            color(GREEN), bold());
     ax.text(6.35, -0.4, f("rows: 4 + 2 + 4 = {}", total), va("center"), fontsize(12), color(ORANGE), bold());
     save(fig, "two_ways");
 }
@@ -242,7 +275,8 @@ void fig_tickets() {
         int nodes, write, read;
         std::string note;
     };
-    const std::vector<Case> cases = {{5, 3, 3, "two majorities"}, {6, 4, 3, "4 of 6 write, 3 of 6 read"}, {5, 3, 2, "a read of only 2"}};
+    const std::vector<Case> cases = {
+        {5, 3, 3, "two majorities"}, {6, 4, 3, "4 of 6 write, 3 of 6 read"}, {5, 3, 2, "a read of only 2"}};
     Figure fig(11, 5.4);
     Axes& ax = fig.axes();
     board(ax, -3.3, 12.4, -0.5, 7.7);
@@ -251,18 +285,26 @@ void fig_tickets() {
         const double y = 5.7 - 2.7 * static_cast<double>(k);
         const int meet = std::max(0, w + r - n);
         ax.text(-0.35, y + 0.95, note, ha("right"), va("center"), fontsize(11.5), bold());
-        ax.text(-0.35, y + 0.4, f("N = {}, W = {}, R = {}", n, w, r), ha("right"), va("center"), fontsize(11), color(GREY));
+        ax.text(-0.35, y + 0.4, f("N = {}, W = {}, R = {}", n, w, r), ha("right"), va("center"), fontsize(11),
+                color(GREY));
         for (int i = 0; i < n; ++i) {
             const bool writes = i < w, reads = i >= n - r;
             const double x = i * 1.18;
-            ax.rect(x, y, 1.05, 1.45, fc(writes && reads ? PALE_GREEN : LIGHT), ec(writes && reads ? GREEN : EDGE), lw(writes && reads ? 2.2 : 1.1), rounding(0.12));
+            ax.rect(x, y, 1.05, 1.45, fc(writes && reads ? PALE_GREEN : LIGHT), ec(writes && reads ? GREEN : EDGE),
+                    lw(writes && reads ? 2.2 : 1.1), rounding(0.12));
             ax.text(x + 0.52, y - 0.24, f("node {}", i + 1), ha("center"), va("center"), fontsize(9.5), color(GREY));
-            if (writes) ax.box(x + 0.52, y + 1.05, 0.72, 0.52, "W", fc(BLUE), ec(BLUE), color("white"), fontsize(11), bold());
-            if (reads) ax.box(x + 0.52, y + 0.4, 0.72, 0.52, "R", fc(ORANGE), ec(ORANGE), color("white"), fontsize(11), bold());
+            if (writes)
+                ax.box(x + 0.52, y + 1.05, 0.72, 0.52, "W", fc(BLUE), ec(BLUE), color("white"), fontsize(11), bold());
+            if (reads)
+                ax.box(x + 0.52, y + 0.4, 0.72, 0.52, "R", fc(ORANGE), ec(ORANGE), color("white"), fontsize(11),
+                       bold());
         }
         const double tx = 6 * 1.18 + 0.35;
         ax.text(tx, y + 1.0, f("{} + {} = {} tickets, {} nodes", w, r, w + r, n), va("center"), fontsize(11.5));
-        ax.text(tx, y + 0.42, meet ? f("at least {} node{} two tickets", meet, meet == 1 ? " has" : "s have") : "all fit on different nodes: a miss", va("center"), fontsize(11.5), color(meet ? GREEN : RED), bold());
+        ax.text(tx, y + 0.42,
+                meet ? f("at least {} node{} two tickets", meet, meet == 1 ? " has" : "s have")
+                     : "all fit on different nodes: a miss",
+                va("center"), fontsize(11.5), color(meet ? GREEN : RED), bold());
     }
     save(fig, "tickets");
 }
@@ -285,7 +327,8 @@ void fig_liars() {
     node(a, 3.6, "3", false);
     a.text(0.2, 1.3, "group 1, 2 decides “yes”", ha("center"), va("center"), fontsize(11), color(BLUE), bold());
     a.text(3.5, 1.3, "group 2, 3 decides “no”", ha("center"), va("center"), fontsize(11), color(ORANGE), bold());
-    a.text(1.8, -1.35, "The only common node is the liar.", ha("center"), va("center"), fontsize(11), color(RED), bold());
+    a.text(1.8, -1.35, "The only common node is the liar.", ha("center"), va("center"), fontsize(11), color(RED),
+           bold());
     a.text(1.8, -1.85, "It says “yes” to 1 and “no” to 3.", ha("center"), va("center"), fontsize(11), color(RED));
     a.set_title("3 nodes, groups of 2: a liar can split them", fontsize(12));
     Axes& b = *ax[1];
@@ -298,8 +341,10 @@ void fig_liars() {
     node(b, 5.4, "4", false);
     b.text(0.9, 1.4, "group 1, 2, 3", ha("center"), va("center"), fontsize(11), color(BLUE), bold());
     b.text(4.6, 1.4, "group 2, 3, 4", ha("center"), va("center"), fontsize(11), color(ORANGE), bold());
-    b.text(2.7, -1.45, "Two common nodes, at most one liar:", ha("center"), va("center"), fontsize(11), color(GREEN), bold());
-    b.text(2.7, -1.95, "the honest one gives both groups the same answer.", ha("center"), va("center"), fontsize(11), color(GREEN));
+    b.text(2.7, -1.45, "Two common nodes, at most one liar:", ha("center"), va("center"), fontsize(11), color(GREEN),
+           bold());
+    b.text(2.7, -1.95, "the honest one gives both groups the same answer.", ha("center"), va("center"), fontsize(11),
+           color(GREEN));
     b.set_title("4 nodes, groups of 3: an honest node is in both", fontsize(12));
     save(fig, "liars");
 }
@@ -319,7 +364,9 @@ void fig_overlap() {
     a.text(2.0, 0, f("{}", job - both), ha("center"), va("center"), fontsize(16), bold());
     a.text(-1.0, 2.15, f("{} rows with code", code), ha("center"), va("center"), fontsize(11), color(BLUE), bold());
     a.text(2.35, 1.75, f("{} rows with a job", job), ha("center"), va("center"), fontsize(11), color(ORANGE), bold());
-    a.text(0.4, -2.2, f("{} + {} + {} = {} = {} + {} − {}", code - both, both, job - both, code + job - both, code, job, both), ha("center"), va("center"), fontsize(12), bold());
+    a.text(0.4, -2.2,
+           f("{} + {} + {} = {} = {} + {} − {}", code - both, both, job - both, code + job - both, code, job, both),
+           ha("center"), va("center"), fontsize(12), bold());
     a.set_title("Two sets", fontsize(12));
     // How often is each part of the picture counted? One panel per step of the formula.
     const std::vector<std::string> titles = {"1. add the three sets", "2. subtract the pairs", "3. add the middle"};
@@ -331,15 +378,22 @@ void fig_overlap() {
         std::vector<Point> centre;
         for (int i = 0; i < 3; ++i) centre.push_back({d * std::sin(turn(i, 3)), 0.05 + d * std::cos(turn(i, 3))});
         for (const auto& [x, y] : centre) b.circle(x, y, r, fc(PALE), ec(BLUE), lw(1.4), alpha(0.45));
-        const auto number = [&](double x, double y, int t) { b.text(x, y, f("{}×", t), ha("center"), va("center"), fontsize(13), bold(), color(t == 1 ? GREEN : RED)); };
+        const auto number = [&](double x, double y, int t) {
+            b.text(x, y, f("{}×", t), ha("center"), va("center"), fontsize(13), bold(), color(t == 1 ? GREEN : RED));
+        };
         for (int i = 0; i < 3; ++i) {
             const double s = std::sin(turn(i, 3)), c = std::cos(turn(i, 3));
             number(1.35 * s, 0.05 + 1.35 * c, times[static_cast<std::size_t>(p)][0]);
-            number(-0.78 * s, 0.05 - 0.78 * c, times[static_cast<std::size_t>(p)][1]);  // opposite of circle i lies the pair of the other two
+            number(-0.78 * s, 0.05 - 0.78 * c,
+                   times[static_cast<std::size_t>(p)][1]);  // opposite of circle i lies the pair of the other two
         }
         number(0, 0.05, times[static_cast<std::size_t>(p)][2]);
         b.set_title(titles[static_cast<std::size_t>(p)], fontsize(12));
-        b.text(0, -2.2, p == 0 ? "the overlaps count too often" : p == 1 ? "now the middle is missing" : "everything counts once", ha("center"), va("center"), fontsize(10.5), color(p == 2 ? GREEN : RED), bold());
+        b.text(0, -2.2,
+               p == 0   ? "the overlaps count too often"
+               : p == 1 ? "now the middle is missing"
+                        : "everything counts once",
+               ha("center"), va("center"), fontsize(10.5), color(p == 2 ? GREEN : RED), bold());
     }
     save(fig, "overlap");
 }
@@ -375,11 +429,15 @@ void fig_fenceposts() {
         const double y = 3.85 - 1.05 * k;
         const bool fits = start + size <= cells;
         places += fits;
-        for (int c = start; c < start + size; ++c) b.rect(c, y, 1, 0.75, fc(!fits ? PALE_RED : PALE), ec(fits ? BLUE : RED), lw(1.4), ls(fits ? "-" : "--"), zorder(2));
-        b.text(-0.3, y + 0.38, f("start {}", start), ha("right"), va("center"), fontsize(11), color(fits ? "black" : RED));
+        for (int c = start; c < start + size; ++c)
+            b.rect(c, y, 1, 0.75, fc(!fits ? PALE_RED : PALE), ec(fits ? BLUE : RED), lw(1.4), ls(fits ? "-" : "--"),
+                   zorder(2));
+        b.text(-0.3, y + 0.38, f("start {}", start), ha("right"), va("center"), fontsize(11),
+               color(fits ? "black" : RED));
         if (!fits) b.text(start - 0.3, y + 0.38, "over the end", ha("right"), va("center"), fontsize(10.5), color(RED));
     }
-    b.text(5, -1.35, f("(10 − 4) / 2 + 1 = {} places", places), ha("center"), va("center"), fontsize(12), color(BLUE), bold());
+    b.text(5, -1.35, f("(10 − 4) / 2 + 1 = {} places", places), ha("center"), va("center"), fontsize(12), color(BLUE),
+           bold());
     b.set_title("A window of 4 cells moves 2 cells at a time", fontsize(12));
     save(fig, "fenceposts");
 }
@@ -390,13 +448,19 @@ void fig_decision_path() {
     Figure fig(12.5, 7.6);
     Axes& ax = fig.axes();
     board(ax, -0.2, 20.2, 0.2, 12.1, false);
-    const auto question = [&](double x, double y, double w, const std::string& s) { ax.box(x, y, w, 1.35, s, fc("#fff8e1"), ec("#b8860b"), fontsize(11), bold()); };
-    const auto tool = [&](double x, double y, double w, double h, const std::string& s, const std::string& c, const std::string& face) { ax.box(x, y, w, h, s, fc(face), ec(c), fontsize(11), linespacing(1.35)); };
+    const auto question = [&](double x, double y, double w, const std::string& s) {
+        ax.box(x, y, w, 1.35, s, fc("#fff8e1"), ec("#b8860b"), fontsize(11), bold());
+    };
+    const auto tool = [&](double x, double y, double w, double h, const std::string& s, const std::string& c,
+                          const std::string& face) {
+        ax.box(x, y, w, h, s, fc(face), ec(c), fontsize(11), linespacing(1.35));
+    };
     const auto go = [&](Point p, Point q, const std::string& word, double tx, double ty, const std::string& side) {
         ax.arrow(p, q, color("#444444"), lw(1.5), shrink(0), ms(13));
         if (!word.empty()) ax.text(tx, ty, word, ha(side), va("center"), fontsize(10.5), italic(), color("#444444"));
     };
-    ax.box(7.3, 11.4, 9.6, 1.05, "Write down one example of the thing you count.", fc("white"), ec("black"), fontsize(11.5), bold());
+    ax.box(7.3, 11.4, 9.6, 1.05, "Write down one example of the thing you count.", fc("white"), ec("black"),
+           fontsize(11.5), bold());
     go({7.3, 10.87}, {7.3, 10.13}, "", 0, 0, "left");
     question(7.3, 9.45, 7.6, "1. Are there several cases\n(“this or that”)?");
     // cases
@@ -425,7 +489,8 @@ void fig_decision_path() {
     // special questions
     ax.rect(13.15, 0.35, 6.9, 5.1, fc(LIGHT), ec(EDGE), lw(1), rounding(0.2), zorder(0.5));
     ax.text(16.6, 4.95, "Two questions with their own tool", ha("center"), va("center"), fontsize(11), bold());
-    tool(16.6, 3.6, 6.3, 1.75, "“Must it happen?” “Do two groups\nalways meet?” → pigeonhole principle", ORANGE, PALE_ORANGE);
+    tool(16.6, 3.6, 6.3, 1.75, "“Must it happen?” “Do two groups\nalways meet?” → pigeonhole principle", ORANGE,
+         PALE_ORANGE);
     tool(16.6, 1.5, 6.3, 1.75, "“From … to …”, gaps, windows\n→ fenceposts", ORANGE, PALE_ORANGE);
     save(fig, "decision_path");
 }

@@ -32,7 +32,8 @@ void next_step() {
 /// A ruler for the distance from 1 to `top`, with a mark at every factor of `base`.
 std::string ruler(double top, double base, int width) {
     std::string line(static_cast<std::size_t>(width) + 1, '-');
-    for (double v = 1; v <= top * (1 + 1e-9); v *= base) line[static_cast<std::size_t>(std::lround(std::log(v) / std::log(top) * width))] = '|';
+    for (double v = 1; v <= top * (1 + 1e-9); v *= base)
+        line[static_cast<std::size_t>(std::lround(std::log(v) / std::log(top) * width))] = '|';
     return line;
 }
 
@@ -42,7 +43,10 @@ std::string dot_at(double share, int width) { return repeat(" ", std::lround(sha
 std::vector<double> softmax(const std::vector<double>& scores, double T) {
     std::vector<double> p;
     double sum = 0;
-    for (const double z : scores) p.push_back(std::exp(z / T)), sum += p.back();
+    for (const double z : scores) {
+        p.push_back(std::exp(z / T));
+        sum += p.back();
+    }
     for (double& v : p) v /= sum;
     return p;
 }
@@ -66,8 +70,11 @@ int main(int argc, char** argv) {
     while (std::exp2(whole + 1) <= number) ++whole;
     const int enough = std::exp2(whole) == number ? whole : whole + 1;
     print("\n  {:>9s} {:>19s}", "doublings", "value");
-    for (int k = 0; k <= enough; ++k) print("  {:>9d} {:>19,.0f}  {}", k, std::exp2(k), k == enough ? green(bar(1, 1, 40)) : bar(std::exp2(k), std::exp2(enough), 40));
-    print("\n  {} doublings: 2^{} = {:,.0f}. The {} counts the factors of 2.", green(f("{}", enough)), enough, std::exp2(enough), bold("exponent"));
+    for (int k = 0; k <= enough; ++k)
+        print("  {:>9d} {:>19,.0f}  {}", k, std::exp2(k),
+              k == enough ? green(bar(1, 1, 40)) : bar(std::exp2(k), std::exp2(enough), 40));
+    print("\n  {} doublings: 2^{} = {:,.0f}. The {} counts the factors of 2.", green(f("{}", enough)), enough,
+          std::exp2(enough), bold("exponent"));
     print("  For a long time you see almost nothing, and then the bar explodes. The last doubling");
     print("  adds as much as everything before it. That is exponential growth.");
     next_step();
@@ -84,10 +91,15 @@ int main(int argc, char** argv) {
     for (int part = 2; part <= 1024 && missing > 1; part *= 2) {
         const double factor = std::exp2(1.0 / part);
         const bool fits = factor <= missing;
-        if (fits) missing /= factor, so_far += 1.0 / part;
-        print("  {:>16s} {:>12s} {:>8s} {:>12s} {:>16s}", f("1/{} doubling", part), f("× {:.4f}", factor), fits ? "yes" : "no", f("{:.4f}", so_far), f("× {:.4f}", missing));
+        if (fits) {
+            missing /= factor;
+            so_far += 1.0 / part;
+        }
+        print("  {:>16s} {:>12s} {:>8s} {:>12s} {:>16s}", f("1/{} doubling", part), f("× {:.4f}", factor),
+              fits ? "yes" : "no", f("{:.4f}", so_far), f("× {:.4f}", missing));
     }
-    print("\n  The answer is the {}: log2 {:,.0f} = {}", bold("logarithm"), number, green(f("{:.4f}", std::log2(number))));
+    print("\n  The answer is the {}: log2 {:,.0f} = {}", bold("logarithm"), number,
+          green(f("{:.4f}", std::log2(number))));
     print("  Read every logarithm as a question: how many times must I multiply to get there?");
     next_step();
 
@@ -107,7 +119,8 @@ int main(int argc, char** argv) {
     double product = 1;
     for (int i = 1; i <= 1000; ++i) {
         product *= 0.25;
-        if (i == 1 || i == 2 || i == 10 || i == 100 || i == 500 || i == 1000) print("  {:>12,} {:>16s} {:>16,}", i, product == 0 ? red("               0") : f("{:.3g}", product), 2 * i);
+        if (i == 1 || i == 2 || i == 10 || i == 100 || i == 500 || i == 1000)
+            print("  {:>12,} {:>16s} {:>16,}", i, product == 0 ? red("               0") : f("{:.3g}", product), 2 * i);
     }
     print("\n  The product becomes smaller than the smallest number a computer can store. The sum");
     print("  stays an ordinary number. {}, so training code adds logarithms.", bold("A product becomes a sum"));
@@ -118,7 +131,8 @@ int main(int argc, char** argv) {
     print("  {:>36s}  2{}e", "", repeat("-", 29));
     for (const int n : {1, 2, 4, 12, 52, 365, 8760, 1000000}) {
         const double x = std::pow(1 + 1.0 / n, n);
-        print("  {:>9,} {} of {:>8s}  {:.5f}  {}", n, n == 1 ? "step " : "steps", f("{:.3g}%", 100.0 / n), x, dot_at((x - 2) / (std::numbers::e - 2), 30));
+        print("  {:>9,} {} of {:>8s}  {:.5f}  {}", n, n == 1 ? "step " : "steps", f("{:.3g}%", 100.0 / n), x,
+              dot_at((x - 2) / (std::numbers::e - 2), 30));
     }
     print("\n  It settles at {} = {:.5f}. This is growth without any steps at all.", bold("e"), std::numbers::e);
     print("  ln asks: how much of this smooth growth do I need? ln 2 = {:.3f}, so 69% doubles.", std::log(2));
@@ -144,9 +158,14 @@ int main(int argc, char** argv) {
 
     print("STEP 7: put latencies on an axis. Left an ordinary axis, right one with equal steps");
     print("  for equal factors (a log axis).\n");
-    const std::vector<std::pair<std::string, double>> latencies = {{"L1 cache      0.5 ns", 0.5}, {"main memory   100 ns", 100}, {"SSD read      150 µs", 150e3}, {"disk seek      10 ms", 10e6}, {"to Europe     150 ms", 150e6}};
+    const std::vector<std::pair<std::string, double>> latencies = {{"L1 cache      0.5 ns", 0.5},
+                                                                   {"main memory   100 ns", 100},
+                                                                   {"SSD read      150 µs", 150e3},
+                                                                   {"disk seek      10 ms", 10e6},
+                                                                   {"to Europe     150 ms", 150e6}};
     print("  {:20s}   {:28s}  {:28s}", "", "0 ... 150 ms", "0.1 ns ... 1 s");
-    for (const auto& [name, ns] : latencies) print("  {:20s}   {}  {}", name, ljust(dot_at(ns / 150e6, 26), 28), dot_at((std::log10(ns) + 1) / 10, 26));
+    for (const auto& [name, ns] : latencies)
+        print("  {:20s}   {}  {}", name, ljust(dot_at(ns / 150e6, 26), 28), dot_at((std::log10(ns) + 1) / 10, 26));
     print("\n  On the left, three of them sit on top of each other. On the right you can read all.");
     print("  The position on the right is a logarithm: how many factors of ten from the start?");
     next_step();
@@ -154,9 +173,14 @@ int main(int argc, char** argv) {
     print("STEP 8: a network gives three classes the scores 2, 1 and 0. Turn them into shares:");
     print("  take e to the power of each score, then divide by the sum. T divides the scores first.\n");
     for (const double T : {0.5, 1.0, 2.0}) {
-        print("  T = {:g}{}", T, T < 1 ? "  (cold: all differences are doubled)" : T > 1 ? "  (hot: all differences are halved)" : "");
+        print("  T = {:g}{}", T,
+              T < 1   ? "  (cold: all differences are doubled)"
+              : T > 1 ? "  (hot: all differences are halved)"
+                      : "");
         const std::vector<double> scores = {2, 1, 0}, p = softmax(scores, T);
-        for (std::size_t k = 0; k < 3; ++k) print("    score {:g}   e^{:<4g} = {:>6.2f}   share {:.3f}  {}", scores[k], scores[k] / T, std::exp(scores[k] / T), p[k], bar(p[k], 1, 36));
+        for (std::size_t k = 0; k < 3; ++k)
+            print("    score {:g}   e^{:<4g} = {:>6.2f}   share {:.3f}  {}", scores[k], scores[k] / T,
+                  std::exp(scores[k] / T), p[k], bar(p[k], 1, 36));
     }
     print("\n  At T = 1, one point more is always a factor of e. So adding 100 to all scores changes");
     print("  nothing: only the differences matter.");

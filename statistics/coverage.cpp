@@ -25,7 +25,8 @@ namespace {
 /// the test set with putting back gives a binomial number of right ones.
 Interval bootstrap_share(int right, int n, double level, Generator& rng) {
     Values shares;
-    for (int b = 0; b < 2000; ++b) shares.push_back(static_cast<double>(rng.binomial(n, static_cast<double>(right) / n)) / n);
+    for (int b = 0; b < 2000; ++b)
+        shares.push_back(static_cast<double>(rng.binomial(n, static_cast<double>(right) / n)) / n);
     shares = sorted(std::move(shares));
     return {nearest_rank(shares, (1 - level) / 2), nearest_rank(shares, (1 + level) / 2)};
 }
@@ -48,8 +49,11 @@ int main(int argc, char** argv) {
     const i64 tests = args.integer("--runs", 20000, "how many tests (1 to 1,000,000)");
     const double level = args.real("--level", 95, "the promise in percent") / 100;
     args.done();
-    if (!(p > 0 && p < 1 && level > 0 && level < 1) || questions < 1 || questions > 10000 || tests < 1 || tests > 1000000) {
-        eprint("--p must lie between 0 and 1, --level between 0 and 100, --n between 1 and 10,000, --runs between 1 and 1,000,000");
+    if (!(p > 0 && p < 1 && level > 0 && level < 1) || questions < 1 || questions > 10000 || tests < 1 ||
+        tests > 1000000) {
+        eprint(
+            "--p must lie between 0 and 1, --level between 0 and 100, --n between 1 and 10,000, --runs between 1 and "
+            "1,000,000");
         return 2;
     }
     const int n = static_cast<int>(questions), runs = static_cast<int>(tests);
@@ -57,7 +61,8 @@ int main(int argc, char** argv) {
     Generator rng(0);
 
     print("The truth: {:g}% right. {:,} tests with n = {} questions each, z = {:.3f}.\n", 100 * p, runs, n, z);
-    print("{:<10s} {:>22s} {:>15s} {:>15s} {:>15s}", "recipe", "contains the truth", "lies below it", "lies above it", "average width");
+    print("{:<10s} {:>22s} {:>15s} {:>15s} {:>15s}", "recipe", "contains the truth", "lies below it", "lies above it",
+          "average width");
     Score simple, wilson, boot;
     std::map<int, Interval> known;  // the same number of right answers gives the same interval
     for (int r = 0; r < runs; ++r) {
@@ -68,8 +73,10 @@ int main(int argc, char** argv) {
         boot.add(known[right], p);
     }
     const auto share = [&](int k) { return static_cast<double>(k) / runs; };
-    for (const auto& [name, s] : {std::pair<const char*, Score>{"simple", simple}, {"Wilson", wilson}, {"bootstrap", boot}})
-        print("{:<10s} {:>22.1%} {:>15.1%} {:>15.1%} {:>15.3f}", name, share(s.inside), share(s.too_low), share(s.too_high), s.width / runs);
+    for (const auto& [name, s] :
+         {std::pair<const char*, Score>{"simple", simple}, {"Wilson", wilson}, {"bootstrap", boot}})
+        print("{:<10s} {:>22.1%} {:>15.1%} {:>15.1%} {:>15.3f}", name, share(s.inside), share(s.too_low),
+              share(s.too_high), s.width / runs);
 
     print("\nThe same promise for other sizes and other truths (simple recipe / Wilson):\n");
     print("{:>8s} | {:>15s} {:>15s} {:>15s} {:>15s}", "n", "p = 0.5", "p = 0.8", "p = 0.95", "p = 0.99");
@@ -79,12 +86,14 @@ int main(int argc, char** argv) {
             Score a, b;
             for (int r = 0; r < runs; ++r) {
                 const double right = static_cast<double>(rng.binomial(size, truth));
-                a.add(simple_interval(right, size, z), truth), b.add(wilson_interval(right, size, z), truth);
+                a.add(simple_interval(right, size, z), truth);
+                b.add(wilson_interval(right, size, z), truth);
             }
             row += f(" {:>15s}", f("{:.0%} / {:.0%}", share(a.inside), share(b.inside)));
         }
         print("{}", row);
     }
     print("\nThe simple recipe breaks its promise when only a few answers are wrong (or right): then the");
-    print("test often contains no wrong answer at all, and it reports \"100% ± 0\". Wilson stays much closer to {:g}%.", 100 * level);
+    print("test often contains no wrong answer at all, and it reports \"100% ± 0\". Wilson stays much closer to {:g}%.",
+          100 * level);
 }

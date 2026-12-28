@@ -14,8 +14,8 @@ test: if you can check with a pen that 2, 4 and 6 have the mean 4 and the standa
 
 | Lesson | The question it answers |
 |---|---|
-| [Mean and median](#mean-and-median) | Which single number describes a response time? |
-| [Percentiles](#percentiles) | What exactly is a p99, and how many requests does it need? |
+| ★ [Mean and median](#mean-and-median) | Which single number describes a response time? |
+| ★ [Percentiles](#percentiles) | What exactly is a p99, and how many requests does it need? |
 | [Averages that mislead](#averages-that-mislead) | Why is the average of 60 and 20 km/h not 40? |
 | [Histograms](#histograms) | What do I lose when I count values in buckets? |
 | [Moving and exponential averages](#moving-and-exponential-averages) | How do I smooth a jumpy curve, and how late does it become? |
@@ -24,6 +24,8 @@ test: if you can check with a pen that 2, 4 and 6 have the mean 4 and the standa
 | [Confidence intervals](#confidence-intervals) | What does "95%" promise? |
 | [The bootstrap](#the-bootstrap) | How do I get an error bar without a formula? |
 | [Samples that lie](#samples-that-lie) | When does more data not help? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

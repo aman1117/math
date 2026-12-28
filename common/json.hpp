@@ -23,17 +23,18 @@ class Json {
     using Member = std::pair<std::string, Json>;
 
     Json() {}
-    Json(std::nullptr_t) {}                          // NOLINT: conversions are the point of this type
-    Json(bool b) : type_(Bool), i_(b) {}             // NOLINT
+    Json(std::nullptr_t) {}               // NOLINT: conversions are the point of this type
+    Json(bool b) : type_(Bool), i_(b) {}  // NOLINT
     template <class T>
         requires(std::is_integral_v<T> && !std::is_same_v<T, bool>)
-    Json(T v) : type_(Int), i_(static_cast<i64>(v)) {}  // NOLINT
-    Json(double v) : type_(Real), d_(v) {}           // NOLINT
-    Json(const char* s) : type_(String), s_(s) {}    // NOLINT
+    Json(T v) : type_(Int), i_(static_cast<i64>(v)) {}        // NOLINT
+    Json(double v) : type_(Real), d_(v) {}                    // NOLINT
+    Json(const char* s) : type_(String), s_(s) {}             // NOLINT
     Json(std::string s) : type_(String), s_(std::move(s)) {}  // NOLINT
     Json(std::string_view s) : type_(String), s_(s) {}        // NOLINT
     Json(List v) : type_(Array), list_(std::move(v)) {}       // NOLINT
-    template <class T> Json(const std::vector<T>& v) : type_(Array) {  // NOLINT
+    template <class T>
+    Json(const std::vector<T>& v) : type_(Array) {  // NOLINT
         for (const auto& x : v) list_.push_back(Json(static_cast<T>(x)));
     }
     static Json array() {
@@ -61,13 +62,15 @@ class Json {
     static List parse_lines(std::string_view text);
 
     struct Style {
-        int indent;                   ///< spaces per level; -1 writes everything on one line
+        int indent;  ///< spaces per level; -1 writes everything on one line
         std::string item_sep, key_sep;
-        bool sort_keys, ascii;        ///< ascii: escape every non-ASCII character
+        bool sort_keys, ascii;  ///< ascii: escape every non-ASCII character
     };
     std::string dump() const { return dump(Style{-1, ", ", ": ", false, true}); }
     /// Indented, for people to read.
-    std::string pretty(int indent = 2, bool sort_keys = false) const { return dump(Style{indent, ", ", ": ", sort_keys, false}); }
+    std::string pretty(int indent = 2, bool sort_keys = false) const {
+        return dump(Style{indent, ", ", ": ", sort_keys, false});
+    }
     std::string dump(const Style& style) const;
     /// No spaces, sorted keys: equal values give equal bytes (used for hashing and signing).
     std::string canonical() const { return dump(Style{-1, ",", ":", true, true}); }
@@ -106,7 +109,7 @@ class Json {
     const Json& at(std::string_view key) const&;  ///< throws if missing
     Json at(std::string_view key) && { return std::as_const(*this).at(key); }
     const Json& operator[](std::string_view key) const& { return at(key); }
-    Json& operator[](std::string_view key) &;     ///< creates the member if missing
+    Json& operator[](std::string_view key) &;  ///< creates the member if missing
     Json operator[](std::string_view key) && { return std::as_const(*this).at(key); }
     const Json& operator[](const char* key) const& { return at(key); }
     Json& operator[](const char* key) & { return (*this)[std::string_view(key)]; }

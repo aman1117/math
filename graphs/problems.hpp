@@ -62,13 +62,15 @@ inline std::string job_list(const Graph& g, const std::vector<double>& minutes) 
     for (int v = 0; v < g.size(); ++v) {
         std::vector<int> inputs;
         for (const Arrow& a : needs.from(v)) inputs.push_back(a.to);
-        text += f("\n  {} takes {:g} min and needs {}", g.name(v), minutes[v], inputs.empty() ? "nothing" : g.name(inputs, " and "));
+        text += f("\n  {} takes {:g} min and needs {}", g.name(v), minutes[v],
+                  inputs.empty() ? "nothing" : g.name(inputs, " and "));
     }
     return text;
 }
 inline std::string end_times(const Graph& g, const Plan& p) {
     std::string text;
-    for (const int v : topological_order(g)) text += f("{}{} {:g}–{:g}", text.empty() ? "" : ", ", g.name(v), p.start[v], p.finish[v]);
+    for (const int v : topological_order(g))
+        text += f("{}{} {:g}–{:g}", text.empty() ? "" : ", ", g.name(v), p.start[v], p.finish[v]);
     return text;
 }
 
@@ -80,15 +82,25 @@ inline Problem cables(Random& rng) {
     int n = practice::from_to(rng, 8, 60), k = practice::from_to(rng, 3, 7);
     if (n * k % 2) ++n;
     const double x = n * k / 2.0;
-    return {f("{} servers are connected by cables. Every server has a cable to exactly {} other servers. How many cables are there?", n, k), x, "cables",
-            f("Count the ends of the cables: {} × {} = {}.\nEvery cable has two ends: {} / 2 = {:g}", n, k, n * k, n * k, x), EXACT};
+    return {f("{} servers are connected by cables. Every server has a cable to exactly {} other servers. How many "
+              "cables are there?",
+              n, k),
+            x, "cables",
+            f("Count the ends of the cables: {} × {} = {}.\nEvery cable has two ends: {} / 2 = {:g}", n, k, n * k,
+              n * k, x),
+            EXACT};
 }
 
 inline Problem memory_for_links(Random& rng) {
-    const int millions = practice::from_to(rng, 2, 60) * 10, links = 8 * practice::from_to(rng, 1, 8), bytes = rng.below(2) ? 4 : 8;
+    const int millions = practice::from_to(rng, 2, 60) * 10, links = 8 * practice::from_to(rng, 1, 8),
+              bytes = rng.below(2) ? 4 : 8;
     const double x = millions * 1e6 * links * bytes / 1e9;
-    return {f("An index holds {} million vectors. Each one stores the numbers of {} neighbours, {} bytes per number. How many GB do these lists need?", millions, links, bytes), x, "GB",
-            f("Nodes × links per node × bytes: {} · 10^6 × {} × {} = {:.4g} · 10^9 bytes = {:.4g} GB", millions, links, bytes, x, x)};
+    return {f("An index holds {} million vectors. Each one stores the numbers of {} neighbours, {} bytes per number. "
+              "How many GB do these lists need?",
+              millions, links, bytes),
+            x, "GB",
+            f("Nodes × links per node × bytes: {} · 10^6 × {} × {} = {:.4g} · 10^9 bytes = {:.4g} GB", millions, links,
+              bytes, x, x)};
 }
 
 inline Problem fewest_hops(Random& rng) {
@@ -96,38 +108,71 @@ inline Problem fewest_hops(Random& rng) {
     i64 reach = 1, level = 1;
     int h = 0;
     std::string sum = "1";
-    while (reach < n) level *= k, reach += level, ++h, sum += f(" + {:,}", level);
-    return {f("{:,} servers pass news on. Every server has a list of {} others. In each step, everybody who knows the news tells it to the servers on the list. One server starts. At least how many steps does it "
-              "take until all servers know it, however clever the lists are?", n, k), static_cast<double>(h), "steps",
-            f("After h steps at most 1 + {} + {}² + ... + {}^h servers know it.\n{} = {:,} is the first sum that reaches {:,}, so at least {} steps.", k, k, k, sum, reach, n, h), 0.02};
+    while (reach < n) {
+        level *= k;
+        reach += level;
+        ++h;
+        sum += f(" + {:,}", level);
+    }
+    return {f("{:,} servers pass news on. Every server has a list of {} others. In each step, everybody who knows the "
+              "news tells it to the servers on the list. One server starts. At least how many steps does it "
+              "take until all servers know it, however clever the lists are?",
+              n, k),
+            static_cast<double>(h), "steps",
+            f("After h steps at most 1 + {} + {}² + ... + {}^h servers know it.\n{} = {:,} is the first sum that "
+              "reaches {:,}, so at least {} steps.",
+              k, k, k, sum, reach, n, h),
+            0.02};
 }
 
 // ---------------------------------------------------------------- trees
 
 inline Problem index_pages(Random& rng) {
-    const int b = std::vector<int>{50, 100, 200, 300, 400, 500, 1000}[rng.below(7)], millions = practice::from_to(rng, 1, 400);
+    const int b = std::vector<int>{50, 100, 200, 300, 400, 500, 1000}[rng.below(7)],
+              millions = practice::from_to(rng, 1, 400);
     int above = 0;
     double leaves = 1;
     std::string powers;
-    while (leaves < millions * 1e6) leaves *= b, ++above, powers += f("{}{}^{} = {:,.0f}", above > 1 ? ", " : "", b, above, leaves);
-    return {f("A database index is a tree. An inner page has {} pointers, and there are {} million leaf pages. How many pages does a look-up read from the root to the leaf (both included)?", b, millions),
+    while (leaves < millions * 1e6) {
+        leaves *= b;
+        ++above;
+        powers += f("{}{}^{} = {:,.0f}", above > 1 ? ", " : "", b, above, leaves);
+    }
+    return {f("A database index is a tree. An inner page has {} pointers, and there are {} million leaf pages. How "
+              "many pages does a look-up read from the root to the leaf (both included)?",
+              b, millions),
             static_cast<double>(above + 1), "pages",
-            f("How many levels above the leaves? {}: the first one that reaches {} million.\n{} levels above the leaves, and the leaf itself: {} pages", powers, millions, above, above + 1), 0.02};
+            f("How many levels above the leaves? {}: the first one that reaches {} million.\n{} levels above the "
+              "leaves, and the leaf itself: {} pages",
+              powers, millions, above, above + 1),
+            0.02};
 }
 
 inline Problem one_wrong_value(Random& rng) {
     const int depth = practice::from_to(rng, 5, 40);
     const double x = 1 + 2 * depth;
-    return {f("Two copies of 2^{} values differ in exactly one value. Copy 1 sends the hash of its root. For every hash that differs it sends the two hashes below. How many hashes does it send until the wrong "
-              "value is found?", depth), x, "hashes",
-            f("1 for the root. The wrong value makes one node per level different, so two hashes are sent on each of the {} levels below.\n1 + 2 × {} = {:g}", depth, depth, x), EXACT};
+    return {f("Two copies of 2^{} values differ in exactly one value. Copy 1 sends the hash of its root. For every "
+              "hash that differs it sends the two hashes below. How many hashes does it send until the wrong "
+              "value is found?",
+              depth),
+            x, "hashes",
+            f("1 for the root. The wrong value makes one node per level different, so two hashes are sent on each of "
+              "the {} levels below.\n1 + 2 × {} = {:g}",
+              depth, depth, x),
+            EXACT};
 }
 
 inline Problem nodes_of_a_tree(Random& rng) {
     const int n = practice::from_to(rng, 5, 500);
     const double x = 2.0 * n - 1;
-    return {f("In a tree every inner node has exactly 2 children, and there are {} leaves. How many nodes does the tree have?", n), x, "nodes",
-            f("With m inner nodes there are 2m children, and these are all nodes except the root: 2m = m + {} − 1, so m = {}.\nTogether {} + {} = {:g}", n, n - 1, n, n - 1, x), EXACT};
+    return {f("In a tree every inner node has exactly 2 children, and there are {} leaves. How many nodes does the "
+              "tree have?",
+              n),
+            x, "nodes",
+            f("With m inner nodes there are 2m children, and these are all nodes except the root: 2m = m + {} − 1, so "
+              "m = {}.\nTogether {} + {} = {:g}",
+              n, n - 1, n, n - 1, x),
+            EXACT};
 }
 
 // ---------------------------------------------------------------- reachability and cycles
@@ -145,8 +190,14 @@ inline Problem free_blocks(Random& rng) {
         std::vector<int> rest;
         for (int v = 0; v < 8; ++v)
             if (w.steps[v] < 0) rest.push_back(v);
-        return {f("Eight blocks of memory, A to H, hold pointers to each other: {}. The program itself only uses A. How many blocks can be freed?", practice::arrows(g)), static_cast<double>(x), "blocks",
-                f("Start at A and follow the arrows, always from the node that has waited longest.\nReached, in this order: {}.\nNot reached: {}. It does not matter whether other blocks point to them.", g.name(w.order), g.name(rest)), 0.02};
+        return {f("Eight blocks of memory, A to H, hold pointers to each other: {}. The program itself only uses A. "
+                  "How many blocks can be freed?",
+                  practice::arrows(g)),
+                static_cast<double>(x), "blocks",
+                f("Start at A and follow the arrows, always from the node that has waited longest.\nReached, in this "
+                  "order: {}.\nNot reached: {}. It does not matter whether other blocks point to them.",
+                  g.name(w.order), g.name(rest)),
+                0.02};
     }
 }
 
@@ -161,8 +212,13 @@ inline Problem stuck_for_ever(Random& rng) {
         const std::vector<int> circle = depth_first(g).circle, done = topological_order(turned_around(g));
         const int x = 8 - static_cast<int>(done.size());
         if (circle.size() < 2 || x < 3 || done.empty()) continue;
-        return {f("Eight transactions wait for locks. An arrow means \"waits for\": {}. How many of them will never finish, if nobody helps?", practice::arrows(g)), static_cast<double>(x), "transactions",
-                f("Who waits for nobody finishes, then those who waited only for them, and so on: {}.\nA circle: {}. Everybody on a circle, and everybody who waits for it, is stuck: 8 − {} = {}.", g.name(done, ", "), g.name(circle, " → ") + " → " + g.name(circle[0]), done.size(), x),
+        return {f("Eight transactions wait for locks. An arrow means \"waits for\": {}. How many of them will never "
+                  "finish, if nobody helps?",
+                  practice::arrows(g)),
+                static_cast<double>(x), "transactions",
+                f("Who waits for nobody finishes, then those who waited only for them, and so on: {}.\nA circle: {}. "
+                  "Everybody on a circle, and everybody who waits for it, is stuck: 8 − {} = {}.",
+                  g.name(done, ", "), g.name(circle, " → ") + " → " + g.name(circle[0]), done.size(), x),
                 0.02};
     }
 }
@@ -170,21 +226,46 @@ inline Problem stuck_for_ever(Random& rng) {
 inline Problem is_it_a_deadlock(Random& rng) {
     switch (rng.below(4)) {
         case 0:
-            return {"T1 waits for T2 and T3. T2 waits for T4. T3 waits for T4. T4 waits for nobody. Is this a deadlock?", 0, "",
-                    "Two ways lead to T4, but no arrow leads back. T4 finishes, then T2 and T3, then T1.\nA circle needs an arrow back to a node of the current path.", 0.02,
-                    {"No: T4 finishes, and then the others can.", "Yes: T4 is reached twice.", "Yes: T1 waits for two others.", "Only if T1 started first."}};
+            return {
+                "T1 waits for T2 and T3. T2 waits for T4. T3 waits for T4. T4 waits for nobody. Is this a deadlock?",
+                0,
+                "",
+                "Two ways lead to T4, but no arrow leads back. T4 finishes, then T2 and T3, then T1.\nA circle needs "
+                "an arrow back to a node of the current path.",
+                0.02,
+                {"No: T4 finishes, and then the others can.", "Yes: T4 is reached twice.",
+                 "Yes: T1 waits for two others.", "Only if T1 started first."}};
         case 1:
-            return {"All programs take their locks in the order of the lock numbers. Program X holds lock 3 and waits for lock 7. What do you know about the program that holds lock 7?", 0, "",
-                    "It can only wait for a lock with a number above 7. So along the arrows the numbers grow, and nobody can wait for X in a circle.", 0.02,
-                    {"If it waits at all, it waits for a lock with a number above 7.", "It may wait for lock 3.", "It waits for X.", "It holds no other lock."}};
+            return {
+                "All programs take their locks in the order of the lock numbers. Program X holds lock 3 and waits for "
+                "lock 7. What do you know about the program that holds lock 7?",
+                0,
+                "",
+                "It can only wait for a lock with a number above 7. So along the arrows the numbers grow, and nobody "
+                "can wait for X in a circle.",
+                0.02,
+                {"If it waits at all, it waits for a lock with a number above 7.", "It may wait for lock 3.",
+                 "It waits for X.", "It holds no other lock."}};
         case 2:
-            return {"Two objects hold a std::shared_ptr to each other. Nobody else points to them. What happens?", 0, "",
-                    "Each count is 1 for ever, because the other object holds the pointer. A search from the variables of the program would not reach them: they are garbage, but counting does not see it.", 0.02,
-                    {"They are never freed.", "They are freed at the next allocation.", "They are freed as soon as the last other pointer is gone.", "The program crashes."}};
+            return {"Two objects hold a std::shared_ptr to each other. Nobody else points to them. What happens?",
+                    0,
+                    "",
+                    "Each count is 1 for ever, because the other object holds the pointer. A search from the variables "
+                    "of the program would not reach them: they are garbage, but counting does not see it.",
+                    0.02,
+                    {"They are never freed.", "They are freed at the next allocation.",
+                     "They are freed as soon as the last other pointer is gone.", "The program crashes."}};
         default:
-            return {"A depth-first search follows an arrow to a node that it has already seen. When does this prove a circle?", 0, "",
-                    "The nodes of the current path are connected by arrows, so an arrow back to one of them closes a circle.\nA finished node is only reached a second time.", 0.02,
-                    {"Only if the node is on the current path.", "Always.", "Only if the node is finished.", "Never: you need a second search."}};
+            return {
+                "A depth-first search follows an arrow to a node that it has already seen. When does this prove a "
+                "circle?",
+                0,
+                "",
+                "The nodes of the current path are connected by arrows, so an arrow back to one of them closes a "
+                "circle.\nA finished node is only reached a second time.",
+                0.02,
+                {"Only if the node is on the current path.", "Always.", "Only if the node is finished.",
+                 "Never: you need a second search."}};
     }
 }
 
@@ -208,11 +289,19 @@ inline Problem a_right_order(Random& rng) {
             std::vector<int> other = order;
             std::swap(other[rng.below(5)], other[rng.below(5)]);
             const std::string text = g.name(other, ", ");
-            if (!fine(other) && std::find(choices.begin(), choices.end(), text) == choices.end()) choices.push_back(text);
+            if (!fine(other) && std::find(choices.begin(), choices.end(), text) == choices.end())
+                choices.push_back(text);
         }
         if (choices.size() < 4) continue;
-        return {f("Five jobs. An arrow means \"must be finished before\": {}. Which order is allowed?", practice::arrows(g)), 0, "",
-                f("Again and again take a job that waits for nobody any more: {}.\nIn each of the other lists some arrow points backwards.", g.name(order, ", ")), 0.02, choices};
+        return {f("Five jobs. An arrow means \"must be finished before\": {}. Which order is allowed?",
+                  practice::arrows(g)),
+                0,
+                "",
+                f("Again and again take a job that waits for nobody any more: {}.\nIn each of the other lists some "
+                  "arrow points backwards.",
+                  g.name(order, ", ")),
+                0.02,
+                choices};
     }
 }
 
@@ -221,8 +310,13 @@ inline Problem time_of_a_build(Random& rng) {
     std::vector<double> minutes(6);
     for (double& m : minutes) m = practice::from_to(rng, 1, 12);
     const Plan p = earliest(g, minutes);
-    return {f("Six jobs:{}\nYou have as many machines as you like. How many minutes does it take until all jobs are finished?", practice::job_list(g, minutes)), p.total, "min",
-            f("Every job starts when its last input is ready (start–end): {}.\nThe critical path is {}: {:g} minutes.", practice::end_times(g, p), g.name(p.critical, " → "), p.total), EXACT};
+    return {f("Six jobs:{}\nYou have as many machines as you like. How many minutes does it take until all jobs are "
+              "finished?",
+              practice::job_list(g, minutes)),
+            p.total, "min",
+            f("Every job starts when its last input is ready (start–end): {}.\nThe critical path is {}: {:g} minutes.",
+              practice::end_times(g, p), g.name(p.critical, " → "), p.total),
+            EXACT};
 }
 
 inline Problem gain_of_a_faster_job(Random& rng) {
@@ -238,19 +332,31 @@ inline Problem gain_of_a_faster_job(Random& rng) {
         const Plan after = earliest(g, faster);
         const double x = before.total - after.total;
         if (cut < 2 || (x == 0 && rng.below(3))) continue;  // "nothing" is a good answer, but not always
-        return {f("Five jobs, and as many machines as you like:{}\nYou make {} faster by {:g} minutes. How many minutes earlier is everything finished?", practice::job_list(g, minutes), g.name(job), cut), x, "min",
-                f("Before: {:g} minutes, critical path {}.\nAfterwards: {:g} minutes, critical path {}.\nGain: {:g}. {}", before.total, g.name(before.critical, " → "), after.total, g.name(after.critical, " → "), x,
-                  practice::has(before.critical, job) ? (x < cut ? "Another path is the longest one now." : "The job was on the critical path all the time.") : f("{} is not on this path, so the path is as long as before.", g.name(job))),
-                EXACT};
+        return {
+            f("Five jobs, and as many machines as you like:{}\nYou make {} faster by {:g} minutes. How many minutes "
+              "earlier is everything finished?",
+              practice::job_list(g, minutes), g.name(job), cut),
+            x, "min",
+            f("Before: {:g} minutes, critical path {}.\nAfterwards: {:g} minutes, critical path {}.\nGain: {:g}. {}",
+              before.total, g.name(before.critical, " → "), after.total, g.name(after.critical, " → "), x,
+              practice::has(before.critical, job)
+                  ? (x < cut ? "Another path is the longest one now."
+                             : "The job was on the critical path all the time.")
+                  : f("{} is not on this path, so the path is as long as before.", g.name(job))),
+            EXACT};
     }
 }
 
 inline Problem idle_gpus(Random& rng) {
     const int p = practice::from_to(rng, 2, 16), m = practice::from_to(rng, 2, 64);
     const double x = 100.0 * (p - 1) / (m + p - 1);
-    return {f("A model is cut into {} stages on {} GPUs, and the data into {} pieces. Every piece goes through all stages, and every stage takes one step per piece. What part of the time is a GPU idle, in %?", p, p, m), x, "%",
-            f("The longest path goes {} steps through the pieces and {} through the stages: {} + {} − 1 = {} steps.\nA GPU works in {} of them, so it is idle in {}: {} / {} = {:.4g}%", m - 1, p - 1, m, p, m + p - 1, m, p - 1, p - 1,
-              m + p - 1, x)};
+    return {f("A model is cut into {} stages on {} GPUs, and the data into {} pieces. Every piece goes through all "
+              "stages, and every stage takes one step per piece. What part of the time is a GPU idle, in %?",
+              p, p, m),
+            x, "%",
+            f("The longest path goes {} steps through the pieces and {} through the stages: {} + {} − 1 = {} steps.\nA "
+              "GPU works in {} of them, so it is idle in {}: {} / {} = {:.4g}%",
+              m - 1, p - 1, m, p, m + p - 1, m, p - 1, p - 1, m + p - 1, x)};
 }
 
 // ---------------------------------------------------------------- shortest paths
@@ -264,26 +370,37 @@ inline Problem fastest_route(Random& rng) {
             for (int u = v + 1; u < 6; ++u) {
                 if (rng.random() > 0.6 || (v == 0 && u == 5)) continue;
                 const int minutes = practice::from_to(rng, 1, 9) + (u - v > 2 ? 5 : 0);
-                g.road(v, u, minutes), roads.push_back(f("{}–{} {}", g.name(v), g.name(u), minutes));
+                g.road(v, u, minutes);
+                roads.push_back(f("{}–{} {}", g.name(v), g.name(u), minutes));
             }
         const Route r = fastest(g, 0, 5);
         if (r.path.size() < 4 || r.taken.size() < 5 || roads.size() > 10) continue;
         RouteSearch s(g, 0);
         std::string steps;
         for (int v = s.step(); v != 5; v = s.step()) steps += f("{} {:g}, ", g.name(v), s.best(v));
-        return {f("A road map with the minutes for every road: {}. How many minutes does the fastest way from S to T take?", join(roads, ", ")), r.cost, "min",
-                f("Dijkstra: always take the place with the smallest time. The final times, in this order: {}T {:g}.\nThe way: {}", steps, r.cost, g.name(r.path, "–")), EXACT};
+        return {
+            f("A road map with the minutes for every road: {}. How many minutes does the fastest way from S to T take?",
+              join(roads, ", ")),
+            r.cost, "min",
+            f("Dijkstra: always take the place with the smallest time. The final times, in this order: {}T {:g}.\nThe "
+              "way: {}",
+              steps, r.cost, g.name(r.path, "–")),
+            EXACT};
     }
 }
 
 inline Problem next_place(Random& rng) {
     while (true) {
         std::vector<int> d(4), h(4);
-        for (int i = 0; i < 4; ++i) d[i] = practice::from_to(rng, 2, 20), h[i] = practice::from_to(rng, 1, 20);
+        for (int i = 0; i < 4; ++i) {
+            d[i] = practice::from_to(rng, 2, 20);
+            h[i] = practice::from_to(rng, 1, 20);
+        }
         std::vector<int> order = {0, 1, 2, 3};
         std::sort(order.begin(), order.end(), [&](int a, int b) { return d[a] + h[a] < d[b] + h[b]; });
         const int best = order[0], nearest = static_cast<int>(std::min_element(d.begin(), d.end()) - d.begin());
-        if (d[order[0]] + h[order[0]] == d[order[1]] + h[order[1]] || best == nearest) continue;  // A* and Dijkstra must differ
+        if (d[order[0]] + h[order[0]] == d[order[1]] + h[order[1]] || best == nearest)
+            continue;  // A* and Dijkstra must differ
         std::string rows, sums;
         std::vector<std::string> choices;
         for (int i = 0; i < 4; ++i) {
@@ -292,18 +409,37 @@ inline Problem next_place(Random& rng) {
             sums += f("{}{} {} + {} = {}", i ? ", " : "", name, d[i], h[i], d[i] + h[i]);
         }
         for (const int i : order) choices.push_back(std::string(1, static_cast<char>('A' + i)));
-        return {f("A* searches a route. No road is faster than 1 km per minute. Four places are waiting. {} (in a straight line to the goal). Which place does A* take next?", rows), 0, "",
-                f("Time so far plus the least that is still missing: {}.\nThe smallest sum wins. (Dijkstra would take {}, the smallest time so far.)", sums, std::string(1, static_cast<char>('A' + nearest))), 0.02, choices};
+        return {f("A* searches a route. No road is faster than 1 km per minute. Four places are waiting. {} (in a "
+                  "straight line to the goal). Which place does A* take next?",
+                  rows),
+                0,
+                "",
+                f("Time so far plus the least that is still missing: {}.\nThe smallest sum wins. (Dijkstra would take "
+                  "{}, the smallest time so far.)",
+                  sums, std::string(1, static_cast<char>('A' + nearest))),
+                0.02,
+                choices};
     }
 }
 
 inline Problem allowed_guess(Random& rng) {
-    const int top = practice::from_to(rng, 10, 14) * 10, usual = practice::from_to(rng, 4, 8) * 10, km = practice::from_to(rng, 2, 20) * 10;
-    return {f("You search the fastest route with A*. The goal is {} km away in a straight line. On good roads you drive at most {} km/h, on average {} km/h. Which guess for the rest of the time keeps the answer right "
-              "and saves the most work?", km, top, usual), 0, "",
-            f("The guess must never be larger than the truth. Nobody can be faster than {} km in a straight line at {} km/h.\nWith the average speed the guess can be too large, and then A* may miss the best route. 0 is allowed, but it is only "
-              "Dijkstra.", km, top), 0.02,
-            {f("{} km / {} km/h = {:.3g} min", km, top, 60.0 * km / top), f("{} km / {} km/h = {:.3g} min", km, usual, 60.0 * km / usual), "0 min", f("{} km / 1 km/h = {:,} min", km, 60 * km)}};
+    const int top = practice::from_to(rng, 10, 14) * 10, usual = practice::from_to(rng, 4, 8) * 10,
+              km = practice::from_to(rng, 2, 20) * 10;
+    return {f("You search the fastest route with A*. The goal is {} km away in a straight line. On good roads you "
+              "drive at most {} km/h, on average {} km/h. Which guess for the rest of the time keeps the answer right "
+              "and saves the most work?",
+              km, top, usual),
+            0,
+            "",
+            f("The guess must never be larger than the truth. Nobody can be faster than {} km in a straight line at {} "
+              "km/h.\nWith the average speed the guess can be too large, and then A* may miss the best route. 0 is "
+              "allowed, but it is only "
+              "Dijkstra.",
+              km, top),
+            0.02,
+            {f("{} km / {} km/h = {:.3g} min", km, top, 60.0 * km / top),
+             f("{} km / {} km/h = {:.3g} min", km, usual, 60.0 * km / usual), "0 min",
+             f("{} km / 1 km/h = {:,} min", km, 60 * km)}};
 }
 
 // ---------------------------------------------------------------- state machines
@@ -321,9 +457,17 @@ inline Problem breaker_state(Random& rng) {
     std::vector<std::string> choices = {state};
     for (const char* s : {"closed", "one failure", "open", "half-open"})
         if (state != s) choices.push_back(s);
-    return {f("A circuit breaker has four states: closed, one failure, open and half-open. A failure takes it from closed to \"one failure\", and a second one in a row opens it. When its waiting time is over, it is half-open: "
-              "one call may try. If a call works, the breaker is closed. If the try fails, it opens again. It starts closed. Then: {}. In which state is it now?", join(shown, ", ")), 0, "",
-            f("Follow the arrows one by one: {}.", steps), 0.02, choices};
+    return {
+        f("A circuit breaker has four states: closed, one failure, open and half-open. A failure takes it from closed "
+          "to \"one failure\", and a second one in a row opens it. When its waiting time is over, it is half-open: "
+          "one call may try. If a call works, the breaker is closed. If the try fails, it opens again. It starts "
+          "closed. Then: {}. In which state is it now?",
+          join(shown, ", ")),
+        0,
+        "",
+        f("Follow the arrows one by one: {}.", steps),
+        0.02,
+        choices};
 }
 
 /// A pattern, a text that fits, three texts that do not, and the reason. graphs_check.cpp tries them all.
@@ -332,21 +476,29 @@ inline std::vector<std::vector<std::string>> pattern_cases() {
             {"a+b?", "aa", "b", "abb", "ba", "At least one a, then one b or none."},
             {"(ab)+", "abab", "aab", "abba", "ba", "The group ab, at least once."},
             {"a.c", "a7c", "ac", "abbc", "bac", "The dot stands for exactly one character."},
-            {"[0-9]+(,[0-9]+)*", "7,12,3", "7,", ",3", "7,,3", "A number, and then any number of times a comma with a number."},
-            {"x|yz*", "yzz", "xz", "xy", "zz", "Either x, or a y with any number of z's. The bar splits the whole pattern."}};
+            {"[0-9]+(,[0-9]+)*", "7,12,3", "7,", ",3", "7,,3",
+             "A number, and then any number of times a comma with a number."},
+            {"x|yz*", "yzz", "xz", "xy", "zz",
+             "Either x, or a y with any number of z's. The bar splits the whole pattern."}};
 }
 inline Problem which_text_fits(Random& rng) {
     const auto cases = pattern_cases();
     const auto& c = cases[rng.below(static_cast<i64>(cases.size()))];
-    return {f("A regular expression: \"{}\". Which text fits completely?", c[0]), 0, "", c[5] + "\nRead the text letter by letter and follow the pattern.", 0.02, {c[1], c[2], c[3], c[4]}};
+    return {f("A regular expression: \"{}\". Which text fits completely?", c[0]), 0,    "",
+            c[5] + "\nRead the text letter by letter and follow the pattern.",    0.02, {c[1], c[2], c[3], c[4]}};
 }
 
 inline Problem exploding_pattern(Random& rng) {
-    const int more = practice::from_to(rng, 3, 12), n = practice::from_to(rng, 16, 24), ms_before = practice::from_to(rng, 1, 9);
+    const int more = practice::from_to(rng, 3, 12), n = practice::from_to(rng, 16, 24),
+              ms_before = practice::from_to(rng, 1, 9);
     const double x = ms_before * std::pow(2, more) / 1000;
-    return {f("A program tries every way to cut the letters into groups. The pattern (a+)+b against {} times the letter a takes {} ms. How many seconds does it take against {} letters?", n, ms_before, n + more), x, "s",
-            f("Between the letters there are gaps, and each gap is cut or not. One more letter means one more gap: twice as many ways.\n{} more letters: 2^{} = {:g} times as long. {} ms × {:g} = {:.4g} s", more, more, std::pow(2, more),
-              ms_before, std::pow(2, more), x)};
+    return {f("A program tries every way to cut the letters into groups. The pattern (a+)+b against {} times the "
+              "letter a takes {} ms. How many seconds does it take against {} letters?",
+              n, ms_before, n + more),
+            x, "s",
+            f("Between the letters there are gaps, and each gap is cut or not. One more letter means one more gap: "
+              "twice as many ways.\n{} more letters: 2^{} = {:g} times as long. {} ms × {:g} = {:.4g} s",
+              more, more, std::pow(2, more), ms_before, std::pow(2, more), x)};
 }
 
 inline std::vector<review::Kind> problems() {

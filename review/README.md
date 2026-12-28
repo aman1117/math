@@ -6,8 +6,12 @@ Ten problems a day, from all the modules you have read, mixed and with new numbe
 ./run review/today                        # today's problems
 ./run review/today --read expectation     # add a module when you have finished reading it
 ./run review/today --module expectation   # practise one module right now
+./run review/today --core 5               # only the first 5 lessons of the core route
 ./run review/today --stats                # what you know, and what comes back when
 ```
+
+The [core route](../README.md#the-core-route) is the short way through the book: 36 lessons, numbered. With `--core 5` you practise the lessons 1 to 5,
+and nothing from the rest of their modules.
 
 The answer line is a calculator: `1/4`, `25%`, `2^10`, `sqrt(2600)` and `86,400` all work. `q` stops; your progress is saved after
 every answer in `review/out/progress.json` (only on your computer).

@@ -34,20 +34,27 @@ void next_step() {
 }
 
 /// "−0.50", with a real minus sign and always as wide.
-std::string number(double x, int decimals = 2) { return (round_to(x, decimals) < 0 ? "−" : " ") + f("{:." + std::to_string(decimals) + "f}", std::abs(x)); }
+std::string number(double x, int decimals = 2) {
+    return (round_to(x, decimals) < 0 ? "−" : " ") + f("{:." + std::to_string(decimals) + "f}", std::abs(x));
+}
 
 /// A drawing made of characters. A character is about twice as high as wide, so x gets twice the room.
 class Picture {
   public:
-    Picture(int columns, int rows) : cells_(static_cast<std::size_t>(rows), std::vector<std::string>(static_cast<std::size_t>(columns), " ")) {}
+    Picture(int columns, int rows)
+        : cells_(static_cast<std::size_t>(rows), std::vector<std::string>(static_cast<std::size_t>(columns), " ")) {}
     void put(long column, long row, const std::string& mark) {
         if (contains(column, row)) cells_[static_cast<std::size_t>(row)][static_cast<std::size_t>(column)] = mark;
     }
     void write(long column, long row, const std::string& text, Paint paint) {
         for (const std::string& c : utf8_chars(text)) put(column++, row, paint(c));
     }
-    bool contains(long column, long row) const { return row >= 0 && row < std::ssize(cells_) && column >= 0 && column < std::ssize(cells_[0]); }
-    void show() const { for (const auto& row : cells_) print("  {}", rstrip(join(row, ""), " ")); }
+    bool contains(long column, long row) const {
+        return row >= 0 && row < std::ssize(cells_) && column >= 0 && column < std::ssize(cells_[0]);
+    }
+    void show() const {
+        for (const auto& row : cells_) print("  {}", rstrip(join(row, ""), " "));
+    }
 
   private:
     std::vector<std::vector<std::string>> cells_;
@@ -61,8 +68,10 @@ void step_circle(double angle) {
     const auto row = [&](double y) { return std::lround(9 - radius * y); };
     for (int k = 0; k < 72; ++k) p.put(column(std::cos(k * PI / 36)), row(std::sin(k * PI / 36)), dim("·"));
     const Vec2 tip = at_angle(a);
-    for (long c = std::min(column(0), column(tip.x)); c <= std::max(column(0), column(tip.x)); ++c) p.put(c, row(0), cyan("─"));
-    for (long r = std::min(row(0), row(tip.y)); r <= std::max(row(0), row(tip.y)); ++r) p.put(column(tip.x), r, yellow("│"));
+    for (long c = std::min(column(0), column(tip.x)); c <= std::max(column(0), column(tip.x)); ++c)
+        p.put(c, row(0), cyan("─"));
+    for (long r = std::min(row(0), row(tip.y)); r <= std::max(row(0), row(tip.y)); ++r)
+        p.put(column(tip.x), r, yellow("│"));
     p.put(column(0), row(0), "+");
     p.put(column(tip.x), row(tip.y), red("●"));
     p.write(46, 4, f("cosine of {:g}° = {}", angle, number(tip.x, 3)), cyan);
@@ -74,20 +83,25 @@ void step_circle(double angle) {
     p.write(46, 14, "the length of the way.", dim);
     p.show();
     print("\n  The point on the circle with radius 1 IS the pair (cosine, sine). Other radius? Multiply.");
-    print("  The two always satisfy cosine² + sine² = {:.3f}² + {:.3f}² = 1: that is Pythagoras.", std::abs(tip.x), std::abs(tip.y));
+    print("  The two always satisfy cosine² + sine² = {:.3f}² + {:.3f}² = 1: that is Pythagoras.", std::abs(tip.x),
+          std::abs(tip.y));
 }
 
 void step_turn(double turn) {
     const Vec2 q{2, 1}, k{1, 4};
     print("STEP 2: a query q = (2, 1) and a key k = (1, 4). Both turn by {:g}° for every position.\n", turn);
-    print("  {:>9s} {:>9s} {:>10s} {:>20s} {:>20s} {:>8s}", "query at", "key at", "apart", "query, turned", "key, turned", "score");
-    for (const auto& [m, n] : std::vector<std::pair<int, int>>{{0, 2}, {1, 3}, {7, 9}, {103, 105}, {0, 3}, {103, 106}}) {
+    print("  {:>9s} {:>9s} {:>10s} {:>20s} {:>20s} {:>8s}", "query at", "key at", "apart", "query, turned",
+          "key, turned", "score");
+    for (const auto& [m, n] :
+         std::vector<std::pair<int, int>>{{0, 2}, {1, 3}, {7, 9}, {103, 105}, {0, 3}, {103, 106}}) {
         const Vec2 a = turned(q, radians(turn * m)), b = turned(k, radians(turn * n));
-        const std::string line = f("  {:>9d} {:>9d} {:>10d} {:>20s} {:>20s} ", m, n, n - m, f("({},{})", number(a.x), number(a.y)), f("({},{})", number(b.x), number(b.y)));
+        const std::string line = f("  {:>9d} {:>9d} {:>10d} {:>20s} {:>20s} ", m, n, n - m,
+                                   f("({},{})", number(a.x), number(a.y)), f("({},{})", number(b.x), number(b.y)));
         print("{}{}", line, n - m == 2 ? green(rjust(number(dot(a, b)), 8)) : yellow(rjust(number(dot(a, b)), 8)));
     }
     if (std::abs(std::remainder(turn, 360)) < 1e-9) {
-        print("\n  With {:g}° per position every arrow ends where it started, and all scores are equal. So this pair", turn);
+        print("\n  With {:g}° per position every arrow ends where it started, and all scores are equal. So this pair",
+              turn);
         print("  can't see any distance. A model needs pairs that turn by other angles, too.");
         return;
     }
@@ -98,16 +112,27 @@ void step_turn(double turn) {
 }
 
 void step_cities(const City& a, const City& b) {
-    const double east = shorter_way(b.lng - a.lng), middle = (a.lat + b.lat) / 2, flat = flat_km(a, b), way = great_circle_km(a, b);
+    const double east = shorter_way(b.lng - a.lng), middle = (a.lat + b.lat) / 2, flat = flat_km(a, b),
+                 way = great_circle_km(a, b);
     print("STEP 3: how far is it from {} to {}?\n", a.name, b.name);
-    for (const City& c : {a, b}) print("  {:14s} latitude {:>8.4f}° {}   longitude {:>8.4f}° {}", c.name, std::abs(c.lat), c.lat >= 0 ? "north" : "south", std::abs(c.lng), c.lng >= 0 ? "east" : "west");
-    print("\n  One degree of latitude is {:.1f} km, everywhere. One degree of longitude is that times the", KM_PER_DEGREE);
-    print("  cosine of the latitude: {:.1f} km at {:.1f}°, half way between the two.\n", KM_PER_DEGREE * std::cos(radians(middle)), middle);
-    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", b.lat >= a.lat ? "north" : "south", std::abs(b.lat - a.lat), KM_PER_DEGREE, std::abs(b.lat - a.lat) * KM_PER_DEGREE);
-    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", east >= 0 ? "east " : "west ", std::abs(east), KM_PER_DEGREE * std::cos(radians(middle)), std::abs(east) * KM_PER_DEGREE * std::cos(radians(middle)));
+    for (const City& c : {a, b})
+        print("  {:14s} latitude {:>8.4f}° {}   longitude {:>8.4f}° {}", c.name, std::abs(c.lat),
+              c.lat >= 0 ? "north" : "south", std::abs(c.lng), c.lng >= 0 ? "east" : "west");
+    print("\n  One degree of latitude is {:.1f} km, everywhere. One degree of longitude is that times the",
+          KM_PER_DEGREE);
+    print("  cosine of the latitude: {:.1f} km at {:.1f}°, half way between the two.\n",
+          KM_PER_DEGREE * std::cos(radians(middle)), middle);
+    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", b.lat >= a.lat ? "north" : "south",
+          std::abs(b.lat - a.lat), KM_PER_DEGREE, std::abs(b.lat - a.lat) * KM_PER_DEGREE);
+    print("  to the {}  {:>9.4f}° · {:>6.2f} km = {:>8,.0f} km", east >= 0 ? "east " : "west ", std::abs(east),
+          KM_PER_DEGREE * std::cos(radians(middle)), std::abs(east) * KM_PER_DEGREE * std::cos(radians(middle)));
     print("  Pythagoras, as if the Earth were flat      {}", yellow(f("{:>8,.0f} km", flat)));
     print("  haversine formula, around the globe        {}", green(f("{:>8,.0f} km", way)));
-    if (way > 0) print("\n  The flat formula is {} here.", std::abs(flat / way - 1) < 0.005 ? "good enough" : f("{:.1f}% too {}: a straight line on the map is not straight", 100 * std::abs(flat / way - 1), flat > way ? "long" : "short"));
+    if (way > 0)
+        print("\n  The flat formula is {} here.",
+              std::abs(flat / way - 1) < 0.005 ? "good enough"
+                                               : f("{:.1f}% too {}: a straight line on the map is not straight",
+                                                   100 * std::abs(flat / way - 1), flat > way ? "long" : "short"));
     print("  Light in a glass fibre covers about 200 km per millisecond. So a request and its answer");
     print("  need at least {:.0f} ms, whatever you do with your servers.", 2 * way / 200);
 }
@@ -129,11 +154,14 @@ void step_geohash(const City& c) {
             note = f("   {} = {:2d}, character \"{}\"", digits, value, word.back());
             digits.clear();
         }
-        print("  {} {:>10s} {:>9.4f}°? {}{}", h.is_lng ? "longitude:" : "latitude: ", h.is_lng ? "east of" : "north of", middle, h.bit ? green("yes  1") : yellow("no   0"), bold(note));
+        print("  {} {:>10s} {:>9.4f}°? {}{}", h.is_lng ? "longitude:" : "latitude: ", h.is_lng ? "east of" : "north of",
+              middle, h.bit ? green("yes  1") : yellow("no   0"), bold(note));
     }
     const double cell = EQUATOR_KM / std::pow(2, 15);
-    print("\n  Three characters of the geohash: {}. Go on, and six characters are {}, a cell that is", bold(word), bold(hash));
-    print("  {:.0f} m wide here and {:.0f} m high. A shorter prefix is a larger cell around the same place.", 1000 * cell * std::cos(radians(c.lat)), 1000 * cell / 2);
+    print("\n  Three characters of the geohash: {}. Go on, and six characters are {}, a cell that is", bold(word),
+          bold(hash));
+    print("  {:.0f} m wide here and {:.0f} m high. A shorter prefix is a larger cell around the same place.",
+          1000 * cell * std::cos(radians(c.lat)), 1000 * cell / 2);
 }
 
 void step_curves() {
@@ -152,9 +180,11 @@ void step_curves() {
         }
         print("{}", rstrip(line, " "));
     }
-    for (const auto& [name, key] : std::vector<std::pair<std::string, Curve>>{{"Z-order", z_key}, {"Hilbert", hilbert_key}}) {
+    for (const auto& [name, key] :
+         std::vector<std::pair<std::string, Curve>>{{"Z-order", z_key}, {"Hilbert", hilbert_key}}) {
         std::vector<std::string> parts;
-        for (const auto& [lo, hi] : key_ranges(key, corner, side, side, bits)) parts.push_back(lo == hi ? f("{}", lo) : f("{}-{}", lo, hi));
+        for (const auto& [lo, hi] : key_ranges(key, corner, side, side, bits))
+            parts.push_back(lo == hi ? f("{}", lo) : f("{}-{}", lo, hi));
         print("\n  {:8s} {} pieces of the sorted list: {}", name, parts.size(), bold(join(parts, ", ")));
     }
     print("\n  Every piece is one jump on the disk. The Z-order curve jumps, so it comes back into the");
@@ -164,7 +194,8 @@ void step_curves() {
 
 void step_zone(Vec2 you) {
     const Polygon zone = {{0, 0}, {8, 0}, {8, 5}, {6, 5}, {6, 2}, {2, 2}, {2, 5}, {0, 5}};
-    print("STEP 6: a restaurant delivers along two streets and the road between them. You (●) are at ({:g}, {:g})", you.x, you.y);
+    print("STEP 6: a restaurant delivers along two streets and the road between them. You (●) are at ({:g}, {:g})",
+          you.x, you.y);
     print("km. Does it deliver to you? Walk to the right and count how often you cross the border.\n");
     Picture p(72, 18);
     const auto column = [](double x) { return std::lround(10 + 6 * x); };
@@ -175,12 +206,16 @@ void step_zone(Vec2 you) {
     for (std::size_t i = 0; i < zone.size(); ++i) {
         const Vec2 a = zone[i], b = zone[(i + 1) % zone.size()];
         const bool upright = a.x == b.x;
-        on_border |= std::min(a.x, b.x) <= you.x && you.x <= std::max(a.x, b.x) && std::min(a.y, b.y) <= you.y && you.y <= std::max(a.y, b.y);
+        on_border |= std::min(a.x, b.x) <= you.x && you.x <= std::max(a.x, b.x) && std::min(a.y, b.y) <= you.y &&
+                     you.y <= std::max(a.y, b.y);
         for (long c = std::min(column(a.x), column(b.x)); c <= std::max(column(a.x), column(b.x)); ++c)
-            for (long r = std::min(row(a.y), row(b.y)); r <= std::max(row(a.y), row(b.y)); ++r) p.put(c, r, cyan(upright ? "│" : "─"));
+            for (long r = std::min(row(a.y), row(b.y)); r <= std::max(row(a.y), row(b.y)); ++r)
+                p.put(c, r, cyan(upright ? "│" : "─"));
         if ((a.y > you.y) == (b.y > you.y)) continue;
         const double x = a.x + (you.y - a.y) / (b.y - a.y) * (b.x - a.x);
-        passed.emplace_back(x, f("  the edge from ({:g}, {:g}) to ({:g}, {:g}) passes your height at x = {:g}: {}", a.x, a.y, b.x, b.y, x, you.x < x ? green("on your right, it counts") : yellow("not on your right")));
+        passed.emplace_back(
+            x, f("  the edge from ({:g}, {:g}) to ({:g}, {:g}) passes your height at x = {:g}: {}", a.x, a.y, b.x, b.y,
+                 x, you.x < x ? green("on your right, it counts") : yellow("not on your right")));
     }
     for (const Vec2 c : zone) p.put(column(c.x), row(c.y), cyan("+"));
     for (const auto& [x, line] : passed)
@@ -192,10 +227,13 @@ void step_zone(Vec2 you) {
     for (const auto& [x, line] : passed) print("{}", line);
     const int n = crossings(zone, you);
     print("  {}\n", passed.empty() ? "No edge passes your height." : "The other edges don't pass your height.");
-    print("  You cross {} border{}. That is {}, so you are {}.", n, n == 1 ? "" : "s", n % 2 ? "odd" : "even", n % 2 ? green("inside") : red("outside"));
+    print("  You cross {} border{}. That is {}, so you are {}.", n, n == 1 ? "" : "s", n % 2 ? "odd" : "even",
+          n % 2 ? green("inside") : red("outside"));
     print("  Far to the right you are outside, and every border changes the side.");
-    if (on_border) print("  (You stand exactly on the border. Then both answers are possible.)");
-    else if (n % 2) print("  Now stand between the two streets: ./run geometry/map_visual --x 4 --y 3");
+    if (on_border)
+        print("  (You stand exactly on the border. Then both answers are possible.)");
+    else if (n % 2)
+        print("  Now stand between the two streets: ./run geometry/map_visual --x 4 --y 3");
 }
 
 void step_neighbours(i64 seed) {
@@ -204,7 +242,8 @@ void step_neighbours(i64 seed) {
     const int columns = 72, rows = 20;
     std::vector<Vec2> sites;
     while (sites.size() < 8) {
-        const Vec2 p{rng.uniform(5, columns - 5), 2 * rng.uniform(2, rows - 2)};  // a row is twice as high as a column is wide
+        const Vec2 p{rng.uniform(5, columns - 5),
+                     2 * rng.uniform(2, rows - 2)};  // a row is twice as high as a column is wide
         bool free = true;
         for (const Vec2 s : sites) free &= length(p - s) > 13;
         if (free) sites.push_back(p);
@@ -224,14 +263,21 @@ void step_neighbours(i64 seed) {
             const Vec2 p{static_cast<double>(c), 2.0 * r};
             const auto [first, second] = closest_two(p);
             picture.put(c, r, paints[first.second](std::string(1, static_cast<char>('a' + first.second))));
-            if (second.first - first.first < least && c > 20 && c < 52 && r > 5 && r < 15) least = second.first - first.first, you = p;
+            if (second.first - first.first < least && c > 20 && c < 52 && r > 5 && r < 15) {
+                least = second.first - first.first;
+                you = p;
+            }
         }
-    for (std::size_t i = 0; i < sites.size(); ++i) picture.put(std::lround(sites[i].x), std::lround(sites[i].y / 2), ansi("7", std::string(1, static_cast<char>('A' + i))));
+    for (std::size_t i = 0; i < sites.size(); ++i)
+        picture.put(std::lround(sites[i].x), std::lround(sites[i].y / 2),
+                    ansi("7", std::string(1, static_cast<char>('A' + i))));
     picture.put(std::lround(you.x), std::lround(you.y / 2), ansi("1;7", "*"));
     picture.show();
     const auto [first, second] = closest_two(you);
     print("\n  These areas are the Voronoi cells of the cafés. Their borders are straight lines.");
-    print("  You (*) stand almost on a border: {} is {:.0f} m away, {} is {:.0f} m away. (One letter is 10 m", static_cast<char>('A' + first.second), 10 * first.first, static_cast<char>('A' + second.second), 10 * second.first);
+    print("  You (*) stand almost on a border: {} is {:.0f} m away, {} is {:.0f} m away. (One letter is 10 m",
+          static_cast<char>('A' + first.second), 10 * first.first, static_cast<char>('A' + second.second),
+          10 * second.first);
     print("  wide and 20 m high.) An index that opens only the closest cell misses good neighbours just");
     print("  across the line. So it opens a few cells.");
     print("  How many are enough? ./run geometry/nearest");
@@ -259,7 +305,8 @@ int main(int argc, char** argv) {
     }
     City a, b;
     try {
-        a = city(from), b = city(to);
+        a = city(from);
+        b = city(to);
     } catch (const std::invalid_argument& e) {
         eprint("{}", e.what());
         return 2;

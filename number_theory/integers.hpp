@@ -24,7 +24,8 @@ using namespace lab;
 /// a * b mod m, for any m below 2^63. The product may not fit into 64 bits, so for a large m it is built
 /// by doubling and adding. Taking the remainder after every step does not change the result.
 constexpr u64 mul_mod(u64 a, u64 b, u64 m) {
-    a %= m, b %= m;
+    a %= m;
+    b %= m;
     if (m <= u64{1} << 32) return a * b % m;
     u64 result = 0;
     for (; b > 0; b >>= 1) {

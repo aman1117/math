@@ -44,10 +44,15 @@ int main(int argc, char** argv) {
         if (i == top && n > top + 1) print("  {:>9}", "...");
         if (i >= top && i + 1 < n) continue;  // the list ends with the rarest character
         const std::string& c = counts[i].first;
-        print("  {:>9} {:>8.1%} {:>16.2f}   {:<14} {:>5}", c == " " ? "space" : c == "\n" ? "new line" : c, p[i], surprise(p[i]), word[i], length[i]);
+        print("  {:>9} {:>8.1%} {:>16.2f}   {:<14} {:>5}",
+              c == " "    ? "space"
+              : c == "\n" ? "new line"
+                          : c,
+              p[i], surprise(p[i]), word[i], length[i]);
     }
 
-    const double characters = static_cast<double>(text.size()), stored = 8 * static_cast<double>(join(text, "").size()) / characters;
+    const double characters = static_cast<double>(text.size()),
+                 stored = 8 * static_cast<double>(join(text, "").size()) / characters;
     const double fixed = std::ceil(std::log2(static_cast<double>(n))), code = average_length(p, length), h = entropy(p);
     print("\n  bits per character");
     print("  {:<36} {:>6.2f}  {}", "as stored (UTF-8)", stored, bar(stored, stored, 32));
@@ -61,11 +66,22 @@ int main(int argc, char** argv) {
             if (counts[i].first == c) bits += word[i];
     std::string back;
     for (const std::size_t i : decode(bits, word)) back += counts[i].first;
-    print("\n  The text starts with \"{}\". Its first bits are", replace_all(join({text.begin(), text.begin() + static_cast<std::ptrdiff_t>(std::min<std::size_t>(text.size(), 12))}, ""), "\n", " "));
+    print("\n  The text starts with \"{}\". Its first bits are",
+          replace_all(
+              join({text.begin(), text.begin() + static_cast<std::ptrdiff_t>(std::min<std::size_t>(text.size(), 12))},
+                   ""),
+              "\n", " "));
     print("  {}", bits.substr(0, 48));
-    print("  Reading all {:,} bits from left to right gives the same text back: {}", bits.size(), back == join(text, "") ? green("yes") : red("NO"));
-    print("  {:.1%} of the bits are ones.{}", static_cast<double>(std::count(bits.begin(), bits.end(), '1')) / static_cast<double>(bits.size()), code - h < 0.1 ? " Good compression leaves bits that look like coin flips." : "");
-    if (code - h >= 0.1) print("\n  The code is {:.2f} bits above the limit: every word costs at least 1 bit, even for a character\n  with {:.2f} bits of surprise. Names for whole groups of characters would bring it closer.", code - h, surprise(p[0]));
+    print("  Reading all {:,} bits from left to right gives the same text back: {}", bits.size(),
+          back == join(text, "") ? green("yes") : red("NO"));
+    print("  {:.1%} of the bits are ones.{}",
+          static_cast<double>(std::count(bits.begin(), bits.end(), '1')) / static_cast<double>(bits.size()),
+          code - h < 0.1 ? " Good compression leaves bits that look like coin flips." : "");
+    if (code - h >= 0.1)
+        print(
+            "\n  The code is {:.2f} bits above the limit: every word costs at least 1 bit, even for a character\n  "
+            "with {:.2f} bits of surprise. Names for whole groups of characters would bring it closer.",
+            code - h, surprise(p[0]));
     print("\n  This code looks at one character at a time. It does not know that \"th\" is usually followed by \"e\".");
     print("  A model that does has less surprise, so it could compress further: ./run information/next_letter");
 }

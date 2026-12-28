@@ -39,6 +39,13 @@ jobs:
       - uses: actions/checkout@v5
       - run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 4 -- --keep-going
 
+  # The code is formatted by the rules in .clang-format. (The version is fixed: others format a little differently.)
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: git ls-files '*.cpp' '*.hpp' | xargs pipx run clang-format==23.1.4 --dry-run --Werror
+
   # Links into the ml and system-design repositories point to sections that exist.
   links-between-repositories:
     runs-on: ubuntu-latest

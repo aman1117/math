@@ -19,11 +19,13 @@ you are ready.
 | Lesson | The question it answers |
 |---|---|
 | [The law of large numbers](#the-law-of-large-numbers) | Why does a score settle down when there are more questions? |
-| [The standard error](#the-standard-error) | How far off is my average, and how many samples do I need? |
+| ★ [The standard error](#the-standard-error) | How far off is my average, and how many samples do I need? |
 | [The central limit theorem](#the-central-limit-theorem) | Why may I use a bell curve for averages of data that look nothing like a bell? |
 | [Guarantees without knowing the shape](#guarantees-without-knowing-the-shape) | What can I promise if I only know the average? |
 | [Exponentially small tails](#exponentially-small-tails) | 505,000 against 495,000: luck or a bug? |
 | [Percentiles and tail latency](#percentiles-and-tail-latency) | Why can't I average the p99s of ten servers, and what do I do instead? |
+
+★ is a lesson of the [core route](../README.md#the-core-route): read these first if you have little time.
 
 | File | What it shows |
 |---|---|

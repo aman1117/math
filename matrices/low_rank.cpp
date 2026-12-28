@@ -21,7 +21,8 @@ using namespace lab;
 namespace {
 
 /// Milliseconds of the fastest of several runs; the fastest run has the least noise.
-template <class F> double milliseconds(F work) {
+template <class F>
+double milliseconds(F work) {
     double best = 1e9;
     for (int run = 0; run < 5; ++run) {
         const double start = now();
@@ -58,15 +59,20 @@ int main(int argc, char** argv) {
     const i64 examples = 64;
 
     print("1. A layer with {} inputs and {} outputs has {:,} numbers. Two thin tables instead:\n", d, d, d * d);
-    print("  {:>6s} | {:>12s} {:>8s} | {:>9s} {:>10s} {:>10s} {:>9s} | {:>10s}", "", "numbers", "share", "less work", "time of", "time of", "really", "biggest");
-    print("  {:>6s} | {:>12s} {:>8s} | {:>9s} {:>10s} {:>10s} {:>9s} | {:>10s}", "r", "in A and B", "of d²", "(counted)", "(xA)B", "x(AB)", "faster", "difference");
+    print("  {:>6s} | {:>12s} {:>8s} | {:>9s} {:>10s} {:>10s} {:>9s} | {:>10s}", "", "numbers", "share", "less work",
+          "time of", "time of", "really", "biggest");
+    print("  {:>6s} | {:>12s} {:>8s} | {:>9s} {:>10s} {:>10s} {:>9s} | {:>10s}", "r", "in A and B", "of d²",
+          "(counted)", "(xA)B", "x(AB)", "faster", "difference");
     const ArrD x = randn(rng, {examples, d});
     for (const i64 rank : std::set<i64>{1, r, std::max<i64>(1, d / 8), d / 2, d}) {
         const ArrD A = randn(rng, {d, rank}), B = randn(rng, {rank, d}), change = matmul(A, B);
         ArrD thin, full;
-        const double t_thin = milliseconds([&] { thin = matmul(matmul(x, A), B); }), t_full = milliseconds([&] { full = matmul(x, change); });
+        const double t_thin = milliseconds([&] { thin = matmul(matmul(x, A), B); }),
+                     t_full = milliseconds([&] { full = matmul(x, change); });
         const double share = 2.0 * static_cast<double>(rank) / static_cast<double>(d);
-        print("  {:>6d} | {:>12,} {:>8.2%} | {:>8.1f}x {:>7.3f} ms {:>7.3f} ms {:>8.1f}x | {:>10.1e}", rank, 2 * d * rank, share, 1 / share, t_thin, t_full, t_full / t_thin, max_abs_diff(thin, full) / max(abs(full)));
+        print("  {:>6d} | {:>12,} {:>8.2%} | {:>8.1f}x {:>7.3f} ms {:>7.3f} ms {:>8.1f}x | {:>10.1e}", rank,
+              2 * d * rank, share, 1 / share, t_thin, t_full, t_full / t_thin,
+              max_abs_diff(thin, full) / max(abs(full)));
     }
     print("\n   Both ways give the same numbers, up to rounding: the brackets don't matter. The work does.");
     print("   For a small r the clock shows less than the count, because reading x and writing the result");
@@ -86,7 +92,11 @@ int main(int argc, char** argv) {
     std::string head = f("  {:<46s} {:>5s} |", "", "rank");
     for (const i64 k : ranks) head += f(" {:>7s}", f("r = {}", k));
     print("{}", head);
-    for (const auto& [name, t] : {std::pair<std::string, ArrD>{"multiplication table, i · j", times}, {"waves, cos(0.3 · (i − j))", wave}, {"ratings: 3 hidden tastes, and a little noise", ratings}, {"random numbers", randn(rng, {n, n})}, {"identity: every input goes to its own output", eye(n)}}) {
+    for (const auto& [name, t] : {std::pair<std::string, ArrD>{"multiplication table, i · j", times},
+                                  {"waves, cos(0.3 · (i − j))", wave},
+                                  {"ratings: 3 hidden tastes, and a little noise", ratings},
+                                  {"random numbers", randn(rng, {n, n})},
+                                  {"identity: every input goes to its own output", eye(n)}}) {
         const ArrD singular = svd(t).S;
         std::string line = f("  {:<46s} {:>5d} |", name, matrix_rank(t));
         for (const i64 k : ranks) line += f(" {:>6.1f}%", error_of_copy(singular, k));

@@ -22,13 +22,17 @@ namespace {
 /// goes next.
 void show(Policy policy, int slots, const std::vector<int>& trace) {
     std::vector<std::string> rows(static_cast<std::size_t>(slots) + 2, repeat(" ", 14));
-    rows[0] = "    request   ", rows[1] = "    hit?      ", rows[2] = "    goes next ";
+    rows[0] = "    request   ";
+    rows[1] = "    hit?      ";
+    rows[2] = "    goes next ";
     Cache c{policy, slots};
     for (const int k : trace) {
         const bool hit = c.access(k);
         rows[0] += f("{:>5d}", k);
         rows[1] += hit ? green("  hit") : red(" miss");
-        for (int s = 0; s < slots; ++s) rows[static_cast<std::size_t>(s) + 2] += s < c.used ? f("{:>5d}", c.key[static_cast<std::size_t>(s)]) : "    .";
+        for (int s = 0; s < slots; ++s)
+            rows[static_cast<std::size_t>(s) + 2] +=
+                s < c.used ? f("{:>5d}", c.key[static_cast<std::size_t>(s)]) : "    .";
     }
     print("  {} slots: {} misses", slots, bold(f("{}", c.misses)));
     for (const std::string& r : rows) print("{}", std::string_view(r));
@@ -39,7 +43,8 @@ void show(Policy policy, int slots, const std::vector<int>& trace) {
 
 int main(int argc, char** argv) {
     Args args(argc, argv, "Is a bigger cache ever worse? Try every sequence of requests.");
-    const std::string name = args.choice("--policy", "fifo", {"fifo", "lru"}, "which key has to go when the cache is full");
+    const std::string name =
+        args.choice("--policy", "fifo", {"fifo", "lru"}, "which key has to go when the cache is full");
     const int slots = static_cast<int>(args.integer("--slots", 3, "slots of the smaller cache (1 to 7)"));
     const int requests = static_cast<int>(args.integer("--requests", 12, "the longest sequence to try (1 to 14)"));
     args.done();
@@ -49,7 +54,8 @@ int main(int argc, char** argv) {
     }
     const Policy policy = name == "fifo" ? Policy::fifo : Policy::lru;
 
-    print("{} with {} slots against {} slots. Renaming the keys changes nothing, so 1 2 1 and 7 9 7", upper(name), slots, slots + 1);
+    print("{} with {} slots against {} slots. Renaming the keys changes nothing, so 1 2 1 and 7 9 7", upper(name),
+          slots, slots + 1);
     print("count as the same sequence.\n");
     print("{:>10s} {:>16s} {:>28s}", "requests", "sequences", "bigger cache is worse in");
     Search last;
@@ -60,8 +66,9 @@ int main(int argc, char** argv) {
     }
     if (!last.worse) {
         print("\nNo counterexample with up to {} requests. Is the claim proved? Only for these lengths.", requests);
-        print("{}", policy == Policy::lru ? "For LRU there is a proof for all lengths: see \"Invariants\" in logic_proof/README.md."
-                                          : "Try --slots 3 --requests 12.");
+        print("{}", policy == Policy::lru
+                        ? "For LRU there is a proof for all lengths: see \"Invariants\" in logic_proof/README.md."
+                        : "Try --slots 3 --requests 12.");
         return 0;
     }
     print("\n{} The first one:\n", red("The claim is false."));
@@ -76,10 +83,12 @@ int main(int argc, char** argv) {
         Cache small{policy, slots}, large{policy, slots + 1};
         for (int i = 0; i < length; ++i) {
             const int k = static_cast<int>(rng.randint(1, keys));
-            small.access(k), large.access(k);
+            small.access(k);
+            large.access(k);
         }
         found += large.misses > small.misses;
     }
-    print("A random test with {:,} sequences of {:,} requests ({} keys) finds it {} times. The", tests, length, keys, found);
+    print("A random test with {:,} sequences of {:,} requests ({} keys) finds it {} times. The", tests, length, keys,
+          found);
     print("counterexample is short and special. More of the same tests would not help.");
 }

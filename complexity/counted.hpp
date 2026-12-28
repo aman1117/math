@@ -35,14 +35,17 @@ struct Look {
 };
 
 /// Position of the first entry that is at least x, or one past the end. The list must be sorted.
-template <class T> int first_at_least(const std::vector<T>& sorted, const T& x, std::vector<Look>* looks = nullptr) {
+template <class T>
+int first_at_least(const std::vector<T>& sorted, const T& x, std::vector<Look>* looks = nullptr) {
     int from = 0, to = static_cast<int>(sorted.size());
     while (from < to) {
         const int middle = from + (to - from) / 2;
         const bool too_small = sorted[middle] < x;
         if (looks) looks->push_back({from, to, middle, too_small});
-        if (too_small) from = middle + 1;  // and so is everything before it
-        else to = middle;                  // everything after it is not the first one
+        if (too_small)
+            from = middle + 1;  // and so is everything before it
+        else
+            to = middle;  // everything after it is not the first one
     }
     return from;
 }
@@ -74,7 +77,8 @@ inline Growth append_all(i64 items, const std::function<i64(i64)>& bigger, std::
         i64 cost = 1;
         if (used == g.room) {
             g.room = std::max(bigger(g.room), used + 1);
-            g.copied += used, cost += used;
+            g.copied += used;
+            cost += used;
             g.moves += used > 0;
             g.empty = static_cast<double>(g.room - used - 1) / static_cast<double>(g.room);
         }
@@ -88,7 +92,8 @@ inline i64 twice(i64 room) { return 2 * room; }
 // ---------------------------------------------------------------- merging and sorting
 
 /// Merge two sorted lists by comparing only their first entries. Returns the comparisons.
-template <class T> i64 merge_two(const std::vector<T>& a, const std::vector<T>& b, std::vector<T>& out) {
+template <class T>
+i64 merge_two(const std::vector<T>& a, const std::vector<T>& b, std::vector<T>& out) {
     i64 comparisons = 0;
     std::size_t i = 0, j = 0;
     out.clear();
@@ -101,16 +106,19 @@ template <class T> i64 merge_two(const std::vector<T>& a, const std::vector<T>& 
     return comparisons;
 }
 
-template <class T> using Runs = std::vector<std::vector<T>>;  ///< several sorted lists
+template <class T>
+using Runs = std::vector<std::vector<T>>;  ///< several sorted lists
 
 /// Merge sort from the bottom up. rounds[0] holds the single entries, each later round has lists twice
 /// as long, and the last one a single list.
-template <class T> struct MergeSort {
+template <class T>
+struct MergeSort {
     std::vector<Runs<T>> rounds;
     std::vector<i64> comparisons;  ///< per round
     i64 total = 0;
 };
-template <class T> MergeSort<T> merge_sort(const std::vector<T>& v, bool keep_rounds = true) {
+template <class T>
+MergeSort<T> merge_sort(const std::vector<T>& v, bool keep_rounds = true) {
     MergeSort<T> s;
     Runs<T> runs;
     for (const T& x : v) runs.push_back({x});
@@ -120,11 +128,14 @@ template <class T> MergeSort<T> merge_sort(const std::vector<T>& v, bool keep_ro
         i64 count = 0;
         for (std::size_t i = 0; i < runs.size(); i += 2) {
             next.emplace_back();
-            if (i + 1 < runs.size()) count += merge_two(runs[i], runs[i + 1], next.back());
-            else next.back() = runs[i];
+            if (i + 1 < runs.size())
+                count += merge_two(runs[i], runs[i + 1], next.back());
+            else
+                next.back() = runs[i];
         }
         runs = std::move(next);
-        s.comparisons.push_back(count), s.total += count;
+        s.comparisons.push_back(count);
+        s.total += count;
         if (keep_rounds) s.rounds.push_back(runs);
     }
     if (!keep_rounds) s.rounds.push_back(runs);
@@ -132,7 +143,8 @@ template <class T> MergeSort<T> merge_sort(const std::vector<T>& v, bool keep_ro
 }
 
 /// Insertion sort: take the next entry and move it left past all larger ones. Returns the comparisons.
-template <class T> i64 insertion_sort(std::vector<T>& v) {
+template <class T>
+i64 insertion_sort(std::vector<T>& v) {
     i64 comparisons = 0;
     for (std::size_t i = 1; i < v.size(); ++i)
         for (std::size_t j = i; j > 0; --j) {
@@ -145,7 +157,8 @@ template <class T> i64 insertion_sort(std::vector<T>& v) {
 
 /// A heap: a tree in which no parent is larger than its children, stored level by level in an array.
 /// The children of entry i are the entries 2i + 1 and 2i + 2. The smallest entry is on top.
-template <class T> class Heap {
+template <class T>
+class Heap {
   public:
     std::size_t size() const { return v_.size(); }
     const T& top() const { return v_.front(); }
@@ -153,7 +166,8 @@ template <class T> class Heap {
 
     void push(const T& x) {  // start at the bottom and climb while the parent is larger
         v_.push_back(x);
-        for (std::size_t i = v_.size() - 1; i > 0 && smaller(i, (i - 1) / 2); i = (i - 1) / 2) std::swap(v_[i], v_[(i - 1) / 2]);
+        for (std::size_t i = v_.size() - 1; i > 0 && smaller(i, (i - 1) / 2); i = (i - 1) / 2)
+            std::swap(v_[i], v_[(i - 1) / 2]);
     }
     void replace_top(const T& x) {  // start on top and sink while a child is smaller
         v_[0] = x;
@@ -189,8 +203,10 @@ inline Best best_k(const std::vector<double>& scores, std::size_t k) {
         b.comparisons += full;
         if (full && s <= heap.top()) continue;  // most scores leave here, after one comparison
         ++b.entered;
-        if (full) heap.replace_top(s);
-        else heap.push(s);
+        if (full)
+            heap.replace_top(s);
+        else
+            heap.push(s);
     }
     for (; heap.size() > 0; heap.pop()) b.kept.push_back(heap.top());
     std::reverse(b.kept.begin(), b.kept.end());
@@ -199,17 +215,23 @@ inline Best best_k(const std::vector<double>& scores, std::size_t k) {
 }
 
 /// Merge many sorted lists at once. The heap holds the first unread entry of each list.
-template <class T> std::vector<T> merge_many(const Runs<T>& runs, i64* comparisons = nullptr) {
+template <class T>
+std::vector<T> merge_many(const Runs<T>& runs, i64* comparisons = nullptr) {
     Heap<std::pair<T, std::size_t>> heads;
     std::vector<std::size_t> next(runs.size(), 0);
     for (std::size_t r = 0; r < runs.size(); ++r)
-        if (!runs[r].empty()) heads.push({runs[r][0], r}), next[r] = 1;
+        if (!runs[r].empty()) {
+            heads.push({runs[r][0], r});
+            next[r] = 1;
+        }
     std::vector<T> out;
     while (heads.size() > 0) {
         const auto [x, r] = heads.top();
         out.push_back(x);
-        if (next[r] < runs[r].size()) heads.replace_top({runs[r][next[r]++], r});
-        else heads.pop();
+        if (next[r] < runs[r].size())
+            heads.replace_top({runs[r][next[r]++], r});
+        else
+            heads.pop();
     }
     if (comparisons) *comparisons = heads.comparisons;
     return out;
@@ -223,14 +245,17 @@ inline std::vector<std::vector<int>> edit_table(const std::string& a, const std:
     std::vector<std::vector<int>> d(a.size() + 1, std::vector<int>(b.size() + 1));
     for (std::size_t i = 0; i <= a.size(); ++i)
         for (std::size_t j = 0; j <= b.size(); ++j) {
-            if (i == 0 || j == 0) d[i][j] = static_cast<int>(i + j);
-            else d[i][j] = std::min({d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1])});
+            if (i == 0 || j == 0)
+                d[i][j] = static_cast<int>(i + j);
+            else
+                d[i][j] = std::min({d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1])});
         }
     return d;
 }
 
 /// The same question asked again and again, without remembering any answer. Counts its own calls.
-inline int edit_distance_forgetful(const std::string& a, std::size_t i, const std::string& b, std::size_t j, i64& calls) {
+inline int edit_distance_forgetful(const std::string& a, std::size_t i, const std::string& b, std::size_t j,
+                                   i64& calls) {
     ++calls;
     if (i == 0 || j == 0) return static_cast<int>(i + j);
     const int drop = edit_distance_forgetful(a, i - 1, b, j, calls) + 1;
@@ -240,13 +265,18 @@ inline int edit_distance_forgetful(const std::string& a, std::size_t i, const st
 }
 
 /// The cells of the best way from the first cell to the last one, as (i, j).
-inline std::vector<std::pair<int, int>> edit_path(const std::vector<std::vector<int>>& d, const std::string& a, const std::string& b) {
+inline std::vector<std::pair<int, int>> edit_path(const std::vector<std::vector<int>>& d, const std::string& a,
+                                                  const std::string& b) {
     int i = static_cast<int>(a.size()), j = static_cast<int>(b.size());
     std::vector<std::pair<int, int>> path = {{i, j}};
     while (i > 0 || j > 0) {
-        if (i > 0 && j > 0 && d[i][j] == d[i - 1][j - 1] + (a[i - 1] != b[j - 1])) --i, --j;
-        else if (j > 0 && d[i][j] == d[i][j - 1] + 1) --j;
-        else --i;
+        if (i > 0 && j > 0 && d[i][j] == d[i - 1][j - 1] + (a[i - 1] != b[j - 1])) {
+            --i;
+            --j;
+        } else if (j > 0 && d[i][j] == d[i][j - 1] + 1)
+            --j;
+        else
+            --i;
         path.push_back({i, j});
     }
     std::reverse(path.begin(), path.end());
@@ -266,7 +296,10 @@ struct Post {
 /// One reviewer takes the posts in this order. How many people see a post before its review is finished?
 inline double people_reached(const std::vector<Post>& order) {
     double clock = 0, people = 0;
-    for (const Post& p : order) clock += p.minutes, people += p.views * clock;
+    for (const Post& p : order) {
+        clock += p.minutes;
+        people += p.views * clock;
+    }
     return people;
 }
 
@@ -277,8 +310,12 @@ inline std::vector<std::vector<int>> first_fit(const std::vector<int>& sizes, in
     for (const int s : sizes) {
         std::size_t b = 0;
         while (b < boxes.size() && used[b] + s > room) ++b;
-        if (b == boxes.size()) boxes.emplace_back(), used.push_back(0);
-        boxes[b].push_back(s), used[b] += s;
+        if (b == boxes.size()) {
+            boxes.emplace_back();
+            used.push_back(0);
+        }
+        boxes[b].push_back(s);
+        used[b] += s;
     }
     return boxes;
 }
@@ -289,6 +326,8 @@ inline std::vector<std::vector<int>> first_fit(const std::vector<int>& sizes, in
 inline double speed_up(double n, double alone) { return 1 / (alone + (1 - alone) / n); }
 /// The same if every worker also has to talk to every other one, and one talk takes the share `talk` of the old time
 /// (Gunther's universal scalability law). The new time is alone + (1 - alone) / n + talk * (n - 1).
-inline double speed_up_with_talk(double n, double alone, double talk) { return n / (1 + alone * (n - 1) + talk * n * (n - 1)); }
+inline double speed_up_with_talk(double n, double alone, double talk) {
+    return n / (1 + alone * (n - 1) + talk * n * (n - 1));
+}
 
 }  // namespace complexity

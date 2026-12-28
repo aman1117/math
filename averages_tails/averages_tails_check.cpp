@@ -61,7 +61,8 @@ ShopAverage shop_average(Generator& rng, i64 visitors) {
         const double u = rng.random();
         if (u < 0.80) continue;  // buys nothing
         const double things = u < 0.90 ? 1 : u < 0.96 ? 2 : u < 0.99 ? 5 : 20;
-        sum += things, squares += things * things;
+        sum += things;
+        squares += things * things;
     }
     return {sum / n, (squares / n - sum / n * sum / n) / n};
 }
@@ -73,7 +74,8 @@ std::pair<double, double> shop_averages_too_far(Generator& rng, i64 visitors, in
     for (int e = 0; e < experiments; ++e) {
         const ShopAverage a = shop_average(rng, visitors);
         const double z = (a.mean - truth) / std::sqrt(a.squared_error);
-        high += z > 1.96, low += z < -1.96;
+        high += z > 1.96;
+        low += z < -1.96;
     }
     return {high / experiments, low / experiments};
 }
@@ -84,7 +86,8 @@ std::pair<double, double> shop_differences_too_far(Generator& rng, i64 first, i6
     for (int e = 0; e < experiments; ++e) {
         const ShopAverage a = shop_average(rng, first), b = shop_average(rng, second);
         const double z = (a.mean - b.mean) / std::sqrt(a.squared_error + b.squared_error);
-        high += z > 1.96, low += z < -1.96;
+        high += z > 1.96;
+        low += z < -1.96;
     }
     return {high / experiments, low / experiments};
 }
@@ -136,9 +139,10 @@ void the_standard_error(Checks& checks, Generator& rng) {
     const std::vector<int> lists = {1, 4, 6, 4, 1};
     double squares = 0;
     std::vector<int> counted(5, 0);
-    for (unsigned bits = 0; bits < 16; ++bits)
-        ++counted[static_cast<std::size_t>(std::popcount(bits))],
-            squares += std::pow(std::popcount(bits) / 4.0 - 0.5, 2) / 16;
+    for (unsigned bits = 0; bits < 16; ++bits) {
+        ++counted[static_cast<std::size_t>(std::popcount(bits))];
+        squares += std::pow(std::popcount(bits) / 4.0 - 0.5, 2) / 16;
+    }
     checks.report("the 16 lists of four answers: 1, 4, 6, 4, 1", counted == lists);
     checks.report("average squared distance 1/16, root 0.25 = 0.5/√4",
                   near(squares, 1.0 / 16) && near(std::sqrt(squares), standard_error(0.5, 4)));
@@ -248,9 +252,10 @@ void the_central_limit_theorem(Checks& checks, Generator& rng) {
         const std::vector<double> total = total_of(chance, n);
         const Moments m = moments_of(total);
         double sum = 0, worst = 0;
-        for (std::size_t x = 0; x < total.size(); ++x)
-            sum += total[x],
-                worst = worse(worst, std::abs(sum - normal_cdf((static_cast<double>(x) + 0.5 - m.mean) / m.sd)));
+        for (std::size_t x = 0; x < total.size(); ++x) {
+            sum += total[x];
+            worst = worse(worst, std::abs(sum - normal_cdf((static_cast<double>(x) + 0.5 - m.mean) / m.sd)));
+        }
         return worst;
     };
     checks.report("ten dice fit the bell curve within half a point", gap(die(), 10) < 0.005,
@@ -287,10 +292,10 @@ void the_central_limit_theorem(Checks& checks, Generator& rng) {
                   f("{:.2%} and {:.2%}, against {:.2%} and {:.2%}", high19, low19, high1, low1));
     const auto [high2, low2] = shop_differences_too_far(rng, 1000, 1000, 10000);
     const auto [high91, low91] = shop_differences_too_far(rng, 9000, 1000, 4000);
-    checks.report("the difference of two groups of 1,000: 2.5% on each side; of 9,000 and 1,000: 4.6% and 1.2%",
-                  near(high2, 0.025, 0.005) && near(low2, 0.025, 0.005) && near(high91, 0.046, 0.01) &&
-                      near(low91, 0.012, 0.005),
-                  f("{:.2%} and {:.2%}, against {:.2%} and {:.2%}", high2, low2, high91, low91));
+    checks.report(
+        "the difference of two groups of 1,000: 2.5% on each side; of 9,000 and 1,000: 4.6% and 1.2%",
+        near(high2, 0.025, 0.005) && near(low2, 0.025, 0.005) && near(high91, 0.046, 0.01) && near(low91, 0.012, 0.005),
+        f("{:.2%} and {:.2%}, against {:.2%} and {:.2%}", high2, low2, high91, low91));
     checks.report("2,500 requests with skewness 2: 1,420 are enough, standard error 2 ms, 104 ms in 2.3%",
                   near(355 * 2 * 2, 1420) && near(100 / std::sqrt(2500), 2) && near(1 - normal_cdf(2), 0.023, 5e-4) &&
                       near(average_wait_above(2500, 1.04), 0.023, 1.5e-3),
@@ -356,7 +361,10 @@ void exponential_tails(Checks& checks) {
     checks.report("the best factor for 9 of 10 is 9", [] {
         double best = 1, at = 0;
         for (double b = 1; b < 30; b += 0.5)
-            if (const double limit = std::pow((1 + b) / 2, 10) / std::pow(b, 9); limit < best) best = limit, at = b;
+            if (const double limit = std::pow((1 + b) / 2, 10) / std::pow(b, 9); limit < best) {
+                best = limit;
+                at = b;
+            }
         return near(at, 9);
     }());
     checks.report("Hoeffding for the split: 2 e^−50 = 4·10^−22", near(hoeffding(1000000, 0.005) / 4e-22, 1, 0.05),
@@ -379,19 +387,26 @@ void exponential_tails(Checks& checks) {
             near(at_least(100, 0.5, 60), 0.028, 5e-4));
     double factorial = 1, twice = 1;
     bool larger = true;
-    for (int k = 1; k <= 20; ++k)
-        factorial *= k, twice *= (2.0 * k - 1) * 2 * k, larger &= twice >= std::pow(2, k) * factorial;
+    for (int k = 1; k <= 20; ++k) {
+        factorial *= k;
+        twice *= (2.0 * k - 1) * 2 * k;
+        larger &= twice >= std::pow(2, k) * factorial;
+    }
     checks.report("(2k)! ≥ 2^k k! for k up to 20", larger);
     checks.report("s²/8 − st is smallest at s = 4t, where it is −2t²", [] {
         const double t = 0.07;
         double best = 1, at = 0;
         for (double s = 0; s < 2; s += 0.001)
-            if (s * s / 8 - s * t < best) best = s * s / 8 - s * t, at = s;
+            if (s * s / 8 - s * t < best) {
+                best = s * s / 8 - s * t;
+                at = s;
+            }
         return near(at, 4 * t, 1e-3) && near(best, -2 * t * t, 1e-6);
     }());
     bool steps = near(hoeffding(400, 0.1) / hoeffding(500, 0.1), 7.4, 0.02);
     for (i64 n = 100; n < 1000; n += 100)
-        steps &= miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) > 7.4 && miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) < 10.1;
+        steps &=
+            miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) > 7.4 && miss(n, 0.5, 0.1) / miss(n + 100, 0.5, 0.1) < 10.1;
     checks.report("every 100 questions divide the 10-point limit by 7.4, and the true chance by 8 to 10", steps);
 
     bool counts = true;
@@ -401,7 +416,8 @@ void exponential_tails(Checks& checks) {
                 counts &= at_least(n, p, whole(real(n) * p * (1 + r))) <= chernoff(real(n) * p, r) + 1e-12;
     checks.report("Chernoff's limit for counts holds (3 shares, 3 sizes, 10 sizes of the excess)", counts);
     checks.report("10,000 keys per server, 10% more: 3·10^−15; for 100 servers 3·10^−13",
-                  near(chernoff(10000, 0.1) / 3e-15, 1, 0.12) && near(std::exp(-33.3) / 3e-15, 1, 0.16) && near(100 * chernoff(10000, 0.1) / 3e-13, 1, 0.12));
+                  near(chernoff(10000, 0.1) / 3e-15, 1, 0.12) && near(std::exp(-33.3) / 3e-15, 1, 0.16) &&
+                      near(100 * chernoff(10000, 0.1) / 3e-13, 1, 0.12));
     checks.report("100 keys per server: the limit is 72%, the true chance 17%",
                   near(chernoff(100, 0.1), 0.72, 5e-3) && near(at_least(10000, 0.01, 110), 0.17, 6e-3),
                   f("{:.3f}", at_least(10000, 0.01, 110)));
@@ -422,7 +438,8 @@ void percentiles(Checks& checks, Generator& rng) {
     checks.section("6. Percentiles and tail latency");
     const std::vector<double> a(10, 10.0);
     std::vector<double> b1(10, 10.0), b2(10, 10.0);
-    std::fill(b1.begin(), b1.begin() + 2, 100.0), std::fill(b2.begin(), b2.begin() + 5, 100.0);
+    std::fill(b1.begin(), b1.begin() + 2, 100.0);
+    std::fill(b2.begin(), b2.begin() + 5, 100.0);
     const auto p90 = [](const std::vector<double>& v) { return percentile_by_count(v, 0.9); };
     checks.report("both cases: the servers report 10 and 100",
                   near(p90(a), 10) && near(p90(b1), 100) && near(p90(b2), 100));
@@ -438,7 +455,9 @@ void percentiles(Checks& checks, Generator& rng) {
             const double middle = 20 * std::exp(2 * rng.random());
             for (i64 i = rng.integers(20, 400); i > 0; --i) ms.push_back(rng.lognormal(std::log(middle), 0.7));
             const double p = percentile_by_count(ms, 0.99);
-            least = std::min(least, p), most = std::max(most, p), sum += p / 5;
+            least = std::min(least, p);
+            most = std::max(most, p);
+            sum += p / 5;
             all = together(std::move(all), ms);
         }
         const double truth = percentile_by_count(all, 0.99);
@@ -464,8 +483,12 @@ void percentiles(Checks& checks, Generator& rng) {
                   std::sqrt(1.1) - 1 < 0.05 && 0.1 * std::pow(1.1, 150) > 120e3);
     checks.report("two services: p90 10 and 10, together 20 or 110", [&] {
         std::vector<double> x(10, 10.0), y(10, 10.0), same(10, 0.0), different(10, 0.0);
-        x[0] = 100, y[1] = 100;
-        for (std::size_t i = 0; i < 10; ++i) same[i] = x[i] + x[i], different[i] = x[i] + y[i];
+        x[0] = 100;
+        y[1] = 100;
+        for (std::size_t i = 0; i < 10; ++i) {
+            same[i] = x[i] + x[i];
+            different[i] = x[i] + y[i];
+        }
         return near(p90(x), 10) && near(p90(y), 10) && near(p90(same), 20) && near(p90(different), 110);
     }());
     bool budget = true;
@@ -475,10 +498,11 @@ void percentiles(Checks& checks, Generator& rng) {
         for (int r = 0; r < 100000; ++r) {
             double t = 0;
             const bool shared = rng.random() < 0.004;
-            for (auto& s : step)
+            for (auto& s : step) {
                 s.push_back(rng.lognormal(2, 0.8) +
-                            (dependent ? (shared ? 200 : 0) : (rng.random() < 0.004 ? 200 : 0))),
-                    t += s.back();
+                            (dependent ? (shared ? 200 : 0) : (rng.random() < 0.004 ? 200 : 0)));
+                t += s.back();
+            }
             sums.push_back(t);
         }
         double limit = 0;

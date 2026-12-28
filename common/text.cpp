@@ -24,9 +24,11 @@ bool utf8_valid(std::string_view s) {
             ++i;
         } else if (b(0) >= 0xC2 && b(0) <= 0xDF && more(1)) {
             i += 2;
-        } else if ((b(0) >> 4) == 14 && more(1) && more(2) && !(b(0) == 0xE0 && b(1) < 0xA0) && !(b(0) == 0xED && b(1) >= 0xA0)) {
+        } else if ((b(0) >> 4) == 14 && more(1) && more(2) && !(b(0) == 0xE0 && b(1) < 0xA0) &&
+                   !(b(0) == 0xED && b(1) >= 0xA0)) {
             i += 3;
-        } else if (b(0) >= 0xF0 && b(0) <= 0xF4 && more(1) && more(2) && more(3) && !(b(0) == 0xF0 && b(1) < 0x90) && !(b(0) == 0xF4 && b(1) >= 0x90)) {
+        } else if (b(0) >= 0xF0 && b(0) <= 0xF4 && more(1) && more(2) && more(3) && !(b(0) == 0xF0 && b(1) < 0x90) &&
+                   !(b(0) == 0xF4 && b(1) >= 0x90)) {
             i += 4;
         } else {
             return false;
@@ -45,9 +47,15 @@ std::string utf8_prefix(std::string_view s, std::size_t n) { return utf8_sub(s, 
 
 std::string utf8_sub(std::string_view s, std::size_t from, std::size_t to) {
     std::size_t i = 0, k = 0;
-    while (i < s.size() && k < from) i += utf8_char_len(s, i), ++k;
+    while (i < s.size() && k < from) {
+        i += utf8_char_len(s, i);
+        ++k;
+    }
     std::size_t j = i;
-    while (j < s.size() && k < to) j += utf8_char_len(s, j), ++k;
+    while (j < s.size() && k < to) {
+        j += utf8_char_len(s, j);
+        ++k;
+    }
     return std::string(s.substr(i, j - i));
 }
 
@@ -67,9 +75,12 @@ std::u32string utf8_decode(std::string_view s) {
         const std::size_t n = utf8_char_len(s, i);
         const auto b = [&](std::size_t k) { return static_cast<unsigned char>(s[i + k]); };
         char32_t c = b(0);
-        if (n == 2) c = (c & 0x1F) << 6 | (b(1) & 0x3F);
-        else if (n == 3) c = (c & 0x0F) << 12 | (b(1) & 0x3F) << 6 | (b(2) & 0x3F);
-        else if (n == 4) c = (c & 0x07) << 18 | (b(1) & 0x3F) << 12 | (b(2) & 0x3F) << 6 | (b(3) & 0x3F);
+        if (n == 2)
+            c = (c & 0x1F) << 6 | (b(1) & 0x3F);
+        else if (n == 3)
+            c = (c & 0x0F) << 12 | (b(1) & 0x3F) << 6 | (b(2) & 0x3F);
+        else if (n == 4)
+            c = (c & 0x07) << 18 | (b(1) & 0x3F) << 12 | (b(2) & 0x3F) << 6 | (b(3) & 0x3F);
         out += c;
         i += n;
     }

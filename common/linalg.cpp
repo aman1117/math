@@ -100,7 +100,11 @@ SVD svd(const ArrD& A) {
             for (i64 q = p + 1; q < n; ++q) {
                 double *x = U.data() + p * m, *y = U.data() + q * m;
                 double a = 0, b = 0, c = 0;
-                for (i64 i = 0; i < m; ++i) a += x[i] * x[i], b += y[i] * y[i], c += x[i] * y[i];
+                for (i64 i = 0; i < m; ++i) {
+                    a += x[i] * x[i];
+                    b += y[i] * y[i];
+                    c += x[i] * y[i];
+                }
                 if (c == 0 || std::fabs(c) <= 1e-15 * std::sqrt(a * b)) continue;
                 off = std::max(off, std::fabs(c) / std::sqrt(a * b));
                 // The rotation that makes columns p and q orthogonal.
@@ -108,12 +112,14 @@ SVD svd(const ArrD& A) {
                 const double cs = 1 / std::sqrt(1 + t * t), sn = cs * t;
                 for (i64 i = 0; i < m; ++i) {
                     const double xi = x[i];
-                    x[i] = cs * xi - sn * y[i], y[i] = sn * xi + cs * y[i];
+                    x[i] = cs * xi - sn * y[i];
+                    y[i] = sn * xi + cs * y[i];
                 }
                 double *vp = V.data() + p * n, *vq = V.data() + q * n;
                 for (i64 i = 0; i < n; ++i) {
                     const double vi = vp[i];
-                    vp[i] = cs * vi - sn * vq[i], vq[i] = sn * vi + cs * vq[i];
+                    vp[i] = cs * vi - sn * vq[i];
+                    vq[i] = sn * vi + cs * vq[i];
                 }
             }
         if (off < 1e-15) break;
@@ -135,7 +141,8 @@ SVD svd(const ArrD& A) {
 
 i64 matrix_rank(const ArrD& A, double tol) {
     const ArrD S = svd(A).S;
-    if (tol < 0) tol = S[0] * static_cast<double>(std::max(A.dim(0), A.dim(1))) * std::numeric_limits<double>::epsilon();
+    if (tol < 0)
+        tol = S[0] * static_cast<double>(std::max(A.dim(0), A.dim(1))) * std::numeric_limits<double>::epsilon();
     return std::count_if(S.begin(), S.end(), [&](double s) { return s > tol; });
 }
 
@@ -155,15 +162,18 @@ Eigen eigh(const ArrD& A0) {
                 const double c = 1 / std::sqrt(1 + t * t), s = c * t;
                 for (i64 k = 0; k < n; ++k) {
                     const double x = A(k, p), y = A(k, q);
-                    A(k, p) = c * x - s * y, A(k, q) = s * x + c * y;
+                    A(k, p) = c * x - s * y;
+                    A(k, q) = s * x + c * y;
                 }
                 for (i64 k = 0; k < n; ++k) {
                     const double x = A(p, k), y = A(q, k);
-                    A(p, k) = c * x - s * y, A(q, k) = s * x + c * y;
+                    A(p, k) = c * x - s * y;
+                    A(q, k) = s * x + c * y;
                 }
                 for (i64 k = 0; k < n; ++k) {
                     const double x = V(k, p), y = V(k, q);
-                    V(k, p) = c * x - s * y, V(k, q) = s * x + c * y;
+                    V(k, p) = c * x - s * y;
+                    V(k, q) = s * x + c * y;
                 }
             }
     }

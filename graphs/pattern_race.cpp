@@ -31,8 +31,10 @@ int main(int argc, char** argv) {
     }
     try {
         const TextPattern p(pattern);
-        print("Pattern {} against {}{}{}{}... Does the WHOLE text fit?\n", bold(pattern), start, letter, letter, letter);
-        print("  {:>6s} {:>6s} | {:>15s} {:>12s} {:>12s} | {:>10s}", "n", "fits", "forgets", "remembers", "all at once", "seconds");
+        print("Pattern {} against {}{}{}{}... Does the WHOLE text fit?\n", bold(pattern), start, letter, letter,
+              letter);
+        print("  {:>6s} {:>6s} | {:>15s} {:>12s} {:>12s} | {:>10s}", "n", "fits", "forgets", "remembers", "all at once",
+              "seconds");
         const auto text_of = [&](int n) {
             std::string text = start;
             for (int i = 0; i < n; ++i) text += letter;
@@ -47,21 +49,28 @@ int main(int argc, char** argv) {
             const double seconds = now() - t0;
             const auto marked = p.one_way_after_the_other(text, true), fast = p.all_ways_at_once(text);
             const std::string shown = slow.gave_up ? red(f("{:>15s}", "gave up")) : f("{:>15,}", slow.steps);
-            print("  {:>6d} {:>6s} | {} {:>12,} {:>12,} | {:>10.3f}", n, fast.fits ? "yes" : "no", shown, marked.steps, fast.steps, seconds);
+            print("  {:>6d} {:>6s} | {} {:>12,} {:>12,} | {:>10.3f}", n, fast.fits ? "yes" : "no", shown, marked.steps,
+                  fast.steps, seconds);
             if (slow.gave_up) break;
-            before = last, last = slow.steps;
+            before = last;
+            last = slow.steps;
         }
         const auto times = [](i64 a, i64 b) {
             const double ratio = static_cast<double>(a) / static_cast<double>(b);
             return red(ratio < 100 ? f("{:.3g}", ratio) : f("{:,.0f}", ratio));
         };
         const auto half = p.one_way_after_the_other(text_of(length / 2), false, limit);
-        if (before > 0) print("\n  Without a memory, {} more letter{} mean{} {} times the work.", step, step == 1 ? "" : "s", step == 1 ? "s" : "", times(last, before));
+        if (before > 0)
+            print("\n  Without a memory, {} more letter{} mean{} {} times the work.", step, step == 1 ? "" : "s",
+                  step == 1 ? "s" : "", times(last, before));
         if (length % 2 == 0 && !half.gave_up) {
             const auto full = p.one_way_after_the_other(text_of(length), false, limit);
-            if (!full.gave_up) print("  Twice as many letters ({} instead of {}): {} times the work.", length, length / 2, times(full.steps, half.steps));
+            if (!full.gave_up)
+                print("  Twice as many letters ({} instead of {}): {} times the work.", length, length / 2,
+                      times(full.steps, half.steps));
         }
-        print("\n  With a memory there are at most {} places × (length of the text + 1) pairs to look at, whatever", p.size());
+        print("\n  With a memory there are at most {} places × (length of the text + 1) pairs to look at, whatever",
+              p.size());
         print("  the text says. The difference in the code: does a mark stay when the search goes back?");
     } catch (const std::invalid_argument& e) {
         eprint("{}", e.what());

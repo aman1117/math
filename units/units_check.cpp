@@ -140,7 +140,10 @@ int main() {
                   f("{:,.0f}", 54 * 24 * 16384 / 419.0));
     double amount = 0;
     std::vector<double> rate;
-    for (int i = 0; i < 1000; ++i) rate.push_back(rng.lognormal(3, 1)), amount += rate.back();
+    for (int i = 0; i < 1000; ++i) {
+        rate.push_back(rng.lognormal(3, 1));
+        amount += rate.back();
+    }
     checks.report("a rate that changes every second: average rate × time = total",
                   near(sum(rate) / 1000 * 1000, amount, 1e-6));
     i64 finished = 0;
@@ -192,13 +195,15 @@ int main() {
     bool below = true, flatter = true;
     for (int run = 0; run < 20000; ++run) {
         std::vector<double> a, b, total;
-        for (int i = 0; i < 24; ++i)
-            a.push_back(rng.lognormal(0, 1)), b.push_back(rng.lognormal(0.5, 0.7)),
-                total.push_back(a.back() + b.back());
+        for (int i = 0; i < 24; ++i) {
+            a.push_back(rng.lognormal(0, 1));
+            b.push_back(rng.lognormal(0.5, 0.7));
+            total.push_back(a.back() + b.back());
+        }
         const double ka = largest(a) / (sum(a) / 24), kb = largest(b) / (sum(b) / 24),
                      k = largest(total) / (sum(total) / 24);
-        below &= largest(total) <= largest(a) + largest(b) + 1e-9,
-            flatter &= k <= std::max(ka, kb) + 1e-9 && ka >= 1 && kb >= 1;
+        below &= largest(total) <= largest(a) + largest(b) + 1e-9;
+        flatter &= k <= std::max(ka, kb) + 1e-9 && ka >= 1 && kb >= 1;
     }
     checks.report("20,000 random days: peak of the sum ≤ sum of the peaks", below);
     checks.report("... and the mixture never has a larger peak factor than both of its parts; no factor is below 1",
@@ -304,20 +309,24 @@ int main() {
     bool product = true, quotient = true;
     for (int run = 0; run < 20000; ++run) {
         const double a = rng.uniform(-0.1, 0.1), b = rng.uniform(-0.1, 0.1);
-        product &= near((1 + a) * (1 + b), 1 + a + b + a * b, 1e-12),
-            quotient &= std::abs((1 + a) / (1 + b) - (1 + a - b)) < 0.025;
+        product &= near((1 + a) * (1 + b), 1 + a + b + a * b, 1e-12);
+        quotient &= std::abs((1 + a) / (1 + b) - (1 + a - b)) < 0.025;
     }
     checks.report("20,000 random errors up to 10%: products follow a + b + ab, quotients a − b up to 2.5%",
                   product && quotient);
     double low = 1e9, high = -1e9;
     for (const double x : {990.0, 1010.0})
-        for (const double y : {970.0, 990.0}) low = std::min(low, x - y), high = std::max(high, x - y);
+        for (const double y : {970.0, 990.0}) {
+            low = std::min(low, x - y);
+            high = std::max(high, x - y);
+        }
     checks.report("(1,000 ± 10) − (980 ± 10) goes from 0 to 40; (100 ± 5) + (200 ± 10) = 300 ± 15",
                   near(low, 0) && near(high, 40) && 105 + 210 == 315 && 95 + 190 == 285);
     double two = 0, one = 0;
-    for (double x = 1; x < 10; x += 0.0001)
-        two = worse(two, std::abs(significant(x, 2) - x) / x),
+    for (double x = 1; x < 10; x += 0.0001) {
+        two = worse(two, std::abs(significant(x, 2) - x) / x);
         one = worse(one, std::abs(significant(x, 1) - x) / x);
+    }
     checks.report("two significant digits: at most 5% wrong; one digit: at most 33%",
                   two < 0.05 && one < 1 / 3.0 + 1e-4, f("{:.1%} and {:.1%}", two, one));
     checks.report("115,741 with two significant digits is 1.2 · 10^5", near(significant(115741, 2), 120000));
@@ -353,10 +362,12 @@ int main() {
         int too_high = 0;
         for (int guess = 0; guess < 5; ++guess) {
             const bool up = pattern >> guess & 1;
-            result *= up ? 2.0 : 0.5, too_high += up;
+            result *= up ? 2.0 : 0.5;
+            too_high += up;
         }
         ++cases[static_cast<std::size_t>(too_high)];
-        good += result >= 0.5 && result <= 2, terrible += result == 32 || result == 1 / 32.0;
+        good += result >= 0.5 && result <= 2;
+        terrible += result == 32 || result == 1 / 32.0;
         if (!near(result, std::pow(2, 2 * too_high - 5))) good = -100;
     }
     checks.report("all 32 cases of 5 guesses: 1, 5, 10, 10, 5, 1; 20 are within 2, 2 are off by 32",

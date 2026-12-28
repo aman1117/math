@@ -54,7 +54,10 @@ struct Doc {
             if (!in && s.starts_with("```")) {
                 in = true;
                 mark = s.substr(0, s.find_first_not_of('`'));
-                d.fences.push_back({strip(s.substr(std::min(mark.size(), s.size()))), static_cast<int>(i) + 2, !d.lines[i].empty() && d.lines[i][0] == ' ', {}});
+                d.fences.push_back({strip(s.substr(std::min(mark.size(), s.size()))),
+                                    static_cast<int>(i) + 2,
+                                    !d.lines[i].empty() && d.lines[i][0] == ' ',
+                                    {}});
                 d.prose.emplace_back();
             } else if (in && s.starts_with(mark) && strip(s, "` ").empty()) {
                 in = false;
@@ -128,12 +131,14 @@ inline std::vector<Piece> pieces(const Doc& d) {
         std::string& t = now.text;
         t = without_code(t);
         for (std::size_t i = 0; i < t.size(); ++i) {
-            if (t[i] == '\\') ++i;
+            if (t[i] == '\\')
+                ++i;
             else if (t[i] == '$') {
                 const std::string mark = t.compare(i, 2, "$$") == 0 ? "$$" : "$";
                 const std::size_t from = i + mark.size(), to = t.find(mark, from);
                 if (to == std::string::npos) break;
-                std::fill(t.begin() + static_cast<std::ptrdiff_t>(from), t.begin() + static_cast<std::ptrdiff_t>(to), 'x');
+                std::fill(t.begin() + static_cast<std::ptrdiff_t>(from), t.begin() + static_cast<std::ptrdiff_t>(to),
+                          'x');
                 i = to + mark.size() - 1;
             }
         }
@@ -168,7 +173,8 @@ inline std::string slug(const std::string& heading) {
     std::string t;
     for (std::size_t i = 0; i < heading.size();) {  // [text](url) counts as its text
         if (heading[i] == '[') {
-            const auto close = heading.find("](", i), end = close == std::string::npos ? close : heading.find(')', close);
+            const auto close = heading.find("](", i),
+                       end = close == std::string::npos ? close : heading.find(')', close);
             if (end != std::string::npos) {
                 t += heading.substr(i + 1, close - i - 1);
                 i = end + 1;
@@ -179,13 +185,18 @@ inline std::string slug(const std::string& heading) {
     }
     std::u32string out;
     for (char32_t c : utf8_decode(strip(t))) {
-        if (c >= 'A' && c <= 'Z') c += 32;
-        else if ((c >= 0x391 && c <= 0x3A9) || (c >= 0xC0 && c <= 0xDE && c != 0xD7)) c += 32;  // Greek and accented capitals
+        if (c >= 'A' && c <= 'Z')
+            c += 32;
+        else if ((c >= 0x391 && c <= 0x3A9) || (c >= 0xC0 && c <= 0xDE && c != 0xD7))
+            c += 32;  // Greek and accented capitals
         const bool word = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-' ||
-                          (c >= 0xAA && c != 0xAB && c != 0xAC && c != 0xAE && c != 0xAF && c != 0xB0 && c != 0xB1 && c != 0xB4 && c != 0xB6 &&
-                           c != 0xB7 && c != 0xB8 && c != 0xBB && c != 0xBF && c != 0xD7 && c != 0xF7 && !(c >= 0x2000 && c < 0x2C00) && c < 0x1F000);
-        if (c == ' ') out += U'-';
-        else if (word) out += c;
+                          (c >= 0xAA && c != 0xAB && c != 0xAC && c != 0xAE && c != 0xAF && c != 0xB0 && c != 0xB1 &&
+                           c != 0xB4 && c != 0xB6 && c != 0xB7 && c != 0xB8 && c != 0xBB && c != 0xBF && c != 0xD7 &&
+                           c != 0xF7 && !(c >= 0x2000 && c < 0x2C00) && c < 0x1F000);
+        if (c == ' ')
+            out += U'-';
+        else if (word)
+            out += c;
     }
     return utf8_encode(out);
 }
@@ -235,17 +246,22 @@ inline std::vector<Link> links(const Doc& d) {
             std::size_t b = p;  // walk back to the matching '['
             for (int depth = 1; b > 0 && depth > 0;) {
                 --b;
-                if (l[b] == ']') ++depth;
-                else if (l[b] == '[') --depth;
+                if (l[b] == ']')
+                    ++depth;
+                else if (l[b] == '[')
+                    --depth;
             }
             std::size_t e = p + 2;
             for (int depth = 1; e < l.size(); ++e) {
-                if (l[e] == '(') ++depth;
-                else if (l[e] == ')' && --depth == 0) break;
+                if (l[e] == '(')
+                    ++depth;
+                else if (l[e] == ')' && --depth == 0)
+                    break;
             }
             if (e >= l.size()) continue;
             const std::string target = d.prose[i].substr(p + 2, e - p - 2);
-            out.push_back({static_cast<int>(i) + 1, b > 0 && l[b - 1] == '!', d.prose[i].substr(b + 1, p - b - 1), target.substr(0, target.find(' '))});
+            out.push_back({static_cast<int>(i) + 1, b > 0 && l[b - 1] == '!', d.prose[i].substr(b + 1, p - b - 1),
+                           target.substr(0, target.find(' '))});
         }
         for (const char* key : {"src=\"", "href=\""})
             for (auto p = l.find(key); p != std::string::npos; p = l.find(key, p + 1)) {
@@ -259,7 +275,8 @@ inline std::vector<Link> links(const Doc& d) {
 inline std::string percent_decode(const std::string& s) {
     std::string out;
     for (std::size_t i = 0; i < s.size(); ++i)
-        if (s[i] == '%' && i + 2 < s.size() && std::isxdigit(static_cast<unsigned char>(s[i + 1])) && std::isxdigit(static_cast<unsigned char>(s[i + 2]))) {
+        if (s[i] == '%' && i + 2 < s.size() && std::isxdigit(static_cast<unsigned char>(s[i + 1])) &&
+            std::isxdigit(static_cast<unsigned char>(s[i + 2]))) {
             out += static_cast<char>(std::stoi(s.substr(i + 1, 2), nullptr, 16));
             i += 2;
         } else {
@@ -288,9 +305,12 @@ inline bool italic_at(const std::string& s, std::size_t at) {
 /// Commands that GitHub's maths renderer refuses: the page shows a red box instead of the formula.
 /// (The list is in the JavaScript of github.com, class MathRendererElement.)
 inline std::string refused_command(const std::string& formula) {
-    for (const char* c : {"operatorname", "phantom", "hphantom", "vphantom", "colorbox", "fcolorbox", "definecolor", "mathchoice", "unicode", "mmlToken",
-                          "DeclareMathOperator", "DeclarePairedDelimiters", "renewtagform", "newtagform", "Newextarrow"})
-        if (contains(formula, std::string("\\") + c)) return std::string("GitHub refuses \\") + c + (std::string(c) == "operatorname" ? "; write \\mathrm{...}" : "");
+    for (const char* c : {"operatorname", "phantom", "hphantom", "vphantom", "colorbox", "fcolorbox", "definecolor",
+                          "mathchoice", "unicode", "mmlToken", "DeclareMathOperator", "DeclarePairedDelimiters",
+                          "renewtagform", "newtagform", "Newextarrow"})
+        if (contains(formula, std::string("\\") + c))
+            return std::string("GitHub refuses \\") + c +
+                   (std::string(c) == "operatorname" ? "; write \\mathrm{...}" : "");
     return "";
 }
 
@@ -305,7 +325,9 @@ inline std::string broken_text(const std::string& formula) {
                 if (c == '{') ++depth;
                 if (c == '}' && --depth == 0) break;
                 if (c == '$') inner = !inner;
-                if (!inner && formula[i - 1] != '\\' && (c == '_' || c == '^' || c == '#' || c == '&')) return std::string("'") + c + "' is not allowed inside " + command + "...}; use a space or a hyphen";
+                if (!inner && formula[i - 1] != '\\' && (c == '_' || c == '^' || c == '#' || c == '&'))
+                    return std::string("'") + c + "' is not allowed inside " + command +
+                           "...}; use a space or a hyphen";
             }
         }
     return "";
@@ -314,10 +336,13 @@ inline std::string broken_text(const std::string& formula) {
 /// One message per formula that GitHub will not show as written.
 inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
     std::vector<std::pair<int, std::string>> out;
-    long budget = 0;  // GitHub stops showing formulas once their number plus their opening braces passes 2000 on one page
+    long budget =
+        0;  // GitHub stops showing formulas once their number plus their opening braces passes 2000 on one page
     for (const Fence& f : d.fences) {
         if (f.language != "math") continue;
-        if (f.indented) out.push_back({f.line - 1, "a ```math block inside a list is shown as code: use one line of $$...$$ instead"});
+        if (f.indented)
+            out.push_back(
+                {f.line - 1, "a ```math block inside a list is shown as code: use one line of $$...$$ instead"});
         const std::string body = join(f.content, "\n");
         budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         if (const std::string why = refused_command(body); !why.empty()) out.push_back({f.line, why});
@@ -328,7 +353,8 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
                 break;
             }
     }
-    static const std::vector<std::string> tex = {"\\times", "\\text", "\\approx", "\\frac", "\\cdot", "\\le ", "\\ge ", "\\sqrt", "\\sum", "\\lambda", "\\mu", "\\sigma"};
+    static const std::vector<std::string> tex = {"\\times", "\\text", "\\approx", "\\frac",   "\\cdot", "\\le ",
+                                                 "\\ge ",   "\\sqrt", "\\sum",    "\\lambda", "\\mu",   "\\sigma"};
     std::vector<std::pair<int, std::string>> para;
     const auto flush = [&] {
         std::string all;
@@ -339,10 +365,16 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         std::vector<std::size_t> at;
         for (std::size_t i = 0; i < all.size(); ++i)
             if (all[i] == '$') {
-                if (i + 1 < all.size() && all[i + 1] == '$') at.push_back(i), ++i;
-                else at.push_back(i);
+                if (i + 1 < all.size() && all[i + 1] == '$') {
+                    at.push_back(i);
+                    ++i;
+                } else
+                    at.push_back(i);
             }
-        const auto where = [&](std::size_t i) { return first + static_cast<int>(std::count(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(i), '\n')); };
+        const auto where = [&](std::size_t i) {
+            return first +
+                   static_cast<int>(std::count(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(i), '\n'));
+        };
         if (at.size() % 2) {
             out.push_back({first, "unbalanced $ (write a literal dollar as \\$): " + strip(utf8_prefix(all, 60))});
             para.clear();
@@ -356,55 +388,80 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
             const std::string body = all.substr(a + open, b - a - open);
             const std::string show = "$" + utf8_prefix(replace_all(body, "\n", " "), 50) + "$";
             const char before = a ? all[a - 1] : ' ', after = b + open < all.size() ? all[b + open] : ' ';
-            std::fill(outside.begin() + static_cast<std::ptrdiff_t>(a), outside.begin() + static_cast<std::ptrdiff_t>(std::min(b + open, all.size())), ' ');
+            std::fill(outside.begin() + static_cast<std::ptrdiff_t>(a),
+                      outside.begin() + static_cast<std::ptrdiff_t>(std::min(b + open, all.size())), ' ');
             const auto bad = [&](const std::string& why) { out.push_back({where(a), why + ": " + show}); };
             for (std::size_t i = 0; i + 1 < body.size(); ++i)
                 if (body[i] == '\\' && std::ispunct(static_cast<unsigned char>(body[i + 1]))) {
-                    static const std::map<char, std::string> fix = {{'{', "\\lbrace"}, {'}', "\\rbrace"}, {',', "\\thinspace, or nothing"}, {';', "\\quad, or nothing"},
-                        {'%', "a % outside the formula"}, {'_', "a hyphen"}, {'|', "\\lVert ... \\rVert"}, {'!', "nothing"}, {'\\', "a ```math block"}};
+                    static const std::map<char, std::string> fix = {{'{', "\\lbrace"},
+                                                                    {'}', "\\rbrace"},
+                                                                    {',', "\\thinspace, or nothing"},
+                                                                    {';', "\\quad, or nothing"},
+                                                                    {'%', "a % outside the formula"},
+                                                                    {'_', "a hyphen"},
+                                                                    {'|', "\\lVert ... \\rVert"},
+                                                                    {'!', "nothing"},
+                                                                    {'\\', "a ```math block"}};
                     const auto it = fix.find(body[i + 1]);
-                    bad(std::string("GitHub drops the backslash of \\") + body[i + 1] + " here; use " + (it == fix.end() ? "another command" : it->second));
+                    bad(std::string("GitHub drops the backslash of \\") + body[i + 1] + " here; use " +
+                        (it == fix.end() ? "another command" : it->second));
                     break;
                 }
             if (body.find('*') != std::string::npos) bad("'*' can turn into italics; use \\ast");
-            if (body.find('<') != std::string::npos && body.find('<') + 1 < body.size() && std::isalpha(static_cast<unsigned char>(body[body.find('<') + 1])))
+            if (body.find('<') != std::string::npos && body.find('<') + 1 < body.size() &&
+                std::isalpha(static_cast<unsigned char>(body[body.find('<') + 1])))
                 bad("'<' followed by a letter can be read as an HTML tag; put a space after it");
             const bool strong = a >= 2 && all[a - 1] == '*' && all[a - 2] == '*';
-            if (!(std::isspace(static_cast<unsigned char>(before)) || before == '(' || strong)) bad("not shown as maths: the opening $ must follow a space or '('");
-            if (std::isalnum(static_cast<unsigned char>(after)) || after == '_' || after == '}') bad("not shown as maths: a letter or digit touches the closing $");
+            if (!(std::isspace(static_cast<unsigned char>(before)) || before == '(' || strong))
+                bad("not shown as maths: the opening $ must follow a space or '('");
+            if (std::isalnum(static_cast<unsigned char>(after)) || after == '_' || after == '}')
+                bad("not shown as maths: a letter or digit touches the closing $");
             if (italic_at(all, a)) bad("not shown as maths: formulas do not work inside *italics*");
             if (const auto open_br = all.rfind('[', a); open_br != std::string::npos) {
                 const auto close_br = all.find("](", open_br);
                 const auto next = all.find('[', a);  // "[0, 1) ... $x$ ... [text](url)" is not a link text
-                if (close_br != std::string::npos && close_br > a && all.find(']', open_br) == close_br && (next == std::string::npos || next > close_br)) bad("not shown as maths: formulas do not work inside a link text");
+                if (close_br != std::string::npos && close_br > a && all.find(']', open_br) == close_br &&
+                    (next == std::string::npos || next > close_br))
+                    bad("not shown as maths: formulas do not work inside a link text");
             }
-            if (!wide && !body.empty() && (body[0] == ' ' || body.back() == ' ')) bad("not shown as maths: no spaces just inside the $ signs");
+            if (!wide && !body.empty() && (body[0] == ' ' || body.back() == ' '))
+                bad("not shown as maths: no spaces just inside the $ signs");
             if (body.find('\n') != std::string::npos) bad("not shown as maths: a formula must stay on one line");
             if (!wide && !body.empty() && body.back() == ')' && std::string(")]'\"").find(after) != std::string::npos)
-                bad(std::string("not shown as maths: it ends in ')' and ") + after + " follows directly; move the bracket or add a word");
+                bad(std::string("not shown as maths: it ends in ')' and ") + after +
+                    " follows directly; move the bracket or add a word");
             for (const char* word : {"select", "begin"})
-                if (const auto w = body.find(word); !wide && w != std::string::npos && (w == 0 || body[w - 1] != '\\')) bad(std::string("GitHub hides a formula that contains the letters '") + word + "'; use another word");
+                if (const auto w = body.find(word); !wide && w != std::string::npos && (w == 0 || body[w - 1] != '\\'))
+                    bad(std::string("GitHub hides a formula that contains the letters '") + word +
+                        "'; use another word");
             if (const std::string why = refused_command(body); !why.empty()) bad(why);
             if (const std::string why = broken_text(body); !why.empty()) bad(why);
             budget += 1 + static_cast<long>(std::count(body.begin(), body.end(), '{'));
         }
-        // Markdown reads "_ ... _" as italics before the maths is seen. By its rules a _ after punctuation, as in )_ or }_,
-        // can open italics, and a _ before punctuation, as in x_{, can close them.
+        // Markdown reads "_ ... _" as italics before the maths is seen. By its rules a _ after punctuation, as in )_ or
+        // }_, can open italics, and a _ before punctuation, as in x_{, can close them.
         std::optional<std::size_t> opener;
         for (std::size_t k = 0; k + 1 < at.size(); k += 2) {
             const std::size_t a = at[k], b = at[k + 1];
             if (all.compare(a, 2, "$$") == 0) continue;  // display maths is safe
-            if (all[0] == '|' && k && all.substr(at[k - 1], a - at[k - 1]).find('|') != std::string::npos) opener.reset();  // the next table cell
+            if (all[0] == '|' && k && all.substr(at[k - 1], a - at[k - 1]).find('|') != std::string::npos)
+                opener.reset();  // the next table cell
             for (std::size_t i = a + 1; i < b; ++i) {
                 if (all[i] != '_' || all[i - 1] == '\\') continue;
                 const auto space = [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; };
                 const auto mark = [](char c) { return std::ispunct(static_cast<unsigned char>(c)) != 0; };
                 const char p = all[i - 1], n = all[i + 1];
-                const bool left = !space(n) && (!mark(n) || space(p) || mark(p)), right = !space(p) && (!mark(p) || space(n) || mark(n));
+                const bool left = !space(n) && (!mark(n) || space(p) || mark(p)),
+                           right = !space(p) && (!mark(p) || space(n) || mark(n));
                 if (opener && right && (!left || mark(n))) {
                     const std::size_t from = all.rfind('$', *opener), to = all.find('$', *opener);
-                    out.push_back({where(*opener), "not shown as maths: Markdown reads the two _ in \"" + replace_all(all.substr(*opener - 1, 3), "\n", " ") + "\" and \"" + replace_all(all.substr(i - 1, 3), "\n", " ") +
-                                                       "\" as italics; remove braces around single characters or use a ```math block: " + utf8_prefix(all.substr(from, to - from + 1), 60)});
+                    out.push_back(
+                        {where(*opener),
+                         "not shown as maths: Markdown reads the two _ in \"" +
+                             replace_all(all.substr(*opener - 1, 3), "\n", " ") + "\" and \"" +
+                             replace_all(all.substr(i - 1, 3), "\n", " ") +
+                             "\" as italics; remove braces around single characters or use a ```math block: " +
+                             utf8_prefix(all.substr(from, to - from + 1), 60)});
                     opener.reset();
                 } else if (left && (!right || mark(p))) {
                     opener = i;
@@ -413,7 +470,8 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         }
         for (const std::string& t : tex)
             if (const auto p = outside.find(t); p != std::string::npos) {
-                out.push_back({where(p), "LaTeX outside a formula: " + strip(utf8_prefix(outside.substr(p > 20 ? p - 20 : 0), 60))});
+                out.push_back({where(p), "LaTeX outside a formula: " +
+                                             strip(utf8_prefix(outside.substr(p > 20 ? p - 20 : 0), 60))});
                 break;
             }
         para.clear();
@@ -430,7 +488,8 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
             for (std::size_t k = 0; k < l.size(); ++k) {
                 if (l[k] == '$') in = !in;
                 if (in && l[k] == '|' && k && l[k - 1] != '\\' && std::count(l.begin(), l.end(), '$') % 2 == 0) {
-                    out.push_back({n, "| inside a formula splits the table cell; use \\mid or \\lvert: " + strip(utf8_prefix(l, 60))});
+                    out.push_back({n, "| inside a formula splits the table cell; use \\mid or \\lvert: " +
+                                          strip(utf8_prefix(l, 60))});
                     break;
                 }
             }
@@ -441,7 +500,9 @@ inline std::vector<std::pair<int, std::string>> math_problems(const Doc& d) {
         }
     }
     flush();
-    if (budget > 1900) out.push_back({1, "too much maths for one page: formulas plus '{' make " + std::to_string(budget) + ", and GitHub stops showing formulas after 2000"});
+    if (budget > 1900)
+        out.push_back({1, "too much maths for one page: formulas plus '{' make " + std::to_string(budget) +
+                              ", and GitHub stops showing formulas after 2000"});
     return out;
 }
 
@@ -473,12 +534,15 @@ inline std::vector<std::string> files(const std::vector<std::string>& folders = 
 inline std::vector<std::pair<std::string, std::string>> sections(const Doc& d) {
     std::vector<std::pair<std::string, std::string>> out;
     for (std::size_t i = 0; i < d.lines.size(); ++i) {
-        if (!d.prose[i].empty() && d.lines[i].starts_with("## ")) out.push_back({strip(d.lines[i].substr(3)), ""});
-        else if (!out.empty()) out.back().second += d.lines[i] + "\n";
+        if (!d.prose[i].empty() && d.lines[i].starts_with("## "))
+            out.push_back({strip(d.lines[i].substr(3)), ""});
+        else if (!out.empty())
+            out.back().second += d.lines[i] + "\n";
     }
     return out;
 }
-inline const std::string* find_section(const std::vector<std::pair<std::string, std::string>>& s, const std::string& word) {
+inline const std::string* find_section(const std::vector<std::pair<std::string, std::string>>& s,
+                                       const std::string& word) {
     for (const auto& [name, body] : s)
         if (contains(lower(name), lower(word))) return &body;
     return nullptr;
@@ -519,13 +583,17 @@ class Linter {
         programs(d, say);
         accidents(d, say);
         tables(d, say);
-        for (const Piece& p : pieces(d)) tags(p, say), tildes(p, say);
+        for (const Piece& p : pieces(d)) {
+            tags(p, say);
+            tildes(p, say);
+        }
         return out;
     }
 
   private:
     /// A | ends a table cell even inside of `code`, and cells beyond the last column are not shown.
-    template <class Say> static void tables(const Doc& d, const Say& say) {
+    template <class Say>
+    static void tables(const Doc& d, const Say& say) {
         const auto cells = [](const std::string& line) {
             const std::string t = strip(line);
             int n = 1;
@@ -534,31 +602,45 @@ class Linter {
         };
         for (std::size_t i = 1; i < d.prose.size(); ++i) {
             const std::string rule = strip(d.prose[i]);
-            if (!contains(rule, "-") || !contains(rule, "|") || rule.find_first_not_of("|-: ") != std::string::npos) continue;
+            if (!contains(rule, "-") || !contains(rule, "|") || rule.find_first_not_of("|-: ") != std::string::npos)
+                continue;
             const int want = cells(d.prose[i - 1]);
             for (std::size_t j = i + 1; j < d.prose.size() && contains(d.prose[j], "|"); ++j)
-                if (const int n = cells(d.prose[j]); n != want) say(static_cast<int>(j) + 1, f("a table row with {} cells below a header with {} (inside of a cell, write \\| for |)", n, want));
+                if (const int n = cells(d.prose[j]); n != want)
+                    say(static_cast<int>(j) + 1,
+                        f("a table row with {} cells below a header with {} (inside of a cell, write \\| for |)", n,
+                          want));
         }
     }
     /// <name> in a text is taken for an HTML tag, and the reader does not see it.
-    template <class Say> static void tags(const Piece& p, const Say& say) {
-        static const std::set<std::string> html = {"a", "b", "br", "code", "details", "div", "em", "h1", "h2", "h3", "hr", "i", "img", "kbd", "li", "ol", "p", "picture",
-                                                   "pre", "source", "span", "strong", "sub", "summary", "sup", "table", "tbody", "td", "th", "thead", "tr", "ul"};
+    template <class Say>
+    static void tags(const Piece& p, const Say& say) {
+        static const std::set<std::string> html = {
+            "a",   "b",       "br",  "code",  "details", "div", "em",      "h1",    "h2",     "h3",   "hr",
+            "i",   "img",     "kbd", "li",    "ol",      "p",   "picture", "pre",   "source", "span", "strong",
+            "sub", "summary", "sup", "table", "tbody",   "td",  "th",      "thead", "tr",     "ul"};
         const std::string& t = p.text;
         for (std::size_t i = 0; i + 1 < t.size(); ++i) {
             if (t[i] != '<' || (i > 0 && t[i - 1] == '\\')) continue;
             std::size_t b = i + 1 + (t[i + 1] == '/'), e = b;
             while (e < t.size() && (std::isalnum(static_cast<unsigned char>(t[e])) || t[e] == '-')) ++e;
-            if (e == b || !std::isalpha(static_cast<unsigned char>(t[b])) || e >= t.size() || std::string(":@.+").find(t[e]) != std::string::npos) continue;  // <https://...> is a link
-            if (const std::size_t end = t.find_first_of("<>", e); end == std::string::npos || t[end] == '<' || html.count(lower(t.substr(b, e - b)))) continue;
-            say(p.line[i], "is read as an HTML tag and not shown: " + t.substr(i, t.find('>', i) - i + 1) + " (write \\< or use `code`)");
+            if (e == b || !std::isalpha(static_cast<unsigned char>(t[b])) || e >= t.size() ||
+                std::string(":@.+").find(t[e]) != std::string::npos)
+                continue;  // <https://...> is a link
+            if (const std::size_t end = t.find_first_of("<>", e);
+                end == std::string::npos || t[end] == '<' || html.count(lower(t.substr(b, e - b))))
+                continue;
+            say(p.line[i], "is read as an HTML tag and not shown: " + t.substr(i, t.find('>', i) - i + 1) +
+                               " (write \\< or use `code`)");
         }
     }
     /// "~5 ... (~\$6": two single tildes strike the text between them through. The second one does it if there is no
     /// space before it, and no letter or digit after it.
-    template <class Say> static void tildes(const Piece& p, const Say& say) {
+    template <class Say>
+    static void tildes(const Piece& p, const Say& say) {
         const auto punctuation = [](char32_t c) {
-            return c < 128 ? std::ispunct(static_cast<int>(c)) != 0 : c == 0xA7 || c == 0xAB || c == 0xB7 || c == 0xBB || (c >= 0x2010 && c <= 0x205E);
+            return c < 128 ? std::ispunct(static_cast<int>(c)) != 0
+                           : c == 0xA7 || c == 0xAB || c == 0xB7 || c == 0xBB || (c >= 0x2010 && c <= 0x205E);
         };
         const std::string& t = p.text;
         std::map<std::size_t, bool> open;  // for ~ and for ~~: did one start before?
@@ -573,40 +655,52 @@ class Linter {
             const std::size_t n = i + 1 - b;
             if (n > 2) continue;
             std::size_t k = b;  // the character before, which may have several bytes
-            while (k > 0 && (static_cast<unsigned char>(t[--k]) & 0xC0) == 0x80) {}
-            const char32_t before = b == 0 ? U' ' : utf8_decode(t.substr(k, b - k)).at(0), after = i + 1 < t.size() ? utf8_decode(t.substr(i + 1, 4)).at(0) : U' ';
+            while (k > 0 && (static_cast<unsigned char>(t[--k]) & 0xC0) == 0x80) {
+            }
+            const char32_t before = b == 0 ? U' ' : utf8_decode(t.substr(k, b - k)).at(0),
+                           after = i + 1 < t.size() ? utf8_decode(t.substr(i + 1, 4)).at(0) : U' ';
             const bool space_before = before == ' ' || before == '\n', space_after = after == ' ' || after == '\n';
             const bool starts = !space_after && (!punctuation(after) || space_before || punctuation(before));
             const bool ends = !space_before && (!punctuation(before) || space_after || punctuation(after));
             if (ends && open[n]) {
-                say(p.line[b], "strikes through the text before it: " + replace_all(utf8_prefix(t.substr(k, 24), 20), "\n", " ") + " (write \\~)");
+                say(p.line[b], "strikes through the text before it: " +
+                                   replace_all(utf8_prefix(t.substr(k, 24), 20), "\n", " ") + " (write \\~)");
                 open[n] = false;
-            } else if (starts) open[n] = true;
+            } else if (starts)
+                open[n] = true;
         }
     }
     /// A wrapped line that happens to start with "1. ", "+ " or ">" becomes a list or a quote in the middle of a
     /// sentence. And in a list, only the first number counts: "1. a 2. b" and below "3. c" is shown as 1 and 2.
-    template <class Say> void accidents(const Doc& d, const Say& say) {
+    template <class Say>
+    void accidents(const Doc& d, const Say& say) {
         for (std::size_t i = 1; i < d.prose.size(); ++i) {
             const std::string& line = d.prose[i];
             const std::string before = strip(d.prose[i - 1]), text = strip(line);
             if (before.empty() || text.empty() || before[0] == '#') continue;
-            const bool goes_on = std::isalnum(static_cast<unsigned char>(before.back())) || std::string(",([=+<").find(before.back()) != std::string::npos;
+            const bool goes_on = std::isalnum(static_cast<unsigned char>(before.back())) ||
+                                 std::string(",([=+<").find(before.back()) != std::string::npos;
             const int at = static_cast<int>(i) + 1;
-            if (text[0] == '>' && before[0] != '>' && goes_on) say(at, "a line that starts with > becomes a quote: " + utf8_prefix(text, 40));
+            if (text[0] == '>' && before[0] != '>' && goes_on)
+                say(at, "a line that starts with > becomes a quote: " + utf8_prefix(text, 40));
             const std::optional<Item> here = item(line);
             if (!here) continue;
             const bool numbered = here->mark == '.' || here->mark == ')';
             std::optional<Item> previous;  // the item before this one in the same list
             for (std::size_t j = i; j-- > 0 && !strip(d.prose[j]).empty() && !previous;)
-                if (const std::optional<Item> x = item(d.prose[j]); x && x->indent == here->indent && x->mark == here->mark) previous = x;
+                if (const std::optional<Item> x = item(d.prose[j]);
+                    x && x->indent == here->indent && x->mark == here->mark)
+                    previous = x;
             if (previous && numbered && here->number != previous->number + 1 && here->number != previous->number)
                 say(at, f("this item says {}, but it is shown as {}", here->number, previous->number + 1));
             const bool sublist = !numbered && here->mark != '+' && item(d.prose[i - 1]).has_value();
-            if (!previous && goes_on && !sublist && (!numbered || here->number == 1)) say(at, "a wrapped line becomes a list: " + utf8_prefix(text, 40) + " (end the line before with a colon if it is one)");
+            if (!previous && goes_on && !sublist && (!numbered || here->number == 1))
+                say(at, "a wrapped line becomes a list: " + utf8_prefix(text, 40) +
+                            " (end the line before with a colon if it is one)");
         }
     }
-    template <class Say> void link(const Doc& d, const Link& k, const Say& say) {
+    template <class Say>
+    void link(const Doc& d, const Link& k, const Say& say) {
         const std::string& t = k.target;
         if (t.starts_with("mailto:")) return;
         if (t.starts_with("http://") || t.starts_with("https://")) {
@@ -627,8 +721,11 @@ class Linter {
             rest = rest.substr(10);
             const std::string frag = rest.find('#') == std::string::npos ? "" : rest.substr(rest.find('#') + 1);
             const fs::path file = root / percent_decode(rest.substr(0, rest.find('#')));
-            if (!fs::exists(file)) say(k.line, "broken link into " + repo + ": " + t);
-            else if (!frag.empty() && file.extension() == ".md" && !anchor_set(file.string()).count(percent_decode(frag))) say(k.line, "broken anchor into " + repo + ": " + t);
+            if (!fs::exists(file))
+                say(k.line, "broken link into " + repo + ": " + t);
+            else if (!frag.empty() && file.extension() == ".md" &&
+                     !anchor_set(file.string()).count(percent_decode(frag)))
+                say(k.line, "broken anchor into " + repo + ": " + t);
             return;
         }
         const std::string rel = percent_decode(t.substr(0, t.find('#')));
@@ -644,19 +741,24 @@ class Linter {
         }
     }
     /// `./run folder/program` must name an existing program, and `file.hpp` an existing file.
-    template <class Say> void programs(const Doc& d, const Say& say) {
+    template <class Say>
+    void programs(const Doc& d, const Say& say) {
         const std::string folder = fs::path(d.path).parent_path().generic_string();
         for (std::size_t i = 0; i < d.lines.size(); ++i) {
             const std::string& l = d.lines[i];
             for (auto p = l.find("./run "); p != std::string::npos; p = l.find("./run ", p + 1)) {
                 std::string name = l.substr(p + 6);
                 name = name.substr(0, name.find_first_of(" `\t\"'|)>;,"));
-                if (name.empty() || name == "checks" || name.find_first_of("<[*{") != std::string::npos || contains(name, "...") || contains(name, "NN")) continue;
-                if (!file_exists(repo_path(rstrip(name, ".") + (name.ends_with(".cpp") ? "" : ".cpp")))) say(static_cast<int>(i) + 1, "no such program: ./run " + name);
+                if (name.empty() || name == "checks" || name.find_first_of("<[*{") != std::string::npos ||
+                    contains(name, "...") || contains(name, "NN"))
+                    continue;
+                if (!file_exists(repo_path(rstrip(name, ".") + (name.ends_with(".cpp") ? "" : ".cpp"))))
+                    say(static_cast<int>(i) + 1, "no such program: ./run " + name);
             }
             if (contains(l, ".py") && !contains(l, "github.com")) {
                 const auto p = l.find(".py");
-                if (p + 3 >= l.size() || !std::isalnum(static_cast<unsigned char>(l[p + 3]))) say(static_cast<int>(i) + 1, "mentions a Python file: " + strip(utf8_prefix(l, 70)));
+                if (p + 3 >= l.size() || !std::isalnum(static_cast<unsigned char>(l[p + 3])))
+                    say(static_cast<int>(i) + 1, "mentions a Python file: " + strip(utf8_prefix(l, 70)));
             }
         }
         for (const Fence& f : d.fences)
@@ -665,12 +767,21 @@ class Linter {
             const std::string& l = d.prose[i];
             for (const char* ext : {".hpp", ".cpp"})
                 for (auto p = l.find(ext); p != std::string::npos; p = l.find(ext, p + 1)) {
-                    if (p + 4 < l.size() && (std::isalnum(static_cast<unsigned char>(l[p + 4])) || l[p + 4] == '_')) continue;
+                    if (p + 4 < l.size() && (std::isalnum(static_cast<unsigned char>(l[p + 4])) || l[p + 4] == '_'))
+                        continue;
                     std::size_t b = p;
-                    while (b > 0 && (std::isalnum(static_cast<unsigned char>(l[b - 1])) || std::string("_/.-*<>").find(l[b - 1]) != std::string::npos)) --b;
+                    while (b > 0 && (std::isalnum(static_cast<unsigned char>(l[b - 1])) ||
+                                     std::string("_/.-*<>").find(l[b - 1]) != std::string::npos))
+                        --b;
                     const std::string name = l.substr(b, p + 4 - b);
-                    if (name.find_first_of("*<>") != std::string::npos || contains(l.substr(b > 24 ? b - 24 : 0, std::min<std::size_t>(b, 24)), "github.com") || contains(name, "//")) continue;
-                    if (const auto end = l.find(']', p); end != std::string::npos && l.compare(end, 10, "](https://") == 0 && l.rfind('[', p) != std::string::npos) continue;  // the text of a link to another repository
+                    if (name.find_first_of("*<>") != std::string::npos ||
+                        contains(l.substr(b > 24 ? b - 24 : 0, std::min<std::size_t>(b, 24)), "github.com") ||
+                        contains(name, "//"))
+                        continue;
+                    if (const auto end = l.find(']', p); end != std::string::npos &&
+                                                         l.compare(end, 10, "](https://") == 0 &&
+                                                         l.rfind('[', p) != std::string::npos)
+                        continue;  // the text of a link to another repository
                     if (!known_file(folder, name)) say(static_cast<int>(i) + 1, "no such file: " + name);
                 }
         }
@@ -685,8 +796,10 @@ class Linter {
         if (names_.empty())
             for (auto it = fs::recursive_directory_iterator(root); it != fs::recursive_directory_iterator(); ++it) {
                 const std::string leaf = it->path().filename().string();
-                if (it->is_directory() && (leaf.starts_with("build") || leaf == ".git" || leaf == "mine")) it.disable_recursion_pending();
-                else names_.insert(leaf);
+                if (it->is_directory() && (leaf.starts_with("build") || leaf == ".git" || leaf == "mine"))
+                    it.disable_recursion_pending();
+                else
+                    names_.insert(leaf);
             }
         for (const std::string& s : siblings) {
             const fs::path other = root / ".." / s;
@@ -695,7 +808,8 @@ class Linter {
         return !contains(n, "/") && names_.count(n);
     }
     /// A label with ( ) { } must be quoted, or GitHub shows an error box instead of the diagram.
-    template <class Say> static void mermaid(const Fence& f, const Say& say) {
+    template <class Say>
+    static void mermaid(const Fence& f, const Say& say) {
         for (std::size_t i = 0; i < f.content.size(); ++i) {
             const std::string& l = f.content[i];
             if (lstrip(l).starts_with("%%")) continue;
@@ -703,14 +817,16 @@ class Linter {
                 if (p && (l[p - 1] == '[' || l[p - 1] == '(')) continue;
                 if (p + 1 >= l.size() || std::string("[\"(/\\").find(l[p + 1]) != std::string::npos) continue;
                 const auto e = l.find(']', p);
-                if (e != std::string::npos && l.substr(p, e - p).find_first_of("(){}\"") != std::string::npos && l.substr(p, e - p).find('"') == std::string::npos)
+                if (e != std::string::npos && l.substr(p, e - p).find_first_of("(){}\"") != std::string::npos &&
+                    l.substr(p, e - p).find('"') == std::string::npos)
                     say(f.line + static_cast<int>(i), "mermaid: quote this label: " + l.substr(p, e - p + 1));
             }
         }
     }
     static bool has_word(const std::string& l, const std::string& w) {
         for (auto p = l.find(w); p != std::string::npos; p = l.find(w, p + 1)) {
-            const bool a = p == 0 || !std::isalnum(static_cast<unsigned char>(l[p - 1])), b = p + w.size() >= l.size() || !std::isalnum(static_cast<unsigned char>(l[p + w.size()]));
+            const bool a = p == 0 || !std::isalnum(static_cast<unsigned char>(l[p - 1])),
+                       b = p + w.size() >= l.size() || !std::isalnum(static_cast<unsigned char>(l[p + w.size()]));
             if (a && b) return true;
         }
         return false;

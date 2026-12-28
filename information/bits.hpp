@@ -75,10 +75,15 @@ inline std::vector<int> huffman_lengths(const std::vector<double>& weight) {
         std::size_t born;  // breaks ties, so the result is the same on every machine
         std::vector<std::size_t> members;
     };
-    const auto later = [](const Group& a, const Group& b) { return a.weight != b.weight ? a.weight > b.weight : a.born > b.born; };
+    const auto later = [](const Group& a, const Group& b) {
+        return a.weight != b.weight ? a.weight > b.weight : a.born > b.born;
+    };
     std::priority_queue<Group, std::vector<Group>, decltype(later)> queue(later);
     std::size_t born = 0;
-    for (const double w : weight) queue.push({w, born, {born}}), ++born;
+    for (const double w : weight) {
+        queue.push({w, born, {born}});
+        ++born;
+    }
     std::vector<int> length(weight.size(), weight.size() == 1 ? 1 : 0);
     while (queue.size() > 1) {
         Group a = queue.top();

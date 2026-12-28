@@ -24,23 +24,29 @@ std::vector<double> shares_at_least(i64 servers, int choices, int runs, Generato
     std::vector<double> share(12);
     for (int run = 0; run < runs; ++run)
         for (const int load : spread_requests(servers, servers, choices, rng))
-            for (int k = 0; k <= std::min(load, 11); ++k) share[static_cast<std::size_t>(k)] += 1.0 / static_cast<double>(servers) / runs;
+            for (int k = 0; k <= std::min(load, 11); ++k)
+                share[static_cast<std::size_t>(k)] += 1.0 / static_cast<double>(servers) / runs;
     return share;
 }
 
 void levels(i64 servers, int choices, Generator& rng) {
     const int runs = static_cast<int>(std::max<i64>(3, 2000000 / servers));
     print("1. {:,} requests on {:,} servers. Which share of the servers gets at least k requests?\n", servers, servers);
-    print("  {:>2s} | {:>12s} {:>16s} | {:>12s} {:>26s}", "k", "one choice", "at most 1/k!", choices_text(choices), f("at most (share before)^{}", choices));
-    const std::vector<double> one = shares_at_least(servers, 1, runs, rng), more = shares_at_least(servers, choices, runs, rng);
+    print("  {:>2s} | {:>12s} {:>16s} | {:>12s} {:>26s}", "k", "one choice", "at most 1/k!", choices_text(choices),
+          f("at most (share before)^{}", choices));
+    const std::vector<double> one = shares_at_least(servers, 1, runs, rng),
+                              more = shares_at_least(servers, choices, runs, rng);
     double factorial = 1;
     for (std::size_t k = 1; k <= 7; ++k) {
         factorial *= static_cast<double>(k);
         out("  {:>2d} | {:>12.3g} {:>16.3g} |", k, one[k], 1 / factorial);
         // The first two limits come from counting: n requests can fill at most n/2 servers twice.
-        if (k <= 2) print(" {:>12.3g} {:>26.2g}", more[k], 1.0 / static_cast<double>(k));
-        else if (more[k - 1] > 0) print(" {:>12.3g} {:>26.2g}", more[k], std::pow(more[k - 1], choices));
-        else print(" {:>12s}", "never seen");
+        if (k <= 2)
+            print(" {:>12.3g} {:>26.2g}", more[k], 1.0 / static_cast<double>(k));
+        else if (more[k - 1] > 0)
+            print(" {:>12.3g} {:>26.2g}", more[k], std::pow(more[k - 1], choices));
+        else
+            print(" {:>12s}", "never seen");
     }
     print("\n  A request is number k + 1 on its server only if ALL the servers it looked at had k already.");
     print("  That is why the share is raised to the power {} at every level.\n", choices);
@@ -52,7 +58,10 @@ void growing(int choices, Generator& rng) {
     for (const i64 n : {100, 1000, 10000, 100000, 1000000}) {
         const int runs = static_cast<int>(std::max<i64>(3, 2000000 / n));
         double one = 0, more = 0;
-        for (int r = 0; r < runs; ++r) one += fullest(spread_requests(n, n, 1, rng)), more += fullest(spread_requests(n, n, choices, rng));
+        for (int r = 0; r < runs; ++r) {
+            one += fullest(spread_requests(n, n, 1, rng));
+            more += fullest(spread_requests(n, n, choices, rng));
+        }
         print("  {:>10,} {:>12.1f} {:>12.1f}", n, one / runs, more / runs);
     }
 }
@@ -63,9 +72,11 @@ int fullest_with_old_table(int servers, int requests, int refresh, const std::st
     for (int r = 0; r < requests; ++r) {
         if (r % refresh == 0) table = load;
         auto pick = static_cast<std::size_t>(rng.integers(servers));
-        if (rule == "emptiest of all") pick = static_cast<std::size_t>(std::min_element(table.begin(), table.end()) - table.begin());
+        if (rule == "emptiest of all")
+            pick = static_cast<std::size_t>(std::min_element(table.begin(), table.end()) - table.begin());
         if (rule == "emptier of two")
-            if (const auto other = static_cast<std::size_t>(rng.integers(servers)); table[other] < table[pick]) pick = other;
+            if (const auto other = static_cast<std::size_t>(rng.integers(servers)); table[other] < table[pick])
+                pick = other;
         ++load[pick];
     }
     return fullest(load);

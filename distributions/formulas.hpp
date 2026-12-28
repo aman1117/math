@@ -32,7 +32,8 @@ inline double binomial(double n, double k, double p) {
     if (k < 0 || k > n) return 0;
     if (p <= 0) return k == 0 ? 1 : 0;
     if (p >= 1) return k == n ? 1 : 0;
-    return std::exp(log_factorial(n) - log_factorial(k) - log_factorial(n - k) + k * std::log(p) + (n - k) * std::log1p(-p));
+    return std::exp(log_factorial(n) - log_factorial(k) - log_factorial(n - k) + k * std::log(p) +
+                    (n - k) * std::log1p(-p));
 }
 inline Stats binomial_stats(double n, double p) { return {n * p, std::sqrt(n * p * (1 - p))}; }
 
@@ -45,11 +46,15 @@ inline double at_least(int n, int k, double p) {
 }
 
 /// P(k rare events), when lambda of them are expected.
-inline double poisson(double k, double lambda) { return k < 0 ? 0 : std::exp(k * std::log(lambda) - lambda - log_factorial(k)); }
+inline double poisson(double k, double lambda) {
+    return k < 0 ? 0 : std::exp(k * std::log(lambda) - lambda - log_factorial(k));
+}
 inline Stats poisson_stats(double lambda) { return {lambda, std::sqrt(lambda)}; }
 
 /// P(k marked things among n that are drawn without putting back), when K of all N are marked.
-inline double hypergeometric(double N, double K, double n, double k) { return choose(K, k) * choose(N - K, n - k) / choose(N, n); }
+inline double hypergeometric(double N, double K, double n, double k) {
+    return choose(K, k) * choose(N - K, n - k) / choose(N, n);
+}
 inline Stats hypergeometric_stats(double N, double K, double n) {
     const double p = K / N;
     return {n * p, std::sqrt(n * p * (1 - p) * (N - n) / (N - 1))};
@@ -79,12 +84,15 @@ inline Stats lognormal_stats(double mu, double sigma) {
     const double mean = std::exp(mu + sigma * sigma / 2);
     return {mean, mean * std::sqrt(std::expm1(sigma * sigma))};
 }
-inline double lognormal_quantile(double q, double mu, double sigma) { return std::exp(mu + sigma * normal_quantile(q)); }
+inline double lognormal_quantile(double q, double mu, double sigma) {
+    return std::exp(mu + sigma * normal_quantile(q));
+}
 
 /// Sizes that start at `smallest`; the share larger than x is (smallest / x)^alpha.
 inline Stats pareto_stats(double smallest, double alpha) {
     const double inf = std::numeric_limits<double>::infinity();
-    return {alpha > 1 ? smallest * alpha / (alpha - 1) : inf, alpha > 2 ? smallest / (alpha - 1) * std::sqrt(alpha / (alpha - 2)) : inf};
+    return {alpha > 1 ? smallest * alpha / (alpha - 1) : inf,
+            alpha > 2 ? smallest / (alpha - 1) * std::sqrt(alpha / (alpha - 2)) : inf};
 }
 
 /// 1 + 1/2^s + 1/3^s + ... + 1/n^s. Long sums end with an integral (Euler-Maclaurin), so even a
@@ -103,7 +111,10 @@ inline double harmonic(double n, double s = 1) {
 /// The k-th fastest of n exponential waits with mean 1: n run, then n - 1, then n - 2, ...
 inline Stats kth_wait_stats(int n, int k) {
     double mean = 0, var = 0;
-    for (int left = n; left > n - k; --left) mean += 1.0 / left, var += 1.0 / left / left;
+    for (int left = n; left > n - k; --left) {
+        mean += 1.0 / left;
+        var += 1.0 / left / left;
+    }
     return {mean, std::sqrt(var)};
 }
 

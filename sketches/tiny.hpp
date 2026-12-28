@@ -47,7 +47,10 @@ constexpr u64 mix(u64 x) {
 constexpr u64 hash_bits(u64 key, u64 seed = 0) { return mix(key ^ mix(seed)); }
 
 /// The hash of a key as a number u with 0 <= u < 1. (53 bits are kept: all that a double can hold.)
-template <class Key> double spot(const Key& key, u64 seed = 0) { return static_cast<double>(hash_bits(key, seed) >> 11) * 0x1p-53; }
+template <class Key>
+double spot(const Key& key, u64 seed = 0) {
+    return static_cast<double>(hash_bits(key, seed) >> 11) * 0x1p-53;
+}
 
 /// Cut the line from 0 to 1 into m equal pieces. In which one is u?
 inline int bucket(double u, int m) { return static_cast<int>(u * m); }
@@ -60,7 +63,8 @@ struct Ring {
 
     /// Another seed puts the same server at other points.
     void add(int server, int tokens, u64 seed = 0) {
-        for (int t = 0; t < tokens; ++t) points[spot(static_cast<u64>(server) << 32 | static_cast<u64>(t), seed)] = server;
+        for (int t = 0; t < tokens; ++t)
+            points[spot(static_cast<u64>(server) << 32 | static_cast<u64>(t), seed)] = server;
     }
     int owner(double u) const {
         const auto next = points.lower_bound(u);
@@ -70,7 +74,10 @@ struct Ring {
     std::vector<double> shares(int servers) const {
         std::vector<double> s(static_cast<std::size_t>(servers));
         double before = points.rbegin()->first - 1;
-        for (const auto& [at, server] : points) s[static_cast<std::size_t>(server)] += at - before, before = at;
+        for (const auto& [at, server] : points) {
+            s[static_cast<std::size_t>(server)] += at - before;
+            before = at;
+        }
         return s;
     }
 };
@@ -83,14 +90,21 @@ struct Bloom {
     std::vector<u64> seeds;
 
     Bloom(int m, std::vector<u64> hash_seeds) : bits(static_cast<std::size_t>(m)), seeds(std::move(hash_seeds)) {}
-    template <class Key> std::size_t place(const Key& key, u64 seed) const { return static_cast<std::size_t>(bucket(spot(key, seed), static_cast<int>(bits.size()))); }
-    template <class Key> void add(const Key& key) {
+    template <class Key>
+    std::size_t place(const Key& key, u64 seed) const {
+        return static_cast<std::size_t>(bucket(spot(key, seed), static_cast<int>(bits.size())));
+    }
+    template <class Key>
+    void add(const Key& key) {
         for (const u64 s : seeds) bits[place(key, s)] = true;
     }
-    template <class Key> bool maybe(const Key& key) const {
+    template <class Key>
+    bool maybe(const Key& key) const {
         return std::all_of(seeds.begin(), seeds.end(), [&](u64 s) { return bits[place(key, s)]; });
     }
-    double share_of_ones() const { return static_cast<double>(std::count(bits.begin(), bits.end(), true)) / static_cast<double>(bits.size()); }
+    double share_of_ones() const {
+        return static_cast<double>(std::count(bits.begin(), bits.end(), true)) / static_cast<double>(bits.size());
+    }
 };
 
 /// Counts that are never too low: one row of w counters per seed, and the smallest one is the answer.
@@ -100,12 +114,19 @@ struct CountMin {
     std::vector<std::vector<i64>> rows;
 
     CountMin(int width, std::vector<u64> hash_seeds)
-        : w(width), seeds(std::move(hash_seeds)), rows(seeds.size(), std::vector<i64>(static_cast<std::size_t>(width))) {}
-    template <class Key> i64& counter(const Key& key, std::size_t row) { return rows[row][static_cast<std::size_t>(bucket(spot(key, seeds[row]), w))]; }
-    template <class Key> void add(const Key& key, i64 times = 1) {
+        : w(width),
+          seeds(std::move(hash_seeds)),
+          rows(seeds.size(), std::vector<i64>(static_cast<std::size_t>(width))) {}
+    template <class Key>
+    i64& counter(const Key& key, std::size_t row) {
+        return rows[row][static_cast<std::size_t>(bucket(spot(key, seeds[row]), w))];
+    }
+    template <class Key>
+    void add(const Key& key, i64 times = 1) {
         for (std::size_t r = 0; r < rows.size(); ++r) counter(key, r) += times;
     }
-    template <class Key> i64 estimate(const Key& key) {
+    template <class Key>
+    i64 estimate(const Key& key) {
         i64 least = counter(key, 0);
         for (std::size_t r = 1; r < rows.size(); ++r) least = std::min(least, counter(key, r));
         return least;
@@ -113,7 +134,8 @@ struct CountMin {
 };
 
 /// Misra-Gries: k - 1 counters find everything that makes up more than 1/k of the stream.
-template <class Key> struct Survivors {
+template <class Key>
+struct Survivors {
     std::size_t k;
     std::map<Key, i64> counters = {};
     i64 cancellations = 0;
@@ -124,7 +146,8 @@ template <class Key> struct Survivors {
             return;
         }
         ++cancellations;  // this event and one of each counter disappear together: k different keys
-        for (auto it = counters.begin(); it != counters.end();) it = --it->second == 0 ? counters.erase(it) : std::next(it);
+        for (auto it = counters.begin(); it != counters.end();)
+            it = --it->second == 0 ? counters.erase(it) : std::next(it);
     }
 };
 
@@ -157,11 +180,14 @@ struct Distinct {
         return 0.7213 / (1 + 1.079 / m()) * m() * m() / sum;
     }
     /// For small counts: the number of empty groups.
-    double from_empty_groups() const { return m() * std::log(m() / static_cast<double>(std::count(smallest.begin(), smallest.end(), 1.0))); }
+    double from_empty_groups() const {
+        return m() * std::log(m() / static_cast<double>(std::count(smallest.begin(), smallest.end(), 1.0)));
+    }
 };
 
 /// The smallest spot of a set. Two sets share it with a probability equal to their similarity.
-template <class Set> double min_hash(const Set& set, u64 seed) {
+template <class Set>
+double min_hash(const Set& set, u64 seed) {
     double least = 1;
     for (const auto& key : set) least = std::min(least, spot(key, seed));
     return least;
@@ -176,9 +202,14 @@ struct LogBuckets {
     i64 total = 0;
 
     explicit LogBuckets(double alpha) : gamma((1 + alpha) / (1 - alpha)) {}
-    int index(double x) const { return static_cast<int>(std::ceil(std::log(x) / std::log(gamma))); }  // gamma^(i-1) < x <= gamma^i
+    int index(double x) const {
+        return static_cast<int>(std::ceil(std::log(x) / std::log(gamma)));
+    }  // gamma^(i-1) < x <= gamma^i
     double answer(int i) const { return 2 * std::pow(gamma, i) / (gamma + 1); }
-    void add(double x) { ++count[index(x)], ++total; }
+    void add(double x) {
+        ++count[index(x)];
+        ++total;
+    }
     void merge(const LogBuckets& other) {
         for (const auto& [i, c] : other.count) count[i] += c;
         total += other.total;
@@ -199,7 +230,8 @@ inline std::vector<int> spread_requests(i64 servers, i64 requests, int choices, 
     for (i64 r = 0; r < requests; ++r) {
         std::size_t best = static_cast<std::size_t>(rng.integers(servers));
         for (int c = 1; c < choices; ++c)
-            if (const auto other = static_cast<std::size_t>(rng.integers(servers)); load[other] < load[best]) best = other;
+            if (const auto other = static_cast<std::size_t>(rng.integers(servers)); load[other] < load[best])
+                best = other;
         ++load[best];
     }
     return load;

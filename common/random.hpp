@@ -112,14 +112,13 @@ class Random {
     double normalvariate(double mu = 0.0, double sigma = 1.0);
     double lognormvariate(double mu, double sigma) { return std::exp(normalvariate(mu, sigma)); }
     double paretovariate(double alpha) { return 1.0 / std::pow(1.0 - random(), 1.0 / alpha); }
-    double weibullvariate(double alpha, double beta) {
-        return alpha * std::pow(-std::log(1.0 - random()), 1.0 / beta);
-    }
+    double weibullvariate(double alpha, double beta) { return alpha * std::pow(-std::log(1.0 - random()), 1.0 / beta); }
     double gammavariate(double alpha, double beta);
     double betavariate(double alpha, double beta);
     double triangular(double low, double high, double mode);
 
-    template <class C> const typename C::value_type& choice(const C& items) {
+    template <class C>
+    const typename C::value_type& choice(const C& items) {
         if (items.empty()) throw std::out_of_range("choice from an empty sequence");
         return items[static_cast<std::size_t>(below(static_cast<std::int64_t>(items.size())))];
     }
@@ -145,7 +144,8 @@ class Random {
         }
         return out;
     }
-    template <class T> std::vector<T> choices(const std::vector<T>& items, int k = 1) {
+    template <class T>
+    std::vector<T> choices(const std::vector<T>& items, int k = 1) {
         std::vector<T> out;
         const double n = static_cast<double>(items.size());
         for (int i = 0; i < k; ++i) out.push_back(items[static_cast<std::size_t>(std::floor(random() * n))]);
@@ -154,7 +154,8 @@ class Random {
 
     /// k distinct positions out of 0..n-1, in random order.
     std::vector<std::int64_t> sample_indices(std::int64_t n, std::int64_t k);
-    template <class T> std::vector<T> sample(const std::vector<T>& items, std::int64_t k) {
+    template <class T>
+    std::vector<T> sample(const std::vector<T>& items, std::int64_t k) {
         std::vector<T> out;
         for (const std::int64_t i : sample_indices(static_cast<std::int64_t>(items.size()), k))
             out.push_back(items[static_cast<std::size_t>(i)]);
@@ -162,7 +163,8 @@ class Random {
     }
 
     /// Fisher-Yates: every ordering is equally likely.
-    template <class C> void shuffle(C& items) {
+    template <class C>
+    void shuffle(C& items) {
         for (std::size_t i = items.size(); i-- > 1;) {
             const auto j = static_cast<std::size_t>(below(static_cast<std::int64_t>(i) + 1));
             std::swap(items[i], items[j]);
@@ -210,11 +212,21 @@ class Generator {
     }
     std::int64_t integers(std::int64_t hi) { return integers(0, hi); }
 
-    std::vector<double> random(std::size_t n) { return fill(n, [&] { return random(); }); }
-    std::vector<double> uniform(double lo, double hi, std::size_t n) { return fill(n, [&] { return uniform(lo, hi); }); }
-    std::vector<double> standard_normal(std::size_t n) { return fill(n, [&] { return standard_normal(); }); }
-    std::vector<double> normal(double m, double s, std::size_t n) { return fill(n, [&] { return normal(m, s); }); }
-    std::vector<double> exponential(double scale, std::size_t n) { return fill(n, [&] { return exponential(scale); }); }
+    std::vector<double> random(std::size_t n) {
+        return fill(n, [&] { return random(); });
+    }
+    std::vector<double> uniform(double lo, double hi, std::size_t n) {
+        return fill(n, [&] { return uniform(lo, hi); });
+    }
+    std::vector<double> standard_normal(std::size_t n) {
+        return fill(n, [&] { return standard_normal(); });
+    }
+    std::vector<double> normal(double m, double s, std::size_t n) {
+        return fill(n, [&] { return normal(m, s); });
+    }
+    std::vector<double> exponential(double scale, std::size_t n) {
+        return fill(n, [&] { return exponential(scale); });
+    }
     std::vector<std::int64_t> integers(std::int64_t lo, std::int64_t hi, std::size_t n) {
         std::vector<std::int64_t> v(n);
         for (auto& x : v) x = integers(lo, hi);
@@ -223,9 +235,9 @@ class Generator {
     /// A point on the simplex: positive numbers that sum to 1.
     std::vector<double> dirichlet(const std::vector<double>& alpha);
 
-    template <class C> void shuffle(C& items) {
-        for (std::size_t i = items.size(); i-- > 1;)
-            std::swap(items[i], items[static_cast<std::size_t>(masked(i))]);
+    template <class C>
+    void shuffle(C& items) {
+        for (std::size_t i = items.size(); i-- > 1;) std::swap(items[i], items[static_cast<std::size_t>(masked(i))]);
     }
     /// A random ordering of 0..n-1.
     std::vector<std::int64_t> permutation(std::int64_t n);
@@ -234,7 +246,9 @@ class Generator {
     /// The same with probabilities p (which must sum to 1).
     std::vector<std::int64_t> choice(std::int64_t n, std::int64_t size, bool replace, std::vector<double> p);
     /// One weighted draw.
-    std::int64_t choice(const std::vector<double>& p) { return choice(static_cast<std::int64_t>(p.size()), 1, true, p)[0]; }
+    std::int64_t choice(const std::vector<double>& p) {
+        return choice(static_cast<std::int64_t>(p.size()), 1, true, p)[0];
+    }
 
     /// Uniform integer in [0, max], both ends included (Lemire's multiply-and-reject).
     std::uint64_t bounded(std::uint64_t max);
@@ -243,7 +257,8 @@ class Generator {
     std::uint64_t masked(std::uint64_t max);
 
   private:
-    template <class F> static std::vector<double> fill(std::size_t n, F draw) {
+    template <class F>
+    static std::vector<double> fill(std::size_t n, F draw) {
         std::vector<double> v(n);
         for (double& x : v) x = draw();
         return v;
@@ -289,12 +304,16 @@ class TorchRng {
     bool bernoulli(double p) { return uniform_f64() < p; }
     double exponential(double lambda = 1.0) { return -1.0 / lambda * std::log1p(-uniform_f64()); }
     /// One draw from unnormalised weights, by the exponential race: argmax w_i / E_i.
-    template <class T> std::int64_t multinomial(std::span<const T> weights) {
+    template <class T>
+    std::int64_t multinomial(std::span<const T> weights) {
         std::int64_t best = 0;
         T best_v = -1;
         for (std::size_t i = 0; i < weights.size(); ++i) {
             const T v = weights[i] / static_cast<T>(exponential());
-            if (v > best_v) best_v = v, best = static_cast<std::int64_t>(i);
+            if (v > best_v) {
+                best_v = v;
+                best = static_cast<std::int64_t>(i);
+            }
         }
         return best;
     }

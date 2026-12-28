@@ -41,7 +41,8 @@ void collapse(int layers, Random& rng) {
     double a = 1, b = 0;                         // the single layer that does the same
     for (int i = 0; i < layers; ++i) {
         net.push_back({rng.uniform(0.7, 1.3) * (rng.random() < 0.5 ? -1 : 1), rng.uniform(-1, 1)});
-        a = net.back().first * a, b = net.back().first * b + net.back().second;
+        a = net.back().first * a;
+        b = net.back().first * b + net.back().second;
     }
     print("   {:>6s} {:>22s} {:>22s}", "x", "through all layers", "one layer a·x + b");
     for (const double x : {0, 1, 2, 3}) {
@@ -60,20 +61,27 @@ int right_answers(const Net& net, Bend bend) {
 }
 
 void alarm(const std::string& name, Bend bend, int tries, Random& rng) {
-    print("2. Raise an alarm when exactly one of two replicas says yes. {} random networks of each kind:\n", f("{:,}", tries));
-    print("   {:28s} {:>9s} {:>9s} {:>9s} {:>9s} {:>9s}", "right answers", "0 of 4", "1 of 4", "2 of 4", "3 of 4", "4 of 4");
+    print("2. Raise an alarm when exactly one of two replicas says yes. {} random networks of each kind:\n",
+          f("{:,}", tries));
+    print("   {:28s} {:>9s} {:>9s} {:>9s} {:>9s} {:>9s}", "right answers", "0 of 4", "1 of 4", "2 of 4", "3 of 4",
+          "4 of 4");
     Net found;
     bool solved = false;
-    for (const auto& [label, fn] : {std::pair<std::string, Bend>{"straight, no bend", [](double x) { return x; }}, {"with " + name + " in between", bend}}) {
+    for (const auto& [label, fn] : {std::pair<std::string, Bend>{"straight, no bend", [](double x) { return x; }},
+                                    {"with " + name + " in between", bend}}) {
         std::array<int, 5> count{};
         for (int i = 0; i < tries; ++i) {
             Net net;
             for (double& w : net.w) w = rng.gauss(0, 2);
             const int right = right_answers(net, fn);
             ++count[static_cast<std::size_t>(right)];
-            if (right == 4 && fn == bend && !solved) found = net, solved = true;
+            if (right == 4 && fn == bend && !solved) {
+                found = net;
+                solved = true;
+            }
         }
-        print("   {:28s} {:>9,} {:>9,} {:>9,} {:>9,} {:>9s}", label, count[0], count[1], count[2], count[3], count[4] ? green(f("{:>9,}", count[4])) : red(f("{:>9d}", 0)));
+        print("   {:28s} {:>9,} {:>9,} {:>9,} {:>9,} {:>9s}", label, count[0], count[1], count[2], count[3],
+              count[4] ? green(f("{:>9,}", count[4])) : red(f("{:>9d}", 0)));
     }
     print("   No straight network ever gets all four: that is proved in the README, not bad luck.");
     if (solved) {
@@ -87,7 +95,8 @@ void alarm(const std::string& name, Bend bend, int tries, Random& rng) {
             }
             print("      {:>4s} {}", row == 0 ? "0" : row == 4 ? "1" : "", text);
         }
-        print("           {}0{}1        (A: a vote that must raise the alarm, o: a vote that must not)", repeat(" ", 8), repeat(" ", 7));
+        print("           {}0{}1        (A: a vote that must raise the alarm, o: a vote that must not)", repeat(" ", 8),
+              repeat(" ", 7));
     }
     print();
 }
@@ -97,13 +106,17 @@ void loop(double gain) {
     print("   {:>6s} {:>18s} {:>20s}", "step", f("h = {:g}·h", gain), f("h = tanh({:g}·h)", gain));
     double free = 0.1, squashed = 0.1;
     for (int i = 1; i <= 100; ++i) {
-        free *= gain, squashed = std::tanh(gain * squashed);
-        if (i == 1 || i == 5 || i == 10 || i == 20 || i == 50 || i == 100) print("   {:>6d} {:>18s} {:>20.6f}", i, f("{:,.4g}", free), squashed);
+        free *= gain;
+        squashed = std::tanh(gain * squashed);
+        if (i == 1 || i == 5 || i == 10 || i == 20 || i == 50 || i == 100)
+            print("   {:>6d} {:>18s} {:>20.6f}", i, f("{:,.4g}", free), squashed);
     }
     const double size = std::abs(gain);  // a negative gain only makes the sign jump
-    print("   {}\n", size > 1    ? "Without tanh it explodes. With tanh its size can't get past 1."
-                     : size == 1 ? "Exactly 1 is the border: without tanh the size stays the same, with tanh it shrinks very slowly."
-                                 : "Below 1 each step takes away a part of what is left: both numbers die out.");
+    print("   {}\n",
+          size > 1 ? "Without tanh it explodes. With tanh its size can't get past 1."
+          : size == 1
+              ? "Exactly 1 is the border: without tanh the size stays the same, with tanh it shrinks very slowly."
+              : "Below 1 each step takes away a part of what is left: both numbers die out.");
 }
 
 void copy_a_wave(int most) {
@@ -116,7 +129,8 @@ void copy_a_wave(int most) {
         double slope = 0;
         for (int i = 0; i < n; ++i) {
             const double next = (wave((i + 1.0) / n) - wave(static_cast<double>(i) / n)) * n;
-            weight.push_back(next - slope), slope = next;
+            weight.push_back(next - slope);
+            slope = next;
         }
         double worst = 0;
         for (int k = 0; k <= 4000; ++k) {
@@ -128,7 +142,8 @@ void copy_a_wave(int most) {
         print("   {:>8d} {:>16.6f} {:>10s}", n, worst, before > 0 ? f("{:.2f}", worst / before) : "");
         before = worst;
     }
-    print("   Twice as many corners, about a quarter of the error: as close as you like, if you can afford the neurons.");
+    print(
+        "   Twice as many corners, about a quarter of the error: as close as you like, if you can afford the neurons.");
 }
 
 }  // namespace
@@ -136,14 +151,18 @@ void copy_a_wave(int most) {
 int main(int argc, char** argv) {
     Args args(argc, argv, "What one bend between two layers adds.");
     const i64 layers = args.integer("--layers", 100, "straight layers in experiment 1");
-    const std::string name = args.choice("--bend", "relu", {"relu", "tanh", "sigmoid", "gelu", "silu", "square"}, "the curve between the layers in experiment 2");
+    const std::string name = args.choice("--bend", "relu", {"relu", "tanh", "sigmoid", "gelu", "silu", "square"},
+                                         "the curve between the layers in experiment 2");
     const i64 tries = args.integer("--tries", 200000, "random networks in experiment 2");
     const double gain = args.real("--gain", 1.5, "the factor of each step in experiment 3");
     const i64 pieces = args.integer("--pieces", 64, "most ReLUs in experiment 4");
     const i64 seed = args.integer("--seed", 1, "another seed gives other random networks");
     args.done();
-    if (layers < 2 || layers > 1000000 || tries < 1 || tries > 100000000 || !std::isfinite(gain) || pieces < 4 || pieces > 4096) {
-        eprint("allowed: --layers 2 to 1,000,000, --tries 1 to 100,000,000, --pieces 4 to 4,096, --gain any finite number");
+    if (layers < 2 || layers > 1000000 || tries < 1 || tries > 100000000 || !std::isfinite(gain) || pieces < 4 ||
+        pieces > 4096) {
+        eprint(
+            "allowed: --layers 2 to 1,000,000, --tries 1 to 100,000,000, --pieces 4 to 4,096, --gain any finite "
+            "number");
         return 2;
     }
     Random rng(seed);

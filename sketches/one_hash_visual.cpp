@@ -42,18 +42,23 @@ void step_die() {
     print("  It turns a name into a number between 0 and 1. The number looks random,");
     print("  but the same name gets the same number every time, on every computer.\n");
     for (const std::string& n : FIRST) print("  {:<5s} {:.3f}  {}", n, spot(n), line_with({{spot(n), green("●")}}));
-    print("  {:<5s} {:.3f}  {}  {}", "ana", spot("ana"), line_with({{spot("ana"), green("●")}}), bold("the same spot again"));
-    print("\n  Another seed is another die. With seed 1 ana gets {:.3f} and ben {:.3f}.", spot("ana", 1), spot("ben", 1));
+    print("  {:<5s} {:.3f}  {}  {}", "ana", spot("ana"), line_with({{spot("ana"), green("●")}}),
+          bold("the same spot again"));
+    print("\n  Another seed is another die. With seed 1 ana gets {:.3f} and ben {:.3f}.", spot("ana", 1),
+          spot("ben", 1));
 }
 
 void step_buckets() {
     print("STEP 2: cut the line into 8 equal pieces, the buckets. Each name goes where its number falls.\n");
     std::vector<Names> held(8);
     for (const std::string& n : FIRST) held[static_cast<std::size_t>(bucket(spot(n), 8))].push_back(n);
-    for (std::size_t b = 0; b < held.size(); ++b) print("  bucket {}   {}", b, held[b].empty() ? dim("empty") : join(held[b], ", "));
+    for (std::size_t b = 0; b < held.size(); ++b)
+        print("  bucket {}   {}", b, held[b].empty() ? dim("empty") : join(held[b], ", "));
     const double u = spot("zoe");
-    print("\n  Is zoe in the table? Her number is {:.3f}, and 8 × {:.3f} = {:.2f}, so look into bucket {} only.", u, u, 8 * u, bucket(u, 8));
-    print("  There is just {}. So the answer is no, after {} instead of eight.", held[static_cast<std::size_t>(bucket(u, 8))][0], green("one comparison"));
+    print("\n  Is zoe in the table? Her number is {:.3f}, and 8 × {:.3f} = {:.2f}, so look into bucket {} only.", u, u,
+          8 * u, bucket(u, 8));
+    print("  There is just {}. So the answer is no, after {} instead of eight.",
+          held[static_cast<std::size_t>(bucket(u, 8))][0], green("one comparison"));
     print("  Some buckets are empty and some hold two names, but 8 names in 8 buckets are always");
     print("  1 name per bucket on average. That is why a lookup takes about one step.");
 }
@@ -99,10 +104,13 @@ void step_bloom(int bits, int hashes, int keys) {
         return s;
     };
     for (int i = 0; i < keys; ++i) {
-        const std::string name = i < static_cast<int>(FIRST.size()) ? FIRST[static_cast<std::size_t>(i)] : f("member {}", i + 1);
+        const std::string name =
+            i < static_cast<int>(FIRST.size()) ? FIRST[static_cast<std::size_t>(i)] : f("member {}", i + 1);
         filter.add(name);
-        if (i < 4 || i == keys - 1) print("  add {:<10s} {}", name, drawn());
-        else if (i == 4) print("  ...");
+        if (i < 4 || i == keys - 1)
+            print("  add {:<10s} {}", name, drawn());
+        else if (i == 4)
+            print("  ...");
     }
     const double ones = filter.share_of_ones();
     print("\n  {:.0%} of the bits are 1 now.", ones);
@@ -111,11 +119,17 @@ void step_bloom(int bits, int hashes, int keys) {
     const int strangers = 20000;
     for (int i = 0; i < strangers; ++i) maybe += filter.maybe(f("stranger {}", i));
     const std::string chance = green(f("{:.1%}", std::pow(ones, hashes)));
-    if (hashes == 1) print("  A stranger gets one random bit. It is 1 with probability {}.", chance);
-    else print("  A stranger gets {} random bits. All of them are 1 with probability {:.2f}^{} = {}.", hashes, ones, hashes, chance);
-    print("  Test: {:,} strangers asked, {} got a wrong \"maybe\".", strangers, bold(f("{:.1%}", static_cast<double>(maybe) / strangers)));
-    print("  Formula for {} keys: (1 − e^(−{}·{}/{}))^{} = {:.1%}", keys, hashes, keys, bits, hashes, std::pow(1 - std::exp(-static_cast<double>(hashes * keys) / bits), hashes));
-    print("  Best number of hashes for {:.1f} bits per key: {:.1f} × ln 2 = {:.1f}. Try --hashes 1 and --hashes 12.", static_cast<double>(bits) / keys, static_cast<double>(bits) / keys,
+    if (hashes == 1)
+        print("  A stranger gets one random bit. It is 1 with probability {}.", chance);
+    else
+        print("  A stranger gets {} random bits. All of them are 1 with probability {:.2f}^{} = {}.", hashes, ones,
+              hashes, chance);
+    print("  Test: {:,} strangers asked, {} got a wrong \"maybe\".", strangers,
+          bold(f("{:.1%}", static_cast<double>(maybe) / strangers)));
+    print("  Formula for {} keys: (1 − e^(−{}·{}/{}))^{} = {:.1%}", keys, hashes, keys, bits, hashes,
+          std::pow(1 - std::exp(-static_cast<double>(hashes * keys) / bits), hashes));
+    print("  Best number of hashes for {:.1f} bits per key: {:.1f} × ln 2 = {:.1f}. Try --hashes 1 and --hashes 12.",
+          static_cast<double>(bits) / keys, static_cast<double>(bits) / keys,
           static_cast<double>(bits) / keys * std::log(2));
 }
 
@@ -126,7 +140,10 @@ std::string in_binary(double u) {
     for (int i = 0; i < 24; ++i) {
         u *= 2;
         const bool one = u >= 1;
-        if (one) u -= 1, leading = false;
+        if (one) {
+            u -= 1;
+            leading = false;
+        }
         s += one ? "1" : leading ? green("0") : "0";
     }
     return "0." + s;
@@ -147,7 +164,8 @@ void step_smallest() {
     print("  So the leading zeros count the visitors: 10 zeros mean about 2^10 = 1,024 of them.");
     double again = least;
     for (i64 v = 1; v <= 1 << 20; ++v) again = std::min(again, spot(static_cast<u64>(v)));
-    print("  All of them come a second time: the smallest number is {}. Old visitors bring old", again == least ? bold("still the same") : red("another one"));
+    print("  All of them come a second time: the smallest number is {}. Old visitors bring old",
+          again == least ? bold("still the same") : red("another one"));
     print("  numbers, so only DIFFERENT visitors count. (One smallest number is a bad estimate:");
     print("  HyperLogLog averages thousands of them. See ./run sketches/count_distinct.)");
 }
@@ -158,18 +176,22 @@ void step_similar() {
     print("  A = the cat sat on the mat        B = the cat sat on the sofa");
     print("  4 words in both, 6 different words in total: similarity 4/6 = {:.2f}\n", 4.0 / 6);
     const auto first_word = [](const std::set<std::string>& s, u64 seed) {
-        return *std::min_element(s.begin(), s.end(), [&](const auto& x, const auto& y) { return spot(x, seed) < spot(y, seed); });
+        return *std::min_element(s.begin(), s.end(),
+                                 [&](const auto& x, const auto& y) { return spot(x, seed) < spot(y, seed); });
     };
     for (u64 seed = 1; seed <= 6; ++seed) {
         const std::string x = first_word(a, seed), y = first_word(b, seed);
-        print("  hash function {}   smallest in A: {:<5s} smallest in B: {:<5s} {}", seed, x, y, x == y ? green("equal") : red("different"));
+        print("  hash function {}   smallest in A: {:<5s} smallest in B: {:<5s} {}", seed, x, y,
+              x == y ? green("equal") : red("different"));
     }
     int equal = 0;
     for (u64 seed = 1; seed <= 1000; ++seed) equal += min_hash(a, seed) == min_hash(b, seed);
     print("\n  1,000 hash functions: equal in {} of all cases.", bold(f("{:.1%}", equal / 1000.0)));
     print("  Each of the 6 words is equally likely to have the smallest number. If it is one of the 4");
     print("  common words, both texts find the same one. So P(equal) = 4/6 = the similarity.");
-    print("\nNow read \"Similar sets and vectors: MinHash and LSH\" in sketches/README.md again and explain it to someone.");
+    print(
+        "\nNow read \"Similar sets and vectors: MinHash and LSH\" in sketches/README.md again and explain it to "
+        "someone.");
 }
 
 }  // namespace

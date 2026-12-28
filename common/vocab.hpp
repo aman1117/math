@@ -41,8 +41,10 @@ class Vocab {
         std::set<std::string> skipped;
         for (const std::string& c : utf8_chars(s)) {
             const auto it = id_.find(c);
-            if (it != id_.end()) ids.push_back(it->second);
-            else skipped.insert(c);
+            if (it != id_.end())
+                ids.push_back(it->second);
+            else
+                skipped.insert(c);
         }
         if (unknown) unknown->assign(skipped.begin(), skipped.end());
         return ids;

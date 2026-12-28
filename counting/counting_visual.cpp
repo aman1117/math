@@ -67,11 +67,13 @@ void orders() {
     for (int k = 1; k <= 3; ++k) {
         std::vector<std::string> words;
         for (const Way& way : picks(3, k, true, false)) words.push_back(letters(way));
-        print("    {} place{}   {} option{} for the last one   {:>2d} ways:  {}", k, k == 1 ? " " : "s", 4 - k, k == 3 ? " " : "s", words.size(), join(words, " "));
+        print("    {} place{}   {} option{} for the last one   {:>2d} ways:  {}", k, k == 1 ? " " : "s", 4 - k,
+              k == 3 ? " " : "s", words.size(), join(words, " "));
     }
     print("\n  3 × 2 × 1 = 3! = {}. After every choice one option fewer is left, whichever you took.", green("6"));
     guess("how many orders do 10 things have? 100? 10,000?");
-    print("  10! = {}. That is why a program that tries all orders gives up so early:\n", green(f("{:,}", factorial(10))));
+    print("  10! = {}. That is why a program that tries all orders gives up so early:\n",
+          green(f("{:,}", factorial(10))));
     for (const int n : {3, 4, 5, 8, 10, 13, 15}) print("    {:>2d}! = {:>17,}", n, factorial(n));
 }
 
@@ -86,7 +88,9 @@ void shards(int workers, int size) {
         while (std::next_permutation(group.begin(), group.end())) line += dim(" " + letters(group));
         print("{}", line);
     }
-    print("\n  Each group was written {}! = {} time{}. So there {} {:,} / {} = {} group{}.", size, same, same == 1 ? "" : "s", all.size() == 1 ? "is" : "are", ordered, same, green(f("{:,}", all.size())), all.size() == 1 ? "" : "s");
+    print("\n  Each group was written {}! = {} time{}. So there {} {:,} / {} = {} group{}.", size, same,
+          same == 1 ? "" : "s", all.size() == 1 ? "is" : "are", ordered, same, green(f("{:,}", all.size())),
+          all.size() == 1 ? "" : "s");
     print("  This is \"{} choose {}\". Dividing by what makes no difference is the whole idea.", workers, size);
     guess("and 5 of 100 workers? A thousand groups? A million?");
     print("  100·99·98·97·96 / (5·4·3·2·1) = {} groups.", green(f("{:,}", binomial(100, 5))));
@@ -115,7 +119,8 @@ void majorities(int servers) {
         for (int i = 0; i < servers; ++i) s += i >= from && i < to ? mark + " " : dim("· ");
         return s;
     };
-    print("STEP 5: {} servers. A majority is more than half: {}. Two groups vote, each with {} members.", servers, majority, majority);
+    print("STEP 5: {} servers. A majority is more than half: {}. Two groups vote, each with {} members.", servers,
+          majority, majority);
     print("  Try to choose the second group so that the two groups have no server in common.\n");
     std::string head;
     for (int i = 1; i <= servers; ++i) head += f("{} ", i % 10);
@@ -124,10 +129,14 @@ void majorities(int servers) {
     guess(f("how many servers are left for the {} blue tickets of the second group?", majority));
     print("    server        {}", head);
     print("    first group   {}", row(0, majority, red("■")));
-    print("    second group  {}  {} blue ticket{} a server without a red one", row(majority, servers, blue("■")), left, left == 1 ? " finds" : "s find");
+    print("    second group  {}  {} blue ticket{} a server without a red one", row(majority, servers, blue("■")), left,
+          left == 1 ? " finds" : "s find");
     const int forced = majority - left;
-    print("    ... and       {}  the other {} must go to a server that has a red one", row(0, forced, blue("■")), forced);
-    print("\n  {} + {} = {} tickets for {} servers: at least {} server{} get{} two. {}", majority, majority, 2 * majority, servers, forced, forced == 1 ? "" : "s", forced == 1 ? "s" : "", green("Two majorities always meet."));
+    print("    ... and       {}  the other {} must go to a server that has a red one", row(0, forced, blue("■")),
+          forced);
+    print("\n  {} + {} = {} tickets for {} servers: at least {} server{} get{} two. {}", majority, majority,
+          2 * majority, servers, forced, forced == 1 ? "" : "s", forced == 1 ? "s" : "",
+          green("Two majorities always meet."));
     print("  You did not have to know WHICH servers voted. That is why replicated databases use majorities.");
 }
 
@@ -158,10 +167,13 @@ void windows() {
         const bool fits = start + size <= cells;
         places += fits;
         const int inside = std::min(size, cells - start);
-        print("    start {}   {}{}{}", start, repeat("  ", start), fits ? green(repeat("■ ", inside)) : red(repeat("■ ", inside) + repeat("✗ ", size - inside)), fits ? "" : red("  over the end"));
+        print("    start {}   {}{}{}", start, repeat("  ", start),
+              fits ? green(repeat("■ ", inside)) : red(repeat("■ ", inside) + repeat("✗ ", size - inside)),
+              fits ? "" : red("  over the end"));
         if (!fits) break;
     }
-    print("\n  {} places. The last window starts at 10 - 4 = 6. From 0 to 6 there are 6 / 2 = 3 steps,", green(f("{}", places)));
+    print("\n  {} places. The last window starts at 10 - 4 = 6. From 0 to 6 there are 6 / 2 = 3 steps,",
+          green(f("{}", places)));
     print("  and 3 steps connect 4 places. This + 1 is easy to forget:");
     print("      places = (cells - window) / step, rounded down, + 1");
 }

@@ -18,18 +18,23 @@ inline std::vector<Vec2> three_towns() {
     Generator rng(7);
     std::vector<Vec2> out;
     for (const Town& t : {Town{{27, 66}, 4.5, 420}, Town{{68, 38}, 7, 260}, Town{{52, 84}, 3, 90}})
-        for (int i = 0; i < t.shops; ++i) out.push_back({t.centre.x + t.spread * rng.standard_normal(), t.centre.y + t.spread * rng.standard_normal()});
+        for (int i = 0; i < t.shops; ++i)
+            out.push_back(
+                {t.centre.x + t.spread * rng.standard_normal(), t.centre.y + t.spread * rng.standard_normal()});
     for (int i = 0; i < 130; ++i) out.push_back({rng.uniform(0, 100), rng.uniform(0, 100)});
     return out;
 }
 inline i64 points_in(const std::vector<Vec2>& points, const Box& b) {
-    return std::count_if(points.begin(), points.end(), [&](Vec2 p) { return b.x0 <= p.x && p.x < b.x1 && b.y0 <= p.y && p.y < b.y1; });
+    return std::count_if(points.begin(), points.end(),
+                         [&](Vec2 p) { return b.x0 <= p.x && p.x < b.x1 && b.y0 <= p.y && p.y < b.y1; });
 }
 /// The country, cut into side × side equal squares.
 inline std::vector<Box> equal_squares(int side) {
     std::vector<Box> out;
     const double c = 100.0 / side;
-    for (int row = 0; row < side; ++row) for (int column = 0; column < side; ++column) out.push_back({column * c, row * c, (column + 1) * c, (row + 1) * c});
+    for (int row = 0; row < side; ++row)
+        for (int column = 0; column < side; ++column)
+            out.push_back({column * c, row * c, (column + 1) * c, (row + 1) * c});
     return out;
 }
 
@@ -39,7 +44,8 @@ inline Points cafes() {
     Points out;
     while (out.size() < 128) {
         const bool old_town = out.size() < 64;
-        const List p = old_town ? List{rng.normal(3, 0.9), rng.normal(4.4, 0.8)} : List{rng.uniform(0, 10), rng.uniform(0, 7)};
+        const List p =
+            old_town ? List{rng.normal(3, 0.9), rng.normal(4.4, 0.8)} : List{rng.uniform(0, 10), rng.uniform(0, 7)};
         if (p[0] > 0 && p[0] < 10 && p[1] > 0 && p[1] < 7) out.push_back(p);
     }
     return out;

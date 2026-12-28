@@ -41,22 +41,28 @@ void staircases() {
     print("STEP 1: an agent sends the whole conversation again in every step. Step 1 sends 1 page,");
     print("  step 2 sends 2 pages, and so on. How many pages are sent in {} steps?\n", n);
     print("  Put a second staircase (light) upside down next to the first one (dark):\n");
-    for (int k = 1; k <= n; ++k) print("    step {}  {}{}   {} + {} = {}", k, blue(repeat("██", k)), dim(repeat("░░", n + 1 - k)), k, n + 1 - k, n + 1);
-    print("\n  Every row has {} blocks. {} rows are {} blocks, and half of them are ours: {}.", n + 1, n, n * (n + 1), green(f("{}", n * (n + 1) / 2)));
+    for (int k = 1; k <= n; ++k)
+        print("    step {}  {}{}   {} + {} = {}", k, blue(repeat("██", k)), dim(repeat("░░", n + 1 - k)), k, n + 1 - k,
+              n + 1);
+    print("\n  Every row has {} blocks. {} rows are {} blocks, and half of them are ours: {}.", n + 1, n, n * (n + 1),
+          green(f("{}", n * (n + 1) / 2)));
     print("  In general: 1 + 2 + ... + n = {}.\n", bold("n · (n + 1) / 2"));
     print("  Now guess: 10 steps send 55 pages. What do 20 steps send: 110?");
     pause("  [Enter] show ");
-    for (const int m : {10, 20, 40}) print("    {:>2} steps: {:>4} pages  {}", m, m * (m + 1) / 2, blue(bar(m * (m + 1) / 2.0, 820, 40)));
+    for (const int m : {10, 20, 40})
+        print("    {:>2} steps: {:>4} pages  {}", m, m * (m + 1) / 2, blue(bar(m * (m + 1) / 2.0, 820, 40)));
     print("  Twice as many steps cost almost {} times as much.", bold("four"));
 }
 
 void retries(double fail, int tries) {
-    print("STEP 2: 1000 users click. {:g}% of all calls fail, and every client may try {} time{}.", fail * 100, tries, tries == 1 ? "" : "s");
+    print("STEP 2: 1000 users click. {:g}% of all calls fail, and every client may try {} time{}.", fail * 100, tries,
+          tries == 1 ? "" : "s");
     print("  Guess first: how much load do the retries add?\n");
     double calls = 1000, sum = 0;
     for (int k = 1; k <= tries; ++k) {
         sum += calls;
-        print("    try {}: {:>8} calls  {:<30} {} fail", k, number(calls), blue(bar(calls, 1000, 30)), number(calls * fail));
+        print("    try {}: {:>8} calls  {:<30} {} fail", k, number(calls), blue(bar(calls, 1000, 30)),
+              number(calls * fail));
         calls *= fail;
     }
     print("\n  Together {} calls: {:.4g} times the load without failures.", green(number(sum)), sum / 1000);
@@ -98,12 +104,15 @@ void endless(double fail) {
             const double s = geometric_sum(1000, fail, n);
             print("  {:>9} {:>12.3f} {:>14.6f} {:>15.4f}%", n, s, limit - s, (limit - s) / limit * 100);
         }
-        print("\n  The missing term shrinks to nothing. What is left: 1000 / (1 - {:g}) = {}.\n", fail, green(number(limit)));
+        print("\n  The missing term shrinks to nothing. What is left: 1000 / (1 - {:g}) = {}.\n", fail,
+              green(number(limit)));
     } else {
         print("  With 100% failures it is: every round adds 1000 calls, so 1000, 2000, 3000 and so on.\n");
     }
     print("  Calls per request, for other failure rates: 1 / (1 - rate)");
-    for (const double p : {0.01, 0.2, 0.5, 0.8, 0.9}) print("    {:>4.0f}%  {:>6.2f}  {}", p * 100, 1 / (1 - p), p < 0.6 ? green(bar(1 / (1 - p), 10, 40)) : red(bar(1 / (1 - p), 10, 40)));
+    for (const double p : {0.01, 0.2, 0.5, 0.8, 0.9})
+        print("    {:>4.0f}%  {:>6.2f}  {}", p * 100, 1 / (1 - p),
+              p < 0.6 ? green(bar(1 / (1 - p), 10, 40)) : red(bar(1 / (1 - p), 10, 40)));
     print("    100%  {}", red("no limit: every round adds 1000 more"));
     print("  Flat at the left, steep at the right: retries are cheap until the service is in trouble.");
 }
@@ -119,7 +128,8 @@ void harmonic_blocks() {
         const double block = harmonic(2 * lo) - harmonic(lo);
         sum += block;
         const std::string terms = lo == 1 ? "1/2" : f("1/{} ... 1/{}", lo + 1, 2 * lo);
-        print("  {:>18} {:>9.3f} {:>12.3f} {:>18.3f}   {}", terms, block, sum, harmonic_shortcut(2 * lo), blue(bar(sum, 9, 22)));
+        print("  {:>18} {:>9.3f} {:>12.3f} {:>18.3f}   {}", terms, block, sum, harmonic_shortcut(2 * lo),
+              blue(bar(sum, 9, 22)));
     }
     print("\n  Every block adds about 0.69 and never less than 0.5. So the sum has {} limit.", bold("no"));
     print("  But it is slow. It counts doublings, and that is what a logarithm does.");
@@ -134,7 +144,8 @@ void settle() {
     for (const std::size_t t : {0, 1, 2, 3, 5, 10, 20, 40}) {
         const std::string a = on_a_line(low[t], 0, 5, blue("●"));
         const auto from = std::lround(low[t] / 5 * 40), to = std::lround(high[t] / 5 * 40);
-        print("  {:>4} {:>8.3f} {:>8.3f}   {}{}", t, low[t], high[t], a, to > from ? repeat(" ", to - from - 1) + red("●") : "");
+        print("  {:>4} {:>8.3f} {:>8.3f}   {}{}", t, low[t], high[t], a,
+              to > from ? repeat(" ", to - from - 1) + red("●") : "");
     }
     print("\n  Both go to {}. There the cell loses 10% of 2 = 0.2 and gets 0.2: nothing changes.", green("2"));
     print("  To find such a point, solve x = 0.9 · x + 0.2. The distance to it shrinks by 10% per step.");
@@ -146,9 +157,11 @@ void windows() {
     out("  {:<16}", "minute");
     for (std::size_t j = 0; j <= x.size(); ++j) out("{:>5}", j);
     out("\n  {:<16}{:>5}", "requests", "");
-    for (std::size_t i = 0; i < x.size(); ++i) out("{}", i >= 3 && i <= 5 ? yellow(f("{:>5.0f}", x[i])) : f("{:>5.0f}", x[i]));
+    for (std::size_t i = 0; i < x.size(); ++i)
+        out("{}", i >= 3 && i <= 5 ? yellow(f("{:>5.0f}", x[i])) : f("{:>5.0f}", x[i]));
     out("\n  {:<16}", "running total");
-    for (std::size_t j = 0; j < p.size(); ++j) out("{}", j == 3 || j == 6 ? green(f("{:>5.0f}", p[j])) : f("{:>5.0f}", p[j]));
+    for (std::size_t j = 0; j < p.size(); ++j)
+        out("{}", j == 3 || j == 6 ? green(f("{:>5.0f}", p[j])) : f("{:>5.0f}", p[j]));
     print("\n\n  Add them: 1 + 5 + 9 = 15. Or take two running totals: 23 - 8 = {}.", green("15"));
     print("  The first way takes longer for a longer window. The second one is always one subtraction,");
     print("  also for a window of a whole month.");
@@ -161,7 +174,8 @@ void newest_wins() {
     print("  {:>8} {:>15}", "version", "largest so far");
     for (std::size_t i = 0; i < arrives.size(); ++i) {
         const bool take = i == 0 || arrives[i] > top[i - 1];
-        print("  {:>8.0f} {:>15.0f}   {:<10} {}", arrives[i], top[i], take ? green("take it") : red("too old"), bar(top[i], 6, 24));
+        print("  {:>8.0f} {:>15.0f}   {:<10} {}", arrives[i], top[i], take ? green("take it") : red("too old"),
+              bar(top[i], 6, 24));
     }
     print("\n  The bar never gets shorter. So a \"too old\" is final: no later message can change it.");
     print("  In every order of arrival the cache ends with version 6.");

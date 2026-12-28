@@ -70,14 +70,19 @@ struct Regression {
         lab::Generator rng(seed);
         const lab::ArrD w = lab::randn(rng, {INPUTS, 1}), size = lab::linspace(1, 0.3, INPUTS);
         for (lab::i64 i = 0; i < EXAMPLES; ++i) {
-            for (lab::i64 k = 0; k < INPUTS; ++k) X(i, k) = size[k] * rng.standard_normal(), y[i] += X(i, k) * w[k];
+            for (lab::i64 k = 0; k < INPUTS; ++k) {
+                X(i, k) = size[k] * rng.standard_normal();
+                y[i] += X(i, k) * w[k];
+            }
             y[i] += rng.standard_normal();
         }
         best = lab::lstsq(X, y);
     }
     /// The mean of ½ (error)² over all examples.
     double loss(const lab::ArrD& w) const { return 0.5 * lab::mean(lab::square(lab::matmul(X, w) - y)); }
-    lab::ArrD gradient(const lab::ArrD& w) const { return lab::matmul(X.t(), lab::matmul(X, w) - y) / static_cast<double>(EXAMPLES); }
+    lab::ArrD gradient(const lab::ArrD& w) const {
+        return lab::matmul(X.t(), lab::matmul(X, w) - y) / static_cast<double>(EXAMPLES);
+    }
     lab::ArrD batch_gradient(const lab::ArrD& w, const std::vector<lab::i64>& rows) const {
         const lab::ArrD Xb = X.take(rows);
         return lab::matmul(Xb.t(), lab::matmul(Xb, w) - y.take(rows)) / static_cast<double>(rows.size());

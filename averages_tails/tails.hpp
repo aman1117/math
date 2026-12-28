@@ -99,9 +99,11 @@ inline Moments moments_of(const std::vector<double>& chance) {
     for (std::size_t x = 0; x < chance.size(); ++x) s.mean += static_cast<double>(x) * chance[x];
     for (std::size_t x = 0; x < chance.size(); ++x) {
         const double d = static_cast<double>(x) - s.mean;
-        var += d * d * chance[x], cube += d * d * d * chance[x];
+        var += d * d * chance[x];
+        cube += d * d * d * chance[x];
     }
-    s.sd = std::sqrt(var), s.skew = cube / (var * s.sd);
+    s.sd = std::sqrt(var);
+    s.skew = cube / (var * s.sd);
     return s;
 }
 
@@ -109,7 +111,11 @@ inline Moments moments_of(const std::vector<double>& chance) {
 inline std::vector<double> die() { return {0, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6}; }
 inline std::vector<double> purchases() {
     std::vector<double> chance(21, 0.0);
-    chance[0] = 0.80, chance[1] = 0.10, chance[2] = 0.06, chance[5] = 0.03, chance[20] = 0.01;
+    chance[0] = 0.80;
+    chance[1] = 0.10;
+    chance[2] = 0.06;
+    chance[5] = 0.03;
+    chance[20] = 0.01;
     return chance;
 }
 

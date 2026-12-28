@@ -48,17 +48,26 @@ std::string repr(I v) {
     return std::to_string(v);
 }
 
-template <class T> std::string repr(const std::vector<T>& v);
-template <class T> std::string repr(const std::deque<T>& v);
-template <class T> std::string repr(const std::set<T>& v);
-template <class T, std::size_t N> std::string repr(const std::array<T, N>& v);
-template <class K, class V> std::string repr(const std::map<K, V>& m);
-template <class A, class B> std::string repr(const std::pair<A, B>& p);
-template <class... T> std::string repr(const std::tuple<T...>& t);
-template <class T> std::string repr(const std::optional<T>& o);
+template <class T>
+std::string repr(const std::vector<T>& v);
+template <class T>
+std::string repr(const std::deque<T>& v);
+template <class T>
+std::string repr(const std::set<T>& v);
+template <class T, std::size_t N>
+std::string repr(const std::array<T, N>& v);
+template <class K, class V>
+std::string repr(const std::map<K, V>& m);
+template <class A, class B>
+std::string repr(const std::pair<A, B>& p);
+template <class... T>
+std::string repr(const std::tuple<T...>& t);
+template <class T>
+std::string repr(const std::optional<T>& o);
 
 namespace detail {
-template <class It> std::string repr_range(It b, It e, char open, char close) {
+template <class It>
+std::string repr_range(It b, It e, char open, char close) {
     std::string s(1, open);
     for (It it = b; it != e; ++it) {
         if (it != b) s += ", ";
@@ -69,19 +78,24 @@ template <class It> std::string repr_range(It b, It e, char open, char close) {
 }
 }  // namespace detail
 
-template <class T> std::string repr(const std::vector<T>& v) {
+template <class T>
+std::string repr(const std::vector<T>& v) {
     return detail::repr_range(v.begin(), v.end(), '[', ']');
 }
-template <class T> std::string repr(const std::deque<T>& v) {
+template <class T>
+std::string repr(const std::deque<T>& v) {
     return detail::repr_range(v.begin(), v.end(), '[', ']');
 }
-template <class T, std::size_t N> std::string repr(const std::array<T, N>& v) {
+template <class T, std::size_t N>
+std::string repr(const std::array<T, N>& v) {
     return detail::repr_range(v.begin(), v.end(), '[', ']');
 }
-template <class T> std::string repr(const std::set<T>& v) {
+template <class T>
+std::string repr(const std::set<T>& v) {
     return v.empty() ? "set()" : detail::repr_range(v.begin(), v.end(), '{', '}');
 }
-template <class K, class V> std::string repr(const std::map<K, V>& m) {
+template <class K, class V>
+std::string repr(const std::map<K, V>& m) {
     std::string s = "{";
     for (const auto& [k, v] : m) {
         if (s.size() > 1) s += ", ";
@@ -89,16 +103,21 @@ template <class K, class V> std::string repr(const std::map<K, V>& m) {
     }
     return s + "}";
 }
-template <class A, class B> std::string repr(const std::pair<A, B>& p) {
+template <class A, class B>
+std::string repr(const std::pair<A, B>& p) {
     return "(" + repr(p.first) + ", " + repr(p.second) + ")";
 }
-template <class... T> std::string repr(const std::tuple<T...>& t) {
+template <class... T>
+std::string repr(const std::tuple<T...>& t) {
     std::string s = "(";
     std::apply([&](const auto&... e) { ((s += (s.size() > 1 ? ", " : "") + repr(e)), ...); }, t);
     if constexpr (sizeof...(T) == 1) s += ",";
     return s + ")";
 }
-template <class T> std::string repr(const std::optional<T>& o) { return o ? repr(*o) : "None"; }
+template <class T>
+std::string repr(const std::optional<T>& o) {
+    return o ? repr(*o) : "None";
+}
 
 /// One type-erased argument of f() / print().
 struct Arg {
@@ -109,26 +128,36 @@ struct Arg {
     std::string s;
 
     Arg() = default;
-    template <class T> Arg(const T& v) {  // NOLINT: implicit on purpose
+    template <class T>
+    Arg(const T& v) {  // NOLINT: implicit on purpose
         using U = std::decay_t<T>;
         if constexpr (std::is_same_v<U, bool>) {
-            kind = Bool, i = v;
+            kind = Bool;
+            i = v;
         } else if constexpr (std::is_same_v<U, char>) {
-            kind = Str, s = std::string(1, v);
+            kind = Str;
+            s = std::string(1, v);
         } else if constexpr (std::is_enum_v<U>) {
-            kind = Int, i = static_cast<i64>(v);
+            kind = Int;
+            i = static_cast<i64>(v);
         } else if constexpr (std::is_integral_v<U> && std::is_signed_v<U>) {
-            kind = Int, i = static_cast<i64>(v);
+            kind = Int;
+            i = static_cast<i64>(v);
         } else if constexpr (std::is_integral_v<U>) {
-            kind = UInt, u = static_cast<u64>(v);
+            kind = UInt;
+            u = static_cast<u64>(v);
         } else if constexpr (std::is_same_v<U, float>) {
-            kind = Float32, d = v;
+            kind = Float32;
+            d = v;
         } else if constexpr (std::is_floating_point_v<U>) {
-            kind = Float, d = static_cast<double>(v);
+            kind = Float;
+            d = static_cast<double>(v);
         } else if constexpr (std::is_convertible_v<const T&, std::string_view>) {
-            kind = Str, s = std::string(std::string_view(v));
+            kind = Str;
+            s = std::string(std::string_view(v));
         } else {
-            kind = Str, s = repr(v);
+            kind = Str;
+            s = repr(v);
         }
     }
 };
@@ -139,7 +168,8 @@ std::string vformat(std::string_view spec, const Arg* args, std::size_t n);
 std::string format_one(const Arg& a, std::string_view spec);
 
 inline std::string f(std::string_view text) { return std::string(text); }
-template <class A0, class... A> std::string f(std::string_view spec, const A0& a0, const A&... a) {
+template <class A0, class... A>
+std::string f(std::string_view spec, const A0& a0, const A&... a) {
     const Arg arr[] = {Arg(a0), Arg(a)...};
     return vformat(spec, arr, 1 + sizeof...(A));
 }
@@ -151,15 +181,20 @@ inline void print(std::string_view text) {
     write_out(text);
     write_out("\n");
 }
-template <class A0, class... A> void print(std::string_view spec, const A0& a0, const A&... a) {
+template <class A0, class... A>
+void print(std::string_view spec, const A0& a0, const A&... a) {
     std::string s = f(spec, a0, a...);
     s += '\n';
     write_out(s);
 }
 /// Like print(), but without the final newline.
-template <class... A> void out(std::string_view spec, const A&... a) { write_out(f(spec, a...)); }
+template <class... A>
+void out(std::string_view spec, const A&... a) {
+    write_out(f(spec, a...));
+}
 /// Like print(), to stderr.
-template <class... A> void eprint(std::string_view spec, const A&... a) {
+template <class... A>
+void eprint(std::string_view spec, const A&... a) {
     std::string s = f(spec, a...) + "\n";
     std::fwrite(s.data(), 1, s.size(), stderr);
 }
